@@ -2352,11 +2352,21 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         $posts = [];
         $bell = DB::table('notifications')->where('notifiable_id', $admin->id)->count();
 
-        // Unreachable for 4 minutes: an incident opens where it went down, Discord and the bell are told once.
+        // Already off when Simplify began to watch it: no incident, nobody told (K-B109).
         $t = time();
-        Uptime::record([$id => false], $t - 240);
-        Uptime::record([$id => false], $t);
         $servers = Server::query()->whereKey($id)->get();
+        Uptime::record([$id => false], $t - 900);
+        Uptime::record([$id => false], $t - 300);
+        Incidents::follow([$id => false], $servers, $t - 300);
+        if (DB::table(Incidents::TABLE)->where('server_id', $id)->exists() || $posts !== []) {
+            throw new RuntimeException('a server that was already off when watched opened an incident');
+        }
+        DB::table(Uptime::TABLE)->where('server_id', $id)->delete();
+
+        // Unreachable for 4 minutes: an incident opens where it went down, Discord and the bell are told once.
+        Uptime::record([$id => true], $t - 240);
+        Uptime::record([$id => false], $t - 180);
+        Uptime::record([$id => false], $t);
         Incidents::follow([$id => false], $servers, $t);
         Incidents::follow([$id => false], $servers, $t);
         $rows = DB::table(Incidents::TABLE)->where('server_id', $id)->get();
@@ -2423,7 +2433,8 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         $t = time() + 3600;
         DB::table('activity_logs')->insert(['event' => 'server:power.stop', 'ip' => '127.0.0.1', 'actor_type' => $admin->getMorphClass(), 'actor_id' => $admin->id, 'properties' => '{}', 'timestamp' => now()->addSeconds(3600 - 250)]);
         DB::table('activity_log_subjects')->insert(['activity_log_id' => DB::getPdo()->lastInsertId(), 'subject_type' => $server->getMorphClass(), 'subject_id' => $server->id]);
-        Uptime::record([$id => false], $t - 240);
+        Uptime::record([$id => true], $t - 240);
+        Uptime::record([$id => false], $t - 180);
         Uptime::record([$id => false], $t);
         Incidents::follow([$id => false], $servers, $t);
         if (! (bool) DB::table(Incidents::TABLE)->where('server_id', $id)->value('planned') || $posts !== []) {

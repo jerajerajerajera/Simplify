@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: a server that was already off when the status page began to follow it (after installing or updating, or after the scheduler had stopped) became an "Ongoing" incident without anyone knowing when or why it went down; only a server seen going down opens one now.
 - Fixed: an offline server showed "0 / 0" players on the overview and the server page; it now shows no count, as its status already says Offline.
 - Server backgrounds and website images you upload are stored as WebP, at most 1920 px wide, which is often half the size or less. A photo from a phone stays upright. When the server's PHP cannot make WebP, or it would not be smaller, the upload is kept as it is; earlier uploads stay as they are.
 - Fixed: on a phone the panel's name on the Admin page could run under the Health heart; it now ends in "…" before it.

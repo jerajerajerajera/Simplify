@@ -47,6 +47,12 @@ final class Incidents
         foreach (DB::table(Uptime::TABLE)->whereIn('server_id', $ids)->where('seen_at', '>=', $now - Uptime::GAP)->orderBy('started_at')->get() as $row) {
             $stretches[(int) $row->server_id] = ['online' => (bool) $row->online, 'since' => (int) $row->started_at];
         }
+        // An offline stretch counts only when Simplify saw the server go down: a stretch before it ended where this began.
+        foreach ($stretches as $id => $stretch) {
+            if (! $stretch['online']) {
+                $stretches[$id]['seen'] = DB::table(Uptime::TABLE)->where('server_id', $id)->where('online', true)->where('seen_at', $stretch['since'])->exists();
+            }
+        }
         $open = [];
         foreach (DB::table(self::TABLE)->whereNull('ended_at')->get() as $row) {
             $open[(int) $row->server_id] = (int) $row->id;

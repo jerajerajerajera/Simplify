@@ -229,6 +229,9 @@ same('down again much later: a new incident', [['do' => 'open', 'server' => 1, '
     $decide([1 => false], [1 => ['online' => false, 'since' => $now - 200]], [], [1 => ['id' => 7, 'ended' => $now - 2000]]));
 same('Wings did not answer: nothing changes', [], $decide([], [1 => ['online' => false, 'since' => $now - 900]], [1 => 7]));
 same('no stretch yet: nothing changes', [], $decide([1 => false], []));
+same('already off when Simplify began to watch it: no incident (K-B109)', [], $decide([1 => false], [1 => ['online' => false, 'since' => $now - 90000, 'seen' => false]]));
+same('seen going down: opens', [['do' => 'open', 'server' => 1, 'at' => $now - 900]], $decide([1 => false], [1 => ['online' => false, 'since' => $now - 900, 'seen' => true]]));
+same('already off when watched, then back: an open incident still closes', [['do' => 'close', 'server' => 1, 'incident' => 7, 'at' => $now - 60]], $decide([1 => true], [1 => ['online' => true, 'since' => $now - 60, 'seen' => false]], [1 => 7]));
 same('online without an incident: nothing', [], $decide([1 => true], [1 => ['online' => true, 'since' => $now - 900]]));
 same('a schedule that ran just before is a planned stop', true, IncidentRules::scheduled([$now - 120], $now));
 same('a schedule from yesterday is not', false, IncidentRules::scheduled([$now - 86400, null], $now));
