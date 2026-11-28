@@ -27,6 +27,7 @@ php tests/announcements-form.php
 php tests/announcements-email.php
 php tests/embed.php
 php tests/picture.php
+php tests/plugin-feeds.php
 php tests/subdomains.php
 php tests/subdomains-import.php
 php tests/assets.php

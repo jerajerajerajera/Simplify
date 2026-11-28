@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: Admin › Plugins could take several seconds, sometimes more than ten, to open. Pelican asks each plugin's update feed one after the other and keeps the answers for ten minutes; Simplify now asks the unknown ones at the same time just before, so the page waits for the slowest feed instead of all of them.
+
 ## 2.0.0-beta.20
 
 - Fixed: Settings › Website › Recent incidents showed times in the panel's time zone (often UTC); they are now in your own time zone from your Pelican profile, like the status page shows them in the visitor's.

@@ -23,6 +23,7 @@ use Simplify\Core\Filament\Admin\CategoryFilter;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
+use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
@@ -93,6 +94,8 @@ final class SimplifyPlugin implements Plugin
             $panel->pages([Settings::class, Setup::class, SetupDone::class]);
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => self::settingsNav());
             $panel->renderHook(TablesRenderHook::TOOLBAR_REORDER_TRIGGER_AFTER, fn () => CategoryFilter::render(), CategoryFilter::PAGE);
+            // Asks the plugins' update feeds at the same time before Pelican asks them one by one (K-B110).
+            $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => PluginFeeds::warm(), CategoryFilter::PAGE);
         }
         if ($panel->getId() === 'admin') {
             $panel->resources([AnnouncementResource::class]);
