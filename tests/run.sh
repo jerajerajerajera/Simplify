@@ -72,6 +72,7 @@ node tests/health-pill-attention.cjs
 node tests/admin-menu-page.cjs
 node tests/admin-menu-slide.cjs
 node tests/embed-preview.cjs
+node tests/embed-feed-pop.cjs
 node tests/embed-uptime.cjs
 node tests/embed-incidents.cjs
 node tests/console-placeholders.cjs
