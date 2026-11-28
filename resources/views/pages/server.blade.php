@@ -16,7 +16,7 @@
         <span class="ps-statusbar-name" x-text="server.name"></span>
         <span class="ps-badge ps-status" :class="status"><i></i><span x-text="Simplify.status(status)"></span></span>
         <button type="button" class="ps-statusbar-item ps-statusbar-address" x-show="server.address" x-on:click="copyText(server.address)" data-tip="{{ $u('copy_server_address') }}"><svg aria-hidden="true"><use href="#ps-link"/></svg><span x-text="server.address"></span></button>
-        <span class="ps-statusbar-item" x-show="server.players != null" data-tip="{{ $u('players_online') }}"><svg aria-hidden="true"><use href="#ps-players"/></svg><span x-text="playerCount(server)"></span></span>
+        <span class="ps-statusbar-item" x-show="server.players != null && playerCount(server)" data-tip="{{ $u('players_online') }}"><svg aria-hidden="true"><use href="#ps-players"/></svg><span x-text="playerCount(server)"></span></span>
         <div class="ps-statusbar-power">
             <button type="button" class="ps-btn is-sm is-primary" x-show="!installView()" x-on:click="power('start')" :disabled="busy || !server.permissions['control.start'] || status==='running'" aria-label="{{ $u('start_server') }}" data-tip="{{ $u('start') }}"><svg aria-hidden="true"><use href="#ps-play"/></svg></button>
             <button type="button" class="ps-btn is-sm" x-show="!installView()" x-on:click="power('restart')" :disabled="busy || !server.permissions['control.restart'] || !canRestart()" aria-label="{{ $u('restart_server') }}" data-tip="{{ $u('restart') }}"><svg aria-hidden="true"><use href="#ps-restart"/></svg></button>

@@ -740,8 +740,9 @@
         this.previousFavicons?.forEach((el) => document.head.append(el));
         this.favicon = null;
       },
+      // Nothing for an offline server: its status badge already says Offline, and "0 / 0" read as a broken count (K-B108).
       playerCount(s) {
-        if (s?.status === 'offline') return '0 / 0';
+        if (s?.status === 'offline') return '';
         const count = Number(s?.players), max = Number(s?.max_players);
         if (s?.players == null || !Number.isFinite(count) || count < 0) return '—';
         return Math.floor(count) + ' / ' + (s?.max_players != null && Number.isFinite(max) && max >= 0 ? Math.floor(max) : 0);

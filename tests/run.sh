@@ -36,6 +36,7 @@ php tests/changelog.php
 php tests/decisions.php
 bash tests/secrets.sh
 node tests/seasons.cjs
+node tests/player-count.cjs
 node tests/unsaved.cjs
 node tests/theme-background.cjs
 node tests/theme-filament-mode.cjs
