@@ -239,7 +239,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-card-graph .ps-card-graph-axis { fill: none; stroke: var(--ps-line); stroke-width: 1; opacity: 1; vector-effect: non-scaling-stroke; }
 .ps-card-bottom { display: flex; flex: none; align-self: stretch; align-items: center; justify-content: space-between; margin-top: 6px; padding-top: 11px; border-top: 1px solid var(--ps-line); color: var(--ps-accent); font-size: 15px; font-weight: 650; }
 .ps-server-grid.no-metrics .ps-card-bottom { margin-top: auto; }
-.ps-card-bottom svg { flex: none; width: 17px; height: 17px; }
+.ps-card-bottom svg { flex: none; width: 17px; height: 17px; margin-inline-start: auto; }
 .ps-card-extras { display: flex; gap: 4px; min-width: 0; margin-top: 8px; overflow: hidden; }
 .ps-card-extras .ps-badge { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* A third shown badge needs room under the head. The birthday cake counts only on the server's birthday (x-show hides it otherwise). */

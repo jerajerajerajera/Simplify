@@ -121,13 +121,13 @@
                                     <template x-for="badge in (s.badges || []).slice(0, overviewView==='grid' ? 1 : 0)" :key="badge"><span class="ps-badge" x-text="badge"></span></template>
                                 </div>
                                 <div class="ps-card-bottom" x-show="overviewView!=='list'">
-                                    <span x-text="playerCount(s)"></span>
+                                    <span x-show="playerCount(s)" x-text="playerCount(s)"></span>
                                     <svg x-show="s.url" aria-hidden="true"><use href="#ps-chevron"/></svg>
                                 </div>
                             </button>
                             <div class="ps-card-footer" x-show="overviewView==='list'">
                                 <button type="button" class="ps-list-player-count" x-show="overviewView==='list'" x-on:click="s.url && (location.href=s.url)" :aria-disabled="!s.url" :aria-label="Simplify.fill(@js($u('open_name')), { name: s.name })">
-                                    <span x-text="playerCount(s)"></span>
+                                    <span x-show="playerCount(s)" x-text="playerCount(s)"></span>
                                     <svg aria-hidden="true"><use href="#ps-chevron"/></svg>
                                 </button>
                             </div>
