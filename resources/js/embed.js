@@ -69,6 +69,7 @@
     .tag.open{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
     .tag.resolved{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
     .tag.planned{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+    .tag.next{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
     .log .empty{padding:10px 14px;margin:0}
     @media (max-width:420px){.incident{grid-template-columns:auto minmax(0,1fr)}.incident .when{grid-column:2}}`;
 
@@ -89,7 +90,7 @@
     days_ago: ':days days ago', today: 'Today', day_tip: ':date · :percent', day_none: ':date · no data',
     unit_d: ':count d', unit_h: ':count h', unit_m: ':count min', pinned: 'Pinned', alert_down: ':name is unreachable',
     banner_since: 'Since :time (:duration).', incidents: 'Incidents · last :days days', incidents_none: 'No incidents in the last :days days.',
-    ongoing: 'Ongoing', resolved: 'Resolved', planned: 'Planned' };
+    ongoing: 'Ongoing', resolved: 'Resolved', planned: 'Maintenance', upcoming: 'Coming up · next 24 hours', restart: 'Restart', stop: 'Stop' };
 
   // "3 d 4 h", "2 h 15 min", "5 min": the two largest units.
   const span = (seconds) => {
@@ -191,6 +192,20 @@
       incidents.length ? list : el('p', { class: 'empty', text: t.incidents_none.replace(':days', days) }));
   };
 
+  // The next Restart or Stop from the Schedules, within a day, of the servers this list shows. A schedule that only
+  // runs while the server is online is left out while it is not.
+  const coming = (upcoming, servers, now) => {
+    const shown = new Map(servers.map((server) => [server.id, server]));
+    const rows = upcoming.filter((event) => shown.has(event.server) && event.at * 1000 >= now && (!event.when_online || shown.get(event.server).state === 'online'));
+    if (!rows.length) return null;
+    const list = el('ol');
+    for (const event of rows) {
+      list.append(el('li', { class: 'incident', part: 'upcoming-item' }, el('span', { class: 'tag next', text: t[event.action] || t.restart }),
+        el('span', { class: 'what', text: event.name }), el('span', { class: 'when', text: when(event.at, now) })));
+    }
+    return el('section', { class: 'log', part: 'upcoming', 'aria-label': t.upcoming }, el('h2', { text: t.upcoming }), list);
+  };
+
   const render = (data) => {
     const options = data.options || {};
     if (data.texts && typeof data.texts === 'object') t = { ...t, ...data.texts };
@@ -212,9 +227,17 @@
     for (const server of servers) { const item = card(server, show, down.has(server.id)); item.setAttribute('role', 'listitem'); list.append(item); }
     if (!servers.length) list.append(el('p', { class: 'empty', text: t.empty }));
     const wrap = el('div', { class: `wrap ${style}`, style: `--accent:var(--simplify-embed-accent,${accent});--r:var(--simplify-embed-radius,${corners})` }, ...top.map((banner) => banner.node), list,
+      extras && options.upcoming !== false && Array.isArray(data.upcoming) ? coming(data.upcoming, servers, now) : null,
       extras && options.incidents !== false ? log(incidents, now) : null);
     root.replaceChildren(el('style', { text: css }), wrap);
   };
+
+  // The status page's RSS panel (EmbedController) copies the feed's address; the page itself runs no script of its own.
+  if (attr.page === '1') {
+    for (const button of document.querySelectorAll('[data-simplify-copy]')) {
+      button.addEventListener('click', () => copy(button, button.previousSibling?.textContent || ''));
+    }
+  }
 
   const load = () => fetch(`${origin}/simplify/embed/servers.json`, { credentials: 'omit' })
     .then((response) => response.ok ? response.json() : Promise.reject(response.status))

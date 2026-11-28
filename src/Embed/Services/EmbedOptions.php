@@ -54,6 +54,8 @@ final class EmbedOptions
         'planned_stops' => true,
         // The incidents of the last days on the status page.
         'incidents' => true,
+        // The next Restart or Stop from the Schedules on the status page (Upcoming).
+        'upcoming' => true,
         // An RSS feed of the incidents next to the status page.
         'feed' => true,
         // Root admins get the incidents in the bell and as an app notification.
@@ -69,7 +71,7 @@ final class EmbedOptions
     /** Options only the panel needs; they never reach the public list. */
     public const PRIVATE = ['logos', 'status_host', 'pinned', 'planned_stops', 'bell'];
 
-    /** @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, feed: bool, bell: bool} */
+    /** @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool} */
     public static function all(): array
     {
         $saved = [];
@@ -88,13 +90,14 @@ final class EmbedOptions
         }
         SafeCache::forget(ServerList::CACHE);
         SafeCache::forget(ServerList::INCIDENTS);
+        SafeCache::forget(ServerList::UPCOMING);
     }
 
     /**
      * Only known options with valid values, anything else falls back to its default.
      *
      * @param  array<string, mixed>  $input
-     * @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, feed: bool, bell: bool}
+     * @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool}
      */
     public static function normalize(array $input): array
     {
@@ -108,7 +111,7 @@ final class EmbedOptions
         if (is_string($input['accent'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/', $input['accent'])) {
             $out['accent'] = strtolower($input['accent']);
         }
-        foreach (['players', 'modpack', 'join', 'uptime', 'online_first', 'planned_stops', 'incidents', 'feed', 'bell'] as $key) {
+        foreach (['players', 'modpack', 'join', 'uptime', 'online_first', 'planned_stops', 'incidents', 'upcoming', 'feed', 'bell'] as $key) {
             if (array_key_exists($key, $input)) {
                 $out[$key] = (bool) $input[$key];
             }

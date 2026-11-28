@@ -71,6 +71,23 @@ final class IncidentRules
         return $actions;
     }
 
+    /** A server under Maintenance (a planned stop) leaves the public list after this many seconds, while it stays off. */
+    public const MAINTENANCE = 86400;
+
+    /**
+     * What the public page and feed show: a Maintenance that is still going after MAINTENANCE seconds is left out, so a
+     * server that is off on purpose for days does not fill the list; its card says Offline.
+     *
+     * @template T of array{planned: bool, ended: ?int, started: int}
+     *
+     * @param  list<T>  $incidents
+     * @return list<T>
+     */
+    public static function visible(array $incidents, int $now): array
+    {
+        return array_values(array_filter($incidents, fn (array $incident) => ! ($incident['planned'] && $incident['ended'] === null && $now - $incident['started'] > self::MAINTENANCE)));
+    }
+
     /** Whether a stop of the server was asked for: a power task of a schedule that ran around when it went down. */
     public static function scheduled(iterable $runs, int $since): bool
     {

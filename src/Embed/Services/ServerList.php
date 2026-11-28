@@ -32,6 +32,8 @@ final class ServerList
 
     public const INCIDENTS = 'simplify-embed.incidents';
 
+    public const UPCOMING = 'simplify-embed.upcoming';
+
     public const EVENT = 'simplify.embed.server';
 
     /** Seconds the list is cached, so visitors never reach Wings or a game server. */
@@ -40,7 +42,7 @@ final class ServerList
     /** At most this many servers are published, so one request never walks a whole host. */
     public const LIMIT = 100;
 
-    /** @return array{options: array<string, mixed>, servers: list<array<string, mixed>>, name: string, texts: array<string, string>} */
+    /** @return array{options: array<string, mixed>, servers: list<array<string, mixed>>, incidents: list<array<string, mixed>>, upcoming: list<array<string, mixed>>, name: string, texts: array<string, string>} */
     public static function payload(): array
     {
         $options = EmbedOptions::all();
@@ -53,6 +55,8 @@ final class ServerList
             'servers' => SafeCache::remember(self::CACHE, self::TTL, fn (): array => self::collect()),
             // The incidents of the last days, for the status page's banner and log (Incidents).
             'incidents' => $options['incidents'] ? SafeCache::remember(self::INCIDENTS, self::TTL, fn (): array => self::incidents()) : [],
+            // The next Restart or Stop from the Schedules, within a day (Upcoming).
+            'upcoming' => $options['upcoming'] ? SafeCache::remember(self::UPCOMING, self::TTL, fn (): array => Upcoming::list(time())) : [],
             // The panel's own name from Simplify's settings; it said Pelican on a panel with a name of its own (K-B91).
             'name' => WebApp::name(),
             'texts' => self::texts(),
@@ -92,7 +96,7 @@ final class ServerList
     private static function incidents(): array
     {
         try {
-            return array_map(fn (array $incident) => array_diff_key($incident, ['id' => 1]), Incidents::recent(time()));
+            return array_map(fn (array $incident) => array_diff_key($incident, ['id' => 1]), IncidentRules::visible(Incidents::recent(time()), time()));
         } catch (Throwable $error) {
             // Before the migration has run: the page shows, without incidents.
             report($error);
@@ -338,7 +342,8 @@ final class ServerList
         $texts = [];
         foreach (['online', 'starting', 'stopping', 'installing', 'offline', 'players', 'copy', 'copied', 'selected', 'view', 'empty', 'copy_address',
             'online_for', 'offline_for', 'uptime', 'last_days', 'days_ago', 'today', 'day_tip', 'day_none', 'unit_d', 'unit_h', 'unit_m',
-            'pinned', 'alert_down', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned'] as $key) {
+            'pinned', 'alert_down', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned', 'upcoming', 'restart', 'stop',
+            'feed_title', 'feed_help'] as $key) {
             $texts[$key] = __('simplify::embed-list.'.$key);
         }
 

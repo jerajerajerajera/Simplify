@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Nenhum incidente nos últimos :days dias.',
     'ongoing' => 'Em andamento',
     'resolved' => 'Resolvido',
-    'planned' => 'Planejado',
+    'planned' => 'Manutenção',
+    'upcoming' => 'Em breve · próximas 24 horas',
+    'restart' => 'Reinício',
+    'stop' => 'Parada',
     'alert_down' => ':name está inacessível',
     'alert_back' => ':name está online de novo',
     'alert_down_body' => 'Desde :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Os alertas da página de status chegam neste canal.',
     'feed' => 'Incidentes via RSS',
     'feed_description' => 'Incidentes de :name.',
+    'feed_title' => 'Acompanhar incidentes',
+    'feed_help' => 'Cole este endereço em um app leitor de feeds. Um navegador mostra como código simples.',
 ];

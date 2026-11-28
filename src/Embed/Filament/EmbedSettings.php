@@ -174,6 +174,7 @@ final class EmbedSettings extends FormPage
                 ]),
                 Toggle::make('options.planned_stops')->label($t('planned_stops'))->helperText($t('planned_stops_help')),
                 Toggle::make('options.incidents')->label($t('incidents_show'))->helperText($t('incidents_show_help')),
+                Toggle::make('options.upcoming')->label($t('upcoming'))->helperText($t('upcoming_help')),
                 ViewField::make('incidents')->view('simplify::embed.incidents')->label($t('incidents_recent'))->helperText($t('incidents_recent_help'))
                     ->viewData(fn () => ['incidents' => self::safely(fn () => Incidents::recent(time(), 20), [])]),
             ]),

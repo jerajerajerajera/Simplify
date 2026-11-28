@@ -31,7 +31,10 @@ return [
     'incidents_none' => '最近 :days 天沒有事件。',
     'ongoing' => '進行中',
     'resolved' => '已解決',
-    'planned' => '計畫內',
+    'planned' => '維護',
+    'upcoming' => '即將進行 · 未來 24 小時',
+    'restart' => '重新啟動',
+    'stop' => '停止',
     'alert_down' => '無法連線到 :name',
     'alert_back' => ':name 已恢復上線',
     'alert_down_body' => '自 :time 起。',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => '狀態頁的提醒會送到這個頻道。',
     'feed' => '以 RSS 訂閱事件',
     'feed_description' => ':name 的事件。',
+    'feed_title' => '追蹤事件',
+    'feed_help' => '將此網址貼到訂閱閱讀器 App 中。瀏覽器會將其顯示為純程式碼。',
 ];

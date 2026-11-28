@@ -31,7 +31,10 @@ return [
     'incidents_none' => '最近 :days 天没有事件。',
     'ongoing' => '进行中',
     'resolved' => '已解决',
-    'planned' => '计划内',
+    'planned' => '维护',
+    'upcoming' => '即将进行 · 未来 24 小时',
+    'restart' => '重启',
+    'stop' => '停止',
     'alert_down' => '无法访问 :name',
     'alert_back' => ':name 已恢复在线',
     'alert_down_body' => '自 :time 起。',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => '状态页的提醒会发到这个频道。',
     'feed' => '以 RSS 订阅事件',
     'feed_description' => ':name 的事件。',
+    'feed_title' => '关注事件',
+    'feed_help' => '将此地址粘贴到订阅阅读器应用中。浏览器会将其显示为纯代码。',
 ];

@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Brak incydentów w ostatnich :days dniach.',
     'ongoing' => 'Trwa',
     'resolved' => 'Rozwiązany',
-    'planned' => 'Planowany',
+    'planned' => 'Konserwacja',
+    'upcoming' => 'Wkrótce · następne 24 godziny',
+    'restart' => 'Restart',
+    'stop' => 'Zatrzymanie',
     'alert_down' => ':name jest nieosiągalny',
     'alert_back' => ':name znów jest online',
     'alert_down_body' => 'Od :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Alerty ze strony statusu trafiają na ten kanał.',
     'feed' => 'Incydenty jako RSS',
     'feed_description' => 'Incydenty :name.',
+    'feed_title' => 'Obserwuj incydenty',
+    'feed_help' => 'Wklej ten adres do aplikacji czytnika kanałów. Przeglądarka pokazuje go jako zwykły kod.',
 ];

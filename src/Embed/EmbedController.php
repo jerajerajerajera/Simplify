@@ -17,6 +17,7 @@ use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\Snippet;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
+use Simplify\Core\Embed\Services\VisitorLanguage;
 use Simplify\Core\SimplifyPlugin;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\PanelSettings;
@@ -31,14 +32,16 @@ final class EmbedController
 {
     private const HEADERS = ['Access-Control-Allow-Origin' => '*', 'X-Content-Type-Options' => 'nosniff'];
 
-    public function servers(): Response
+    public function servers(Request $request): Response
     {
+        self::speak($request);
         $json = json_encode(ServerList::payload(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
         return response($json, 200, [
             ...self::HEADERS,
             'Content-Type' => 'application/json',
             'Cache-Control' => 'public, max-age='.ServerList::TTL,
+            'Vary' => 'Accept-Language',
         ]);
     }
 
@@ -108,6 +111,7 @@ final class EmbedController
      */
     public function frame(Request $request): Response
     {
+        self::speak($request);
         $page = $request->query('page') === '1';
         $options = $page ? EmbedOptions::all() : null;
         $rules = ['server' => Snippet::ID, 'game' => Snippet::GAME, 'servers' => Snippet::IDS];
@@ -155,10 +159,17 @@ final class EmbedController
             $style .= 'body{padding:24px 16px;max-width:1100px;margin:0 auto;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b}'
                 .'.page-head{display:flex;align-items:center;gap:12px;margin:0 0 16px}.page-head:has(+.page-intro){margin-bottom:8px}'
                 .'.page-logo{height:40px;width:auto;max-width:160px;object-fit:contain;flex:none}'
-                .'.page-feed{margin-left:auto;flex:none;font-size:12px;font-weight:600;color:inherit;opacity:.7;text-decoration:none;border:1px solid currentColor;border-radius:7px;padding:2px 8px}.page-feed:hover{opacity:1}'
+                .'.page-feed{margin-left:auto;flex:none;position:relative;font-size:12px}'
+                .'.page-feed summary{list-style:none;cursor:pointer;font-weight:600;opacity:.7;border:1px solid currentColor;border-radius:7px;padding:2px 8px}.page-feed summary::-webkit-details-marker{display:none}'
+                .'.page-feed summary:hover,.page-feed[open] summary{opacity:1}.page-feed summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}'
+                .'.feed-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:2;width:min(300px,calc(100vw - 32px));box-sizing:border-box;display:grid;gap:8px;padding:12px;border-radius:10px;border:1px solid #e4e4e7;background:#fff;color:#18181b;box-shadow:0 10px 30px rgb(0 0 0/.18)}'
+                .'.feed-pop b{font-size:14px}.feed-pop p{margin:0;color:#52525b;line-height:1.45}'
+                .'.feed-addr{display:flex;gap:6px}.feed-addr code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 8px;border:1px solid #e4e4e7;border-radius:7px;background:#f4f4f5;font-size:12px}'
+                .'.feed-addr button{flex:none;font:inherit;font-weight:600;border:0;border-radius:7px;padding:0 10px;background:#18181b;color:#fff;cursor:pointer}'
                 .'h1{margin:0;font:600 22px/1.3 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#18181b;overflow-wrap:anywhere}'
                 .'.page-intro{margin:0 0 18px;max-width:70ch;color:#52525b;white-space:pre-line;overflow-wrap:anywhere}';
-            $night = 'body,h1{color:#f4f4f5}.page-intro{color:#a1a1aa}';
+            $night = 'body,h1{color:#f4f4f5}.page-intro{color:#a1a1aa}.feed-pop{background:#18181b;color:#f4f4f5;border-color:#2e2e33}.feed-pop p{color:#a1a1aa}'
+                .'.feed-addr code{background:#232327;border-color:#2e2e33}.feed-addr button{background:#f4f4f5;color:#18181b}';
             $style .= match ($theme) {
                 'dark' => $night,
                 'light' => '',
@@ -169,7 +180,10 @@ final class EmbedController
             $feed = $options['feed'] ? StatusAddress::pageUrl('feed.xml') : null;
             $alternate = $feed === null ? '' : '<link rel="alternate" type="application/rss+xml" title="'.$title.'" href="'.e($feed).'">';
             $heading = '<header class="page-head">'.($logo === null ? '' : '<img class="page-logo" src="'.e($logo).'" alt="">').'<h1>'.$title.'</h1>'
-                .($feed === null ? '' : '<a class="page-feed" href="'.e($feed).'" title="'.e(__('simplify::embed-list.feed')).'">RSS</a>').'</header>'
+                // A browser shows a feed as plain code, so RSS opens a short explanation with the address to copy.
+                .($feed === null ? '' : '<details class="page-feed"><summary title="'.e(__('simplify::embed-list.feed')).'">RSS</summary><div class="feed-pop">'
+                    .'<b>'.e(__('simplify::embed-list.feed_title')).'</b><p>'.e(__('simplify::embed-list.feed_help')).'</p>'
+                    .'<div class="feed-addr"><code>'.e($feed).'</code><button type="button" data-simplify-copy>'.e(__('simplify::embed-list.copy')).'</button></div></div></details>').'</header>'
                 .($options['page_intro'] === '' ? '' : '<p class="page-intro">'.e($options['page_intro']).'</p>');
             // The admin's own CSS, cleaned on save and again here; the policy below lets nothing load from elsewhere
             // or run except the list's own script.
@@ -192,6 +206,7 @@ final class EmbedController
         return response($html, 200, [
             'Content-Type' => 'text/html; charset=utf-8',
             'Cache-Control' => 'public, max-age=300',
+            'Vary' => 'Accept-Language',
             ...$headers,
             'X-Content-Type-Options' => 'nosniff',
             // The settings check for this, to know an address of its own reaches this panel's status page.
@@ -223,5 +238,11 @@ final class EmbedController
         }
 
         return null;
+    }
+
+    /** The visitor's language when Simplify has it, else the panel's own (VisitorLanguage). */
+    private static function speak(Request $request): void
+    {
+        app()->setLocale(VisitorLanguage::pick($request->header('Accept-Language'), VisitorLanguage::available(), (string) config('app.locale', 'en')));
     }
 }

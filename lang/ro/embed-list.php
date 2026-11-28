@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Niciun incident în ultimele :days zile.',
     'ongoing' => 'În desfășurare',
     'resolved' => 'Rezolvat',
-    'planned' => 'Planificat',
+    'planned' => 'Mentenanță',
+    'upcoming' => 'Urmează · următoarele 24 de ore',
+    'restart' => 'Repornire',
+    'stop' => 'Oprire',
     'alert_down' => ':name nu poate fi accesat',
     'alert_back' => ':name este din nou online',
     'alert_down_body' => 'Din :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Alertele paginii de stare ajung în acest canal.',
     'feed' => 'Incidente prin RSS',
     'feed_description' => 'Incidentele :name.',
+    'feed_title' => 'Urmărește incidentele',
+    'feed_help' => 'Lipește această adresă într-o aplicație de citire a fluxurilor. Un browser o afișează ca cod simplu.',
 ];

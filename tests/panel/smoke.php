@@ -63,6 +63,7 @@ use Simplify\Core\Embed\Services\EmbedDetails;
 use Simplify\Core\Embed\Services\EmbedOptions;
 use Simplify\Core\Embed\Services\EmbedServers;
 use Simplify\Core\Embed\Services\Incidents;
+use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\Uptime;
 use Simplify\Core\Filament\Admin\Pages\Settings;
@@ -91,6 +92,7 @@ use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
 use Simplify\Core\Support\PanelSettings;
+use Simplify\Core\Support\SafeCache;
 use Simplify\Core\Support\Preferences;
 use Simplify\Core\Support\StaleCode;
 use Simplify\Core\WebApp\WebApp;
@@ -2458,6 +2460,55 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         DB::table(Uptime::TABLE)->where('server_id', $id)->delete();
         EmbedDetails::save($server, []);
         EmbedServers::replace([]);
+    }
+});
+step('embed: the status page speaks the visitor\'s language and shows the coming restart from Schedules', function () use ($server) {
+    $guest = new class(app())
+    {
+        use MakesHttpRequests;
+
+        public function __construct(public $app) {}
+    };
+    $before = EmbedOptions::all();
+    $schedule = null;
+    try {
+        EmbedServers::replace([(int) $server->id]);
+        EmbedOptions::save([...$before, 'upcoming' => true, 'incidents' => true, 'feed' => true]);
+        $schedule = $server->schedules()->create(['name' => 'Smoke nightly restart', 'cron_minute' => '0', 'cron_hour' => '4', 'cron_day_of_month' => '*',
+            'cron_month' => '*', 'cron_day_of_week' => '*', 'is_active' => true, 'is_processing' => false, 'only_when_online' => false, 'next_run_at' => now()->addHours(3)]);
+        $schedule->tasks()->create(['sequence_id' => 1, 'action' => 'power', 'payload' => 'restart', 'time_offset' => 0, 'continue_on_failure' => false]);
+        SafeCache::forget(ServerList::UPCOMING);
+        $list = $guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'de-DE,de;q=0.9,en;q=0.5']);
+        expectOk($list, 'servers.json in German');
+        $data = $list->json();
+        $next = $data['upcoming'][0] ?? [];
+        if (($next['server'] ?? null) !== $server->uuid_short || ($next['action'] ?? null) !== 'restart' || abs(($next['at'] ?? 0) - now()->addHours(3)->getTimestamp()) > 5
+            || array_diff(array_keys($next), ['server', 'name', 'action', 'at', 'when_online']) !== []) {
+            throw new RuntimeException('the coming restart is not listed as expected: '.json_encode($data['upcoming'] ?? null));
+        }
+        if (($data['texts']['planned'] ?? null) !== 'Wartung' || ($data['texts']['upcoming'] ?? null) !== 'Demnächst · nächste 24 Stunden' || ! str_contains((string) $list->headers->get('Vary'), 'Accept-Language')) {
+            throw new RuntimeException('the list does not speak the visitor\'s language: '.json_encode($data['texts'] ?? null));
+        }
+        $page = $guest->get('/status', ['Accept-Language' => 'nl']);
+        expectOk($page, '/status in Dutch');
+        if (! str_contains($page->getContent(), '<html lang="nl"') || ! str_contains($page->getContent(), 'Incidenten volgen') || ! str_contains($page->getContent(), 'data-simplify-copy')) {
+            throw new RuntimeException('the status page does not speak Dutch or has no RSS panel');
+        }
+        $english = $guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'xx'])->json();
+        if (($english['texts']['planned'] ?? null) !== __('simplify::embed-list.planned', [], (string) config('app.locale', 'en'))) {
+            throw new RuntimeException('an unknown language does not fall back to the panel\'s');
+        }
+        // Turned off: nothing about the schedules reaches the page.
+        EmbedOptions::save([...EmbedOptions::all(), 'upcoming' => false]);
+        if (($guest->get('/simplify/embed/servers.json')->json()['upcoming'] ?? null) !== []) {
+            throw new RuntimeException('coming restarts show while turned off');
+        }
+    } finally {
+        $schedule?->tasks()->delete();
+        $schedule?->delete();
+        EmbedOptions::save($before);
+        EmbedServers::replace([]);
+        SafeCache::forget(ServerList::UPCOMING);
     }
 });
 // Cloudflare in memory for the subdomain steps: every call is kept, every write succeeds.

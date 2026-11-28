@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'لا حوادث في آخر :days يومًا.',
     'ongoing' => 'مستمرة',
     'resolved' => 'تم الحل',
-    'planned' => 'مخطط لها',
+    'planned' => 'صيانة',
+    'upcoming' => 'قريبًا · خلال 24 ساعة القادمة',
+    'restart' => 'إعادة تشغيل',
+    'stop' => 'إيقاف',
     'alert_down' => 'لا يمكن الوصول إلى :name',
     'alert_back' => 'عاد :name إلى الاتصال',
     'alert_down_body' => 'منذ :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'تصل تنبيهات صفحة الحالة إلى هذه القناة.',
     'feed' => 'الحوادث عبر RSS',
     'feed_description' => 'حوادث :name.',
+    'feed_title' => 'تابع الحوادث',
+    'feed_help' => 'الصق هذا العنوان في تطبيق قارئ خلاصات. المتصفح يعرضه كرمز خام.',
 ];

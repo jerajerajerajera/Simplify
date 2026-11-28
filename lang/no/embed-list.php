@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Ingen hendelser de siste :days dagene.',
     'ongoing' => 'Pågår',
     'resolved' => 'Løst',
-    'planned' => 'Planlagt',
+    'planned' => 'Vedlikehold',
+    'upcoming' => 'Kommer snart · neste 24 timer',
+    'restart' => 'Omstart',
+    'stop' => 'Stopp',
     'alert_down' => ':name kan ikke nås',
     'alert_back' => ':name er online igjen',
     'alert_down_body' => 'Siden :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Varsler fra statussiden kommer i denne kanalen.',
     'feed' => 'Hendelser som RSS',
     'feed_description' => 'Hendelser for :name.',
+    'feed_title' => 'Følg hendelser',
+    'feed_help' => 'Lim inn denne adressen i en feedleser-app. En nettleser viser den som ren kode.',
 ];

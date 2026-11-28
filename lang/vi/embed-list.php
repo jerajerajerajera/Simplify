@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Không có sự cố trong :days ngày qua.',
     'ongoing' => 'Đang diễn ra',
     'resolved' => 'Đã xử lý',
-    'planned' => 'Theo kế hoạch',
+    'planned' => 'Bảo trì',
+    'upcoming' => 'Sắp tới · 24 giờ tới',
+    'restart' => 'Khởi động lại',
+    'stop' => 'Dừng',
     'alert_down' => 'Không thể kết nối :name',
     'alert_back' => ':name đã trực tuyến trở lại',
     'alert_down_body' => 'Từ :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Cảnh báo từ trang trạng thái được gửi vào kênh này.',
     'feed' => 'Sự cố qua RSS',
     'feed_description' => 'Sự cố của :name.',
+    'feed_title' => 'Theo dõi sự cố',
+    'feed_help' => 'Dán địa chỉ này vào ứng dụng đọc feed. Trình duyệt hiển thị nó dưới dạng mã thô.',
 ];
