@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Inga incidenter de senaste :days dagarna.',
     'ongoing' => 'Pågår',
     'resolved' => 'Löst',
-    'planned' => 'Planerad',
+    'planned' => 'Underhåll',
+    'upcoming' => 'Kommande · närmaste 24 timmarna',
+    'restart' => 'Omstart',
+    'stop' => 'Stopp',
     'alert_down' => ':name går inte att nå',
     'alert_back' => ':name är online igen',
     'alert_down_body' => 'Sedan :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Aviseringar från statussidan kommer till den här kanalen.',
     'feed' => 'Incidenter som RSS',
     'feed_description' => 'Incidenter för :name.',
+    'feed_title' => 'Följ incidenter',
+    'feed_help' => 'Klistra in den här adressen i en flödesläsarapp. En webbläsare visar den som ren kod.',
 ];

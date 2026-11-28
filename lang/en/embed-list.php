@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'No incidents in the last :days days.',
     'ongoing' => 'Ongoing',
     'resolved' => 'Resolved',
-    'planned' => 'Planned',
+    'planned' => 'Maintenance',
+    'upcoming' => 'Coming up · next 24 hours',
+    'restart' => 'Restart',
+    'stop' => 'Stop',
     'alert_down' => ':name is unreachable',
     'alert_back' => ':name is back online',
     'alert_down_body' => 'Since :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Alerts from the status page arrive in this channel.',
     'feed' => 'Incidents as RSS',
     'feed_description' => 'Incidents of :name.',
+    'feed_title' => 'Follow incidents',
+    'feed_help' => 'Paste this address into a feed reader app. A browser shows it as plain code.',
 ];

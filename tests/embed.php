@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 require __DIR__.'/../src/Server/Looks.php';
 require __DIR__.'/../src/Embed/Services/DnsMissing.php';
-foreach (['EggLogo', 'EmbedDetails', 'EmbedOptions', 'IncidentRules', 'PublicAddress', 'ServerList', 'Snippet', 'StatusAddress', 'StatusCss', 'Uptime'] as $class) {
+foreach (['EggLogo', 'EmbedDetails', 'EmbedOptions', 'IncidentRules', 'PublicAddress', 'ServerList', 'Snippet', 'StatusAddress', 'StatusCss', 'Upcoming', 'Uptime', 'VisitorLanguage'] as $class) {
     require __DIR__.'/../src/Embed/Services/'.$class.'.php';
 }
 
@@ -19,7 +19,9 @@ use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\Snippet;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
+use Simplify\Core\Embed\Services\Upcoming;
 use Simplify\Core\Embed\Services\Uptime;
+use Simplify\Core\Embed\Services\VisitorLanguage;
 
 $failures = [];
 $checks = 0;
@@ -229,6 +231,9 @@ same('down again much later: a new incident', [['do' => 'open', 'server' => 1, '
     $decide([1 => false], [1 => ['online' => false, 'since' => $now - 200]], [], [1 => ['id' => 7, 'ended' => $now - 2000]]));
 same('Wings did not answer: nothing changes', [], $decide([], [1 => ['online' => false, 'since' => $now - 900]], [1 => 7]));
 same('no stretch yet: nothing changes', [], $decide([1 => false], []));
+same('already off when Simplify began to watch it: no incident (K-B109)', [], $decide([1 => false], [1 => ['online' => false, 'since' => $now - 90000, 'seen' => false]]));
+same('seen going down: opens', [['do' => 'open', 'server' => 1, 'at' => $now - 900]], $decide([1 => false], [1 => ['online' => false, 'since' => $now - 900, 'seen' => true]]));
+same('already off when watched, then back: an open incident still closes', [['do' => 'close', 'server' => 1, 'incident' => 7, 'at' => $now - 60]], $decide([1 => true], [1 => ['online' => true, 'since' => $now - 60, 'seen' => false]], [1 => 7]));
 same('online without an incident: nothing', [], $decide([1 => true], [1 => ['online' => true, 'since' => $now - 900]]));
 same('a schedule that ran just before is a planned stop', true, IncidentRules::scheduled([$now - 120], $now));
 same('a schedule from yesterday is not', false, IncidentRules::scheduled([$now - 86400, null], $now));
@@ -281,6 +286,37 @@ same('a CNAME chain gives its A records', ['203.0.113.7'], StatusAddress::addres
 same('IPv6 only', ['2001:db8::7'], StatusAddress::addresses(['Status' => 0, 'Answer' => [['type' => 28, 'data' => '2001:db8::7']]], 28, FILTER_FLAG_IPV6));
 same('no answer', [], StatusAddress::addresses(['Status' => 3], 1, FILTER_FLAG_IPV4));
 same('IPv6 is pinned in brackets', ['status.example.com:443:[2001:db8::7]'], StatusAddress::pinned('status.example.com', ['2001:db8::7'])['curl'][CURLOPT_RESOLVE] ?? null);
+
+// Coming up: the soonest Restart or Stop per server within a day, soonest first; a Kill is a stop to a visitor.
+$row = fn (string $server, string $action, int $in, bool $online = false) => ['server' => $server, 'name' => 'Server '.$server, 'action' => $action, 'at' => $now + $in, 'when_online' => $online];
+$next = Upcoming::pick([$row('b', 'restart', 7200), $row('a', 'kill', 3600), $row('a', 'restart', 600, true), $row('c', 'restart', 90000), $row('d', 'restart', -60), $row('e', 'command', 60)], $now);
+same('coming up: one per server, soonest first, within a day', [['a', 'restart', $now + 600, true], ['b', 'restart', $now + 7200, false]],
+    array_map(fn (array $e) => [$e['server'], $e['action'], $e['at'], $e['when_online']], $next));
+same('coming up: a kill is shown as a stop', 'stop', Upcoming::pick([$row('a', 'kill', 60)], $now)[0]['action'] ?? null);
+same('coming up: at most five', Upcoming::SHOWN, count(Upcoming::pick(array_map(fn (int $i) => $row("s$i", 'restart', 60 * $i), range(1, 9)), $now)));
+
+// Maintenance: a planned stop that is still going after a day leaves the public list; others stay.
+$incident = fn (bool $planned, ?int $ended, int $ago) => ['planned' => $planned, 'ended' => $ended, 'started' => $now - $ago];
+same('maintenance for more than a day leaves the page', [], IncidentRules::visible([$incident(true, null, 90000)], $now));
+same('maintenance under a day stays', 1, count(IncidentRules::visible([$incident(true, null, 3600)], $now)));
+same('an ongoing incident stays however long', 1, count(IncidentRules::visible([$incident(false, null, 900000)], $now)));
+same('maintenance that ended stays in the log', 1, count(IncidentRules::visible([$incident(true, $now - 100, 900000)], $now)));
+
+// The visitor's language: their browser's choice when Simplify has it, else the panel's.
+$langs = ['de', 'en', 'nl', 'no', 'pt', 'pt_BR', 'zh_CN', 'zh_TW'];
+foreach ([['de-DE,de;q=0.9,en;q=0.8', 'de'], ['fr-FR,fr;q=0.9,nl;q=0.5', 'nl'], ['pt-BR', 'pt_BR'], ['pt-PT', 'pt'], ['nb-NO', 'no'], ['zh-Hant-TW', 'zh_TW'],
+    ['zh-CN', 'zh_CN'], ['en;q=0.2,de;q=0.9', 'de'], ['fr', 'en'], ['', 'en'], [null, 'en'], ['de;q=0', 'en'], ['*', 'en'], ['<script>', 'en']] as [$header, $want]) {
+    same('visitor language for '.var_export($header, true), $want, VisitorLanguage::pick($header, $langs, 'en'));
+}
+same('the page language: one of the 32, else the visitor\'s browser', ['de', '', ''], [EmbedOptions::normalize(['page_language' => 'de'])['page_language'],
+    EmbedOptions::normalize(['page_language' => 'xx'])['page_language'], EmbedOptions::normalize(['page_language' => '../en'])['page_language']]);
+$names = array_keys(VisitorLanguage::NAMES);
+sort($names);
+$folders = VisitorLanguage::available();
+sort($folders);
+same('every language has a name to pick, and no name lacks a language', $folders, $names);
+same('the page language stays private', true, in_array('page_language', EmbedOptions::PRIVATE, true));
+same('every language folder is found', true, in_array('pt_BR', VisitorLanguage::available(), true) && count(VisitorLanguage::available()) === 32);
 
 if ($failures) {
     echo "FAIL embed:\n  ".implode("\n  ", $failures)."\n";

@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Ei häiriöitä viimeisten :days päivän aikana.',
     'ongoing' => 'Käynnissä',
     'resolved' => 'Ratkaistu',
-    'planned' => 'Suunniteltu',
+    'planned' => 'Huolto',
+    'upcoming' => 'Tulossa · seuraavat 24 tuntia',
+    'restart' => 'Uudelleenkäynnistys',
+    'stop' => 'Pysäytys',
     'alert_down' => ':name ei ole tavoitettavissa',
     'alert_back' => ':name on taas verkossa',
     'alert_down_body' => 'Alkaen :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Tilasivun ilmoitukset tulevat tälle kanavalle.',
     'feed' => 'Häiriöt RSS:nä',
     'feed_description' => 'Palvelun :name häiriöt.',
+    'feed_title' => 'Seuraa häiriöitä',
+    'feed_help' => 'Liitä tämä osoite syötteenlukijasovellukseen. Selain näyttää sen pelkkänä koodina.',
 ];

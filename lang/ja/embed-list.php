@@ -31,7 +31,10 @@ return [
     'incidents_none' => '過去 :days 日間に障害はありません。',
     'ongoing' => '継続中',
     'resolved' => '解決済み',
-    'planned' => '予定',
+    'planned' => 'メンテナンス',
+    'upcoming' => '予定 · 今後24時間',
+    'restart' => '再起動',
+    'stop' => '停止',
     'alert_down' => ':name に接続できません',
     'alert_back' => ':name がオンラインに戻りました',
     'alert_down_body' => ':time から。',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'ステータスページの通知はこのチャンネルに届きます。',
     'feed' => 'RSS で障害を購読',
     'feed_description' => ':name の障害。',
+    'feed_title' => 'インシデントをフォロー',
+    'feed_help' => 'このアドレスをフィードリーダーアプリに貼り付けてください。ブラウザではそのままのコードとして表示されます。',
 ];

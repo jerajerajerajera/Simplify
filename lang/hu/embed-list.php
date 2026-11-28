@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Nincs incidens az utolsó :days napban.',
     'ongoing' => 'Folyamatban',
     'resolved' => 'Megoldva',
-    'planned' => 'Tervezett',
+    'planned' => 'Karbantartás',
+    'upcoming' => 'Hamarosan · következő 24 óra',
+    'restart' => 'Újraindítás',
+    'stop' => 'Leállítás',
     'alert_down' => ':name nem érhető el',
     'alert_back' => ':name újra online',
     'alert_down_body' => 'Ekkor óta: :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Az állapotoldal riasztásai ebbe a csatornába érkeznek.',
     'feed' => 'Incidensek RSS-ként',
     'feed_description' => ':name incidensei.',
+    'feed_title' => 'Incidensek követése',
+    'feed_help' => 'Illeszd be ezt a címet egy hírolvasó alkalmazásba. A böngésző nyers kódként mutatja.',
 ];

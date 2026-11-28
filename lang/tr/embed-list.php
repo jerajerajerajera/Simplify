@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Son :days günde olay yok.',
     'ongoing' => 'Sürüyor',
     'resolved' => 'Çözüldü',
-    'planned' => 'Planlı',
+    'planned' => 'Bakım',
+    'upcoming' => 'Yakında · sonraki 24 saat',
+    'restart' => 'Yeniden başlatma',
+    'stop' => 'Durdurma',
     'alert_down' => ':name erişilemiyor',
     'alert_back' => ':name yeniden çevrimiçi',
     'alert_down_body' => ':time itibarıyla.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Durum sayfasının uyarıları bu kanala gelir.',
     'feed' => 'RSS olarak olaylar',
     'feed_description' => ':name olayları.',
+    'feed_title' => 'Olayları takip et',
+    'feed_help' => 'Bu adresi bir akış okuyucu uygulamasına yapıştırın. Tarayıcı bunu düz kod olarak gösterir.',
 ];

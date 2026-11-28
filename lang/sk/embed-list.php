@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Žiadne incidenty za posledných :days dní.',
     'ongoing' => 'Prebieha',
     'resolved' => 'Vyriešené',
-    'planned' => 'Plánované',
+    'planned' => 'Údržba',
+    'upcoming' => 'Čoskoro · nasledujúcich 24 hodín',
+    'restart' => 'Reštart',
+    'stop' => 'Zastavenie',
     'alert_down' => ':name je nedostupný',
     'alert_back' => ':name je opäť online',
     'alert_down_body' => 'Od :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Upozornenia zo stavovej stránky prichádzajú do tohto kanála.',
     'feed' => 'Incidenty ako RSS',
     'feed_description' => 'Incidenty :name.',
+    'feed_title' => 'Sledovať incidenty',
+    'feed_help' => 'Vložte túto adresu do aplikácie čítačky kanálov. Prehliadač ju zobrazí ako obyčajný kód.',
 ];

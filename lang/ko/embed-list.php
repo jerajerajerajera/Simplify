@@ -31,7 +31,10 @@ return [
     'incidents_none' => '최근 :days일 동안 장애가 없습니다.',
     'ongoing' => '진행 중',
     'resolved' => '해결됨',
-    'planned' => '계획됨',
+    'planned' => '점검',
+    'upcoming' => '예정 · 다음 24시간',
+    'restart' => '재시작',
+    'stop' => '중지',
     'alert_down' => ':name에 연결할 수 없습니다',
     'alert_back' => ':name이(가) 다시 온라인입니다',
     'alert_down_body' => ':time부터.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => '상태 페이지 알림이 이 채널로 옵니다.',
     'feed' => 'RSS로 장애 보기',
     'feed_description' => ':name의 장애.',
+    'feed_title' => '장애 팔로우',
+    'feed_help' => '이 주소를 피드 리더 앱에 붙여넣으세요. 브라우저에서는 일반 코드로 보입니다.',
 ];

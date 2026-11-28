@@ -33,7 +33,7 @@ final class IncidentRules
      * closed less than REOPEN seconds before. A server without a stretch now (Wings did not answer) changes nothing.
      *
      * @param  array<int, bool>  $online  server id => runs now (only the servers Wings answered for)
-     * @param  array<int, array{online: bool, since: int}>  $stretches  server id => its current stretch (Uptime)
+     * @param  array<int, array{online: bool, since: int, seen?: bool}>  $stretches  server id => its current stretch (Uptime); seen false: already off when Simplify began to watch it
      * @param  array<int, int>  $open  server id => its open incident
      * @param  array<int, array{id: int, ended: int}>  $closed  server id => its last closed incident
      * @return list<array{do: 'open'|'close'|'reopen', server: int, incident?: int, at?: int}>
@@ -54,7 +54,9 @@ final class IncidentRules
 
                 continue;
             }
-            if ($incident !== null || $now - $stretch['since'] < $after) {
+            // Already off when Simplify began to watch it (first install, or the scheduler had stopped): when and why
+            // it went down is unknown, so that is no incident (K-B109).
+            if ($incident !== null || $now - $stretch['since'] < $after || ! ($stretch['seen'] ?? true)) {
                 continue;
             }
             $last = $closed[$id] ?? null;
@@ -66,6 +68,23 @@ final class IncidentRules
         }
 
         return $actions;
+    }
+
+    /** A server under Maintenance (a planned stop) leaves the public list after this many seconds, while it stays off. */
+    public const MAINTENANCE = 86400;
+
+    /**
+     * What the public page and feed show: a Maintenance that is still going after MAINTENANCE seconds is left out, so a
+     * server that is off on purpose for days does not fill the list; its card says Offline.
+     *
+     * @template T of array{planned: bool, ended: ?int, started: int}
+     *
+     * @param  list<T>  $incidents
+     * @return list<T>
+     */
+    public static function visible(array $incidents, int $now): array
+    {
+        return array_values(array_filter($incidents, fn (array $incident) => ! ($incident['planned'] && $incident['ended'] === null && $now - $incident['started'] > self::MAINTENANCE)));
     }
 
     /** Whether a stop of the server was asked for: a power task of a schedule that ran around when it went down. */

@@ -11,6 +11,7 @@ use App\Models\Schedule;
 use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
@@ -63,6 +64,7 @@ use Simplify\Core\Embed\Services\EmbedDetails;
 use Simplify\Core\Embed\Services\EmbedOptions;
 use Simplify\Core\Embed\Services\EmbedServers;
 use Simplify\Core\Embed\Services\Incidents;
+use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\Uptime;
 use Simplify\Core\Filament\Admin\Pages\Settings;
@@ -92,6 +94,7 @@ use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\Support\Preferences;
+use Simplify\Core\Support\SafeCache;
 use Simplify\Core\Support\StaleCode;
 use Simplify\Core\WebApp\WebApp;
 use Spatie\Health\ResultStores\ResultStore;
@@ -2352,11 +2355,21 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         $posts = [];
         $bell = DB::table('notifications')->where('notifiable_id', $admin->id)->count();
 
-        // Unreachable for 4 minutes: an incident opens where it went down, Discord and the bell are told once.
+        // Already off when Simplify began to watch it: no incident, nobody told (K-B109).
         $t = time();
-        Uptime::record([$id => false], $t - 240);
-        Uptime::record([$id => false], $t);
         $servers = Server::query()->whereKey($id)->get();
+        Uptime::record([$id => false], $t - 900);
+        Uptime::record([$id => false], $t - 300);
+        Incidents::follow([$id => false], $servers, $t - 300);
+        if (DB::table(Incidents::TABLE)->where('server_id', $id)->exists() || $posts !== []) {
+            throw new RuntimeException('a server that was already off when watched opened an incident');
+        }
+        DB::table(Uptime::TABLE)->where('server_id', $id)->delete();
+
+        // Unreachable for 4 minutes: an incident opens where it went down, Discord and the bell are told once.
+        Uptime::record([$id => true], $t - 240);
+        Uptime::record([$id => false], $t - 180);
+        Uptime::record([$id => false], $t);
         Incidents::follow([$id => false], $servers, $t);
         Incidents::follow([$id => false], $servers, $t);
         $rows = DB::table(Incidents::TABLE)->where('server_id', $id)->get();
@@ -2423,7 +2436,8 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         $t = time() + 3600;
         DB::table('activity_logs')->insert(['event' => 'server:power.stop', 'ip' => '127.0.0.1', 'actor_type' => $admin->getMorphClass(), 'actor_id' => $admin->id, 'properties' => '{}', 'timestamp' => now()->addSeconds(3600 - 250)]);
         DB::table('activity_log_subjects')->insert(['activity_log_id' => DB::getPdo()->lastInsertId(), 'subject_type' => $server->getMorphClass(), 'subject_id' => $server->id]);
-        Uptime::record([$id => false], $t - 240);
+        Uptime::record([$id => true], $t - 240);
+        Uptime::record([$id => false], $t - 180);
         Uptime::record([$id => false], $t);
         Incidents::follow([$id => false], $servers, $t);
         if (! (bool) DB::table(Incidents::TABLE)->where('server_id', $id)->value('planned') || $posts !== []) {
@@ -2447,6 +2461,76 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         DB::table(Uptime::TABLE)->where('server_id', $id)->delete();
         EmbedDetails::save($server, []);
         EmbedServers::replace([]);
+    }
+});
+step('embed: the status page speaks the visitor\'s language and shows the coming restart from Schedules', function () use ($admin, $server) {
+    $guest = new class(app())
+    {
+        use MakesHttpRequests;
+
+        public function __construct(public $app) {}
+    };
+    $before = EmbedOptions::all();
+    $schedule = null;
+    try {
+        EmbedServers::replace([(int) $server->id]);
+        EmbedOptions::save([...$before, 'upcoming' => true, 'incidents' => true, 'feed' => true]);
+        $schedule = $server->schedules()->create(['name' => 'Smoke nightly restart', 'cron_minute' => '0', 'cron_hour' => '4', 'cron_day_of_month' => '*',
+            'cron_month' => '*', 'cron_day_of_week' => '*', 'is_active' => true, 'is_processing' => false, 'only_when_online' => false, 'next_run_at' => now()->addHours(3)]);
+        $schedule->tasks()->create(['sequence_id' => 1, 'action' => 'power', 'payload' => 'restart', 'time_offset' => 0, 'continue_on_failure' => false]);
+        SafeCache::forget(ServerList::UPCOMING);
+        $list = $guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'de-DE,de;q=0.9,en;q=0.5']);
+        expectOk($list, 'servers.json in German');
+        $data = $list->json();
+        $next = $data['upcoming'][0] ?? [];
+        if (($next['server'] ?? null) !== $server->uuid_short || ($next['action'] ?? null) !== 'restart' || abs(($next['at'] ?? 0) - now()->addHours(3)->getTimestamp()) > 5
+            || array_diff(array_keys($next), ['server', 'name', 'action', 'at', 'when_online']) !== []) {
+            throw new RuntimeException('the coming restart is not listed as expected: '.json_encode($data['upcoming'] ?? null));
+        }
+        if (($data['texts']['planned'] ?? null) !== 'Wartung' || ($data['texts']['upcoming'] ?? null) !== 'Demnächst · nächste 24 Stunden' || ! str_contains((string) $list->headers->get('Vary'), 'Accept-Language')) {
+            throw new RuntimeException('the list does not speak the visitor\'s language: '.json_encode($data['texts'] ?? null));
+        }
+        $page = $guest->get('/status', ['Accept-Language' => 'nl']);
+        expectOk($page, '/status in Dutch');
+        if (! str_contains($page->getContent(), '<html lang="nl"') || ! str_contains($page->getContent(), 'Incidenten volgen') || ! str_contains($page->getContent(), 'data-simplify-copy')) {
+            throw new RuntimeException('the status page does not speak Dutch or has no RSS panel');
+        }
+        $english = $guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'xx'])->json();
+        if (($english['texts']['planned'] ?? null) !== __('simplify::embed-list.planned', [], (string) config('app.locale', 'en'))) {
+            throw new RuntimeException('an unknown language does not fall back to the panel\'s');
+        }
+        // A language picked under Settings › Website wins over the visitor's browser.
+        EmbedOptions::save([...EmbedOptions::all(), 'page_language' => 'de']);
+        if (($guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'nl'])->json()['texts']['planned'] ?? null) !== 'Wartung'
+            || ! str_contains($guest->get('/status', ['Accept-Language' => 'nl'])->getContent(), '<html lang="de"')) {
+            throw new RuntimeException('the picked page language does not win over the browser');
+        }
+        // Settings shows an incident's time in the admin's own time zone, as the status page does in the visitor's.
+        $zone = $admin->timezone;
+        $at = CarbonImmutable::now('UTC')->subDay()->setTime(23, 1)->getTimestamp();
+        DB::table(Incidents::TABLE)->insert(['server_id' => $server->id, 'started_at' => $at, 'ended_at' => $at + 600, 'planned' => true]);
+        try {
+            $admin->forceFill(['timezone' => 'Europe/Berlin'])->save();
+            Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+            $html = visit($admin->fresh(), EmbedSettings::getUrl(panel: 'admin'))->getContent();
+            if (! str_contains($html, '00:01') || str_contains($html, '23:01')) {
+                throw new RuntimeException('the incident time in Settings is not in the admin\'s time zone');
+            }
+        } finally {
+            $admin->forceFill(['timezone' => $zone])->save();
+            DB::table(Incidents::TABLE)->where('server_id', $server->id)->where('started_at', $at)->delete();
+        }
+        // Turned off: nothing about the schedules reaches the page.
+        EmbedOptions::save([...EmbedOptions::all(), 'upcoming' => false]);
+        if (($guest->get('/simplify/embed/servers.json')->json()['upcoming'] ?? null) !== []) {
+            throw new RuntimeException('coming restarts show while turned off');
+        }
+    } finally {
+        $schedule?->tasks()->delete();
+        $schedule?->delete();
+        EmbedOptions::save($before);
+        EmbedServers::replace([]);
+        SafeCache::forget(ServerList::UPCOMING);
     }
 });
 // Cloudflare in memory for the subdomain steps: every call is kept, every write succeeds.

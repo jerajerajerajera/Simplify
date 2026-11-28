@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fixed: Settings › Website › Recent incidents showed times in the panel's time zone (often UTC); they are now in your own time zone from your Pelican profile, like the status page shows them in the visitor's.
+- Status page: Coming up. The next Restart or Stop from each server's Schedules within 24 hours shows above the incidents (Settings › Website › Show coming restarts, on by default). A schedule that only runs while the server is online is left out while it is not.
+- Status page: a stop from the panel (or a schedule, installing, suspended) is now called Maintenance, and a Maintenance that is still going after 24 hours leaves the page; the server's card says Offline.
+- Status page: the RSS button explains what the feed is for and copies its address, instead of opening the feed as plain code in the browser.
+- Status page and website list: shown in the visitor's own language (their browser's) when Simplify has it, else in the panel's. Settings › Website › Status page › Page language picks one language for everyone instead.
+- Fixed: a server that was already off when the status page began to follow it (after installing or updating, or after the scheduler had stopped) became an "Ongoing" incident without anyone knowing when or why it went down; only a server seen going down opens one now.
 - Fixed: an offline server showed "0 / 0" players on the overview and the server page; it now shows no count, as its status already says Offline.
 - Server backgrounds and website images you upload are stored as WebP, at most 1920 px wide, which is often half the size or less. A photo from a phone stays upright. When the server's PHP cannot make WebP, or it would not be smaller, the upload is kept as it is; earlier uploads stay as they are.
 - Fixed: on a phone the panel's name on the Admin page could run under the Health heart; it now ends in "…" before it.

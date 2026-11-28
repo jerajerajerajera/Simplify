@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Tidak ada insiden dalam :days hari terakhir.',
     'ongoing' => 'Berlangsung',
     'resolved' => 'Selesai',
-    'planned' => 'Terencana',
+    'planned' => 'Pemeliharaan',
+    'upcoming' => 'Akan datang · 24 jam ke depan',
+    'restart' => 'Mulai ulang',
+    'stop' => 'Henti',
     'alert_down' => ':name tidak dapat dijangkau',
     'alert_back' => ':name kembali online',
     'alert_down_body' => 'Sejak :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Peringatan halaman status masuk ke kanal ini.',
     'feed' => 'Insiden sebagai RSS',
     'feed_description' => 'Insiden :name.',
+    'feed_title' => 'Ikuti insiden',
+    'feed_help' => 'Tempel alamat ini ke aplikasi pembaca feed. Browser menampilkannya sebagai kode biasa.',
 ];

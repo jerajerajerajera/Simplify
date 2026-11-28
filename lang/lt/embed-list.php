@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Paskutines :days d. incidentų nebuvo.',
     'ongoing' => 'Vyksta',
     'resolved' => 'Išspręsta',
-    'planned' => 'Suplanuota',
+    'planned' => 'Priežiūra',
+    'upcoming' => 'Netrukus · artimiausios 24 valandos',
+    'restart' => 'Paleidimas iš naujo',
+    'stop' => 'Sustabdymas',
     'alert_down' => ':name nepasiekiamas',
     'alert_back' => ':name vėl prisijungęs',
     'alert_down_body' => 'Nuo :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Būsenos puslapio įspėjimai ateina į šį kanalą.',
     'feed' => 'Incidentai per RSS',
     'feed_description' => ':name incidentai.',
+    'feed_title' => 'Sekti incidentus',
+    'feed_help' => 'Įklijuokite šį adresą į naujienų skaityklės programėlę. Naršyklė jį rodo kaip paprastą kodą.',
 ];

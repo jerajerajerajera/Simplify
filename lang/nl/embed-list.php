@@ -31,7 +31,10 @@ return [
     'incidents_none' => 'Geen incidenten in de laatste :days dagen.',
     'ongoing' => 'Bezig',
     'resolved' => 'Opgelost',
-    'planned' => 'Gepland',
+    'planned' => 'Onderhoud',
+    'upcoming' => 'Binnenkort · komende 24 uur',
+    'restart' => 'Herstart',
+    'stop' => 'Stop',
     'alert_down' => ':name is onbereikbaar',
     'alert_back' => ':name is weer online',
     'alert_down_body' => 'Sinds :time.',
@@ -40,4 +43,6 @@ return [
     'alert_test_body' => 'Meldingen van de statuspagina komen in dit kanaal.',
     'feed' => 'Incidenten als RSS',
     'feed_description' => 'Incidenten van :name.',
+    'feed_title' => 'Incidenten volgen',
+    'feed_help' => 'Plak dit adres in een feedlezer-app. Een browser toont het als kale code.',
 ];

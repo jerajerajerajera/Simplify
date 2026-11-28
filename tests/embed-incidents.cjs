@@ -33,13 +33,21 @@ function page(attributes, after = 15) {
     { server: 'p', name: 'Survival', started: now - 35 * 60, ended: null, planned: false, note: 'We are <b>on it</b>.' },
     { server: 'q', name: 'Creative', started: now - 90 * 60, ended: null, planned: true, note: null },
     { server: 'a', name: 'Proxy', started: now - 2 * 86400, ended: now - 2 * 86400 + 18 * 60, planned: false, note: null },
+  ], upcoming: [
+    { server: 'q', name: 'Creative', action: 'restart', at: now + 600, when_online: false },
+    { server: 'a', name: 'Proxy', action: 'restart', at: now + 3600, when_online: true },
+    { server: 'p', name: 'Survival', action: 'stop', at: now + 7200, when_online: true },
+    { server: 'x', name: 'Hidden', action: 'stop', at: now + 60, when_online: false },
   ] };
   window.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(data) });
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: (text) => { window.copiedText = text; return Promise.resolve(); } } });
 </script>
+<div class="page-feed"><code>https://panel.example/status/feed.xml</code><button type="button" data-simplify-copy>Copy</button></div>
 <div id="simplify-servers"></div>
 <script src="file://${script}" ${attributes}></script>
 <pre id="out"></pre>
-<script>setTimeout(() => {
+<script>setTimeout(() => document.querySelector('[data-simplify-copy]').click(), 200);
+setTimeout(() => {
   const root = document.getElementById('simplify-servers').shadowRoot;
   const out = {
     banners: [...root.querySelectorAll('.banner')].map((banner) => banner.textContent),
@@ -50,7 +58,11 @@ function page(attributes, after = 15) {
     tags: [...root.querySelectorAll('.incident .tag')].map((tag) => tag.textContent),
     notes: [...root.querySelectorAll('.incident .note')].map((note) => note.textContent),
     markup: root.querySelectorAll('.incident b, .banner span b').length,
-    log: root.querySelector('.log h2')?.textContent ?? null,
+    log: root.querySelector('[part=incidents] h2')?.textContent ?? null,
+    coming: [...root.querySelectorAll('[part=upcoming] .incident')].map((row) => row.querySelector('.tag').textContent + ' ' + row.querySelector('.what').textContent),
+    comingTitle: root.querySelector('[part=upcoming] h2')?.textContent ?? null,
+    order: [...root.querySelectorAll('.list, [part=upcoming], [part=incidents]')].map((node) => node.getAttribute('part')),
+    copied: document.querySelector('[data-simplify-copy]').textContent + ' ' + (window.copiedText || ''),
   };
   document.getElementById('out').textContent = JSON.stringify(out);
 }, 500);</script></body></html>`;
@@ -79,13 +91,17 @@ if (status) {
   check('the banner is a part for own CSS', status.bannerPart === 'banner', status.bannerPart);
   check('its card is red, the planned one not', status.down.join() === 'Survival· Pinned' && status.downPart === 'card card-down', [status.down, status.downPart]);
   check('the pinned servers say so', status.names.filter((name) => name.endsWith('· Pinned')).length === 2, status.names);
-  check('the log: ongoing, planned and resolved', status.tags.join() === 'Ongoing,Planned,Resolved', status.tags);
+  check('the log: ongoing, maintenance and resolved', status.tags.filter((tag) => !['Restart', 'Stop'].includes(tag)).join() === 'Ongoing,Maintenance,Resolved', status.tags);
+  check('coming up: soonest first, only servers on the list, a when-online schedule only while online', status.coming.join() === 'Restart Creative,Restart Proxy', status.coming);
+  check('coming up sits between the list and the incidents', status.order.join() === 'list,upcoming,incidents' && status.comingTitle === 'Coming up · next 24 hours', [status.order, status.comingTitle]);
+  check('the RSS panel copies the feed address', status.copied === 'Copied https://panel.example/status/feed.xml', status.copied);
   check('the log names the last 14 days', status.log === 'Incidents · last 14 days', status.log);
 }
 const early = run(page('data-page="1"', 60));
 check('no banner before the set minutes', early !== null && early.banners.length === 0 && early.down.length === 0, early);
 const website = run(page(''));
-check('a list on another website shows no banner or log', website !== null && website.banners.length === 0 && website.log === null, website);
+check('a list on another website shows no banner or log', website !== null && website.banners.length === 0 && website.log === null && website.coming.length === 0, website);
+check('a list on another website leaves buttons on that website alone', website !== null && website.copied === 'Copy ', website && website.copied);
 const asked = run(page('data-incidents="on"'));
 check('data-incidents="on" shows them there too', asked !== null && asked.banners.length === 1 && asked.log !== null, asked);
 
