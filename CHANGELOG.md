@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-beta.20
+
 - Fixed: Settings › Website › Recent incidents showed times in the panel's time zone (often UTC); they are now in your own time zone from your Pelican profile, like the status page shows them in the visitor's.
 - Status page: Coming up. The next Restart or Stop from each server's Schedules within 24 hours shows above the incidents (Settings › Website › Show coming restarts, on by default). A schedule that only runs while the server is online is left out while it is not.
 - Status page: a stop from the panel (or a schedule, installing, suspended) is now called Maintenance, and a Maintenance that is still going after 24 hours leaves the page; the server's card says Offline.
@@ -12,6 +14,7 @@
 - Server backgrounds and website images you upload are stored as WebP, at most 1920 px wide, which is often half the size or less. A photo from a phone stays upright. When the server's PHP cannot make WebP, or it would not be smaller, the upload is kept as it is; earlier uploads stay as they are.
 - Fixed: on a phone the panel's name on the Admin page could run under the Health heart; it now ends in "…" before it.
 - Fixed: in Firefox the live console could stay empty under "Connected to Wings" until the window changed size; it is drawn once more after it connects.
+- Thanks to belzebub58 for the ideas behind the WebP uploads and hiding the player count of an offline server.
 
 ## 2.0.0-beta.19
 
