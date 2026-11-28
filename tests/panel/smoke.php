@@ -11,6 +11,7 @@ use App\Models\Schedule;
 use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
+use App\Services\Helpers\HubCredentials;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
@@ -704,7 +705,7 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
     if (count($sent) !== 2) {
         throw new RuntimeException('expected one request per feed, got '.json_encode(array_column($sent, 'url')));
     }
-    if (class_exists(App\Services\Helpers\HubCredentials::class) && ($keys['hub.pelican.dev'] ?? null) !== 'smoke-hub-key') {
+    if (class_exists(HubCredentials::class) && ($keys['hub.pelican.dev'] ?? null) !== 'smoke-hub-key') {
         throw new RuntimeException('the Hub feed was asked without the Hub key, as Pelican would send it');
     }
     if (($keys['example.com'] ?? null) !== null) {
