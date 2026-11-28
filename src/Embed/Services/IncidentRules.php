@@ -33,8 +33,7 @@ final class IncidentRules
      * closed less than REOPEN seconds before. A server without a stretch now (Wings did not answer) changes nothing.
      *
      * @param  array<int, bool>  $online  server id => runs now (only the servers Wings answered for)
-     * @param  array<int, array{online: bool, since: int, seen?: bool}>  $stretches  server id => its current stretch (Uptime);
-     *                                                                          seen false: it was already off when Simplify began to watch it
+     * @param  array<int, array{online: bool, since: int, seen?: bool}>  $stretches  server id => its current stretch (Uptime); seen false: already off when Simplify began to watch it
      * @param  array<int, int>  $open  server id => its open incident
      * @param  array<int, array{id: int, ended: int}>  $closed  server id => its last closed incident
      * @return list<array{do: 'open'|'close'|'reopen', server: int, incident?: int, at?: int}>

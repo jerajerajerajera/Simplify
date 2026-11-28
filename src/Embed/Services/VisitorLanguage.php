@@ -29,7 +29,7 @@ final class VisitorLanguage
             if (! preg_match('/^\s*([A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*)\s*(?:;\s*q\s*=\s*([01](?:\.\d{0,3})?))?\s*$/', $part, $m)) {
                 continue;
             }
-            $q = isset($m[2]) && $m[2] !== '' ? (float) $m[2] : 1.0;
+            $q = isset($m[2]) ? (float) $m[2] : 1.0;
             if ($q > 0) {
                 $wanted[] = [strtolower($m[1]), $q, $index];
             }
@@ -54,6 +54,6 @@ final class VisitorLanguage
     /** @return list<string> */
     public static function available(): array
     {
-        return array_values(array_map('basename', glob(dirname(__DIR__, 3).'/lang/*', GLOB_ONLYDIR) ?: []));
+        return array_map('basename', glob(dirname(__DIR__, 3).'/lang/*', GLOB_ONLYDIR) ?: []);
     }
 }

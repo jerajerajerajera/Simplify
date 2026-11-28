@@ -79,6 +79,6 @@ final class Upcoming
         }
         usort($next, fn (array $a, array $b) => [$a['at'], $a['name']] <=> [$b['at'], $b['name']]);
 
-        return array_slice(array_values($next), 0, self::SHOWN);
+        return array_slice($next, 0, self::SHOWN);
     }
 }
