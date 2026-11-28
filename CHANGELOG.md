@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Server backgrounds and website images you upload are stored as WebP, at most 1920 px wide, which is often half the size or less. A photo from a phone stays upright. When the server's PHP cannot make WebP, or it would not be smaller, the upload is kept as it is; earlier uploads stay as they are.
 - Fixed: on a phone the panel's name on the Admin page could run under the Health heart; it now ends in "…" before it.
 - Fixed: in Firefox the live console could stay empty under "Connected to Wings" until the window changed size; it is drawn once more after it connects.
 

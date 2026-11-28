@@ -13,7 +13,6 @@ use App\Services\Servers\ReinstallServerService;
 use App\Services\Servers\ServerDeletionService;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Renderless;
 use Livewire\Component;
@@ -28,6 +27,7 @@ use Simplify\Core\Server\LockedServer;
 use Simplify\Core\Server\Looks;
 use Simplify\Core\Server\ServerMenu;
 use Simplify\Core\Subdomains\Services\Games;
+use Simplify\Core\Support\Picture;
 use Throwable;
 
 /**
@@ -230,8 +230,7 @@ final class ServerPage extends Component
         $banner = $removeBanner ? null : false;
         if ($this->banner instanceof TemporaryUploadedFile) {
             $this->validate(['banner' => ['image', 'mimes:png,jpg,jpeg,webp', 'max:2048']]);
-            $extension = strtolower($this->banner->extension());
-            $banner = $this->banner->storeAs(Looks::DIRECTORY, Str::random(40).'.'.($extension === 'jpeg' ? 'jpg' : $extension), 'local') ?: false;
+            $banner = Picture::store($this->banner, Looks::DIRECTORY);
             $this->banner = null;
         }
         Looks::save($this->server, $color, $banner);

@@ -25,6 +25,7 @@ use Simplify\Core\Embed\Services\PublicAddress;
 use Simplify\Core\Filament\FormPage;
 use Simplify\Core\Overview\Artwork;
 use Simplify\Core\Server\Looks;
+use Simplify\Core\Support\Picture;
 
 /**
  * The server's owner (or a root admin) puts the server on the website, fills in what the website shows besides
@@ -144,8 +145,7 @@ final class Website extends FormPage
         $banner = (string) ($state['banner'] ?? '');
         if ($this->upload instanceof TemporaryUploadedFile) {
             $this->validate(['upload' => ['image', 'mimes:png,jpg,jpeg,webp', 'max:2048']]);
-            $extension = strtolower($this->upload->extension());
-            $banner = (string) $this->upload->storeAs(EmbedDetails::DIRECTORY, Str::random(40).'.'.($extension === 'jpeg' ? 'jpg' : $extension), 'local');
+            $banner = (string) Picture::store($this->upload, EmbedDetails::DIRECTORY);
             $this->upload = null;
         } elseif (! in_array($banner, array_column($this->images(), 'id'), true)) {
             $banner = (string) (EmbedDetails::for($server)['banner'] ?? '');
