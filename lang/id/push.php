@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version tersedia',
     'plugin_update_unknown' => ':name punya pembaruan',
     'plugin_update_body' => 'Perbarui di Admin → Plugins; Pelican yang memasangnya.',
+    'checking_updates' => 'Memeriksa pembaruan…',
     'open_plugins' => 'Buka plugin',
 ];

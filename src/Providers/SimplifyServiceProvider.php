@@ -6,6 +6,7 @@ namespace Simplify\Core\Providers;
 
 use App\Extensions\Tasks\TaskService;
 use App\Models\Server;
+use Filament\Tables\Table;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
@@ -24,6 +25,7 @@ use Simplify\Core\Announcements\Tasks\AnnouncementTask;
 use Simplify\Core\Console\UpdateNoticesCommand;
 use Simplify\Core\Embed\Console\RecordUptime;
 use Simplify\Core\Embed\EmbedController;
+use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Http\Controllers\AnnouncementEmailsController;
 use Simplify\Core\Http\Controllers\AssetController;
 use Simplify\Core\Http\Controllers\BannerController;
@@ -65,6 +67,9 @@ final class SimplifyServiceProvider extends ServiceProvider
         FreshViews::boot(Assets::version());
         // The first request after an update can still run old classes: a missing component gets one fresh try (K-B63).
         StaleCode::register($this->app);
+
+        // Admin › Plugins shows at once; the table follows once the update feeds are asked together (K-B110).
+        Table::configureUsing(fn (Table $table) => PluginFeeds::table($table));
 
         // "Announcement" as an action in Pelican's schedules (Pelican 1.0 beta38 and later have TaskService).
         if (class_exists(TaskService::class)) {

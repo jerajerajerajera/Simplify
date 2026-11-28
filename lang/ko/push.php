@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version 사용 가능',
     'plugin_update_unknown' => ':name 업데이트가 있습니다',
     'plugin_update_body' => 'Admin → Plugins에서 업데이트하세요. 설치는 Pelican이 합니다.',
+    'checking_updates' => '업데이트 확인 중…',
     'open_plugins' => '플러그인 열기',
 ];

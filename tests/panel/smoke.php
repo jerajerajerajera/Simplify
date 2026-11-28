@@ -6,11 +6,13 @@ use App\Enums\ContainerStatus;
 use App\Filament\Admin\Pages\Health;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
+use App\Models\Plugin;
 use App\Models\Role;
 use App\Models\Schedule;
 use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
+use App\Services\Helpers\HubCredentials;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
@@ -67,9 +69,11 @@ use Simplify\Core\Embed\Services\Incidents;
 use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\Uptime;
+use Simplify\Core\Filament\Admin\CategoryFilter;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
+use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
@@ -683,6 +687,67 @@ step('Pelican\'s Health page shows in Simplify\'s look', function () use ($admin
 step('the hourly check tells admins about plugin updates without failing', function () {
     if (! is_int(PluginUpdates::send())) {
         throw new RuntimeException('the plugin update check did not finish');
+    }
+});
+step('the Plugins page asks the update feeds together and Pelican reads the answers; the Hub key goes only to the Hub (K-B110)', function () use ($admin) {
+    $sent = [];
+    Http::fake(['*' => function ($request) use (&$sent) {
+        $sent[] = ['url' => $request->url(), 'key' => $request->header('X-Panel-Api-Key')[0] ?? null];
+
+        return str_contains($request->url(), 'several')
+            ? Http::response(['smoke-feed-b' => ['*' => ['version' => '9.0.0', 'download_url' => 'https://example.com/b.zip']], 'smoke-x' => []])
+            : Http::response(['*' => ['version' => '9.0.0', 'download_url' => 'https://example.com/a.zip']]);
+    }]);
+    config(['panel.plugin.hub_url' => 'https://hub.pelican.dev', 'panel.plugin.hub_api_key' => 'smoke-hub-key']);
+    foreach (['smoke-feed-a', 'smoke-feed-b'] as $id) {
+        cache()->forget(PluginFeeds::key($id));
+    }
+    PluginFeeds::fetch(['smoke-feed-a' => 'https://hub.pelican.dev/plugins/smoke-feed-a/update.json', 'smoke-feed-b' => 'https://example.com/several/update.json']);
+    $keys = collect($sent)->mapWithKeys(fn (array $row) => [parse_url($row['url'], PHP_URL_HOST) => $row['key']])->all();
+    if (count($sent) !== 2) {
+        throw new RuntimeException('expected one request per feed, got '.json_encode(array_column($sent, 'url')));
+    }
+    if (class_exists(HubCredentials::class) && ($keys['hub.pelican.dev'] ?? null) !== 'smoke-hub-key') {
+        throw new RuntimeException('the Hub feed was asked without the Hub key, as Pelican would send it');
+    }
+    if (($keys['example.com'] ?? null) !== null) {
+        throw new RuntimeException('the Hub key went to another host');
+    }
+    if ((cache()->get(PluginFeeds::key('smoke-feed-a'))['*']['version'] ?? null) !== '9.0.0' || (cache()->get(PluginFeeds::key('smoke-feed-b'))['*']['version'] ?? null) !== '9.0.0') {
+        throw new RuntimeException('the answers are not where Pelican reads them: '.json_encode([cache()->get(PluginFeeds::key('smoke-feed-a')), cache()->get(PluginFeeds::key('smoke-feed-b'))]));
+    }
+    config(['panel.plugin.hub_api_key' => null]);
+    // Page first (Jeroen 28-11): while a feed is not known the table loads after the page, and loading it asks them.
+    foreach (Plugin::query()->get() as $plugin) {
+        cache()->forget(PluginFeeds::key((string) $plugin->id));
+    }
+    if (! PluginFeeds::pending()) {
+        throw new RuntimeException('no update feed is pending after clearing them; Simplify\'s own has one');
+    }
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $sent = [];
+    $list = Livewire\Livewire::actingAs($admin)->test(CategoryFilter::PAGE);
+    if ($list->instance()->isTableLoaded() || $sent !== []) {
+        throw new RuntimeException('the Plugins table was drawn (and its feeds asked) with the page: '.json_encode(array_column($sent, 'url')));
+    }
+    if (! str_contains($list->html(), 'data-simplify-feeds') || ! str_contains($list->html(), '--s-feeds-label')) {
+        throw new RuntimeException('the Plugins table has no "Checking for updates" while it loads');
+    }
+    $list->call('loadTable');
+    if (! $list->instance()->isTableLoaded() || PluginFeeds::pending()) {
+        throw new RuntimeException('loading the Plugins table did not ask the update feeds');
+    }
+    // The page itself, with the hook, still opens; a known feed is not asked again.
+    $sent = [];
+    $url = url('/admin/plugins');
+    expectOk(visit($admin, $url), $url);
+    $twice = collect($sent)->countBy('url')->filter(fn (int $n) => $n > 1)->keys()->all();
+    if ($twice !== []) {
+        throw new RuntimeException('a feed was asked twice for one page: '.json_encode($twice));
+    }
+    expectOk(visit($admin, $url), $url);
+    if (collect($sent)->countBy('url')->filter(fn (int $n) => $n > 1)->keys()->all() !== []) {
+        throw new RuntimeException('a known feed was asked again on the next visit: '.json_encode(array_column($sent, 'url')));
     }
 });
 step('a power action on a server the user cannot reach is refused', function () use ($admin) {

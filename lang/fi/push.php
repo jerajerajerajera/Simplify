@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version on saatavilla',
     'plugin_update_unknown' => ':name-päivitys on saatavilla',
     'plugin_update_body' => 'Päivitä kohdassa Admin → Plugins; Pelican asentaa sen.',
+    'checking_updates' => 'Tarkistetaan päivityksiä…',
     'open_plugins' => 'Avaa lisäosat',
 ];

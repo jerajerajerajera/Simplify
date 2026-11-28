@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version está disponible',
     'plugin_update_unknown' => ':name tiene una actualización',
     'plugin_update_body' => 'Actualízalo en Admin → Plugins; Pelican lo instala.',
+    'checking_updates' => 'Buscando actualizaciones…',
     'open_plugins' => 'Abrir plugins',
 ];

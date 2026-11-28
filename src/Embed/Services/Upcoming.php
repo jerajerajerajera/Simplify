@@ -17,9 +17,6 @@ final class Upcoming
     /** How far ahead, in seconds. */
     public const WINDOW = 86400;
 
-    /** At most this many rows. */
-    public const SHOWN = 5;
-
     /** Pelican's power actions and what the page calls them: a Kill is a stop to a visitor. */
     public const ACTIONS = ['restart' => 'restart', 'stop' => 'stop', 'kill' => 'stop'];
 
@@ -59,7 +56,8 @@ final class Upcoming
     }
 
     /**
-     * The soonest power task of each server within WINDOW, soonest first, at most SHOWN.
+     * The soonest power task of each server within WINDOW, soonest first: one row per server on the website, no cap
+     * (Khion's five servers stopping at once hid his bots, K-B111).
      *
      * @param  list<array{server: string, name: string, action: string, at: int, when_online: bool}>  $rows
      * @return list<array{server: string, name: string, action: string, at: int, when_online: bool}>
@@ -79,6 +77,6 @@ final class Upcoming
         }
         usort($next, fn (array $a, array $b) => [$a['at'], $a['name']] <=> [$b['at'], $b['name']]);
 
-        return array_slice($next, 0, self::SHOWN);
+        return $next;
     }
 }
