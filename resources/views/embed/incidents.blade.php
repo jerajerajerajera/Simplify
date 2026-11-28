@@ -1,6 +1,8 @@
 {{-- The incidents of the last days, newest first: the admin can add a short note (plain text, shown on the status
      page) and mark one as Planned. The state is incident id => {note, planned}, saved with Save. --}}
 @php($t = 'simplify::embed.settings.')
+{{-- In the admin's own time zone (Pelican profile), as the status page shows it in the visitor's. --}}
+@php($zone = user()?->timezone ?: (string) config('app.timezone', 'UTC'))
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     @if ($incidents === [])
         <p class="se-muted">{{ __($t.'incidents_none') }}</p>
@@ -14,7 +16,7 @@
                         </span>
                         <span class="se-incident-name">{{ $incident['name'] }}</span>
                         <span class="se-incident-time">
-                            {{ \Illuminate\Support\Carbon::createFromTimestamp($incident['started'], config('app.timezone'))->isoFormat('D MMM HH:mm') }}
+                            {{ \Illuminate\Support\Carbon::createFromTimestamp($incident['started'], $zone)->locale(app()->getLocale())->isoFormat('D MMM HH:mm') }}
                             @if ($incident['ended'] !== null)
                                 · {{ \Carbon\CarbonInterval::seconds(max(60, $incident['ended'] - $incident['started']))->cascade()->forHumans(['parts' => 2, 'short' => true]) }}
                             @endif

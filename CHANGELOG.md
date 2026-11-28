@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: Settings › Website › Recent incidents showed times in the panel's time zone (often UTC); they are now in your own time zone from your Pelican profile, like the status page shows them in the visitor's.
 - Status page: Coming up. The next Restart or Stop from each server's Schedules within 24 hours shows above the incidents (Settings › Website › Show coming restarts, on by default). A schedule that only runs while the server is online is left out while it is not.
 - Status page: a stop from the panel (or a schedule, installing, suspended) is now called Maintenance, and a Maintenance that is still going after 24 hours leaves the page; the server's card says Offline.
 - Status page: the RSS button explains what the feed is for and copies its address, instead of opening the feed as plain code in the browser.

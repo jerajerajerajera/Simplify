@@ -2462,7 +2462,7 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         EmbedServers::replace([]);
     }
 });
-step('embed: the status page speaks the visitor\'s language and shows the coming restart from Schedules', function () use ($server) {
+step('embed: the status page speaks the visitor\'s language and shows the coming restart from Schedules', function () use ($admin, $server) {
     $guest = new class(app())
     {
         use MakesHttpRequests;
@@ -2503,6 +2503,21 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
         if (($guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'nl'])->json()['texts']['planned'] ?? null) !== 'Wartung'
             || ! str_contains($guest->get('/status', ['Accept-Language' => 'nl'])->getContent(), '<html lang="de"')) {
             throw new RuntimeException('the picked page language does not win over the browser');
+        }
+        // Settings shows an incident's time in the admin's own time zone, as the status page does in the visitor's.
+        $zone = $admin->timezone;
+        $at = Carbon\CarbonImmutable::now('UTC')->subDay()->setTime(23, 1)->getTimestamp();
+        DB::table(Incidents::TABLE)->insert(['server_id' => $server->id, 'started_at' => $at, 'ended_at' => $at + 600, 'planned' => true]);
+        try {
+            $admin->forceFill(['timezone' => 'Europe/Berlin'])->save();
+            Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+            $html = visit($admin->fresh(), EmbedSettings::getUrl(panel: 'admin'))->getContent();
+            if (! str_contains($html, '00:01') || str_contains($html, '23:01')) {
+                throw new RuntimeException('the incident time in Settings is not in the admin\'s time zone');
+            }
+        } finally {
+            $admin->forceFill(['timezone' => $zone])->save();
+            DB::table(Incidents::TABLE)->where('server_id', $server->id)->where('started_at', $at)->delete();
         }
         // Turned off: nothing about the schedules reaches the page.
         EmbedOptions::save([...EmbedOptions::all(), 'upcoming' => false]);
