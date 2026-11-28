@@ -33,6 +33,7 @@ use Simplify\Core\Embed\Services\Incidents;
 use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
+use Simplify\Core\Embed\Services\VisitorLanguage;
 use Simplify\Core\Filament\FormPage;
 use Simplify\Core\Overview\ServerGroups;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
@@ -70,7 +71,8 @@ final class EmbedSettings extends FormPage
         $options = EmbedOptions::all();
         $this->form->fill([
             // The page's theme picker names "the same as Look" instead of leaving it empty.
-            'options' => [...$options, 'page_style' => $options['page_style'] === '' ? 'look' : $options['page_style']],
+            'options' => [...$options, 'page_style' => $options['page_style'] === '' ? 'look' : $options['page_style'],
+                'page_language' => $options['page_language'] === '' ? 'browser' : $options['page_language']],
             'servers' => self::ordered(),
             'logos' => $options['logos'],
             'page_logo' => $options['page_logo_file'] === '' ? null : $options['page_logo_file'],
@@ -159,6 +161,8 @@ final class EmbedSettings extends FormPage
                     ]),
                     ColorPicker::make('options.page_accent')->label($t('page_accent'))->regex('/^#[0-9a-fA-F]{6}$/')
                         ->helperText($t('page_accent_help')),
+                    Select::make('options.page_language')->label($t('page_language'))->helperText($t('page_language_help'))->selectablePlaceholder(false)
+                        ->options(['browser' => $t('page_language_browser'), ...VisitorLanguage::NAMES]),
                 ]),
                 Toggle::make('css_open')->label($t('page_css_open'))->live()->dehydrated(false),
                 Textarea::make('options.page_css')->label($t('page_css'))->helperText($t('page_css_help'))

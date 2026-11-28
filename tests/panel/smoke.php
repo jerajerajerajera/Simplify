@@ -2498,6 +2498,12 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
         if (($english['texts']['planned'] ?? null) !== __('simplify::embed-list.planned', [], (string) config('app.locale', 'en'))) {
             throw new RuntimeException('an unknown language does not fall back to the panel\'s');
         }
+        // A language picked under Settings › Website wins over the visitor's browser.
+        EmbedOptions::save([...EmbedOptions::all(), 'page_language' => 'de']);
+        if (($guest->get('/simplify/embed/servers.json', ['Accept-Language' => 'nl'])->json()['texts']['planned'] ?? null) !== 'Wartung'
+            || ! str_contains($guest->get('/status', ['Accept-Language' => 'nl'])->getContent(), '<html lang="de"')) {
+            throw new RuntimeException('the picked page language does not win over the browser');
+        }
         // Turned off: nothing about the schedules reaches the page.
         EmbedOptions::save([...EmbedOptions::all(), 'upcoming' => false]);
         if (($guest->get('/simplify/embed/servers.json')->json()['upcoming'] ?? null) !== []) {

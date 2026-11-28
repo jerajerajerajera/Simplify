@@ -14,6 +14,13 @@ final class VisitorLanguage
     private const ALIASES = ['nb' => 'no', 'nn' => 'no', 'pt-br' => 'pt_BR', 'zh' => 'zh_CN', 'zh-cn' => 'zh_CN', 'zh-sg' => 'zh_CN', 'zh-hans' => 'zh_CN',
         'zh-tw' => 'zh_TW', 'zh-hk' => 'zh_TW', 'zh-mo' => 'zh_TW', 'zh-hant' => 'zh_TW'];
 
+    /** Each language in its own name, for the status page's language setting. */
+    public const NAMES = ['ar' => 'العربية', 'be' => 'Беларуская', 'bg' => 'Български', 'cs' => 'Čeština', 'da' => 'Dansk', 'de' => 'Deutsch', 'el' => 'Ελληνικά',
+        'en' => 'English', 'es' => 'Español', 'fi' => 'Suomi', 'fr' => 'Français', 'hu' => 'Magyar', 'id' => 'Bahasa Indonesia', 'it' => 'Italiano', 'ja' => '日本語',
+        'ko' => '한국어', 'lt' => 'Lietuvių', 'nl' => 'Nederlands', 'no' => 'Norsk', 'pl' => 'Polski', 'pt' => 'Português', 'pt_BR' => 'Português (Brasil)',
+        'ro' => 'Română', 'ru' => 'Русский', 'sk' => 'Slovenčina', 'sr' => 'Српски', 'sv' => 'Svenska', 'tr' => 'Türkçe', 'uk' => 'Українська', 'vi' => 'Tiếng Việt',
+        'zh_CN' => '简体中文', 'zh_TW' => '繁體中文'];
+
     /** @param  list<string>  $available  the languages Simplify has (folder names in lang/) */
     public static function pick(?string $header, array $available, string $fallback): string
     {

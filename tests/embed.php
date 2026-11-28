@@ -308,6 +308,14 @@ foreach ([['de-DE,de;q=0.9,en;q=0.8', 'de'], ['fr-FR,fr;q=0.9,nl;q=0.5', 'nl'], 
     ['zh-CN', 'zh_CN'], ['en;q=0.2,de;q=0.9', 'de'], ['fr', 'en'], ['', 'en'], [null, 'en'], ['de;q=0', 'en'], ['*', 'en'], ['<script>', 'en']] as [$header, $want]) {
     same('visitor language for '.var_export($header, true), $want, VisitorLanguage::pick($header, $langs, 'en'));
 }
+same('the page language: one of the 32, else the visitor\'s browser', ['de', '', ''], [EmbedOptions::normalize(['page_language' => 'de'])['page_language'],
+    EmbedOptions::normalize(['page_language' => 'xx'])['page_language'], EmbedOptions::normalize(['page_language' => '../en'])['page_language']]);
+$names = array_keys(VisitorLanguage::NAMES);
+sort($names);
+$folders = VisitorLanguage::available();
+sort($folders);
+same('every language has a name to pick, and no name lacks a language', $folders, $names);
+same('the page language stays private', true, in_array('page_language', EmbedOptions::PRIVATE, true));
 same('every language folder is found', true, in_array('pt_BR', VisitorLanguage::available(), true) && count(VisitorLanguage::available()) === 32);
 
 if ($failures) {

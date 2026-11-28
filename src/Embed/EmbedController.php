@@ -240,9 +240,10 @@ final class EmbedController
         return null;
     }
 
-    /** The visitor's language when Simplify has it, else the panel's own (VisitorLanguage). */
+    /** The language picked under Settings › Website › Status page, or the visitor's when Simplify has it, else the panel's own (VisitorLanguage). */
     private static function speak(Request $request): void
     {
-        app()->setLocale(VisitorLanguage::pick($request->header('Accept-Language'), VisitorLanguage::available(), (string) config('app.locale', 'en')));
+        $fixed = EmbedOptions::all()['page_language'];
+        app()->setLocale($fixed !== '' ? $fixed : VisitorLanguage::pick($request->header('Accept-Language'), VisitorLanguage::available(), (string) config('app.locale', 'en')));
     }
 }

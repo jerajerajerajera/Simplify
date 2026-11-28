@@ -44,6 +44,8 @@ final class EmbedOptions
         'page_accent' => '',
         // The admin's own CSS, cleaned on save (StatusCss).
         'page_css' => '',
+        // '' = the visitor's browser language (else the panel's), or one of the 32 languages for everyone.
+        'page_language' => '',
         // Server ids pinned to the top of the list (Settings › Website, the pin in the order).
         'pinned' => [],
         // An incident opens when a server on the website is unreachable this many minutes (Incidents).
@@ -69,9 +71,9 @@ final class EmbedOptions
     public const PINNED = 100;
 
     /** Options only the panel needs; they never reach the public list. */
-    public const PRIVATE = ['logos', 'status_host', 'pinned', 'planned_stops', 'bell'];
+    public const PRIVATE = ['logos', 'status_host', 'pinned', 'planned_stops', 'bell', 'page_language'];
 
-    /** @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool} */
+    /** @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, page_language: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool} */
     public static function all(): array
     {
         $saved = [];
@@ -97,7 +99,7 @@ final class EmbedOptions
      * Only known options with valid values, anything else falls back to its default.
      *
      * @param  array<string, mixed>  $input
-     * @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool}
+     * @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, page_language: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool}
      */
     public static function normalize(array $input): array
     {
@@ -140,6 +142,9 @@ final class EmbedOptions
         }
         if (is_string($input['page_accent'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/', $input['page_accent'])) {
             $out['page_accent'] = strtolower($input['page_accent']);
+        }
+        if (is_string($input['page_language'] ?? null) && array_key_exists($input['page_language'], VisitorLanguage::NAMES)) {
+            $out['page_language'] = $input['page_language'];
         }
         $out['page_css'] = is_string($input['page_css'] ?? null) ? StatusCss::clean($input['page_css'])['css'] : '';
         $pinned = [];
