@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version elérhető',
     'plugin_update_unknown' => ':name frissíthető',
     'plugin_update_body' => 'Frissítsd az Admin → Plugins oldalon; a Pelican telepíti.',
+    'checking_updates' => 'Frissítések keresése…',
     'open_plugins' => 'Bővítmények megnyitása',
 ];

@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version je k dispozícii',
     'plugin_update_unknown' => ':name má aktualizáciu',
     'plugin_update_body' => 'Aktualizujte v Admin → Plugins; Pelican ju nainštaluje.',
+    'checking_updates' => 'Hľadajú sa aktualizácie…',
     'open_plugins' => 'Otvoriť pluginy',
 ];

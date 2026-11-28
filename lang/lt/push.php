@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version jau prieinamas',
     'plugin_update_unknown' => ':name turi atnaujinimą',
     'plugin_update_body' => 'Atnaujinkite Admin → Plugins; Pelican jį įdiegs.',
+    'checking_updates' => 'Ieškoma atnaujinimų…',
     'open_plugins' => 'Atidaryti įskiepius',
 ];

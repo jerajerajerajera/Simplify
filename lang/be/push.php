@@ -40,5 +40,6 @@ return [
     'plugin_update' => 'Даступны :name :version',
     'plugin_update_unknown' => 'Для :name ёсць абнаўленне',
     'plugin_update_body' => 'Абнавіце ў Admin → Plugins; Pelican усталюе яго.',
+    'checking_updates' => 'Праверка абнаўленняў…',
     'open_plugins' => 'Адкрыць плагіны',
 ];

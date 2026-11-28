@@ -6,6 +6,7 @@ use App\Enums\ContainerStatus;
 use App\Filament\Admin\Pages\Health;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
+use App\Models\Plugin;
 use App\Models\Role;
 use App\Models\Schedule;
 use App\Models\Server;
@@ -68,6 +69,7 @@ use Simplify\Core\Embed\Services\Incidents;
 use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\Uptime;
+use Simplify\Core\Filament\Admin\CategoryFilter;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
@@ -715,6 +717,26 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
         throw new RuntimeException('the answers are not where Pelican reads them: '.json_encode([cache()->get(PluginFeeds::key('smoke-feed-a')), cache()->get(PluginFeeds::key('smoke-feed-b'))]));
     }
     config(['panel.plugin.hub_api_key' => null]);
+    // Page first (Jeroen 28-11): while a feed is not known the table loads after the page, and loading it asks them.
+    foreach (Plugin::query()->get() as $plugin) {
+        cache()->forget(PluginFeeds::key((string) $plugin->id));
+    }
+    if (! PluginFeeds::pending()) {
+        throw new RuntimeException('no update feed is pending after clearing them; Simplify\'s own has one');
+    }
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $sent = [];
+    $list = Livewire\Livewire::actingAs($admin)->test(CategoryFilter::PAGE);
+    if ($list->instance()->isTableLoaded() || $sent !== []) {
+        throw new RuntimeException('the Plugins table was drawn (and its feeds asked) with the page: '.json_encode(array_column($sent, 'url')));
+    }
+    if (! str_contains($list->html(), 'data-simplify-feeds') || ! str_contains($list->html(), '--s-feeds-label')) {
+        throw new RuntimeException('the Plugins table has no "Checking for updates" while it loads');
+    }
+    $list->call('loadTable');
+    if (! $list->instance()->isTableLoaded() || PluginFeeds::pending()) {
+        throw new RuntimeException('loading the Plugins table did not ask the update feeds');
+    }
     // The page itself, with the hook, still opens; a known feed is not asked again.
     $sent = [];
     $url = url('/admin/plugins');

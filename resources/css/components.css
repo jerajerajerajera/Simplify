@@ -437,6 +437,10 @@ html:has(.ps-modal-layer[data-open="true"]), html.ps-ui-locked { overflow: hidde
 /* Loading spinner. */
 @keyframes ps-spin { to { transform: rotate(360deg); } }
 
+/* Admin › Plugins while the plugins' update feeds are asked (K-B110): Filament's spinner with "Checking for updates…" under it. */
+.fi-ta[data-simplify-feeds] .fi-ta-table-loading-ctn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.fi-ta[data-simplify-feeds] .fi-ta-table-loading-ctn::after { content: var(--s-feeds-label, none); color: var(--ps-muted, currentColor); font: 400 13px/1.6 var(--ps-font, inherit); }
+
 /* Link back to Simplify from native Pelican pages (topbar hook). */
 
 /* Incoming notification: drops down from the bell with a pointer to it, then slides back up. */

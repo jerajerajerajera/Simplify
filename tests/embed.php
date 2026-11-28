@@ -293,7 +293,8 @@ $next = Upcoming::pick([$row('b', 'restart', 7200), $row('a', 'kill', 3600), $ro
 same('coming up: one per server, soonest first, within a day', [['a', 'restart', $now + 600, true], ['b', 'restart', $now + 7200, false]],
     array_map(fn (array $e) => [$e['server'], $e['action'], $e['at'], $e['when_online']], $next));
 same('coming up: a kill is shown as a stop', 'stop', Upcoming::pick([$row('a', 'kill', 60)], $now)[0]['action'] ?? null);
-same('coming up: at most five', Upcoming::SHOWN, count(Upcoming::pick(array_map(fn (int $i) => $row("s$i", 'restart', 60 * $i), range(1, 9)), $now)));
+// K-B111: five servers stopping at the same time hid the bots that restart later; every server gets its row.
+same('coming up: no cap, one row per server', 9, count(Upcoming::pick(array_map(fn (int $i) => $row("s$i", 'restart', 60 * min($i, 5)), range(1, 9)), $now)));
 
 // Maintenance: a planned stop that is still going after a day leaves the public list; others stay.
 $incident = fn (bool $planned, ?int $ended, int $ago) => ['planned' => $planned, 'ended' => $ended, 'started' => $now - $ago];

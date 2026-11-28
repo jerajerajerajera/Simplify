@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version е наличен',
     'plugin_update_unknown' => 'Има актуализация за :name',
     'plugin_update_body' => 'Актуализирайте от Admin → Plugins; Pelican го инсталира.',
+    'checking_updates' => 'Проверка за актуализации…',
     'open_plugins' => 'Отвори плъгините',
 ];

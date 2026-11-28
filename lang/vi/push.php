@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version đã có',
     'plugin_update_unknown' => ':name có bản cập nhật',
     'plugin_update_body' => 'Cập nhật trong Admin → Plugins; Pelican sẽ cài đặt.',
+    'checking_updates' => 'Đang kiểm tra cập nhật…',
     'open_plugins' => 'Mở plugin',
 ];

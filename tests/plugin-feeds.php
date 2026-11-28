@@ -31,6 +31,10 @@ check(PluginFeeds::ask($feeds, fn (string $id): bool => $id !== 'other') === [],
 check(PluginFeeds::ask($feeds, fn (string $id): bool => true) === [], 'known feeds are not asked again');
 check(array_keys(PluginFeeds::ask($feeds, fn (string $id): bool => $id === 'simplify')) === ['simplify-toolkit', 'other'], 'a known feed is skipped');
 check(PluginFeeds::ask([], $none) === [], 'no plugins, nothing to ask');
+// While one feed is unknown, the table loads after the page ("Checking for updates…").
+check(array_keys(PluginFeeds::unknown($feeds, fn (string $id): bool => $id !== 'other')) === ['other'], 'one unknown feed still makes the table load after the page');
+check(PluginFeeds::unknown($feeds, fn (string $id): bool => true) === [], 'all known: the table comes with the page');
+check(PluginFeeds::unknown(['local' => '', 'odd' => 'file:///x'], $none) === [], 'plugins without an http(s) feed never wait');
 
 $entry = ['*' => ['version' => '2.0.0', 'download_url' => 'https://hub.pelican.dev/x.zip']];
 check(PluginFeeds::data($entry, 'simplify') === $entry, 'a feed of one plugin is stored whole');

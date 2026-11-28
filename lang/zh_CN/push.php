@@ -40,5 +40,6 @@ return [
     'plugin_update' => ':name :version 可用',
     'plugin_update_unknown' => ':name 有更新',
     'plugin_update_body' => '请在 Admin → Plugins 中更新，由 Pelican 安装。',
+    'checking_updates' => '正在检查更新…',
     'open_plugins' => '打开插件',
 ];

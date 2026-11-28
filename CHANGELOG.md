@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Fixed: Admin › Plugins could take several seconds, sometimes more than ten, to open. Pelican asks each plugin's update feed one after the other and keeps the answers for ten minutes; Simplify now asks the unknown ones at the same time just before, so the page waits for the slowest feed instead of all of them.
+- Fixed: the status page's Coming up showed at most 5 rows, so servers that stop or restart a little later (after five that stop at the same time) were left out. Every server on the page now gets its next restart or stop within 24 hours.
+- Fixed: Admin › Plugins could take several seconds, sometimes more than ten, to open. Pelican asks each plugin's update feed one after the other and keeps the answers for ten minutes; Simplify now asks the unknown ones at the same time just before, so the page waits for the slowest feed instead of all of them. The page itself shows at once, with "Checking for updates…" until the list is ready; within those ten minutes the list is there at once.
 
 ## 2.0.0-beta.20
 
