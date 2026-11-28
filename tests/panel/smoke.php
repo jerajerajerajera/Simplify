@@ -11,6 +11,7 @@ use App\Models\Schedule;
 use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
@@ -2506,7 +2507,7 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
         }
         // Settings shows an incident's time in the admin's own time zone, as the status page does in the visitor's.
         $zone = $admin->timezone;
-        $at = Carbon\CarbonImmutable::now('UTC')->subDay()->setTime(23, 1)->getTimestamp();
+        $at = CarbonImmutable::now('UTC')->subDay()->setTime(23, 1)->getTimestamp();
         DB::table(Incidents::TABLE)->insert(['server_id' => $server->id, 'started_at' => $at, 'ended_at' => $at + 600, 'planned' => true]);
         try {
             $admin->forceFill(['timezone' => 'Europe/Berlin'])->save();
