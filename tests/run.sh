@@ -92,6 +92,7 @@ node tests/phone-badge.cjs
 node tests/toolbar-fade.cjs
 node tests/list-narrow.cjs
 node tests/list-columns.cjs
+node tests/plugins-phone.cjs
 node tests/list-descriptions.cjs
 python3 tests/hub-check.py
 # The audit scripts live on the branch audit-tools (checked out into tests/audit by audit.yml), not in the plugin.
