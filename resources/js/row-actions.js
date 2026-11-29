@@ -98,12 +98,16 @@
   };
   let queued = 0;
   const queue = () => (queued ||= requestAnimationFrame(() => { queued = 0; fold(); }));
+  // wire:navigate puts a new <body> in place, so every page that comes in is watched anew (K-B113).
+  let observer = null;
   const start = () => {
+    observer?.disconnect();
+    observer = new MutationObserver(queue);
+    observer.observe(document.body, { childList: true, subtree: true });
     fold();
-    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
   };
   phone.addEventListener?.('change', queue);
-  document.addEventListener('livewire:navigated', queue);
+  document.addEventListener('livewire:navigated', start);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
   else start();
 })();

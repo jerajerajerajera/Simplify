@@ -2496,11 +2496,14 @@ html.ps-frame .s-done {
   min-width: 0;
 }
 
-/* A phone has no room for that one row: the filter with the import buttons, then Sort by with the search over the
-   full width. The import buttons stood halfway between the two rows, beside a search of a few letters (K-B92). */
+/* A phone has no room for that one row. The filter, the magnifier of the search and the import buttons are one row
+   of buttons (Jeroen 29-11); "Sort by" has the row under it. Tapped, or with a search in it, the search opens over
+   the whole first row. Before, the search stood beside "Sort by" on the second row (K-B92), and without "Sort by"
+   it was left there alone as a magnifier against the edge of the page (K-B113). */
 @media (max-width: 600px) {
   .fi-ta-header-ctn:has(.ps-category-filter) {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: 8px;
     padding-block: 4px 10px;
   }
@@ -2511,22 +2514,68 @@ html.ps-frame .s-done {
 
   .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header-toolbar > .fi-ta-actions {
     grid-row: 1;
-    grid-column: 1 / 3;
+    grid-column: 1;
+  }
+
+  /* Filament pushes the second part of a toolbar to the end (margin-inline-start: auto); here the grid places it. */
+  .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header-toolbar > :has(.fi-ta-search-field) {
+    grid-row: 1;
+    grid-column: 3;
+    flex: none;
+    width: var(--s-h, 36px);
+    min-width: 0;
+    margin-inline-start: 0;
+  }
+
+  .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header-toolbar > :has(.fi-ta-search-field) .fi-ta-search-field {
+    flex: none;
+    width: var(--s-h, 36px);
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header-toolbar > :has(.fi-ta-search-field) .fi-ta-search-field:is(:focus-within, :has(input:not(:placeholder-shown))) {
+    position: absolute;
+    inset: 4px 0 auto;
+    z-index: 20;
+    width: auto;
   }
 
   .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header {
-    grid-column: 3;
+    grid-row: 1;
+    grid-column: 4;
     padding-inline-end: 0 !important;
   }
 
   .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header-toolbar > .s-sort {
     grid-row: 2;
-    grid-column: 1;
+    grid-column: 1 / -1;
+    margin-inline-start: 0;
   }
 
-  .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header-toolbar > :has(.fi-ta-search-field) {
-    grid-row: 2;
-    grid-column: 2 / 4;
+  /* Only the magnifier is left of the closed search: its box keeps the size of the buttons beside it. */
+  @container (max-width: 96px) {
+    .fi-ta-header-ctn:has(.ps-category-filter) .fi-ta-search-field .fi-input-wrp {
+      position: relative;
+      justify-content: center;
+      min-height: var(--s-h, 36px);
+    }
+
+    .fi-ta-header-ctn:has(.ps-category-filter) .fi-ta-search-field .fi-input-wrp-content-ctn {
+      position: absolute;
+      inset: 0;
+    }
+
+    .fi-ta-header-ctn:has(.ps-category-filter) .fi-ta-search-field input {
+      width: 100%;
+      height: 100%;
+      color: transparent;
+      cursor: pointer;
+    }
+
+    .fi-ta-header-ctn:has(.ps-category-filter) .fi-ta-search-field input::placeholder {
+      color: transparent;
+    }
   }
 }
 

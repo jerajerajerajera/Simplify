@@ -72,10 +72,16 @@
   let queued = 0;
   const queue = () => (queued ||= requestAnimationFrame(() => { queued = 0; place(); }));
   window.SimplifySort = { control, state };
+  // wire:navigate puts a new <body> in place: the old one is no longer watched, so every page that comes in is
+  // watched anew (K-B113: after a click in the Admin menu a list that loads after its page never got its menu).
+  let observer = null;
   const start = () => {
+    observer?.disconnect();
+    observer = new MutationObserver(queue);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-sort'] });
     place();
-    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-sort'] });
   };
   if (document.body) start();
   else document.addEventListener('DOMContentLoaded', start, { once: true });
+  document.addEventListener('livewire:navigated', start);
 })();

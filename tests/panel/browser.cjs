@@ -336,18 +336,39 @@ async function run(viewport) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height }); await sleep(500);
   }
 
-  // K-B92: the Plugins list on a phone. Its import buttons end the row of the filter and the search has room to type
-  // in; they stood halfway between the two rows of the tools, beside a search of a few letters.
+  // K-B92 and K-B113: the Plugins list on a phone. The filter, the magnifier of the search and the import buttons are
+  // one row inside the page, with "Sort by" under it; tapped, the search opens over that row. Reached by a click in
+  // the Admin menu (no page load), the list still gets its "Sort by": without it the magnifier stood alone on a
+  // second row, against the edge of the page.
   if (phone) {
-    await goto('/admin/plugins');
-    await page.waitForSelector('.fi-ta-header-ctn', { timeout: 15000 }).catch(() => {}); await sleep(600);
-    const tools = await page.evaluate(() => {
-      const top = (el) => (el && el.getClientRects().length ? Math.round(el.getBoundingClientRect().top) : null);
-      const search = document.querySelector('.fi-ta-header-ctn .fi-ta-search-field input');
-      return { filter: top(document.querySelector('.fi-ta-header-ctn .ps-filter-button')), buttons: [...document.querySelectorAll('.fi-ta-header-ctn > .fi-ta-header .fi-icon-btn')].map(top).filter((y) => y !== null), search: search ? Math.round(search.getBoundingClientRect().width) : 0 };
+    const tools = () => page.evaluate(() => {
+      const box = (el) => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width) }; };
+      return { width: window.innerWidth, filter: box(document.querySelector('.fi-ta-header-ctn .ps-filter-button')), buttons: [...document.querySelectorAll('.fi-ta-header-ctn > .fi-ta-header .fi-icon-btn')].map(box).filter(Boolean), search: box(document.querySelector('.fi-ta-header-ctn .fi-ta-search-field .fi-input-wrp')), sort: box(document.querySelector('.fi-ta-header-ctn .s-sort')) };
     }).catch(() => null);
+    const oneRow = (t) => !!t && !!t.filter && !!t.search && t.buttons.length > 0 && [...t.buttons, t.search].every((b) => Math.abs(b.top - t.filter.top) <= 6 && b.left >= 0 && b.right <= t.width) && t.buttons.every((b) => t.search.right <= b.left + 1 || b.right <= t.search.left + 1) && !!t.sort && t.sort.top > t.filter.top + 6;
+    await goto('/admin/plugins');
+    await page.waitForSelector('.fi-ta-header-ctn .s-sort', { timeout: 15000 }).catch(() => {}); await sleep(600);
+    const loaded = await tools();
     await shot('admin-plugins');
-    say('the Plugins list on a phone: the import buttons stand in the row of the filter, the search has room (K-B92)', !!tools && tools.filter !== null && tools.buttons.length > 0 && tools.buttons.every((y) => Math.abs(y - tools.filter) <= 6) && tools.search >= 120, tools);
+    say('the Plugins list on a phone: the filter, the search and the import buttons are one row inside the page, Sort by under it (K-B92, K-B113)', oneRow(loaded), loaded);
+    await page.locator('.fi-ta-header-ctn .fi-ta-search-field input').first().focus().catch(() => {}); await sleep(400);
+    const open = await tools();
+    await shot('admin-plugins-search');
+    say('the Plugins list on a phone: tapped, the search opens over the row of buttons', !!open && !!open.search && open.search.width >= open.width - 40 && open.search.left >= 0 && open.search.right <= open.width, open);
+    // The same page through the Admin menu: from Health, open the menu and tap Plugins.
+    await goto('/admin');
+    await page.evaluate(() => { window.__psMark = 2; });
+    const tab = page.locator('.ps-tabbar .ps-tab.is-active >> visible=true').first();
+    await tab.click().catch(() => {}); await sleep(700);
+    const expand = page.locator('#ps-admin-side .ps-host-expand >> visible=true').first();
+    if (await expand.isVisible().catch(() => false)) { await expand.click().catch(() => {}); await sleep(600); }
+    await page.locator('#ps-admin-side a[href$="/admin/plugins"] >> visible=true').first().click().catch(() => {});
+    await page.waitForURL((url) => url.pathname.endsWith('/admin/plugins'), { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector('.fi-ta-header-ctn .s-sort', { timeout: 15000 }).catch(() => {}); await sleep(800);
+    const viaMenu = await tools();
+    const kept = await page.evaluate(() => window.__psMark === 2).catch(() => false);
+    await shot('admin-plugins-via-menu');
+    say('the Plugins list on a phone, opened from the Admin menu without a page load: the same row, with Sort by (K-B113)', kept && oneRow(viaMenu), { kept, viaMenu });
   }
 
   // Settings: the Save button in the title bar saves ("Settings saved" follows as a notification).

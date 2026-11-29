@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: on a phone, Admin › Plugins could show its search as a lone magnifier on a second row, against the edge of the page, after you opened it from the Admin menu. "Sort by" was missing there too, also on Servers and Nodes. The magnifier now stands in the row with the filter and the import buttons, and opens over that row when you tap it; "Sort by" has the row under it.
+
 ## 2.0.0-beta.22
 
 - Lists on a computer: the columns of every row now stand under each other, with one quiet row of column titles above them. A text that is too long for its column ends in "…" and shows whole when you point at it. On a phone and in a narrow window the lists stay as they were.
