@@ -90,8 +90,8 @@ trait Shell
                 ...AdminMenu::createServer(),
             ],
             'admin_tree' => $tree,
-            'health_checks' => $user->isAdmin() ? HostHealth::checks() : [],
-            'health_attention' => $user->isAdmin() ? HostHealth::attention() : null,
+            // Host health on the overview is for root admins, and so is what its button says about Pelican's checks.
+            'health_attention' => $user->isRootAdmin() ? HostHealth::attention() : null,
             'features' => ['host_health' => $user->isRootAdmin()],
             'performance' => ['overview_seconds' => $settings['overview_seconds']],
             'overview_groups' => ServerGroups::clean(Preferences::get($user, 'overview.groups')),

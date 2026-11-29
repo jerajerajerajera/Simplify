@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fixed: on the overview a server card never showed the icon of its egg (Admin › Eggs), and the icon for the kind of server (a Discord bot, Python, a Steam game) did not look at the egg's tags. The server page already did both.
+- Fixed: a server's second address on its Website page accepted anything after the host, such as a port above 65535 or text. After the host now comes nothing or a port from 1 to 65535.
+- Hardening: the Connections page keeps its list of rows on the server, and only root admins are sent how many of Pelican's health checks need attention (only they see host health on the overview).
+- Cleaned up: the MOTD editor that moved to the Toolkit, the health marks of the old host mode and a few helpers nothing used any more, with their texts in all 32 languages. Nothing looks or works different.
+- README: "What it sends where" now also lists the status page's own address, Discord alerts, announcement emails, the plugin update feeds and the remaining open routes.
+
 ## 2.0.0-beta.23
 
 - Admin: the row of tabs above Simplify's settings is gone. The page name in the breadcrumb ("Simplify settings › General") is now a button that opens the other pages of the group, in the same order as the Admin menu. Pelican's settings work the same way, without their own row of tabs. An add-on's own page (Themes, Toolkit, Server Maker and the others) is no longer in that list and shows no Simplify tabs above it.

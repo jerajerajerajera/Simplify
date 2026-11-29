@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Generelt',
-        'refresh' => 'Opdatering',
-        'overview_seconds' => 'Opdatering af oversigt',
-        'overview_seconds_help' => 'Hvor ofte en åben oversigt henter nye tal. Skjulte faner opdateres aldrig.',
         'visibility' => 'Synlighed',
         'setup' => 'Opsætning',
         'setup_help' => 'Gå opsætningens spørgsmål igennem igen, med dine nuværende indstillinger udfyldt. Intet ændres, før du trykker på Afslut opsætningen.',

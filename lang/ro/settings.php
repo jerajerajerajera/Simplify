@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'General',
-        'refresh' => 'Reîmprospătare',
-        'overview_seconds' => 'Reîmprospătarea prezentării',
-        'overview_seconds_help' => 'Cât de des încarcă o prezentare deschisă cifre noi. Filele ascunse nu se reîmprospătează niciodată.',
         'visibility' => 'Vizibilitate',
         'setup' => 'Configurare',
         'setup_help' => 'Parcurgeți din nou întrebările configurării, cu setările actuale deja completate. Nimic nu se schimbă până nu apăsați Finalizați configurarea.',

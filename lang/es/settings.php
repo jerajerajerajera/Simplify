@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'General',
-        'refresh' => 'Actualización',
-        'overview_seconds' => 'Actualizar el resumen',
-        'overview_seconds_help' => 'Cada cuánto carga cifras nuevas un resumen abierto. Las pestañas ocultas nunca se actualizan.',
         'visibility' => 'Visibilidad',
         'setup' => 'Configuración',
         'setup_help' => 'Vuelve a recorrer las preguntas de la configuración, con tus ajustes actuales ya rellenados. Nada cambia hasta que pulses Terminar la configuración.',

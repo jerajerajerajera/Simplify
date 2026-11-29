@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => '일반',
-        'refresh' => '새로 고침',
-        'overview_seconds' => '개요 새로 고침',
-        'overview_seconds_help' => '열려 있는 개요가 새 수치를 불러오는 빈도. 숨겨진 탭은 새로 고치지 않습니다.',
         'visibility' => '공개 범위',
         'setup' => '설정',
         'setup_help' => '현재 설정이 채워진 상태로 설정 질문을 다시 진행합니다. 설정 완료를 누르기 전에는 아무것도 바뀌지 않습니다.',

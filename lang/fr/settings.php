@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Général',
-        'refresh' => 'Actualisation',
-        'overview_seconds' => 'Actualisation de la vue d\'ensemble',
-        'overview_seconds_help' => 'La fréquence à laquelle une vue d\'ensemble ouverte charge de nouveaux chiffres. Les onglets masqués ne s\'actualisent jamais.',
         'visibility' => 'Visibilité',
         'setup' => 'Configuration',
         'setup_help' => 'Reprenez les questions de la configuration, avec vos réglages actuels déjà remplis. Rien ne change tant que vous n\'appuyez pas sur Terminer la configuration.',

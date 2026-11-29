@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Yleiset',
-        'refresh' => 'Päivitys',
-        'overview_seconds' => 'Yleiskatsauksen päivitys',
-        'overview_seconds_help' => 'Kuinka usein avoin yleiskatsaus hakee uudet luvut. Piilotettuja välilehtiä ei koskaan päivitetä.',
         'visibility' => 'Näkyvyys',
         'setup' => 'Käyttöönotto',
         'setup_help' => 'Käy käyttöönoton kysymykset uudelleen läpi nykyiset asetuksesi valmiiksi täytettyinä. Mikään ei muutu ennen kuin painat Viimeistele käyttöönotto.',

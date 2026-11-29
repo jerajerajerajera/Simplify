@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Generale',
-        'refresh' => 'Aggiornamento',
-        'overview_seconds' => 'Aggiornamento della panoramica',
-        'overview_seconds_help' => 'Ogni quanto una panoramica aperta carica nuovi numeri. Le schede nascoste non si aggiornano mai.',
         'visibility' => 'Visibilità',
         'setup' => 'Configurazione',
         'setup_help' => 'Ripercorri le domande della configurazione, con le impostazioni attuali già compilate. Non cambia nulla finché non premi Termina la configurazione.',

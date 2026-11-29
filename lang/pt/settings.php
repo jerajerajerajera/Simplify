@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Geral',
-        'refresh' => 'Atualização',
-        'overview_seconds' => 'Atualizar a visão geral',
-        'overview_seconds_help' => 'Com que frequência uma visão geral aberta carrega números novos. Separadores ocultos nunca atualizam.',
         'visibility' => 'Visibilidade',
         'setup' => 'Configuração',
         'setup_help' => 'Volte a percorrer as perguntas da configuração, com as definições atuais já preenchidas. Nada muda até premir Concluir a configuração.',

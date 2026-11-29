@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Genel',
-        'refresh' => 'Yenileme',
-        'overview_seconds' => 'Genel bakış yenileme',
-        'overview_seconds_help' => 'Açık bir genel bakışın ne sıklıkla yeni sayılar yüklediği. Gizli sekmeler asla yenilenmez.',
         'visibility' => 'Görünürlük',
         'setup' => 'Kurulum',
         'setup_help' => 'Kurulum sorularını mevcut ayarlarınız doldurulmuş olarak yeniden gözden geçirin. Kurulumu bitir\'e basana kadar hiçbir şey değişmez.',

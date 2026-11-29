@@ -107,11 +107,6 @@ final class Rules
         return $endsAt !== null && $endsAt > $from ? min($end, $endsAt) : $end;
     }
 
-    public static function isLink(string $url): bool
-    {
-        return strlen($url) <= self::URL_LENGTH && preg_match(self::URL_PATTERN, $url) === 1;
-    }
-
     public static function color(string $category): string
     {
         return (self::LOOKS[$category] ?? self::LOOKS['info'])[0];

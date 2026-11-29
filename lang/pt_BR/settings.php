@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Geral',
-        'refresh' => 'Atualização',
-        'overview_seconds' => 'Atualizar a visão geral',
-        'overview_seconds_help' => 'Com que frequência uma visão geral aberta carrega números novos. Abas ocultas nunca atualizam.',
         'visibility' => 'Visibilidade',
         'setup' => 'Configuração',
         'setup_help' => 'Passe de novo pelas perguntas da configuração, com suas configurações atuais já preenchidas. Nada muda até você clicar em Concluir a configuração.',

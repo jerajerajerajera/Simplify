@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Obecné',
-        'refresh' => 'Obnovování',
-        'overview_seconds' => 'Obnovování přehledu',
-        'overview_seconds_help' => 'Jak často otevřený přehled načítá nová čísla. Skryté karty se nikdy neobnovují.',
         'visibility' => 'Viditelnost',
         'setup' => 'Nastavení',
         'setup_help' => 'Projděte znovu otázky nastavení, s vyplněným současným nastavením. Nic se nezmění, dokud nestisknete Dokončit nastavení.',

@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Umum',
-        'refresh' => 'Penyegaran',
-        'overview_seconds' => 'Penyegaran ringkasan',
-        'overview_seconds_help' => 'Seberapa sering ringkasan yang terbuka memuat angka baru. Tab tersembunyi tidak pernah disegarkan.',
         'visibility' => 'Visibilitas',
         'setup' => 'Penyiapan',
         'setup_help' => 'Telusuri lagi pertanyaan penyiapan, dengan pengaturan saat ini sudah terisi. Tidak ada yang berubah sampai Anda menekan Selesaikan penyiapan.',

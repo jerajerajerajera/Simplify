@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Algemeen',
-        'refresh' => 'Verversen',
-        'overview_seconds' => 'Overzicht verversen',
-        'overview_seconds_help' => 'Hoe vaak een open overzicht nieuwe cijfers laadt. Verborgen tabbladen verversen nooit.',
         'visibility' => 'Zichtbaarheid',
         'setup' => 'Instellen',
         'setup_help' => 'Doorloop de vragen van het instellen opnieuw, met je huidige instellingen al ingevuld. Er verandert niets tot je op Instellen afronden drukt.',

@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Allmänt',
-        'refresh' => 'Uppdatering',
-        'overview_seconds' => 'Uppdatering av översikten',
-        'overview_seconds_help' => 'Hur ofta en öppen översikt hämtar nya siffror. Dolda flikar uppdateras aldrig.',
         'visibility' => 'Synlighet',
         'setup' => 'Konfiguration',
         'setup_help' => 'Gå igenom konfigurationens frågor igen, med dina nuvarande inställningar ifyllda. Inget ändras förrän du trycker på Slutför konfigurationen.',

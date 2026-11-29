@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Ogólne',
-        'refresh' => 'Odświeżanie',
-        'overview_seconds' => 'Odświeżanie przeglądu',
-        'overview_seconds_help' => 'Jak często otwarty przegląd ładuje nowe dane. Ukryte karty nigdy się nie odświeżają.',
         'visibility' => 'Widoczność',
         'setup' => 'Konfiguracja',
         'setup_help' => 'Przejdź ponownie przez pytania konfiguracji, z wypełnionymi obecnymi ustawieniami. Nic się nie zmieni, dopóki nie klikniesz Zakończ konfigurację.',

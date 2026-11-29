@@ -141,8 +141,11 @@ final class SimplifyPlugin implements Plugin
         return AdminTop::menu() ? $top.Blade::render("@persist('simplify-admin-side')@livewire(\$component)@endpersist", ['component' => AdminSide::class]) : $top;
     }
 
-    /** Backups and Schedules share one menu item (ServerMenu); their pages get a tab for each. */
-    /** @param  list<string>  $scopes  the page being drawn (Filament passes it, also on Livewire updates) */
+    /**
+     * Backups and Schedules share one menu item (ServerMenu); their pages get a tab for each.
+     *
+     * @param  list<string>  $scopes  the page being drawn (Filament passes it, also on Livewire updates)
+     */
     private static function pageTabs(array $scopes): string
     {
         $tabs = ServerMenu::tabs($scopes);

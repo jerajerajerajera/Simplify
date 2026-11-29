@@ -24,9 +24,6 @@ return [
     ],
     'general' => [
         'tab' => 'Allgemein',
-        'refresh' => 'Aktualisieren',
-        'overview_seconds' => 'Übersicht aktualisieren',
-        'overview_seconds_help' => 'Wie oft eine offene Übersicht neue Zahlen lädt. Versteckte Tabs aktualisieren nie.',
         'visibility' => 'Sichtbarkeit',
         'setup' => 'Einrichtung',
         'setup_help' => 'Gehe die Fragen der Einrichtung erneut durch, mit deinen aktuellen Einstellungen bereits ausgefüllt. Nichts ändert sich, bis du auf Einrichtung abschließen drückst.',

@@ -37,18 +37,24 @@ final class PublicAddress
         return (str_contains($host, ':') ? '['.$host.']' : $host).':'.$port;
     }
 
-    /** False for private, CGNAT (Tailscale), loopback and reserved IPs, and for .ts.net, .local and .internal names. */
+    /**
+     * False for private, CGNAT (Tailscale), loopback and reserved IPs, and for .ts.net, .local and .internal names.
+     * After the host comes nothing or ":port" (1 to 65535): anything else is not an address.
+     */
     public static function reachable(string $address): bool
     {
-        if (preg_match('/^\[([^\]]+)\]/', $address, $match)) {
-            $host = $match[1];
+        if (preg_match('/^\[([^\]]+)\](.*)$/s', $address, $match)) {
+            [$host, $port] = [$match[1], $match[2]];
         } elseif (substr_count($address, ':') > 1) {
-            $host = $address;
+            [$host, $port] = [$address, ''];
         } else {
-            $host = explode(':', $address)[0];
+            [$host, $port] = [(string) strstr($address.':', ':', true), (string) strstr($address, ':')];
         }
         $host = strtolower(trim($host));
         if ($host === '' || $host === 'localhost') {
+            return false;
+        }
+        if ($port !== '' && (preg_match('/^:([1-9]\d{0,4})$/D', $port, $match) !== 1 || (int) $match[1] > 65535)) {
             return false;
         }
         foreach (['.ts.net', '.local', '.internal', '.lan', '.home.arpa'] as $suffix) {
