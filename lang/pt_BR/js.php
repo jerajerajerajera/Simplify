@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Não foi possível concluir a ação.',
         'server_background_saved' => 'Fundo do servidor salvo',
         'server_color_saved' => 'Cor do servidor salva',
+        'server_logo_saved' => 'Logo do servidor salvo',
         'traffic_used' => 'Usado :traffic · desde o início do servidor',
         'of_allocated' => 'de :amount alocados',
         'share_of' => ':percent de :amount',

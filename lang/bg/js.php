@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Действието не можа да бъде завършено.',
         'server_background_saved' => 'Фонът на сървъра е запазен',
         'server_color_saved' => 'Цветът на сървъра е запазен',
+        'server_logo_saved' => 'Логото на сървъра е запазено',
         'traffic_used' => 'Използвано :traffic · от стартирането на сървъра',
         'of_allocated' => 'от :amount разпределени',
         'share_of' => ':percent от :amount',

@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας.',
         'server_background_saved' => 'Το φόντο του διακομιστή αποθηκεύτηκε',
         'server_color_saved' => 'Το χρώμα του διακομιστή αποθηκεύτηκε',
+        'server_logo_saved' => 'Το λογότυπο του διακομιστή αποθηκεύτηκε',
         'traffic_used' => 'Χρησιμοποιήθηκαν :traffic · από την εκκίνηση του διακομιστή',
         'of_allocated' => 'από :amount που έχουν κατανεμηθεί',
         'share_of' => ':percent από :amount',

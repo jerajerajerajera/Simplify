@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Радњу није могуће довршити.',
         'server_background_saved' => 'Позадина сервера је сачувана',
         'server_color_saved' => 'Боја сервера је сачувана',
+        'server_logo_saved' => 'Лого сервера је сачуван',
         'traffic_used' => 'Искоришћено :traffic · од покретања сервера',
         'of_allocated' => 'од :amount додељено',
         'share_of' => ':percent од :amount',

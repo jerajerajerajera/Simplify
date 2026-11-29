@@ -76,7 +76,7 @@
                         <template x-if="!s.isNodeHeader">
                         <article class="ps-server-card">
                             <span class="ps-offline-artwork" x-show="s.status==='offline'" aria-label="{{ $u('server_offline') }}"><svg aria-hidden="true"><use href="#ps-offline"/></svg></span>
-                            <img class="ps-card-background" x-show="s.background && s.status!=='offline'" :src="safeImage(s.background)" alt="" loading="lazy" x-on:error="$el.style.visibility='hidden'">
+                            <img class="ps-card-background" x-show="s.background && s.status!=='offline'" :src="safeImage(s.background)" :style="placeStyle(s.background_place)" alt="" loading="lazy" x-on:error="$el.style.visibility='hidden'">
                             <button class="ps-server-open" x-on:click="s.url && (location.href=s.url)" :aria-disabled="!s.url" :data-tip="s.url ? null : Simplify.fill(@js($u('not_assigned')), { name: s.name })" :aria-label="Simplify.fill(@js($u('open_name')), { name: s.name })">
                                 <div class="ps-card-head">
                                     {{-- Without an icon of its own the server shows its egg's icon large, and not again as the small one. --}}
@@ -91,6 +91,8 @@
                                     </span>
                                 </div>
                                 <div class="ps-card-title">
+                                    {{-- The server's own logo, hidden: a theme can show it in place of the name (Looks, ADDONS.md). --}}
+                                    <img class="ps-card-logo" x-show="s.logo" :src="safeImage(s.logo)" alt="" loading="lazy" x-on:error="$el.style.visibility='hidden'">
                                     <div class="ps-card-title-row" x-data="{observer:null,width:0,init(){this.observer=new ResizeObserver(()=>{const w=this.$el.clientWidth;if(w!==this.width){this.width=w;this.fitCardTitle(this.$el,s.name)}});this.observer.observe(this.$el)},destroy(){this.observer?.disconnect()}}"
                                          x-effect="const name=s.name; $nextTick(()=>fitCardTitle($el,name))">
                                         <h3 x-text="s.name"></h3>

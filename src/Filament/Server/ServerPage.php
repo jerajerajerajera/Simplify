@@ -48,6 +48,9 @@ final class ServerPage extends Component
     /** @var TemporaryUploadedFile|null a new background, saved by saveLook() */
     public $banner = null;
 
+    /** @var TemporaryUploadedFile|null a new logo, saved by saveLogo() */
+    public $logo = null;
+
     public function render(): View
     {
         return view('simplify::pages.server', ['menu' => ServerMenu::build(), 'locked' => LockedServer::for($this->server)]);
@@ -234,6 +237,42 @@ final class ServerPage extends Component
             $this->banner = null;
         }
         Looks::save($this->server, $color, $banner);
+
+        return $this->refresh();
+    }
+
+    /** Where the background sits in the card: x and y 0-100 (%), zoom 100-300 (%); anything else is put in range. */
+    #[Renderless]
+    public function saveBannerPlace(mixed $x, mixed $y, mixed $zoom): array
+    {
+        $this->notLocked();
+        abort_unless(Looks::canEdit($this->user(), $this->server), 403);
+        abort_unless(is_numeric($x) && is_numeric($y) && is_numeric($zoom), 422);
+        Looks::savePlace($this->server, ['x' => $x, 'y' => $y, 'zoom' => $zoom]);
+
+        return $this->refresh();
+    }
+
+    /** The uploaded logo waits for saveLogo(). */
+    public function updatedLogo(): void
+    {
+        $this->skipRender();
+    }
+
+    /** The server's own logo: an uploaded file replaces it, $remove drops it. */
+    #[Renderless]
+    public function saveLogo(bool $remove = false): array
+    {
+        $this->notLocked();
+        abort_unless(Looks::canEdit($this->user(), $this->server), 403);
+        if ($remove) {
+            Looks::saveLogo($this->server, null);
+        } elseif ($this->logo instanceof TemporaryUploadedFile) {
+            $this->validate(['logo' => ['image', 'mimes:png,webp,jpg,jpeg', 'max:2048']]);
+            $logo = Picture::store($this->logo, Looks::DIRECTORY);
+            $this->logo = null;
+            Looks::saveLogo($this->server, $logo === false ? null : $logo);
+        }
 
         return $this->refresh();
     }

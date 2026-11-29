@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => '無法完成該操作。',
         'server_background_saved' => '伺服器背景已儲存',
         'server_color_saved' => '伺服器顏色已儲存',
+        'server_logo_saved' => '伺服器標誌已儲存',
         'traffic_used' => '已用 :traffic · 自伺服器啟動以來',
         'of_allocated' => '（共分配 :amount）',
         'share_of' => ':percent（共 :amount）',

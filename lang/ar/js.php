@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'تعذّر إكمال الإجراء.',
         'server_background_saved' => 'تم حفظ خلفية الخادم',
         'server_color_saved' => 'تم حفظ لون الخادم',
+        'server_logo_saved' => 'تم حفظ شعار الخادم',
         'traffic_used' => 'المستخدم :traffic · منذ بدء الخادم',
         'of_allocated' => 'من :amount مخصصة',
         'share_of' => ':percent من :amount',

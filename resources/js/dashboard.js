@@ -1434,6 +1434,18 @@
         const spot = document.querySelector('template[data-simplify-problem-spot]');
         return spot ? spot.innerHTML.trim().replaceAll('__ID__', id) : '';
       },
+      /**
+       * Where a server's background sits in its card (Looks::place): x and y as object-position, zoom as scale from that
+       * same point. Nothing for a server without a place, so it looks as before.
+       */
+      placeStyle(place) {
+        if (!place || typeof place !== 'object') return {};
+        const num = (v, min, max, d) => (Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : d);
+        const x = num(place.x, 0, 100, 50);
+        const y = num(place.y, 0, 100, 50);
+        const zoom = num(place.zoom, 100, 300, 100);
+        return { objectPosition: `${x}% ${y}%`, transformOrigin: `${x}% ${y}%`, scale: String(zoom / 100) };
+      },
       safeImage(s) {
         if (typeof s !== 'string' || !s.trim()) return '';
         if (s.startsWith('data:image/png;base64,') && s.length < 150000) return s;

@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Toimintoa ei voitu suorittaa.',
         'server_background_saved' => 'Palvelimen tausta tallennettu',
         'server_color_saved' => 'Palvelimen väri tallennettu',
+        'server_logo_saved' => 'Palvelimen logo tallennettu',
         'traffic_used' => 'Käytetty :traffic · palvelimen käynnistyksestä',
         'of_allocated' => '/ :amount varattu',
         'share_of' => ':percent / :amount',

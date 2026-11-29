@@ -36,7 +36,7 @@ final class Looks
         return $user->can(SubuserPermission::SettingsRename, $server);
     }
 
-    /** @return array{color: ?string, banner: ?string, banner_id: string} the banner as a URL */
+    /** @return array{color: ?string, banner: ?string, banner_id: string, place: ?array{x: int, y: int, zoom: int}, logo: ?string} the banner and logo as URLs */
     public static function for(Server $server): array
     {
         return self::present(ServerLook::query()->where('server_id', $server->id)->first());
@@ -44,7 +44,7 @@ final class Looks
 
     /**
      * @param  list<int>  $ids
-     * @return array<int, array{color: ?string, banner: ?string, banner_id: string}> by server id, only servers with a look
+     * @return array<int, array{color: ?string, banner: ?string, banner_id: string, place: ?array{x: int, y: int, zoom: int}, logo: ?string}> by server id, only servers with a look
      */
     public static function forMany(array $ids): array
     {
@@ -66,8 +66,62 @@ final class Looks
         } elseif ($banner !== null && ! self::valid($banner)) {
             $banner = null;
         }
-        $look->fill(['color' => $color, 'banner' => $banner])->save();
+        $look->fill(['color' => $color, 'banner' => $banner]);
+        if ($old !== $banner) {
+            // A new background starts in the middle again: the old place was for another picture.
+            $look->fill(['banner_x' => null, 'banner_y' => null, 'banner_zoom' => null]);
+        }
+        $look->save();
         if ($old !== null && $old !== $banner) {
+            self::deleteUnused($old);
+        }
+    }
+
+    /**
+     * Where the banner sits in the card: x and y as a CSS object-position (0-100 %), zoom in % (100-300). Null for
+     * the standard (the middle, not zoomed), which is stored as nothing at all.
+     *
+     * @return array{x: int, y: int, zoom: int}|null
+     */
+    public static function place(mixed $x, mixed $y, mixed $zoom): ?array
+    {
+        if (! is_numeric($x) || ! is_numeric($y) || ! is_numeric($zoom)) {
+            return null;
+        }
+        $place = [
+            'x' => max(0, min(100, (int) round((float) $x))),
+            'y' => max(0, min(100, (int) round((float) $y))),
+            'zoom' => max(100, min(300, (int) round((float) $zoom))),
+        ];
+
+        return $place === ['x' => 50, 'y' => 50, 'zoom' => 100] ? null : $place;
+    }
+
+    /**
+     * Saves where the banner sits in the card (see place()); null puts it back in the middle.
+     *
+     * @param  array<string, mixed>|null  $place
+     */
+    public static function savePlace(Server $server, ?array $place): void
+    {
+        $place = $place === null ? null : self::place($place['x'] ?? null, $place['y'] ?? null, $place['zoom'] ?? null);
+        ServerLook::query()->firstOrNew(['server_id' => $server->id])
+            ->fill(['banner_x' => $place['x'] ?? null, 'banner_y' => $place['y'] ?? null, 'banner_zoom' => $place['zoom'] ?? null])->save();
+    }
+
+    /**
+     * Saves the server's own logo, shown on the card by a theme instead of the name. $logo is a path made by an
+     * upload, or null for none; a replaced logo is deleted.
+     */
+    public static function saveLogo(Server $server, ?string $logo): void
+    {
+        if ($logo !== null && preg_match('#^'.self::DIRECTORY.'/'.self::FILE_PATTERN.'$#', $logo) !== 1) {
+            $logo = null;
+        }
+        $look = ServerLook::query()->firstOrNew(['server_id' => $server->id]);
+        $old = $look->logo;
+        $look->fill(['logo' => $logo])->save();
+        if ($old !== null && $old !== $logo) {
             self::deleteUnused($old);
         }
     }
@@ -125,7 +179,8 @@ final class Looks
     {
         $path = self::DIRECTORY.'/'.$file;
         if (preg_match('#^'.self::FILE_PATTERN.'$#', $file)) {
-            ServerLook::query()->where('banner', $path)->update(['banner' => null]);
+            ServerLook::query()->where('banner', $path)->update(['banner' => null, 'banner_x' => null, 'banner_y' => null, 'banner_zoom' => null]);
+            ServerLook::query()->where('logo', $path)->update(['logo' => null]);
             DB::table(EmbedDetails::TABLE)->where('banner', $path)->update(['banner' => null]);
             Storage::disk('local')->delete($path);
         }
@@ -143,7 +198,7 @@ final class Looks
     /** An upload is deleted once no server shows it any more, in Simplify or on the website. */
     private static function deleteUnused(string $old): void
     {
-        if (! str_starts_with($old, self::SCENE) && ! ServerLook::query()->where('banner', $old)->exists()
+        if (! str_starts_with($old, self::SCENE) && ! ServerLook::query()->where('banner', $old)->orWhere('logo', $old)->exists()
             && ! DB::table(EmbedDetails::TABLE)->where('banner', $old)->exists()) {
             Storage::disk('local')->delete($old);
         }
@@ -159,10 +214,11 @@ final class Looks
             : null;
     }
 
-    /** @return array{color: ?string, banner: ?string, banner_id: string} */
+    /** @return array{color: ?string, banner: ?string, banner_id: string, place: ?array{x: int, y: int, zoom: int}, logo: ?string} */
     private static function present(?ServerLook $look): array
     {
         $banner = $look?->banner;
+        $logo = $look?->logo;
 
         return [
             'color' => $look?->color,
@@ -173,6 +229,8 @@ final class Looks
             },
             // Which choice is picked, for the picker: auto, a scene, or the upload's file name.
             'banner_id' => $banner === null ? 'auto' : (str_starts_with($banner, self::SCENE) ? $banner : basename($banner)),
+            'place' => $look === null ? null : self::place($look->banner_x, $look->banner_y, $look->banner_zoom),
+            'logo' => $logo === null ? null : url('/simplify/banners/'.basename($logo)),
         ];
     }
 }

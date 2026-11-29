@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'De actie kon niet worden afgerond.',
         'server_background_saved' => 'Serverachtergrond opgeslagen',
         'server_color_saved' => 'Serverkleur opgeslagen',
+        'server_logo_saved' => 'Serverlogo opgeslagen',
         'traffic_used' => ':traffic gebruikt · sinds de serverstart',
         'of_allocated' => 'van :amount toegewezen',
         'share_of' => ':percent van :amount',

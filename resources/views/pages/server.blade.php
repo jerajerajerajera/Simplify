@@ -110,6 +110,26 @@
                             <button type="button" class="ps-banner-choice" :aria-pressed="server.background_id===choice.id" :aria-label="choice.upload ? @js($u('your_uploaded_banners')) : @js($u('standard_banners'))" :disabled="busy" x-on:click="chooseBanner(choice.id)"><img :src="safeImage(choice.url)" alt="" loading="lazy"></button>
                         </template>
                     </div>
+                    {{-- Where the banner sits in the card: the frame has the card's shape, dragging moves it, Zoom enlarges it.
+                         Nothing saves itself (V57): a change shows "Changes made" with Save. --}}
+                    <div class="ps-banner-frame" x-show="server.background" :class="{'is-dragging': placeDrag}" role="img" aria-label="{{ $u('drag_to_move') }}" x-on:pointerdown="placeStart($event)" x-on:pointermove="placeMove($event)" x-on:pointerup="placeDrag=null" x-on:pointercancel="placeDrag=null">
+                        <img :src="safeImage(server.background)" alt="" draggable="false" :style="placeStyle(placeDraft)">
+                        <span class="ps-banner-frame-hint"><svg aria-hidden="true"><use href="#ps-arrows-move"/></svg>{{ $u('drag_to_move') }}</span>
+                    </div>
+                    <label class="ps-banner-zoom" x-show="server.background"><span>{{ $u('zoom') }}</span><input type="range" min="100" max="300" step="5" x-model.number="placeDraft.zoom" :disabled="busy"></label>
+                    <div class="ps-banner-place-actions" x-show="server.background">
+                        <span class="ps-changes" x-show="placeChanged()">{{ __('simplify::js.unsaved.changes_made') }}</span>
+                        <button type="button" class="ps-btn is-sm" :disabled="busy || placeIsMiddle()" x-on:click="placeDraft={x: 50, y: 50, zoom: 100}">{{ $u('reset') }}</button>
+                        <button type="button" class="ps-btn is-sm is-primary" x-show="placeChanged()" :disabled="busy" x-on:click="savePlace()">{{ $u('save') }}</button>
+                    </div>
+                    {{-- The server's own logo: a theme can show it on the card instead of the name (img.ps-card-logo). --}}
+                    <span class="ps-label ps-logo-label">{{ $u('logo_optional') }}</span>
+                    <div class="ps-logo-row">
+                        <span class="ps-logo-preview"><img x-show="server.logo" :src="safeImage(server.logo)" alt="" x-on:error="$el.style.visibility='hidden'"><svg x-show="!server.logo" aria-hidden="true"><use href="#ps-image"/></svg></span>
+                        <label class="ps-btn is-sm"><svg aria-hidden="true"><use href="#ps-upload"/></svg><span>{{ $u('upload') }}</span><input type="file" accept="image/png,image/webp,image/jpeg" hidden x-on:change="$event.target.files[0] && saveLogo($event.target.files[0]); $event.target.value=''"></label>
+                        <button type="button" class="ps-btn is-sm" x-show="server.logo" :disabled="busy" x-on:click="saveLogo(null, true)">{{ $u('none') }}</button>
+                    </div>
+                    <p class="ps-menu-note ps-banner-help">{{ $u('banner_frame_help') }}</p>
                     <div class="ps-dropdown-actions">
                         <label class="ps-btn is-sm"><svg aria-hidden="true"><use href="#ps-plus"/></svg><span>{{ $u('upload_a_banner') }}</span><input type="file" accept="image/png,image/jpeg,image/webp" hidden x-on:change="$event.target.files[0] && saveLook(server.color, $event.target.files[0]); $event.target.value=''"></label>
                         <button type="button" class="ps-btn is-sm" x-on:click="bannerMenu=false">{{ $u('close') }}</button>

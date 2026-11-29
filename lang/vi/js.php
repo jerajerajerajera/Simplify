@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Không hoàn tất được thao tác.',
         'server_background_saved' => 'Đã lưu hình nền máy chủ',
         'server_color_saved' => 'Đã lưu màu máy chủ',
+        'server_logo_saved' => 'Đã lưu logo máy chủ',
         'traffic_used' => 'Đã dùng :traffic · kể từ khi máy chủ khởi động',
         'of_allocated' => 'trên :amount được cấp',
         'share_of' => ':percent trên :amount',

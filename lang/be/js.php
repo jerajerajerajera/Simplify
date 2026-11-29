@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Не ўдалося выканаць дзеянне.',
         'server_background_saved' => 'Фон сервера захаваны',
         'server_color_saved' => 'Колер сервера захаваны',
+        'server_logo_saved' => 'Лагатып сервера захаваны',
         'traffic_used' => 'Выкарыстана :traffic · з запуску сервера',
         'of_allocated' => 'з :amount вылучана',
         'share_of' => ':percent з :amount',

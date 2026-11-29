@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Nie udało się wykonać akcji.',
         'server_background_saved' => 'Tło serwera zapisane',
         'server_color_saved' => 'Kolor serwera zapisany',
+        'server_logo_saved' => 'Zapisano logo serwera',
         'traffic_used' => 'Zużyto :traffic · od startu serwera',
         'of_allocated' => 'z :amount przydzielonych',
         'share_of' => ':percent z :amount',
