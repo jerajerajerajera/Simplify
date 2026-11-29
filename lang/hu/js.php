@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'A művelet nem hajtható végre.',
         'server_background_saved' => 'Szerver háttere mentve',
         'server_color_saved' => 'Szerver színe mentve',
+        'server_logo_saved' => 'Szerverlogó mentve',
         'traffic_used' => 'Felhasználva: :traffic · a szerver indítása óta',
         'of_allocated' => '/ :amount kiosztva',
         'share_of' => ':percent / :amount',

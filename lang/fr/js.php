@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'L’action n’a pas pu être terminée.',
         'server_background_saved' => 'Arrière-plan du serveur enregistré',
         'server_color_saved' => 'Couleur du serveur enregistrée',
+        'server_logo_saved' => 'Logo du serveur enregistré',
         'traffic_used' => ':traffic utilisés · depuis le démarrage du serveur',
         'of_allocated' => 'sur :amount alloués',
         'share_of' => ':percent sur :amount',

@@ -48,4 +48,26 @@ const c = make();
 c.restoreOverviewPreferences();
 check('a new browser starts from the standard choices', JSON.stringify(c.overviewPreferences) === JSON.stringify(def), c.overviewPreferences);
 
+// An add-on's standard layout (Addon::overviewDefaults, for a theme): full width, 4 columns, wide cards. Only known
+// choices and values count; what someone chose stays theirs and Reset goes back to the add-on's standard.
+const themed = (user) => window.pelicanSimplify({}, { servers: [], user, overview_defaults: { fullWidth: true, columns: 4, cardWidth: 'wide', healthPlace: 'nowhere', unknown: true } });
+for (const k of Object.keys(store)) delete store[k];
+const t = themed('kirby');
+t.restoreOverviewPreferences();
+check('an add-on sets the standard layout', t.overviewPreferences.fullWidth === true && t.overviewPreferences.columns === '4' && t.overviewPreferences.cardWidth === 'wide', t.overviewPreferences);
+check('an unknown value or choice of an add-on is left out', t.overviewPreferences.healthPlace === 'top-bar' && !('unknown' in t.overviewPreferences), t.overviewPreferences);
+t.setOverviewPreference('columns', '3');
+const t2 = themed('kirby');
+t2.restoreOverviewPreferences();
+check('a choice of your own beats the add-on', t2.overviewPreferences.columns === '3' && t2.overviewPreferences.fullWidth === true, t2.overviewPreferences);
+t2.resetOverviewPreferences();
+check('Reset goes back to the add-on\'s standard', t2.overviewPreferences.columns === '4' && t2.overviewPreferences.cardWidth === 'wide', t2.overviewPreferences);
+// Someone who visited before the add-on came: every value was stored, so only the ones that differ from Simplify's own
+// standard count as chosen.
+for (const k of Object.keys(store)) delete store[k];
+store['simplify.overview.anna'] = JSON.stringify({ ...def, cardWidth: 'narrow' });
+const t3 = themed('anna');
+t3.restoreOverviewPreferences();
+check('after an update the add-on\'s standard applies, an old own choice stays', t3.overviewPreferences.fullWidth === true && t3.overviewPreferences.columns === '4' && t3.overviewPreferences.cardWidth === 'narrow', t3.overviewPreferences);
+
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

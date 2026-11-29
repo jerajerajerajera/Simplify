@@ -120,7 +120,7 @@ final class Listing
 
     /**
      * @param  array<string, mixed>|null  $live
-     * @param  array{color?: ?string, banner?: ?string}  $look
+     * @param  array{color?: ?string, banner?: ?string, banner_id?: string, place?: ?array{x: int, y: int, zoom: int}, logo?: ?string}  $look
      * @return array<string, mixed>
      */
     private static function card(User $user, Server $server, ?array $live, array $look, bool $mine, bool $open = true): array
@@ -143,6 +143,9 @@ final class Listing
             'color' => $look['color'] ?? null,
             'background' => Artwork::background($server, $look['banner'] ?? null),
             'background_id' => $look['banner_id'] ?? 'auto',
+            // Where the background sits in the card ({x, y, zoom} in %), null for the middle; the server's own logo.
+            'background_place' => $look['place'] ?? null,
+            'logo' => $look['logo'] ?? null,
             'software' => $server->egg?->name,
             'egg_id' => (int) $server->egg_id,
             'game' => $minecraft ? 'minecraft' : 'other',

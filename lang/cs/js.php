@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Akci se nepodařilo dokončit.',
         'server_background_saved' => 'Pozadí serveru uloženo',
         'server_color_saved' => 'Barva serveru uložena',
+        'server_logo_saved' => 'Logo serveru uloženo',
         'traffic_used' => 'Využito :traffic · od spuštění serveru',
         'of_allocated' => 'z :amount přiděleno',
         'share_of' => ':percent z :amount',

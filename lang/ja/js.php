@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => '操作を完了できませんでした。',
         'server_background_saved' => 'サーバーの背景を保存しました',
         'server_color_saved' => 'サーバーの色を保存しました',
+        'server_logo_saved' => 'サーバーのロゴを保存しました',
         'traffic_used' => '使用量 :traffic · サーバー起動以降',
         'of_allocated' => '割り当て :amount 中',
         'share_of' => ':amount 中 :percent',

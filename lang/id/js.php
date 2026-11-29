@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Aksi tidak dapat diselesaikan.',
         'server_background_saved' => 'Latar belakang server disimpan',
         'server_color_saved' => 'Warna server disimpan',
+        'server_logo_saved' => 'Logo server disimpan',
         'traffic_used' => 'Terpakai :traffic · sejak server dimulai',
         'of_allocated' => 'dari :amount yang dialokasikan',
         'share_of' => ':percent dari :amount',

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- For add-ons: `Addon::overviewDefaults()` (API 12) sets the standard layout of the overview's Customize, for example a theme's full width with four wide columns. What someone chose in Customize stays theirs; Reset layout goes back to the add-on's standard.
+- Server background: on the server page (pencil › Server background) you can now drag the banner to move it and zoom it in a frame with the shape of the server's card. It changes how the banner sits in the card on the overview, not the picture itself. A server without a place looks as before.
+- Server logo (optional): upload a logo per server in the same menu. Simplify still shows the name; a theme can show the logo on the card instead.
+
 ## 2.0.0-beta.21
 
 - Fixed: on a phone the words in the status page's RSS panel (in German, for one) ran outside the panel; they now wrap inside it.

@@ -67,6 +67,8 @@
       overviewCompact: false,
       phone: false,
       overviewPreferences: { ...OVERVIEW_DEFAULTS },
+      // The layout choices this person made themselves; the rest follows the standard layout (overviewDefaults).
+      overviewChosen: [],
       overviewGroups: [],
       overviewGroupsTimer: null,
       overviewServerOrder: 'name',
@@ -1080,8 +1082,26 @@
       overviewPreferencesKey() {
         return 'simplify.overview.' + encodeURIComponent(this.boot.user || 'default');
       },
+      /**
+       * The standard layout: Simplify's own, with what an add-on such as a theme sets instead (Addon::overviewDefaults),
+       * only for known choices and values.
+       */
+      overviewDefaults() {
+        return this.validOverviewChoices({ ...OVERVIEW_DEFAULTS }, this.boot?.overview_defaults);
+      },
+      /** $into with every valid choice of $from over it; a number of columns may come as a number. */
+      validOverviewChoices(into, from) {
+        if (!from || typeof from !== 'object') return into;
+        for (const key of OVERVIEW_SWITCHES) if (typeof from[key] === 'boolean') into[key] = from[key];
+        for (const [key, values] of Object.entries(OVERVIEW_CHOICES)) {
+          const value = typeof from[key] === 'number' ? String(from[key]) : from[key];
+          if (values.includes(value)) into[key] = value;
+        }
+        return into;
+      },
       restoreOverviewPreferences() {
-        const preferences = { ...OVERVIEW_DEFAULTS };
+        const defaults = this.overviewDefaults();
+        let chosen = {};
         try {
           let saved = JSON.parse(localStorage.getItem(this.overviewPreferencesKey()) || 'null');
           // Simplify used to keep these under PelicanSimplify's name, so a browser that ran PelicanSimplify brought its
@@ -1094,34 +1114,42 @@
             }
           }
           if (saved && typeof saved === 'object') {
-            for (const key of OVERVIEW_SWITCHES) if (typeof saved[key] === 'boolean') preferences[key] = saved[key];
+            const values = { ...saved };
             // Before Off/On/Hover, quick actions were a switch that meant "on hover".
-            if (typeof saved.showQuickActions === 'boolean') preferences.quickActions = saved.showQuickActions ? 'hover' : 'off';
-            for (const [key, values] of Object.entries(OVERVIEW_CHOICES)) if (values.includes(saved[key])) preferences[key] = saved[key];
+            if (typeof saved.showQuickActions === 'boolean' && !('quickActions' in saved)) values.quickActions = saved.showQuickActions ? 'hover' : 'off';
+            const valid = this.validOverviewChoices({}, values);
+            // Since add-on defaults, only what someone chose is theirs. Before, every value was stored: one that
+            // differs from Simplify's own standard was a choice, the rest follows the standard (and an add-on's).
+            const mine = Array.isArray(saved._chosen) ? saved._chosen : Object.keys(valid).filter((key) => valid[key] !== OVERVIEW_DEFAULTS[key]);
+            chosen = Object.fromEntries(Object.entries(valid).filter(([key]) => mine.includes(key)));
           }
         } catch {}
-        this.overviewPreferences = preferences;
+        this.overviewChosen = Object.keys(chosen);
+        this.overviewPreferences = { ...defaults, ...chosen };
         try {
-          if (localStorage.getItem(this.overviewPreferencesKey()) === null) localStorage.setItem(this.overviewPreferencesKey(), JSON.stringify(preferences));
+          if (localStorage.getItem(this.overviewPreferencesKey()) === null) this.saveOverviewPreferences();
+        } catch {}
+      },
+      saveOverviewPreferences() {
+        try {
+          localStorage.setItem(this.overviewPreferencesKey(), JSON.stringify({ ...this.overviewPreferences, _chosen: this.overviewChosen }));
         } catch {}
       },
       /** Reset layout (Customize): every layout choice back to the standard one; the theme and the server groups stay. */
       resetOverviewPreferences() {
-        this.overviewPreferences = { ...OVERVIEW_DEFAULTS };
-        try {
-          localStorage.setItem(this.overviewPreferencesKey(), JSON.stringify(this.overviewPreferences));
-        } catch {}
-        document.documentElement?.classList?.remove('ps-console-big');
+        this.overviewPreferences = this.overviewDefaults();
+        this.overviewChosen = [];
+        this.saveOverviewPreferences();
+        if (!this.overviewPreferences.serverBiggerConsole) document.documentElement?.classList?.remove('ps-console-big');
       },
       setOverviewPreference(key, value) {
         if (OVERVIEW_SWITCHES.includes(key)) {
           if (typeof value !== 'boolean') return;
         } else if (!(OVERVIEW_CHOICES[key] || []).includes(value)) return;
         this.overviewPreferences = { ...this.overviewPreferences, [key]: value };
+        if (!this.overviewChosen.includes(key)) this.overviewChosen = [...this.overviewChosen, key];
         if (key === 'quickActions' && value === 'off') this.powerConfirmation = null;
-        try {
-          localStorage.setItem(this.overviewPreferencesKey(), JSON.stringify(this.overviewPreferences));
-        } catch {}
+        this.saveOverviewPreferences();
       },
       /** Off, on (always shown) or hover. A touch screen cannot hover, so there Hover shows them like On. */
       quickActionsMode() {
@@ -1405,6 +1433,18 @@
         if (typeof id !== 'string' || !/^(?=.{1,128}$)[A-Za-z0-9_.-]+(?::[A-Za-z0-9_.-]+){1,4}$/.test(id)) return '';
         const spot = document.querySelector('template[data-simplify-problem-spot]');
         return spot ? spot.innerHTML.trim().replaceAll('__ID__', id) : '';
+      },
+      /**
+       * Where a server's background sits in its card (Looks::place): x and y as object-position, zoom as scale from that
+       * same point. Nothing for a server without a place, so it looks as before.
+       */
+      placeStyle(place) {
+        if (!place || typeof place !== 'object') return {};
+        const num = (v, min, max, d) => (Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : d);
+        const x = num(place.x, 0, 100, 50);
+        const y = num(place.y, 0, 100, 50);
+        const zoom = num(place.zoom, 100, 300, 100);
+        return { objectPosition: `${x}% ${y}%`, transformOrigin: `${x}% ${y}%`, scale: String(zoom / 100) };
       },
       safeImage(s) {
         if (typeof s !== 'string' || !s.trim()) return '';
