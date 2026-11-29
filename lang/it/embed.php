@@ -74,6 +74,7 @@ return [
         'always_help' => 'Funziona senza impostazioni, sull\'indirizzo del pannello.',
         'manual' => 'Configuralo a mano',
         'live_tip' => 'Vedi ancora un\'altra pagina? Il browser può ricordare un vecchio reindirizzamento: prova una finestra privata.',
+        'checking_address' => 'Controllo dell’indirizzo…',
         'state_live' => 'Online',
         'state_live_help' => ':url mostra la tua pagina di stato.',
         'state_dns' => 'Non ancora trovato',

@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name има ажурирање',
     'plugin_update_body' => 'Ажурирајте у Admin → Plugins; Pelican га инсталира.',
     'checking_updates' => 'Провера ажурирања…',
+    'asking_nodes' => 'Упит чворовима…',
     'open_plugins' => 'Отвори додатке',
 ];

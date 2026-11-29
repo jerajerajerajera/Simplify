@@ -74,6 +74,7 @@ return [
         'always_help' => '不需任何設定，在面板自己的網址上即可使用。',
         'manual' => '手動設定',
         'live_tip' => '仍然看到其他頁面？瀏覽器可能記住了舊的重新導向：試試無痕視窗。',
+        'checking_address' => '正在檢查位址…',
         'state_live' => '已上線',
         'state_live_help' => ':url 顯示你的狀態頁。',
         'state_dns' => '尚未找到',

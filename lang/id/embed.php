@@ -74,6 +74,7 @@ return [
         'always_help' => 'Berfungsi tanpa pengaturan, di alamat panel sendiri.',
         'manual' => 'Siapkan secara manual',
         'live_tip' => 'Masih melihat halaman lain? Browser mungkin mengingat pengalihan lama: coba jendela pribadi.',
+        'checking_address' => 'Memeriksa alamat…',
         'state_live' => 'Aktif',
         'state_live_help' => ':url menampilkan halaman statusmu.',
         'state_dns' => 'Belum ditemukan',

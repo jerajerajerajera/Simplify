@@ -239,6 +239,17 @@ final class StatusAddress
         return self::remember($host, self::check($host), 60);
     }
 
+    /**
+     * True when state() answers from memory: the settings page then shows the state with the page, else after it
+     * (a fresh check goes over the internet and can take seconds).
+     */
+    public static function known(string $host): bool
+    {
+        $saved = SafeCache::get(self::CACHE.'.state.'.md5($host));
+
+        return is_array($saved) && isset($saved['state']);
+    }
+
     /** True when the address may be used: never the panel's own address, which would then only show the list. */
     public static function allowed(string $host): bool
     {

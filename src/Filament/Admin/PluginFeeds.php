@@ -38,10 +38,7 @@ final class PluginFeeds
         if (! is_a($table->getLivewire(), CategoryFilter::PAGE)) {
             return;
         }
-        // Filament does not escape these values: the label is escaped here (a CSS string inside an HTML attribute).
-        $label = addcslashes((string) __('simplify::push.checking_updates'), "'\\\n");
-        $table->deferLoading(fn (): bool => self::pending())
-            ->extraAttributes(['data-simplify-feeds' => '', 'style' => e("--s-feeds-label: '".$label."'")], merge: true);
+        SlowLists::wait($table, fn (): bool => self::pending(), (string) __('simplify::push.checking_updates'));
     }
 
     /** Whether a plugin's update feed is not known yet, so Pelican would ask it while drawing the table. */

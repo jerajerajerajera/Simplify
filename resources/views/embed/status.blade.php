@@ -1,10 +1,19 @@
-{{-- How the own address answers, as the check found it at the last save (or a minute ago): Live, or what is wrong in
+{{-- How the own address answers, as the check found it at the last save (or a minute ago; else "Checking the
+     address…" first, and the check after the page shows): Live, or what is wrong in
      plain words with a spot for an Explain button. Below it the steps to set it up by hand, filled in with the real
      addresses: only without Cloudflare, or when the web server or its certificate is the problem. --}}
 @php($t = 'simplify::embed.settings.')
 {{-- A text with :placeholders shown as code: the text is escaped first, then each value goes in as <code>. --}}
 @php($code = fn (string $key, array $values) => strtr(e(__($t.$key)), collect($values)->mapWithKeys(fn ($value, $name) => [':'.$name => '<code>'.e($value).'</code>'])->all()))
-@if ($host !== '' && $state !== null)
+@if ($waiting ?? false)
+    {{-- The check goes over the internet: the page shows first and asks from here (Jeroen 29-11). --}}
+    <div class="se-status" wire:init="checkStatus">
+        <div class="se-state is-wait" data-state="checking" role="status">
+            <x-filament::icon icon="tabler-loader-2" />
+            <div><p class="se-muted">{{ __($t.'checking_address') }}</p></div>
+        </div>
+    </div>
+@elseif ($host !== '' && $state !== null)
     @php($live = $state['state'] === 'live')
     <div class="se-status">
         <div class="se-state {{ $live ? 'is-ok' : 'is-warn' }}" data-state="{{ $state['state'] }}">
@@ -54,6 +63,9 @@ sudo nginx -t && sudo systemctl reload nginx</pre>
     .se-state > svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
     .se-state.is-ok > svg, .se-state.is-ok strong { color: var(--s-ok); }
     .se-state.is-warn > svg, .se-state.is-warn strong { color: var(--s-warn); }
+    .se-state.is-wait { align-items: center; }
+    .se-state.is-wait > svg { margin-top: 0; color: var(--s-muted); animation: ps-spin .9s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .se-state.is-wait > svg { animation: none; } }
     .se-state > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
     .se-state p { margin: 0; overflow-wrap: anywhere; }
     .se-state-actions { flex: none; }

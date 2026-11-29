@@ -74,6 +74,7 @@ return [
         'always_help' => 'Funktioniert ohne Einstellung, auf der eigenen Adresse des Panels.',
         'manual' => 'Von Hand einrichten',
         'live_tip' => 'Siehst du noch eine andere Seite? Dein Browser merkt sich vielleicht eine alte Weiterleitung: versuch ein privates Fenster.',
+        'checking_address' => 'Adresse wird geprüft…',
         'state_live' => 'Live',
         'state_live_help' => ':url zeigt deine Statusseite.',
         'state_dns' => 'Noch nicht gefunden',

@@ -74,6 +74,7 @@ return [
         'always_help' => 'Fonctionne sans réglage, sur l\'adresse du panel.',
         'manual' => 'Configurer à la main',
         'live_tip' => 'Vous voyez encore une autre page ? Votre navigateur garde peut-être une ancienne redirection : essayez une fenêtre privée.',
+        'checking_address' => 'Vérification de l’adresse…',
         'state_live' => 'En ligne',
         'state_live_help' => ':url affiche votre page de statut.',
         'state_dns' => 'Pas encore trouvée',

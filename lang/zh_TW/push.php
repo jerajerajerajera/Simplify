@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name 有更新',
     'plugin_update_body' => '請在 Admin → Plugins 中更新，由 Pelican 安裝。',
     'checking_updates' => '正在檢查更新…',
+    'asking_nodes' => '正在詢問節點…',
     'open_plugins' => '開啟外掛',
 ];

@@ -74,6 +74,7 @@ return [
         'always_help' => '无需任何设置，在面板自己的地址上即可使用。',
         'manual' => '手动设置',
         'live_tip' => '仍然看到其他页面？浏览器可能记住了旧的重定向：试试隐私窗口。',
+        'checking_address' => '正在检查地址…',
         'state_live' => '已上线',
         'state_live_help' => ':url 显示你的状态页。',
         'state_dns' => '尚未找到',

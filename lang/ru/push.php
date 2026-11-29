@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => 'Для :name есть обновление',
     'plugin_update_body' => 'Обновите в Admin → Plugins; Pelican установит его.',
     'checking_updates' => 'Проверка обновлений…',
+    'asking_nodes' => 'Опрос nodes…',
     'open_plugins' => 'Открыть плагины',
 ];

@@ -74,6 +74,7 @@ return [
         'always_help' => '설정 없이 패널 자체 주소에서 작동합니다.',
         'manual' => '직접 설정',
         'live_tip' => '아직 다른 페이지가 보이나요? 브라우저가 예전 리디렉션을 기억할 수 있습니다. 시크릿 창으로 시도해 보세요.',
+        'checking_address' => '주소를 확인하는 중…',
         'state_live' => '작동 중',
         'state_live_help' => ':url에서 상태 페이지가 보입니다.',
         'state_dns' => '아직 찾을 수 없음',

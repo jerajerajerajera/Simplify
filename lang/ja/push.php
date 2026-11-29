@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name に更新があります',
     'plugin_update_body' => 'Admin → Plugins で更新してください。インストールは Pelican が行います。',
     'checking_updates' => 'アップデートを確認しています…',
+    'asking_nodes' => 'ノードに問い合わせています…',
     'open_plugins' => 'プラグインを開く',
 ];

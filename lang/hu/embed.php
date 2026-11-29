@@ -74,6 +74,7 @@ return [
         'always_help' => 'Beállítás nélkül működik, a panel saját címén.',
         'manual' => 'Kézi beállítás',
         'live_tip' => 'Még mindig más oldalt látsz? A böngésző emlékezhet egy régi átirányításra: próbálj egy privát ablakot.',
+        'checking_address' => 'A cím ellenőrzése…',
         'state_live' => 'Él',
         'state_live_help' => ':url mutatja az állapotoldaladat.',
         'state_dns' => 'Még nem található',
