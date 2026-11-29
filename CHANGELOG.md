@@ -4,6 +4,8 @@
 
 - Admin: the row of tabs above Simplify's settings is gone. The page name in the breadcrumb ("Simplify settings › General") is now a button that opens the other pages of the group, in the same order as the Admin menu. Pelican's settings work the same way, without their own row of tabs. An add-on's own page (Themes, Toolkit, Server Maker and the others) is no longer in that list and shows no Simplify tabs above it.
 - Fixed: on a phone, Admin › Plugins could show its search as a lone magnifier on a second row, against the edge of the page, after you opened it from the Admin menu. "Sort by" was missing there too, also on Servers and Nodes. The magnifier now stands in the row with the filter and the import buttons, and opens over that row when you tap it; "Sort by" has the row under it.
+- Fixed: on a phone, the ⋯ sheet of a row with an "Actions" menu (Admin › Plugins: Update, Enable, Disable, Uninstall…) showed "Actions", and tapping it did nothing. The sheet now lists those actions itself, below a line.
+- Thanks to VoiceCrack93 for reporting the Actions menu on a phone.
 
 ## 2.0.0-beta.22
 
