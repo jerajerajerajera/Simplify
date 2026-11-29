@@ -17,7 +17,7 @@
         // The page name in the breadcrumb opens the other pages of its group (Simplify settings, Pelican settings), in the
         // menu's own order; it took the place of the row of tabs over the settings (Jeroen 29-11).
         switcher: false,
-        siblings() { return this.crumb?.page && ['panel', 'pelican'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4]) : []; },
+        siblings() { return this.crumb?.page && !this.crumb.sub && ['panel', 'pelican'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4]) : []; },
         go(url) { this.switcher = false; window.Livewire?.navigate ? Livewire.navigate(url) : (location.href = url); },
         pages: @js(collect($sections)->flatMap(fn ($section) => collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! ($section['single'] ?? false) ? $page['label'] : '', $section['icon'], $section['color']]))->values()),
         // Where you are; with `to`, where a click in the menu is taking you, so the menu and the breadcrumb answer at
@@ -43,8 +43,10 @@
             const title = to ? '' : document.querySelector('.fi-main .fi-header-heading')?.textContent.trim() ?? '';
             const exact = length >= 1000 || (best[2] && at.replace(/\/$/, '') === new URL(best[2], location.origin).pathname.replace(/\/$/, ''));
             this.switcher = false;
-            // On a settings page that is a tab of its own page, the switcher stands for the page's own row of tabs.
-            document.documentElement.classList.toggle('ps-crumb-tabs', length >= 0 && ['panel', 'pelican'].includes(best[0]) && /[?&]tab=/.test(best[2]));
+            // On a settings page that is a tab of its own page, the switcher stands for the page's own row of tabs; a page
+            // under it (Setup done, an edit page) has no such row and no switcher.
+            document.documentElement.classList.toggle('ps-crumb-tabs', length >= 0 && ['panel', 'pelican'].includes(best[0]) && /[?&]tab=/.test(best[2])
+                && this.path === new URL(best[2], location.origin).pathname.replace(/\/$/, ''));
             this.crumb = length < 0 ? (title ? { key: '', group: title, icon: 'shield', color: 'currentColor', page: '', sub: '' } : null)
                 : { key: best[0], group: best[3], page: best[4], icon: best[5], color: best[6], sub: exact || title === best[4] || title === best[3] ? '' : title };
             // Admin in the bottom bar comes with #menu: the menu as a page (phones). Livewire also sends navigated on the first load.

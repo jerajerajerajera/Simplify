@@ -1358,7 +1358,7 @@ html:not(.ps-frame) .s-fit[style*="--s-fit"] {
 
 /* Settings (V51/V53): the settings page's own Filament tab row stays hidden where the Admin menu and the page name in
    the breadcrumb switch its tabs (Jeroen 29-11); the legacy panel, without them, keeps the row. */
-html.ps-shell-menu .s-settings-tabs > .fi-tabs {
+html.ps-shell-menu :is(.s-settings-tabs, .s-settings-tabs .fi-sc-tabs) > .fi-tabs {
   display: none !important;
 }
 

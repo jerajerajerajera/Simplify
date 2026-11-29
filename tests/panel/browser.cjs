@@ -316,6 +316,11 @@ async function run(viewport) {
       say('settings: a page picked from the breadcrumb opens, and the breadcrumb names it', !!after && after.pick === label && !after.open, { label, after });
     }
   }
+  // A page under the settings (Setup done) has no tabs of its own: no switcher in its breadcrumb, nothing of the tab row
+  // hidden there, and it looks the same opened from a link as loaded fresh (the audit's overview-to-admin-look).
+  await goto('/admin/simplify/setup-done');
+  const under = await page.evaluate(() => ({ pick: !!document.querySelector('.ps-admin-crumb-pick'), hides: document.documentElement.classList.contains('ps-crumb-tabs'), path: location.pathname })).catch(() => null);
+  say('settings: a page under the settings has no page switcher in its breadcrumb', !!under && !under.pick && !under.hides, under);
   if (!phone) {
     // A click in the Admin menu answers at once (Jeroen 29-11): while the page is on its way (held back here), the
     // menu marks the clicked page and the loading icon stands where the old page was; then the new page shows.
