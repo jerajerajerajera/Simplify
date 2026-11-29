@@ -14,6 +14,11 @@
         here: '',
         path: '',
         crumb: null,
+        // The page name in the breadcrumb opens the other pages of its group (Simplify settings, Pelican settings), in the
+        // menu's own order; it took the place of the row of tabs over the settings (Jeroen 29-11).
+        switcher: false,
+        siblings() { return this.crumb?.page && ['panel', 'pelican'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4]) : []; },
+        go(url) { this.switcher = false; window.Livewire?.navigate ? Livewire.navigate(url) : (location.href = url); },
         pages: @js(collect($sections)->flatMap(fn ($section) => collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! ($section['single'] ?? false) ? $page['label'] : '', $section['icon'], $section['color']]))->values()),
         // Where you are; with `to`, where a click in the menu is taking you, so the menu and the breadcrumb answer at
         // once while that page loads (admin-loading.js shows the loading icon in the page's place).
@@ -37,6 +42,9 @@
             // The breadcrumb: the group, its page, and on a page under it (an edit page) Pelican's own title.
             const title = to ? '' : document.querySelector('.fi-main .fi-header-heading')?.textContent.trim() ?? '';
             const exact = length >= 1000 || (best[2] && at.replace(/\/$/, '') === new URL(best[2], location.origin).pathname.replace(/\/$/, ''));
+            this.switcher = false;
+            // On a settings page that is a tab of its own page, the switcher stands for the page's own row of tabs.
+            document.documentElement.classList.toggle('ps-crumb-tabs', length >= 0 && ['panel', 'pelican'].includes(best[0]) && /[?&]tab=/.test(best[2]));
             this.crumb = length < 0 ? (title ? { key: '', group: title, icon: 'shield', color: 'currentColor', page: '', sub: '' } : null)
                 : { key: best[0], group: best[3], page: best[4], icon: best[5], color: best[6], sub: exact || title === best[4] || title === best[3] ? '' : title };
             // Admin in the bottom bar comes with #menu: the menu as a page (phones). Livewire also sends navigated on the first load.
@@ -72,7 +80,18 @@
         <a class="ps-admin-crumb-home" href="{{ $overviewUrl }}" wire:navigate><svg aria-hidden="true"><use href="#ps-grid"/></svg><span>{{ $u('all_servers') }}</span></a>
         <svg class="ps-admin-crumb-sep ps-admin-crumb-home" aria-hidden="true"><use href="#ps-chevron"/></svg>
         <button type="button" aria-controls="ps-admin-side" :aria-expanded="open" x-on:click.stop="group()" :class="{'is-last': !crumb?.page && !crumb?.sub}" :style="'--ps-tone: ' + (crumb?.color ?? 'currentColor')"><svg aria-hidden="true"><use :href="'#ps-' + (crumb?.icon ?? 'shield')"/></svg><span x-text="crumb?.group"></span></button>
-        <template x-for="part in [crumb?.page, crumb?.sub].filter(Boolean)" :key="part">
+        <template x-if="siblings().length > 1">
+            <span class="ps-admin-crumb-part ps-admin-crumb-switch" x-on:click.outside="switcher = false" x-on:keydown.escape.stop="switcher = false">
+                <svg class="ps-admin-crumb-sep" aria-hidden="true"><use href="#ps-chevron"/></svg>
+                <button type="button" class="ps-admin-crumb-pick" :class="{'is-last': !crumb?.sub}" aria-haspopup="menu" :aria-expanded="switcher" x-on:click.stop="switcher = !switcher"><span x-text="crumb?.page"></span><svg aria-hidden="true"><use href="#ps-chevron-down"/></svg></button>
+                <div class="ps-dropdown ps-admin-crumb-menu" role="menu" :aria-label="crumb?.group" x-show="switcher" x-cloak x-transition:enter="ps-t-in" x-transition:enter-start="ps-t-from" x-transition:leave="ps-t-out" x-transition:leave-end="ps-t-from">
+                    <template x-for="page in siblings()" :key="page[1]">
+                        <a class="ps-menu-item" role="menuitem" :href="page[2]" :aria-current="here === page[0] + '/' + page[1] ? 'page' : null" x-on:click.prevent="go(page[2])"><span x-text="page[4]"></span><svg class="ps-admin-crumb-check" aria-hidden="true" x-show="here === page[0] + '/' + page[1]"><use href="#ps-check"/></svg></a>
+                    </template>
+                </div>
+            </span>
+        </template>
+        <template x-for="part in [siblings().length > 1 ? '' : crumb?.page, crumb?.sub].filter(Boolean)" :key="part">
             <span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep" aria-hidden="true"><use href="#ps-chevron"/></svg><strong x-text="part"></strong></span>
         </template>
     </nav>

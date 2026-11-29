@@ -13,7 +13,6 @@ use Filament\Tables\View\TablesRenderHook;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Js;
-use Livewire\Livewire;
 use Simplify\Core\Announcements\Filament\AnnouncementResource;
 use Simplify\Core\Embed\Filament\EmbedSettings;
 use Simplify\Core\Embed\Filament\Website;
@@ -24,7 +23,6 @@ use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
 use Simplify\Core\Filament\Admin\PluginFeeds;
-use Simplify\Core\Filament\Admin\SettingsNav;
 use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
@@ -93,7 +91,6 @@ final class SimplifyPlugin implements Plugin
         }
         if ($panel->getId() === 'admin') {
             $panel->pages([Settings::class, Setup::class, SetupDone::class]);
-            $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => self::settingsNav());
             $panel->renderHook(TablesRenderHook::TOOLBAR_REORDER_TRIGGER_AFTER, fn () => CategoryFilter::render(), CategoryFilter::PAGE);
             // Asks the plugins' update feeds at the same time before Pelican asks them one by one (K-B110).
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => PluginFeeds::warm(), CategoryFilter::PAGE);
@@ -154,24 +151,6 @@ final class SimplifyPlugin implements Plugin
     }
 
     /** Back to Simplify from Pelican's own pages; Simplify's own pages have their own header, a frame has host mode's. */
-    /**
-     * The settings' one row of tabs (V51/V53) over the settings page and over Website, Subdomains and Announcements; not
-     * over an add-on's own page (SettingsNav). No add-on API: the row knows their addresses.
-     */
-    private static function settingsNav(): string
-    {
-        $items = Settings::nav();
-        // A Livewire update draws the page again from /livewire/update: the page's own address is the one it came from.
-        $url = Livewire::isLivewireRequest() ? (string) request()->header('referer') : request()->fullUrl();
-        $active = SettingsNav::active($items, $url, Settings::getUrl(panel: 'admin'), Settings::TABS);
-        $here = '/'.trim((string) parse_url($url, PHP_URL_PATH), '/') === '/'.trim((string) parse_url(Settings::getUrl(panel: 'admin'), PHP_URL_PATH), '/');
-        if ($active === null) {
-            return '';
-        }
-
-        return view('simplify::partials.settings-nav', ['items' => $items, 'active' => $active, 'here' => $here])->render();
-    }
-
     private static function returnButton(): string
     {
         if (user() === null || request()->routeIs(Overview::getRouteName(Filament::getPanel('app')))) {

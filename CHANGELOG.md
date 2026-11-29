@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Admin: an add-on's own page (Themes, Toolkit, Server Maker and the others) no longer shows Simplify's settings tabs above it; the breadcrumb says where you are. Simplify's own settings keep the tabs.
+- Admin: the row of tabs above Simplify's settings is gone. The page name in the breadcrumb ("Simplify settings › General") is now a button that opens the other pages of the group, in the same order as the Admin menu. Pelican's settings work the same way, without their own row of tabs. An add-on's own page (Themes, Toolkit, Server Maker and the others) is no longer in that list and shows no Simplify tabs above it.
 
 ## 2.0.0-beta.22
 

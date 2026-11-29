@@ -30,7 +30,6 @@ php tests/picture.php
 php tests/plugin-feeds.php
 php tests/slow-lists.php
 php tests/banner-place.php
-php tests/settings-nav.php
 php tests/subdomains.php
 php tests/subdomains-import.php
 php tests/assets.php
@@ -62,7 +61,6 @@ node tests/brand-fit.cjs
 node tests/console-redraw.cjs
 node tests/card-title-font.cjs
 node tests/labeled-from.cjs
-node tests/settings-nav-wrap.cjs
 node tests/beta-footer.cjs
 node tests/standalone-viewport.cjs
 node tests/phone-input-zoom.cjs

@@ -285,6 +285,37 @@ async function run(viewport) {
   say('Admin does not scroll', (await scrolls()) <= 1, { scroll: await scrolls() });
   await shot('admin');
   await axe('admin');
+  // Jeroen 29-11: no row of tabs over the settings; the page name in the breadcrumb opens the other pages of its group,
+  // in the Admin menu's order and without the add-ons' own pages. The same for Pelican's settings, whose own row hides.
+  for (const [name, url] of [['settings', '/admin/simplify?tab=general'], ['pelican-settings', '/admin/settings?tab=mail::data::tab']]) {
+    await goto(url);
+    const pick = page.locator('.ps-admin-crumb-pick >> visible=true').first();
+    await pick.click().catch(() => {});
+    await sleep(500);
+    const sw = await page.evaluate(() => {
+      const shown = (el) => !!el && !!el.getClientRects().length && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
+      const menu = document.querySelector('.ps-admin-crumb-menu');
+      const items = menu ? [...menu.querySelectorAll('a.ps-menu-item')].map((a) => a.textContent.trim()) : [];
+      const leaf = document.querySelector('#ps-admin-side a.ps-host-leaf[aria-current="page"]');
+      const tree = leaf ? [...leaf.closest('.ps-host-group').querySelectorAll('a.ps-host-leaf')].map((a) => a.textContent.trim()) : [];
+      const current = menu?.querySelector('a[aria-current="page"]')?.textContent.trim() ?? null;
+      const tabs = [...document.querySelectorAll('.fi-main .fi-sc-tabs > .fi-tabs')].some(shown);
+      const r = menu?.getBoundingClientRect();
+      return { open: shown(menu), items, tree, current, pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, row: !!document.querySelector('.s-settings-nav'), tabs, inView: !!r && r.top >= 0 && r.bottom <= innerHeight + 1 };
+    }).catch(() => null);
+    await shot(`${name}-switcher`);
+    say(`${name}: the page name in the breadcrumb opens its group's pages, in the Admin menu's order`, !!sw && sw.open && sw.inView && sw.items.length > 1 && JSON.stringify(sw.items) === JSON.stringify(sw.tree) && sw.current === sw.pick, sw);
+    say(`${name}: no row of tabs over the page`, !!sw && !sw.row && !sw.tabs, sw);
+    if (name === 'settings' && sw && sw.items.length > 1) {
+      // Another page of the group from the list: the page and the name in the breadcrumb follow.
+      const other = page.locator('.ps-admin-crumb-menu a.ps-menu-item:not([aria-current="page"]) >> visible=true').first();
+      const label = ((await other.innerText().catch(() => '')) || '').trim();
+      await other.click().catch(() => {});
+      await settle(1200);
+      const after = await page.evaluate(() => ({ pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, open: !!document.querySelector('.ps-admin-crumb-menu:not([style*="display: none"])') })).catch(() => null);
+      say('settings: a page picked from the breadcrumb opens, and the breadcrumb names it', !!after && after.pick === label && !after.open, { label, after });
+    }
+  }
   if (!phone) {
     // A click in the Admin menu answers at once (Jeroen 29-11): while the page is on its way (held back here), the
     // menu marks the clicked page and the loading icon stands where the old page was; then the new page shows.

@@ -80,6 +80,8 @@ use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
 use Simplify\Core\Health\HostHealth;
 use Simplify\Core\Models\Setting;
+use Simplify\Core\Overview\AdminMenu;
+use Simplify\Core\Overview\AdminTree;
 use Simplify\Core\Overview\Artwork;
 use Simplify\Core\Overview\Bell as OverviewBell;
 use Simplify\Core\Overview\Listing;
@@ -446,25 +448,31 @@ step('opening the panel shows the overview, unless Pelican is the start page', f
         PanelSettings::save(['start_page' => 'overview']);
     }
 });
-step('settings page renders with its one row of tabs, Pelican as a link without frames', function () use ($admin) {
+step('settings page renders without a row of tabs over it (the breadcrumb switches), Pelican as a link without frames', function () use ($admin) {
     $url = Settings::getUrl(panel: 'admin');
     $response = visit($admin, $url);
     expectOk($response, $url);
     $html = $response->getContent();
     auth()->setUser($admin);
     $menu = collect(Settings::menu())->keyBy('key');
-    $nav = collect(Settings::nav())->pluck('key');
-    if (! str_contains($html, 's-settings-tabs') || ! str_contains($html, '<nav class="s-settings-nav"') || ($menu['settings:appearance']['group'] ?? null) !== 'panel' || ($menu['settings:pelican-mail']['group'] ?? null) !== 'pelican') {
+    if (! str_contains($html, 's-settings-tabs') || str_contains($html, 's-settings-nav') || ($menu['settings:appearance']['group'] ?? null) !== 'panel' || ($menu['settings:pelican-mail']['group'] ?? null) !== 'pelican') {
         throw new RuntimeException('the settings menu is incomplete: '.json_encode($menu->pluck('group', 'key')));
     }
     // The header's create popup has a frame of its own; nothing else on the page may be one.
     if (preg_match('/<iframe(?![^>]*ps-create-frame)/', $html) || str_contains((string) ($menu['settings:pelican-mail']['url'] ?? ''), 'simplify_embed')) {
         throw new RuntimeException('Pelican\'s settings are still in a frame');
     }
-    foreach (['appearance', 'general', 'app', 'website', 'subdomains', 'announcements', 'addons', 'pelican'] as $key) {
-        if (! $nav->contains($key)) {
-            throw new RuntimeException("the settings' row of tabs has no $key: ".$nav->toJson());
+    // The breadcrumb's switcher lists the group of the Admin menu: Simplify settings holds its tabs, Website and
+    // Announcements, and the add-on list last; no add-on of its own (Jeroen 29-11).
+    $group = collect(AdminTree::group(array_merge(...array_column(AdminMenu::items(), 'items')) ?: [], Settings::menu()))->firstWhere('key', 'panel');
+    $urls = collect($group['pages'] ?? [])->pluck('url')->map(fn ($url) => (string) $url);
+    foreach (['?tab=general', '?tab=appearance', '?tab=app', (string) parse_url(EmbedSettings::getUrl(panel: 'admin'), PHP_URL_PATH), '?tab=addons'] as $part) {
+        if (! $urls->contains(fn ($url) => str_contains($url, $part))) {
+            throw new RuntimeException("Simplify settings in the Admin menu have no $part: ".$urls->toJson());
         }
+    }
+    if (! str_contains((string) $urls->last(), '?tab=addons') || collect($group['pages'] ?? [])->contains(fn ($page) => str_starts_with((string) ($page['key'] ?? ''), 'addon:'))) {
+        throw new RuntimeException('Simplify settings hold an add-on, or the add-on list is not last: '.$urls->toJson());
     }
     // No version line in the head (it is in the panel's footer) and Run setup again only on General, as a button in
     // its list (Jeroen 3-11); what Save does stays, small, under the settings.
@@ -479,12 +487,12 @@ step('settings page renders with its one row of tabs, Pelican as a link without 
     if (str_contains($html, 'class="s-presets"') || ! str_contains($html, 'brand_name')) {
         throw new RuntimeException('Appearance on the settings page is not the short one');
     }
-    // A settings page of its own (Website) has the same row of tabs over it.
+    // A settings page of its own (Website) has no row of tabs either; its page name in the breadcrumb switches.
     $embed = EmbedSettings::getUrl(panel: 'admin');
     $page = visit($admin, $embed);
     expectOk($page, $embed);
-    if (! str_contains($page->getContent(), '<nav class="s-settings-nav"')) {
-        throw new RuntimeException('Website has no settings row of tabs');
+    if (str_contains($page->getContent(), 's-settings-nav') || ! str_contains($page->getContent(), 'ps-admin-crumb-switch')) {
+        throw new RuntimeException('Website still has a settings row of tabs, or no switcher in its breadcrumb');
     }
 });
 step('a tagged add-on shows on the settings page', function ($app) use ($admin) {
@@ -512,8 +520,7 @@ step('Settings › Add-ons: a section per add-on with what it does and its setti
     }
     auth()->setUser($admin);
     $menu = collect(Settings::menu())->pluck('key');
-    $nav = collect(Settings::nav())->pluck('key');
-    if ($menu->contains('addon:form-addon') || $nav->contains('addon:form-addon') || ! $menu->contains('addon:link-addon')) {
+    if ($menu->contains('addon:form-addon') || ! $menu->contains('addon:link-addon')) {
         throw new RuntimeException('an add-on with a settings form is still a leaf of its own: '.$menu->toJson());
     }
 });
@@ -557,8 +564,8 @@ step('the settings have no Browse Hub: no tab, nothing in the row or the Admin m
     $response = visit($admin, $url);
     expectOk($response, $url);
     auth()->setUser($admin);
-    if (collect(Settings::menu())->pluck('key')->contains('settings:hub') || collect(Settings::nav())->pluck('key')->contains('hub') || in_array('hub', Settings::TABS, true)) {
-        throw new RuntimeException('Browse Hub is still a tab, in the settings row or in the Admin menu');
+    if (collect(Settings::menu())->pluck('key')->contains('settings:hub') || in_array('hub', Settings::TABS, true)) {
+        throw new RuntimeException('Browse Hub is still a tab, or in the Admin menu');
     }
     foreach (['Browse Hub', 'settings.hub.', 'simplify-core-browse-hub', 's-hub-'] as $left) {
         if (str_contains($response->getContent(), $left)) {
