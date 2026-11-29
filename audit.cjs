@@ -319,7 +319,7 @@ const adminPage = async (overview) => {
     if (!/\/admin\/simplify$/.test(new URL(page.url()).pathname)) await goto('/admin/simplify', 1500);
     const ls = await page.evaluate(() => {
       const shown = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
-      const nav = document.querySelector('.s-settings-tabs > .fi-tabs'), bar = document.querySelector('.fi-topbar'), side = document.querySelector('.fi-sidebar'), n = nav?.getBoundingClientRect(), b = bar?.getBoundingClientRect();
+      const nav = document.querySelector(':is(.s-settings-tabs, .s-settings-tabs .fi-sc-tabs, .fi-main .fi-sc-tabs) > .fi-tabs'), bar = document.querySelector('.fi-topbar'), side = document.querySelector('.fi-sidebar'), n = nav?.getBoundingClientRect(), b = bar?.getBoundingClientRect();
       return { path: location.pathname, shell: document.documentElement.className.split(' ').filter((c) => c.startsWith('ps-shell')), topbar: shown(bar), sidebar: shown(side), nav: !!nav,
         navTop: n ? Math.round(n.top) : null, barBottom: b && shown(bar) ? Math.round(b.bottom) : null, sideways: nav ? nav.scrollWidth - nav.clientWidth : null,
         offScreen: n ? n.left < 0 || n.right > innerWidth + 1 : null, pageWide: document.documentElement.scrollWidth - innerWidth };
@@ -1208,7 +1208,9 @@ async function fixesFlow() {
     const fresh = await browser.newContext({ viewport: page.viewportSize(), baseURL: base, storageState: await page.context().storageState() });
     const p2 = await fresh.newPage(); await quiet(p2);
     await p2.goto(new URL('/admin/simplify', base).href, { waitUntil: 'domcontentloaded' }).catch(() => {}); await sleep(3000);
-    // In the Admin page's card (V52) the card scrolls and the page does not; the settings' row of tabs is there at once.
+    // In the Admin page's card (V52) the card scrolls and the page does not; the page name in the breadcrumb opens the
+    // other settings pages (Jeroen 29-11). The breadcrumb is drawn by the menu's script, so wait for it as a visitor would.
+    await p2.waitForSelector('.ps-admin-crumb-pick', { timeout: 8000 }).catch(() => {});
     const fl = await p2.evaluate(() => ({ nav: !!document.querySelector('.ps-admin-crumb-pick'), page: document.documentElement.scrollHeight, window: innerHeight })).catch(() => null);
     const shot = page; page = p2; await record('settings-first-load', 'Instellingen · eerste paginalaad, lege cache'); page = shot;
     await fresh.close().catch(() => {});
@@ -1221,6 +1223,7 @@ async function fixesFlow() {
     await record('settings-phone-switcher', 'Instellingen · telefoon, wisselaar open');
     await click('.ps-admin-crumb-menu a:has-text("Appearance")', 1200);
     await record('settings-phone', 'Instellingen · telefoon');
+    await page.waitForSelector('.ps-admin-crumb-pick', { timeout: 8000 }).catch(() => {});
     const st = await page.evaluate(() => ({ nav: !!document.querySelector('.ps-admin-crumb-pick'), page: document.documentElement.scrollHeight, window: innerHeight })).catch(() => null);
     say('settings-phone', !!st && st.nav && st.page <= st.window + 2, st);
     await goto('/admin/simplify/setup', 2000); await record('setup-phone', 'Setup · telefoon');
