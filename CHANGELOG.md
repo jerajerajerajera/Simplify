@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Admin: an add-on's own page (Themes, Toolkit, Server Maker and the others) no longer shows Simplify's settings tabs above it; the breadcrumb says where you are. Simplify's own settings keep the tabs.
+
 ## 2.0.0-beta.22
 
 - Lists on a computer: the columns of every row now stand under each other, with one quiet row of column titles above them. A text that is too long for its column ends in "…" and shows whole when you point at it. On a phone and in a narrow window the lists stay as they were.

@@ -30,6 +30,7 @@ php tests/picture.php
 php tests/plugin-feeds.php
 php tests/slow-lists.php
 php tests/banner-place.php
+php tests/settings-nav.php
 php tests/subdomains.php
 php tests/subdomains-import.php
 php tests/assets.php

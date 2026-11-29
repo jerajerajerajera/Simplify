@@ -1,6 +1,6 @@
 {{--
-    One row of tabs over Simplify's settings (V51/V53), on the settings page and on every settings page it links to
-    (Settings::nav(), SimplifyPlugin::settingsNav()). On the settings page itself a tab of the page switches the page's
+    One row of tabs over Simplify's settings (V51/V53), on the settings page and on Website, Subdomains and Announcements
+    (Settings::nav(), SettingsNav); an add-on's own page has only its own navigation. On the settings page itself a tab of the page switches the page's
     hidden Filament tabs in place; every other tab is a page of its own.
 --}}
 <nav class="s-settings-nav" aria-label="{{ __('simplify::settings.title') }}" x-data="{ current: @js($active) }"

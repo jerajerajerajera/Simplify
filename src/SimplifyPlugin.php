@@ -24,6 +24,7 @@ use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
 use Simplify\Core\Filament\Admin\PluginFeeds;
+use Simplify\Core\Filament\Admin\SettingsNav;
 use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
@@ -154,32 +155,16 @@ final class SimplifyPlugin implements Plugin
 
     /** Back to Simplify from Pelican's own pages; Simplify's own pages have their own header, a frame has host mode's. */
     /**
-     * The settings' one row of tabs (V51/V53) over the settings page and over each settings page it links to: Website,
-     * Subdomains, Announcements and every add-on's own settings page. No add-on API: the row knows their addresses.
+     * The settings' one row of tabs (V51/V53) over the settings page and over Website, Subdomains and Announcements; not
+     * over an add-on's own page (SettingsNav). No add-on API: the row knows their addresses.
      */
     private static function settingsNav(): string
     {
         $items = Settings::nav();
         // A Livewire update draws the page again from /livewire/update: the page's own address is the one it came from.
         $url = Livewire::isLivewireRequest() ? (string) request()->header('referer') : request()->fullUrl();
-        $path = '/'.trim((string) parse_url($url, PHP_URL_PATH), '/');
-        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
-        $own = fn (string $url) => '/'.trim((string) parse_url($url, PHP_URL_PATH), '/');
-        $here = $path === $own(Settings::getUrl(panel: 'admin'));
-        $active = null;
-        foreach ($items as $item) {
-            if ($item['tab'] || $item['key'] === 'pelican') {
-                continue;
-            }
-            // A page and the pages under it (an announcement's own page).
-            if ($path === $own($item['url']) || str_starts_with($path, $own($item['url']).'/')) {
-                $active = $item['key'];
-            }
-        }
-        if ($here) {
-            $tab = is_string($query['tab'] ?? null) ? $query['tab'] : Settings::TABS[0];
-            $active = in_array($tab, Settings::TABS, true) ? $tab : Settings::TABS[0];
-        }
+        $active = SettingsNav::active($items, $url, Settings::getUrl(panel: 'admin'), Settings::TABS);
+        $here = '/'.trim((string) parse_url($url, PHP_URL_PATH), '/') === '/'.trim((string) parse_url(Settings::getUrl(panel: 'admin'), PHP_URL_PATH), '/');
         if ($active === null) {
             return '';
         }
