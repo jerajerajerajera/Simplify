@@ -319,7 +319,7 @@ const adminPage = async (overview) => {
     if (!/\/admin\/simplify$/.test(new URL(page.url()).pathname)) await goto('/admin/simplify', 1500);
     const ls = await page.evaluate(() => {
       const shown = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
-      const nav = document.querySelector('.s-settings-nav'), bar = document.querySelector('.fi-topbar'), side = document.querySelector('.fi-sidebar'), n = nav?.getBoundingClientRect(), b = bar?.getBoundingClientRect();
+      const nav = document.querySelector('.s-settings-tabs > .fi-tabs'), bar = document.querySelector('.fi-topbar'), side = document.querySelector('.fi-sidebar'), n = nav?.getBoundingClientRect(), b = bar?.getBoundingClientRect();
       return { path: location.pathname, shell: document.documentElement.className.split(' ').filter((c) => c.startsWith('ps-shell')), topbar: shown(bar), sidebar: shown(side), nav: !!nav,
         navTop: n ? Math.round(n.top) : null, barBottom: b && shown(bar) ? Math.round(b.bottom) : null, sideways: nav ? nav.scrollWidth - nav.clientWidth : null,
         offScreen: n ? n.left < 0 || n.right > innerWidth + 1 : null, pageWide: document.documentElement.scrollWidth - innerWidth };
@@ -661,9 +661,14 @@ async function round(theme) {
   for (const p of admin) {
     if (/Setup$|ViewLogs$|Dashboard$/.test(p.class)) continue;
     await goto(p.url, 1200); await record('admin-' + slug(p.title), 'Beheer · ' + p.title);
-    const tabs = page.locator('main [role=tab]:visible, .fi-sc-tabs-tab:visible, .s-settings-nav a[data-tab], .s-segment');
+    const tabs = page.locator('main [role=tab]:visible, .fi-sc-tabs-tab:visible, .s-segment');
     const n = await tabs.count();
     for (let i = 1; i < Math.min(n, 9); i++) { await tabs.nth(i).click().catch(() => {}); await sleep(900); await record(`admin-${slug(p.title)}-tab${i}`, `Beheer · ${p.title}, tabblad ${i + 1}`); }
+    // A page whose tabs the breadcrumb switches (Simplify settings, Pelican settings; Jeroen 29-11): every other page
+    // of its group, as the switcher lists them.
+    const others = await page.evaluate(() => [...document.querySelectorAll('.ps-admin-crumb-menu a.ps-menu-item:not([aria-current])')].map((a) => a.getAttribute('href')).filter((h) => h && /[?&]tab=/.test(h))).catch(() => []);
+    for (let i = 0; i < Math.min(others.length, 8); i++) { await goto(others[i], 1200); await record(`admin-${slug(p.title)}-tab${i + 1}`, `Beheer · ${p.title}, tabblad ${i + 2}`); }
+    if (others.length) { if (await click('.ps-admin-crumb-pick', 700)) await record(`admin-${slug(p.title)}-switcher`, `Beheer · ${p.title}, wisselaar open`); await escape(); }
     if (/RoleResource|UserResource|ServerResource|NodeResource|EggResource/.test(p.class)) { const edit = page.locator('.fi-ta-row a[href*="/edit"], .fi-ta-row a[href*="/admin/"]').first(); if (await edit.count()) { const h = await edit.getAttribute('href'); if (h) { await goto(h, 1500); await record('admin-' + slug(p.title) + '-edit', 'Beheer · ' + p.title + ', bewerken'); const t2 = page.locator('main [role=tab], .fi-sc-tabs-tab'); const m = await t2.count(); for (let i = 1; i < Math.min(m, 7); i++) { await t2.nth(i).click().catch(() => {}); await sleep(800); await record(`admin-${slug(p.title)}-edit-tab${i}`, `Beheer · ${p.title}, bewerken, tabblad ${i + 1}`); } } } }
     if (/People$/.test(p.class)) { if (await click('main button:has-text("Add person"), main button:has-text("Add")', 1000)) await record('admin-people-add', 'Beheer · People, persoon toevoegen'); await escape(); }
     if (/AnnouncementResource$|Announcements$/.test(p.class)) { if (await click('main a:has-text("New announcement"), main button:has-text("New announcement")', 1200)) await record('admin-announcements-new', 'Beheer · nieuwe aankondiging'); await escape(); }
@@ -1204,16 +1209,19 @@ async function fixesFlow() {
     const p2 = await fresh.newPage(); await quiet(p2);
     await p2.goto(new URL('/admin/simplify', base).href, { waitUntil: 'domcontentloaded' }).catch(() => {}); await sleep(3000);
     // In the Admin page's card (V52) the card scrolls and the page does not; the settings' row of tabs is there at once.
-    const fl = await p2.evaluate(() => ({ nav: !!document.querySelector('.s-settings-nav'), page: document.documentElement.scrollHeight, window: innerHeight })).catch(() => null);
+    const fl = await p2.evaluate(() => ({ nav: !!document.querySelector('.ps-admin-crumb-pick'), page: document.documentElement.scrollHeight, window: innerHeight })).catch(() => null);
     const shot = page; page = p2; await record('settings-first-load', 'Instellingen · eerste paginalaad, lege cache'); page = shot;
     await fresh.close().catch(() => {});
     say('settings-first-load', !!fl && fl.nav && fl.page <= fl.window + 2, fl);
   }
   if (phone()) {
-    await goto('/admin/simplify', 2000);
-    await click('.s-settings-nav a:has-text("Appearance")', 900);
+    await goto('/admin/simplify?tab=general', 2000);
+    // The page name in the breadcrumb opens the other settings pages as a sheet (Jeroen 29-11).
+    await click('.ps-admin-crumb-pick', 700);
+    await record('settings-phone-switcher', 'Instellingen · telefoon, wisselaar open');
+    await click('.ps-admin-crumb-menu a:has-text("Appearance")', 1200);
     await record('settings-phone', 'Instellingen · telefoon');
-    const st = await page.evaluate(() => ({ nav: !!document.querySelector('.s-settings-nav'), page: document.documentElement.scrollHeight, window: innerHeight })).catch(() => null);
+    const st = await page.evaluate(() => ({ nav: !!document.querySelector('.ps-admin-crumb-pick'), page: document.documentElement.scrollHeight, window: innerHeight })).catch(() => null);
     say('settings-phone', !!st && st.nav && st.page <= st.window + 2, st);
     await goto('/admin/simplify/setup', 2000); await record('setup-phone', 'Setup · telefoon');
     const su = await page.evaluate(() => { const w = document.querySelector('.s-setup'), s = w && w.querySelector('.fi-sc-wizard-step.fi-active'); if (!s) return null; const r = s.getBoundingClientRect(); return { step: Math.round(r.height), inner: s.scrollHeight <= s.clientHeight + 4, width: Math.round(r.width) }; }).catch(() => null);
@@ -1684,8 +1692,7 @@ async function seasons(theme) {
   const settings = urls.admin.find((p) => /Simplify\\.*Settings$/.test(p.class))?.url;
   const setSeasonal = async (on) => {
     if (!settings) { problems.push(`${stand}: no Simplify settings page in urls`); return false; }
-    await goto(settings, 1500);
-    await click('.s-settings-nav a:has-text("Appearance")', 900);
+    await goto(settings + (settings.includes('?') ? '&' : '?') + 'tab=appearance', 1500);
     const sw = page.locator('.fi-fo-field:has-text("Seasonal") button[role=switch], label:has-text("Seasonal") ~ * button[role=switch], .fi-fo-toggle:has-text("Seasonal") button, button[role=switch][id*="seasonal"]').first();
     if (!(await sw.count())) { problems.push(`${stand}: no "Seasonal touches" switch found`); return false; }
     const state = (await sw.getAttribute('aria-checked')) === 'true';
