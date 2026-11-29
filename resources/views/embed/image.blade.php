@@ -28,7 +28,8 @@
     .se-images { display: flex; flex-wrap: wrap; gap: 8px; }
     .se-image { position: relative; width: 96px; height: 44px; padding: 0; overflow: hidden; border-radius: 8px; border: 2px solid transparent; background: rgb(127 127 127 / .12); cursor: pointer; display: grid; place-items: center; }
     .se-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .se-image > span { position: relative; padding: 1px 6px; border-radius: 5px; background: rgb(0 0 0 / .55); color: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .se-image > span { position: relative; padding: 1px 6px; border-radius: 5px; background: rgb(0 0 0 / .55); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center;
+        display: -webkit-box; max-width: calc(100% - 6px); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     .se-image.is-picked { border-color: var(--primary-500, #5b8fd0); }
     .se-upload { border: 1px dashed rgb(127 127 127 / .45); background: transparent; display: flex; gap: 4px; align-items: center; justify-content: center; font-size: 12px; color: rgb(113 113 122); }
     .se-upload svg { width: 16px; height: 16px; }

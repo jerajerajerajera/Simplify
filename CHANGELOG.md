@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: text that is longer in another language no longer sticks out of its box. A word that is too long for a tile, a tab or a column breaks inside it (with a hyphen where the browser knows the language), the choice buttons in Customize make room for a long label, and a button or badge that stays on one line ends in "…". This holds for every page inside Simplify, also those of add-ons. Found with every text set to its longest translation out of the 32 languages; that check now runs on every change.
+
 ## 2.0.0-beta.23
 
 - Admin: the row of tabs above Simplify's settings is gone. The page name in the breadcrumb ("Simplify settings › General") is now a button that opens the other pages of the group, in the same order as the Admin menu. Pelican's settings work the same way, without their own row of tabs. An add-on's own page (Themes, Toolkit, Server Maker and the others) is no longer in that list and shows no Simplify tabs above it.

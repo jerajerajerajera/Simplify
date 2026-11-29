@@ -1648,7 +1648,8 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-preview-server-top {
   align-items: center;
   display: flex;
-  gap: var(--s-space-3);
+  flex-wrap: wrap;
+  gap: var(--s-space-2);
   min-width: 0;
 }
 
@@ -1667,10 +1668,13 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 
 .s-preview-server-name {
   display: grid;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: min-content;
 }
 
-.s-preview-server-name strong { color: var(--s-ink); font-size: 14px; }
+/* The name stays whole on one line; a state that is long in another language ("Εκτελείται") moves under it instead of
+   pushing into it (K-B115). */
+.s-preview-server-name strong { color: var(--s-ink); font-size: 14px; overflow-wrap: normal; white-space: nowrap; }
 .s-preview-server-name small { color: var(--s-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The state keeps its own colour; the accent never stands for a state. */
