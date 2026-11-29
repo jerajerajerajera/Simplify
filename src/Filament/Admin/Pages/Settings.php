@@ -19,12 +19,9 @@ use Illuminate\Support\HtmlString;
 use Livewire\Component;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
-use Simplify\Core\Announcements\Filament\AnnouncementResource;
-use Simplify\Core\Embed\Filament\EmbedSettings;
 use Simplify\Core\Filament\Admin\SettingsFields;
 use Simplify\Core\Health\HostHealth;
 use Simplify\Core\Server\Looks;
-use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\PanelSettings;
 
@@ -109,8 +106,8 @@ final class Settings extends Page implements HasForms
 
     public function form(Schema $schema): Schema
     {
-        // One row of tabs over Simplify's settings (V51/V53): the settings nav (partials/settings-nav) draws it and
-        // switches these tabs, whose own row stays hidden. Settings that left the screen keep their saved values.
+        // Simplify's settings are leaves of the Admin menu; the page name in the breadcrumb switches between them (Jeroen
+        // 29-11, admin-side.blade.php). These tabs' own row stays hidden. Settings that left the screen keep their saved values.
         return $schema->statePath('data')->components([
             Tabs::make()->persistTabInQueryString()->columnSpanFull()->extraAttributes(['class' => 's-settings-tabs'])->tabs([
                 Tab::make(__('simplify::settings.appearance.tab'))->key('appearance')->icon('tabler-palette')->schema([
@@ -132,40 +129,6 @@ final class Settings extends Page implements HasForms
                 ]),
             ]),
         ]);
-    }
-
-    /**
-     * The one row of tabs over the settings: this page's tabs, Simplify's other settings pages, each add-on's own
-     * settings page and Pelican's settings. A tab that is a page of its own shows the same row over it (SimplifyPlugin).
-     *
-     * @return list<array{key: string, label: string, icon: string, url: string, tab: bool}>
-     */
-    public static function nav(): array
-    {
-        if (! self::canAccess()) {
-            return [];
-        }
-        $tab = fn (string $key, string $label, string $icon) => ['key' => $key, 'label' => $label, 'icon' => $icon, 'url' => self::getUrl(['tab' => $key], panel: 'admin'), 'tab' => true];
-        $page = fn (string $key, string $label, string $icon, string $url) => ['key' => $key, 'label' => $label, 'icon' => $icon, 'url' => $url, 'tab' => false];
-        $items = [
-            $tab('appearance', __('simplify::settings.appearance.tab'), 'tabler-palette'),
-            $tab('general', __('simplify::settings.general.tab'), 'tabler-adjustments'),
-            $tab('app', __('simplify::settings.appearance.app'), 'tabler-device-mobile'),
-            $page('website', EmbedSettings::getNavigationLabel(), 'tabler-code', EmbedSettings::getUrl(panel: 'admin')),
-            $page('subdomains', AutomaticSubdomains::getNavigationLabel(), 'tabler-world', AutomaticSubdomains::getUrl(panel: 'admin')),
-            $page('announcements', AnnouncementResource::getNavigationLabel(), 'tabler-speakerphone', AnnouncementResource::getUrl(panel: 'admin')),
-        ];
-        foreach (self::addonRows() as $addon) {
-            if ($addon['url'] && ! $addon['form']) {
-                $items[] = $page('addon:'.$addon['id'], $addon['name'], $addon['icon'], $addon['url']);
-            }
-        }
-        $items[] = $tab('addons', __('simplify::settings.addons.heading'), 'tabler-puzzle');
-        if (PelicanSettings::canAccess()) {
-            $items[] = $page('pelican', __('simplify::js.dashboard.admin_groups.pelican_settings').' ↗', 'tabler-settings', PelicanSettings::getUrl(panel: 'admin'));
-        }
-
-        return $items;
     }
 
     /**

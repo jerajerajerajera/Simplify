@@ -48,6 +48,7 @@
         <symbol id="ps-grid-small" viewBox="0 0 24 24"><path d="M3 6h18"/> <path d="M3 12h18"/> <path d="M3 18h18"/> <path d="M6 3v18"/> <path d="M12 3v18"/> <path d="M18 3v18"/></symbol>
         <symbol id="ps-list" viewBox="0 0 24 24"><path d="M9 6l11 0"/> <path d="M9 12l11 0"/> <path d="M9 18l11 0"/> <path d="M5 6l0 .01"/> <path d="M5 12l0 .01"/> <path d="M5 18l0 .01"/></symbol>
         <symbol id="ps-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol>
+        <symbol id="ps-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
         <symbol id="ps-back" viewBox="0 0 24 24"><path d="M5 12l14 0"/> <path d="M5 12l6 6"/> <path d="M5 12l6 -6"/></symbol>
         <symbol id="ps-plus" viewBox="0 0 24 24"><path d="M12 5l0 14"/> <path d="M5 12l14 0"/></symbol>
         <symbol id="ps-terminal" viewBox="0 0 24 24"><path d="M8 9l3 3l-3 3"/> <path d="M13 15l3 0"/> <path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/></symbol>

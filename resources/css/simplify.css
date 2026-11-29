@@ -987,11 +987,6 @@ html.ps-shell-menu:not(.ps-frame) .fi-main .fi-header-heading {
     pointer-events: none;
   }
 
-  /* The menu beside the page has the settings' pages, so their row of tabs (phone) is not shown twice. */
-  html.ps-shell-menu:not(.ps-frame) .s-settings-nav {
-    display: none;
-  }
-
   /* A long subheading goes under the row, so the buttons stay next to the breadcrumb, in the middle of its row
      (K-B21). */
   html.ps-shell-menu:not(.ps-frame) .fi-main .fi-header {
@@ -1361,9 +1356,9 @@ html:not(.ps-frame) .s-fit[style*="--s-fit"] {
   padding: 4px;
 }
 
-/* Settings (V51/V53): one row of tabs over Simplify's settings and its other settings pages (partials/settings-nav).
-   The settings page's own Filament tab row stays hidden; the row switches its tabs. */
-.s-settings-tabs > .fi-tabs {
+/* Settings (V51/V53): the settings page's own Filament tab row stays hidden where the Admin menu and the page name in
+   the breadcrumb switch its tabs (Jeroen 29-11); the legacy panel, without them, keeps the row. */
+html.ps-shell-menu :is(.s-settings-tabs, .s-settings-tabs .fi-sc-tabs) > .fi-tabs {
   display: none !important;
 }
 
@@ -1375,59 +1370,6 @@ html:not(.ps-frame) .s-fit[style*="--s-fit"] {
 
 .s-settings-tabs > .fi-sc-tabs-tab.fi-active {
   padding: 0 !important;
-}
-
-.s-settings-nav {
-  display: flex;
-  gap: 2px;
-  margin: 0 0 var(--s-space-3);
-  padding: 0 0 6px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--s-line);
-}
-
-/* On a computer the row breaks onto a second line instead of scrolling sideways, also in the legacy panel with many
-   add-ons (K-B33). A phone keeps the one row that scrolls. */
-@media (min-width: 640px) {
-  .s-settings-nav {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-}
-
-.s-settings-nav-item {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 5px 10px;
-  border-radius: var(--s-radius-sm);
-  color: var(--s-muted);
-  font: 550 13px/1.25 inherit;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.s-settings-nav-item > :is(svg, .fi-icon) {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-.s-settings-nav-item:hover {
-  background: var(--s-raised);
-  color: var(--s-ink);
-}
-
-.s-settings-nav-item[aria-current="page"] {
-  background: color-mix(in srgb, var(--s-accent) 14%, transparent);
-  color: var(--s-ink);
-}
-
-.s-settings-nav-item:focus-visible {
-  outline: 2px solid var(--s-accent);
-  outline-offset: -2px;
 }
 
 :is(.s-settings-tabs, .s-setup) .fi-section {
