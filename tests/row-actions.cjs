@@ -1,6 +1,9 @@
 // Phones: a list row with many buttons (Egg Updates' Test first and Update next to Edit, Export, Duplicate) keeps its
 // main button and ⋯, so the page never slides sideways; ⋯ opens a sheet that presses the row's own buttons
-// (resources/js/row-actions.js, Jeroen 5-11). Needs Chrome or Chromium (GitHub's runners have Chrome).
+// (resources/js/row-actions.js, Jeroen 5-11). A row with Filament's "Actions" group (Admin › Plugins: View, Settings and
+// the group with Enable, Disable, Uninstall…) lists the group's own items in the sheet: Filament 4 opens a group on
+// mousedown, so pressing its trigger from the sheet did nothing (K-B114, VoiceCrack93 29-11, iPhone).
+// Needs Chrome or Chromium (GitHub's runners have Chrome).
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -22,11 +25,17 @@ const read = (file) => fs.readFileSync(path.join(__dirname, '..', 'resources', f
 const icon = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12h16"/></svg>';
 const button = (name, color = 'gray') => `<button type="button" class="fi-icon-btn fi-color-${color}" aria-label="${name}" onclick="window.pressed.push('${name}')">${icon}</button>`;
 const row = (egg, update) => `<tr class="fi-ta-row"><td class="fi-ta-cell"><span class="fi-ta-text">${egg}</span></td><td class="fi-ta-cell"><div class="fi-ta-actions">${update ? button('Test first') + button('Update', 'success') : ''}${button('Edit')}${button('Export')}${button('Duplicate')}</div></td></tr>`;
+// Filament 4's ActionGroup (Filament\Actions\ActionGroup::toEmbeddedHtml): the trigger opens on mousedown only.
+const item = (name, color = 'gray') => `<button type="button" class="fi-dropdown-list-item fi-color-${color}" onclick="window.pressed.push('${name}')">${icon}<span class="fi-dropdown-list-item-label">${name}</span></button>`;
+const group = `<div class="fi-dropdown"><div class="fi-dropdown-trigger" onmousedown="window.pressed.push('open Actions')"><button type="button" class="fi-icon-btn fi-color-gray" aria-label="Actions">${icon}</button></div>`
+  + `<div class="fi-dropdown-panel" role="menu" style="display: none"><div class="fi-dropdown-list" role="group">${item('Update', 'success')}${item('Disable')}</div>`
+  + `<div class="fi-dropdown-list" role="group">${item('Uninstall', 'danger')}</div></div></div>`;
+const plugin = `<tr class="fi-ta-row"><td class="fi-ta-cell"><span class="fi-ta-text">Snowflakes</span></td><td class="fi-ta-cell"><div class="fi-ta-actions">${button('View')}${button('Settings')}${group}</div></td></tr>`;
 const page = `<!doctype html><html class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${read('css/tokens.css')}</style><style>${read('css/dashboard.css')}</style><style>${read('css/simplify.css')}</style>
 <style>.fi-ta-actions { display: flex; gap: 4px; } .fi-icon-btn { flex: none; width: 36px; height: 36px; } td { white-space: nowrap; }</style></head>
 <body><div class="ps ps-admin-top"></div>
-<div class="fi-ta-ctn"><table class="fi-ta-table"><tbody>${row('FTB Server', true)}${row('Fabric', false)}</tbody></table></div>
+<div class="fi-ta-ctn"><table class="fi-ta-table"><tbody>${row('FTB Server', true)}${row('Fabric', false)}${plugin}</tbody></table></div>
 <pre id="out"></pre>
 <script>window.pressed = [];</script>
 <script>${read('js/sheet.js')}</script>
@@ -50,6 +59,19 @@ const page = `<!doctype html><html class="dark"><head><meta charset="utf-8"><met
     await wait(300);
     r.pressed = window.pressed.slice();
     r.closed = !document.querySelector('.ps-row-sheet');
+    const plugin = document.querySelectorAll('.fi-ta-row .fi-ta-actions')[2];
+    r.plugin = [...plugin.querySelectorAll('button')].filter(shown).map((b) => b.getAttribute('aria-label'));
+    plugin.querySelector('.ps-row-more').click();
+    await wait(80);
+    const pluginSheet = document.querySelector('.ps-row-sheet .ps-dropdown');
+    r.pluginItems = [...(pluginSheet?.querySelectorAll('.ps-menu-item') || [])].map((b) => b.textContent.trim());
+    r.pluginLines = pluginSheet?.querySelectorAll('hr').length;
+    r.danger = [...(pluginSheet?.querySelectorAll('.ps-menu-item.is-danger') || [])].map((b) => b.textContent.trim());
+    window.pressed = [];
+    [...(pluginSheet?.querySelectorAll('.ps-menu-item') || [])].find((b) => b.textContent.trim() === 'Disable')?.click();
+    await wait(300);
+    r.pluginPressed = window.pressed.slice();
+    r.pluginClosed = !document.querySelector('.ps-row-sheet');
     document.getElementById('out').textContent = JSON.stringify(r);
   })().catch((e) => (document.getElementById('out').textContent = JSON.stringify({ error: String(e) })));
 </script></body></html>`;
@@ -72,4 +94,7 @@ check('a row with three buttons and none coloured shows ⋯ only', !!r && r.fabr
 check('the page is no wider than the phone', !!r && r.wide === false);
 check('⋯ opens a sheet with the row\'s name and every button by its name', !!r && r.title === 'FTB Server' && r.items?.join() === 'Test first,Update,Edit,Export,Duplicate' && r.sheetFixed);
 check('a tap in the sheet presses the row\'s own button and closes the sheet', !!r && r.pressed?.join() === 'Export' && r.closed);
+check('a row with View, Settings and the Actions group shows ⋯ only', !!r && r.plugin?.join() === 'More actions');
+check('⋯ lists the Actions group\'s own items (not "Actions"), set apart by a line, Uninstall in red', !!r && r.pluginItems?.join() === 'View,Settings,Update,Disable,Uninstall' && r.pluginLines === 2 && r.danger?.join() === 'Uninstall');
+check('a tap on an item of the group presses that item and closes the sheet', !!r && r.pluginPressed?.join() === 'Disable' && r.pluginClosed);
 if (failures) process.exit(1);

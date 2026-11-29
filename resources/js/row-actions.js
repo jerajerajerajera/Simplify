@@ -2,7 +2,10 @@
    first and Update next to Pelican's Edit, Export and Duplicate) a row was wider than the screen, so the page slid
    sideways. On a phone a row with more than two buttons shows only its main one (a coloured one, such as Update) and
    ⋯; ⋯ opens a sheet with every button by its name, and a tap there presses the row's own button. Computers keep the
-   row as it is. Only in Simplify's lists (the Admin page, a server's pages, host mode's frame). */
+   row as it is. Only in Simplify's lists (the Admin page, a server's pages, host mode's frame).
+   A row's Filament "Actions" group (Admin › Plugins: Enable, Disable, Uninstall…) is not one button: Filament 4 opens it
+   on mousedown, under a trigger that is hidden here, so the sheet lists the group's own items instead, set apart by a
+   line (K-B114). */
 (() => {
   if (window.SimplifyRowActions) return;
   window.SimplifyRowActions = true;
@@ -17,6 +20,18 @@
   const actions = (box) => [...box.querySelectorAll(':scope :is(a, button)')]
     .filter((el) => !el.closest('.fi-dropdown-panel, .fi-modal') && !el.classList.contains('ps-row-more') && el.closest('.fi-ta-actions') === box);
 
+  /** The trigger of a Filament dropdown (an ActionGroup): its items, one array per list; null for any other button. */
+  const groupLists = (el) => {
+    const dropdown = el.closest('.fi-dropdown-trigger')?.parentElement;
+    if (!dropdown?.classList.contains('fi-dropdown')) return null;
+    // A teleported panel (x-float.teleport) lives under <body>; Alpine keeps it as the dropdown's ref.
+    const panel = dropdown._x_refs?.panel || dropdown.querySelector(':scope > .fi-dropdown-panel');
+    if (!panel) return null;
+    const lists = [...panel.querySelectorAll('.fi-dropdown-list')]
+      .map((list) => [...list.querySelectorAll('.fi-dropdown-list-item')].filter((entry) => entry.closest('.fi-dropdown-list') === list))
+      .filter((list) => list.length);
+    return lists.length ? lists : null;
+  };
   const closeSheet = (layer) => {
     if (!layer?.isConnected) return;
     const sheet = layer.querySelector('.ps-dropdown');
@@ -38,24 +53,41 @@
       head.textContent = title;
       sheet.append(head);
     }
-    for (const action of actions(box)) {
+    const add = (action, name) => {
       const item = document.createElement('button');
       item.type = 'button';
-      item.className = 'ps-menu-item';
+      item.className = 'ps-menu-item' + (/\bfi-color-danger\b/.test(action.className) ? ' is-danger' : '');
       item.setAttribute('role', 'menuitem');
-      item.disabled = action.disabled || action.getAttribute('aria-disabled') === 'true';
+      item.disabled = action.disabled || action.getAttribute('aria-disabled') === 'true' || action.classList.contains('fi-disabled');
       const icon = action.querySelector('svg');
       if (icon) item.append(icon.cloneNode(true));
       const text = document.createElement('span');
-      text.textContent = label(action);
+      text.textContent = name;
       item.append(text);
       // The sheet goes at once: while it is open, sheet.js would take the button's press for a tap beside it.
       item.addEventListener('click', () => {
         layer.remove();
-        action.click();
+        if (action.tagName === 'FORM') action.requestSubmit();
+        else action.click();
       });
       sheet.append(item);
+    };
+    const line = () => {
+      if (sheet.lastElementChild?.classList.contains('ps-menu-item')) sheet.append(document.createElement('hr'));
+    };
+    for (const action of actions(box)) {
+      const lists = groupLists(action);
+      if (!lists) {
+        add(action, label(action));
+        continue;
+      }
+      for (const list of lists) {
+        line();
+        for (const entry of list) add(entry, label(entry.querySelector('.fi-dropdown-list-item-label') || entry));
+      }
+      line();
     }
+    if (sheet.lastElementChild?.tagName === 'HR') sheet.lastElementChild.remove();
     // Escape (also what sheet.js sends for a tap beside the sheet or a swipe down) closes it; focus goes back to ⋯.
     sheet.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
