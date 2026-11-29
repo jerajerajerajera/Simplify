@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => 'يوجد تحديث لـ :name',
     'plugin_update_body' => 'حدّثه من Admin → Plugins؛ يتولى Pelican التثبيت.',
     'checking_updates' => 'جارٍ البحث عن تحديثات…',
+    'asking_nodes' => 'جارٍ سؤال العقد…',
     'open_plugins' => 'فتح الإضافات',
 ];

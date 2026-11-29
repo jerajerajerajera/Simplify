@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => 'Το :name έχει ενημέρωση',
     'plugin_update_body' => 'Ενημερώστε το στο Admin → Plugins· το Pelican το εγκαθιστά.',
     'checking_updates' => 'Έλεγχος για ενημερώσεις…',
+    'asking_nodes' => 'Ερώτηση προς τους κόμβους…',
     'open_plugins' => 'Άνοιγμα πρόσθετων',
 ];

@@ -74,6 +74,7 @@ return [
         'always_help' => 'Radi bez podešavanja, na sopstvenoj adresi panela.',
         'manual' => 'Podesite ručno',
         'live_tip' => 'I dalje vidite drugu stranicu? Pregledač možda pamti staro preusmeravanje: probajte privatni prozor.',
+        'checking_address' => 'Provera adrese…',
         'state_live' => 'Radi',
         'state_live_help' => ':url prikazuje vašu statusnu stranicu.',
         'state_dns' => 'Još nije pronađeno',

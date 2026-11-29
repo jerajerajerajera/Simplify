@@ -74,6 +74,7 @@ return [
         'always_help' => 'Funciona sem nenhuma configuração, no endereço do próprio painel.',
         'manual' => 'Configurar manualmente',
         'live_tip' => 'Ainda vê outra página? Seu navegador pode lembrar um redirecionamento antigo: tente uma janela anônima.',
+        'checking_address' => 'Verificando o endereço…',
         'state_live' => 'Online',
         'state_live_help' => ':url mostra sua página de status.',
         'state_dns' => 'Ainda não encontrado',

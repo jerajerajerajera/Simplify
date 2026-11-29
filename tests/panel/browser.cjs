@@ -285,6 +285,47 @@ async function run(viewport) {
   say('Admin does not scroll', (await scrolls()) <= 1, { scroll: await scrolls() });
   await shot('admin');
   await axe('admin');
+  if (!phone) {
+    // A click in the Admin menu answers at once (Jeroen 29-11): while the page is on its way (held back here), the
+    // menu marks the clicked page and the loading icon stands where the old page was; then the new page shows.
+    const leaf = page.locator('#ps-admin-side a.ps-host-leaf:not([aria-current="page"]) >> visible=true').first();
+    const target = await leaf.getAttribute('href').catch(() => null);
+    if (target) {
+      const held = (url) => url.pathname === new URL(target, base).pathname;
+      await page.route(held, async (route) => { await sleep(1500); await route.continue().catch(() => {}); });
+      await leaf.click().catch(() => {});
+      await sleep(600);
+      const during = await page.evaluate((href) => {
+        const at = document.querySelector('#ps-admin-side a.ps-host-leaf[aria-current="page"]');
+        const old = document.querySelector('.fi-main > *');
+        return { loading: document.documentElement.classList.contains('ps-admin-loading'), marked: !!at && at.getAttribute('href') === href, old: old ? getComputedStyle(old).visibility : null, icon: getComputedStyle(document.querySelector('.fi-main'), '::after').content !== 'none' };
+      }, target).catch(() => null);
+      await shot('admin-loading');
+      await page.waitForURL(held, { timeout: 15000 }).catch(() => {});
+      await settle(1500);
+      await page.unroute(held).catch(() => {});
+      const arrived = await page.evaluate(() => { const now = document.querySelector('.fi-main > *'); return { loading: document.documentElement.classList.contains('ps-admin-loading'), page: now ? getComputedStyle(now).visibility : null }; }).catch(() => null);
+      say('a click in the Admin menu answers at once: the item is marked and the loading icon shows until the page is there', !!during && during.loading && during.marked && during.old === 'hidden' && during.icon && !!arrived && !arrived.loading && arrived.page === 'visible', { target, during, arrived });
+    }
+
+    // V67: a list has one set of columns. On Admin > Servers every row starts its columns at the same place and
+    // Pelican's column titles stand over them.
+    await goto('/admin/servers');
+    await page.waitForSelector('.fi-ta-table > tbody > .fi-ta-row', { timeout: 30000 }).catch(() => {}); await sleep(800);
+    const columns = await page.evaluate(() => {
+      const table = document.querySelector('.fi-ta-table');
+      if (!table) return null;
+      const shown = (el) => !!el.getClientRects().length;
+      const left = (el) => Math.round(el.getBoundingClientRect().left);
+      const rows = [...table.querySelectorAll(':scope > tbody > .fi-ta-row:not(.fi-ta-group-header-row)')].filter(shown).map((row) => [...row.children].filter(shown).map(left));
+      const titles = [...table.querySelectorAll(':scope > thead > tr:last-child > th')].filter((th) => shown(th) && th.textContent.trim() !== '').map(left);
+      return { rows: rows.length, first: rows[0] || [], uneven: rows.filter((row) => row.length !== rows[0].length || row.some((x, i) => Math.abs(x - rows[0][i]) > 1)).length, titles };
+    }).catch(() => null);
+    await shot('admin-servers');
+    say('the Servers list has one set of columns, with the column titles over them (V67)', !!columns && columns.rows >= 2 && columns.uneven === 0 && columns.titles.length >= 2 && columns.titles.every((x) => columns.first.some((y) => Math.abs(x - y) <= 2)), columns);
+    say('the Servers list does not scroll the page', (await scrolls()) <= 1, { scroll: await scrolls() });
+  }
+
   // K-B80 for the Admin menu: with every group open it scrolls, and a click on its last page keeps it there.
   if (!phone) {
     await page.setViewportSize({ width: viewport.width, height: 560 }); await sleep(700);

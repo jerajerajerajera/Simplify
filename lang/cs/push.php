@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name má aktualizaci',
     'plugin_update_body' => 'Aktualizujte v Admin → Plugins; Pelican ji nainstaluje.',
     'checking_updates' => 'Hledání aktualizací…',
+    'asking_nodes' => 'Dotazování nodes…',
     'open_plugins' => 'Otevřít pluginy',
 ];

@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name için güncelleme var',
     'plugin_update_body' => 'Admin → Plugins üzerinden güncelleyin; Pelican kurar.',
     'checking_updates' => 'Güncellemeler denetleniyor…',
+    'asking_nodes' => 'Node\'lara soruluyor…',
     'open_plugins' => 'Eklentileri aç',
 ];

@@ -897,6 +897,29 @@ html.ps-shell:not(.ps-frame) .fi-main-ctn .fi-ta-ctn:not(.fi-section .fi-ta-ctn)
   background: transparent !important;
 }
 
+/* A click in the Admin menu answers at once (admin-loading.js, Jeroen 29-11): from the click until the new page is
+   there, the old page goes and the loading icon (Tabler's loader-2) stands in its place. A page that is there within
+   a blink shows neither: both wait a moment. */
+@keyframes ps-admin-loading { to { rotate: 360deg; } }
+html.ps-admin-loading .fi-main { position: relative; }
+html.ps-admin-loading .fi-main > * { visibility: hidden; transition: visibility 0s .12s; }
+html.ps-admin-loading .fi-main::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 72px;
+  inset-inline-start: calc(50% - 14px);
+  width: 28px;
+  height: 28px;
+  background: var(--ps-muted, currentColor);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  animation: ps-admin-loading .8s linear infinite, ps-admin-loading-in var(--ps-fast, .15s) .12s forwards;
+}
+@keyframes ps-admin-loading-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html.ps-admin-loading .fi-main::after { animation-duration: 2.4s, .01s; }
+}
+
 /* The breadcrumb is the title: Pelican's own heading goes. */
 html.ps-shell-menu:not(.ps-frame) .fi-main .fi-header-heading {
   display: none !important;
@@ -2281,15 +2304,16 @@ html.ps-frame .s-done {
    screen (G1, 4-11): the icon, the name and the row's buttons on the first line, the other columns under the name, on
    as many lines as they need, never scrolling sideways. No column titles, and on a phone no checkboxes. The legacy panel
    keeps the table as Pelican draws it (K-B5). */
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table thead { display: none !important; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead { display: var(--ps-list-parts, none); }
 /* A description under a column's text (a plugin's summary, the event of an activity line, a schedule's time zone) is
    one grey line, cut off where the row ends (Jeroen 21-11): hidden, a plugin was a bare name. Eggs keep theirs out of
    the list: a paragraph each, which shows on the egg's own page. */
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-cell :is([class$="-description"], [class*="-description "]) { display: block; overflow: hidden; color: var(--s-muted, inherit); font-size: 12px; font-weight: 400; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-resource-eggs .fi-ta-table .fi-ta-cell :is([class$="-description"], [class*="-description "]) { display: none !important; }
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table, :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody { display: block; width: 100%; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table { display: var(--ps-list-table, block); width: 100%; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody { display: var(--ps-list-parts, block); width: 100%; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-content-ctn { overflow-x: hidden !important; }
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 14px; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { display: var(--ps-list-row, flex); flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 14px; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { display: block; order: 4; flex: 0 1 auto; min-width: 0; max-width: 100%; width: auto !important; padding: 0 !important; overflow: hidden; color: var(--s-muted, inherit); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell :not(button, .fi-icon-btn, .fi-icon-btn *) { padding-block: 0 !important; }
@@ -2322,15 +2346,49 @@ html.ps-frame .s-done {
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-selection-cell { order: 0; flex: none; width: 16px !important; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:has(> .fi-ta-selection-cell):has(> .fi-ta-cell img) { padding-inline-start: 18px; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:has(> .fi-ta-selection-cell) > .fi-ta-cell:has(img) { margin-inline-start: 0; }
-  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { padding: 12px 18px; gap: 4px 14px; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { padding: 12px 18px; gap: 4px var(--ps-list-row-gap, 14px); }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:has(> .fi-ta-cell img) { padding-inline-start: 64px; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { font-size: 13px; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:hover { background: color-mix(in srgb, var(--s-ink, currentColor) 4%, transparent); }
+  /* Columns in line (V67, Jeroen 29-11): where a row is one line, the whole list shares one set of columns, so a
+     longer name or node no longer pushes the rest of its row aside. The list is a grid and every row takes its
+     columns from it (subgrid): the checkbox, the picture, the name with the room that is left, then each column as
+     wide as its longest text up to --ps-list-cap (longer text is cut; core.js shows it whole on hover), then the
+     row's buttons. Pelican's column titles are back as one quiet row; a click on a title sorts. The switches are
+     custom properties, so the narrow lists below turn it all off by clearing them. */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table { --ps-list-table: grid; --ps-list-parts: contents; --ps-list-row: grid; --ps-list-row-gap: 0px; --ps-list-gap: 14px; grid-template-columns: var(--ps-list-box, ) var(--ps-list-pic, ) minmax(12rem, 1fr) repeat(14, fit-content(var(--ps-list-cap, 16rem))); }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table:has(> tbody > .fi-ta-row > .fi-ta-selection-cell) { --ps-list-box: auto; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table:has(> tbody > .fi-ta-row > .fi-ta-cell img) { --ps-list-pic: auto; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row, :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child, :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tfoot { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell { margin-inline-end: var(--ps-list-gap, 0px); }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)) { margin-inline-end: 0; }
+  /* A text that is longer than its column ends in … (Filament's own text block would only be clipped). */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell .fi-ta-text-item:not(.fi-ta-text-has-badges) { overflow: hidden; text-overflow: ellipsis; }
+  /* A group's heading, a summary and a search row are no columns: one full line each, as before. */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row:is(.fi-ta-group-header-row, .fi-ta-summary-row, .fi-ta-summary-header-row, .fi-ta-individual-search-row) { display: flex; }
+  /* The titles: Pelican's last header row, in the columns of the rows under it. */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:not(:last-child) { display: none; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child { display: var(--ps-list-row, none); align-items: center; padding: 6px 18px; border-bottom: 1px solid var(--s-line, var(--ps-line, currentColor)); }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table:has(> tbody > .fi-ta-row > .fi-ta-cell img):not(:has(> tbody > .fi-ta-row > .fi-ta-selection-cell)) > thead > tr:last-child { padding-inline-start: 64px; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th { display: block; order: 2; min-width: 0; margin-inline-end: var(--ps-list-gap, 0px); padding: 0; overflow: hidden; color: var(--s-muted, inherit); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
+  /* Filament's cells keep their text 12px in (px-3): a title starts where the text under it starts. */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th.fi-ta-header-cell { padding-inline: 12px; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th.fi-ta-selection-cell { order: 0; width: 16px; overflow: visible; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th:is(.fi-ta-actions-header-cell, :last-child:not(.fi-ta-header-cell)) { order: 3; margin-inline-end: 0; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th .fi-ta-header-cell-sort-btn { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th .fi-ta-header-cell-sort-btn .fi-icon { flex: none; width: 12px; height: 12px; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th.fi-ta-header-cell-sorted { color: var(--s-ink, inherit); }
+  /* A title stands over its column. A title has no picture or badge to tell the picture's and the name's column by,
+     so list-columns.js reads them from the rows and marks those two titles. */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th[data-ps-col="picture"] { order: 0; margin-inline-end: 0; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th[data-ps-col="name"] { order: 1; }
 }
 /* Next to a menu (Admin, a server's pages) a list has less room than the window: in a window up to 1100px one line
    per row pressed the columns together until nothing of them was left (K-B84). There a row wraps as on a phone, and
    keeps its checkbox: the name and the row's buttons on the first line, the other columns under the name. */
 @media (min-width: 601px) and (max-width: 1100px) {
+  /* No columns here: the switches of "Columns in line" are cleared, so the list is rows again, without titles. */
+  html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table.fi-ta-table { --ps-list-table: initial; --ps-list-parts: initial; --ps-list-row: initial; --ps-list-row-gap: initial; --ps-list-gap: initial; }
   html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table .fi-ta-row { flex-wrap: wrap; }
   html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table .fi-ta-row::after { display: block; }
   html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table .fi-ta-row > .fi-ta-cell { order: 4; }

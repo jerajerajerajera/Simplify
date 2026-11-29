@@ -74,6 +74,7 @@ return [
         'always_help' => 'Toimii ilman asetuksia, paneelin omassa osoitteessa.',
         'manual' => 'Määritä käsin',
         'live_tip' => 'Näkyykö yhä toinen sivu? Selain voi muistaa vanhan uudelleenohjauksen: kokeile yksityistä ikkunaa.',
+        'checking_address' => 'Tarkistetaan osoitetta…',
         'state_live' => 'Käytössä',
         'state_live_help' => ':url näyttää tilasivusi.',
         'state_dns' => 'Ei vielä löydy',

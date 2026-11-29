@@ -74,6 +74,7 @@ return [
         'always_help' => 'Funcționează fără nicio setare, pe adresa panoului.',
         'manual' => 'Configurează manual',
         'live_tip' => 'Încă vezi altă pagină? Browserul poate ține minte o redirecționare veche: încearcă o fereastră privată.',
+        'checking_address' => 'Se verifică adresa…',
         'state_live' => 'Activ',
         'state_live_help' => ':url afișează pagina ta de stare.',
         'state_dns' => 'Încă negăsit',

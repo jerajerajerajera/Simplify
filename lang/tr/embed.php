@@ -74,6 +74,7 @@ return [
         'always_help' => 'Hiçbir ayar olmadan, panelin kendi adresinde çalışır.',
         'manual' => 'Elle ayarla',
         'live_tip' => 'Hâlâ başka bir sayfa mı görüyorsunuz? Tarayıcınız eski bir yönlendirmeyi hatırlıyor olabilir: gizli pencere deneyin.',
+        'checking_address' => 'Adres denetleniyor…',
         'state_live' => 'Yayında',
         'state_live_help' => ':url durum sayfanızı gösteriyor.',
         'state_dns' => 'Henüz bulunamadı',

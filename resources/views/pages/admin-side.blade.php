@@ -15,9 +15,12 @@
         path: '',
         crumb: null,
         pages: @js(collect($sections)->flatMap(fn ($section) => collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! ($section['single'] ?? false) ? $page['label'] : '', $section['icon'], $section['color']]))->values()),
-        locate(slide = false) {
-            this.path = location.pathname.replace(/\/$/, '');
-            const at = location.pathname + location.search;
+        // Where you are; with `to`, where a click in the menu is taking you, so the menu and the breadcrumb answer at
+        // once while that page loads (admin-loading.js shows the loading icon in the page's place).
+        locate(slide = false, to = null) {
+            const where = to ? new URL(to, location.href) : location;
+            if (to && where.origin !== location.origin) return;
+            const at = where.pathname + where.search;
             let best = ['', '', ''], length = -1;
             for (const page of this.pages) {
                 if (!page[2]) continue;
@@ -26,16 +29,19 @@
                 const score = at === full || (url.search && at.startsWith(full)) ? full.length + 1000 : (at === path || at.startsWith(path + '/') || at.startsWith(path + '?')) ? path.length : -1;
                 if (score > length) { best = page; length = score; }
             }
+            // A click that leaves the Admin pages (All servers, a server) keeps the menu as it is until that page is there.
+            if (to && length < 0) return;
+            this.path = where.pathname.replace(/\/$/, '');
             this.here = length < 0 ? '' : best[0] + '/' + best[1];
             if (best[0]) this.branches[best[0]] = true;
             // The breadcrumb: the group, its page, and on a page under it (an edit page) Pelican's own title.
-            const title = document.querySelector('.fi-main .fi-header-heading')?.textContent.trim() ?? '';
+            const title = to ? '' : document.querySelector('.fi-main .fi-header-heading')?.textContent.trim() ?? '';
             const exact = length >= 1000 || (best[2] && at.replace(/\/$/, '') === new URL(best[2], location.origin).pathname.replace(/\/$/, ''));
             this.crumb = length < 0 ? (title ? { key: '', group: title, icon: 'shield', color: 'currentColor', page: '', sub: '' } : null)
                 : { key: best[0], group: best[3], page: best[4], icon: best[5], color: best[6], sub: exact || title === best[4] || title === best[3] ? '' : title };
             // Admin in the bottom bar comes with #menu: the menu as a page (phones). Livewire also sends navigated on the first load.
             // After a tap in the menu (navigated) the menu slides away over the page; on the first load it is just there.
-            this.slide(location.hash === '#menu' && this.phone(), slide);
+            this.slide(where.hash === '#menu' && this.phone(), slide);
         },
         phone() { return matchMedia('(max-width: 600px)').matches; },
         // Every switch between the menu and the page slides on a phone, as an app does (sheet.js, Jeroen 4-11).
@@ -59,7 +65,7 @@
         all() { return @js($folding).every((key) => this.branches[key]); },
         toggleAll() { const on = !this.all(); for (const key of @js($folding)) this.branches[key] = on; },
      }"
-     x-init="locate(); remember(); swipe(); accent(); crumbWidth()" x-on:livewire:navigated.window="locate(true)" x-on:simplify:admin-menu.window="slide(!open)" x-on:simplify:theme.window="dark = $event.detail.dark; accent()" x-on:keydown.escape.window="slide(false)">
+     x-init="locate(); remember(); swipe(); accent(); crumbWidth()" x-on:livewire:navigate.window="$event.defaultPrevented || locate(true, $event.detail?.url)" x-on:livewire:navigated.window="locate(true)" x-on:simplify:admin-menu.window="slide(!open)" x-on:simplify:theme.window="dark = $event.detail.dark; accent()" x-on:keydown.escape.window="slide(false)">
     <div class="ps-host-backdrop" x-show="open" x-cloak x-on:click="slide(false)"></div>
     {{-- Where you are, as the page's title: All servers (computers; on a phone the bottom bar has it) › group › page. --}}
     <nav class="ps-admin-crumb" aria-label="{{ $u('admin_sections') }}" x-show="crumb && !open" x-cloak>

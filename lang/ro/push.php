@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name are o actualizare',
     'plugin_update_body' => 'Actualizează din Admin → Plugins; Pelican îl instalează.',
     'checking_updates' => 'Se caută actualizări…',
+    'asking_nodes' => 'Se întreabă nodurile…',
     'open_plugins' => 'Deschide pluginurile',
 ];

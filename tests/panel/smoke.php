@@ -74,6 +74,7 @@ use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
 use Simplify\Core\Filament\Admin\PluginFeeds;
+use Simplify\Core\Filament\Admin\SlowLists;
 use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
@@ -744,7 +745,7 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
     if ($list->instance()->isTableLoaded() || $sent !== []) {
         throw new RuntimeException('the Plugins table was drawn (and its feeds asked) with the page: '.json_encode(array_column($sent, 'url')));
     }
-    if (! str_contains($list->html(), 'data-simplify-feeds') || ! str_contains($list->html(), '--s-feeds-label')) {
+    if (! str_contains($list->html(), 'data-simplify-wait') || ! str_contains($list->html(), '--s-wait-label')) {
         throw new RuntimeException('the Plugins table has no "Checking for updates" while it loads');
     }
     $list->call('loadTable');
@@ -763,6 +764,45 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
     if (collect($sent)->countBy('url')->filter(fn (int $n) => $n > 1)->keys()->all() !== []) {
         throw new RuntimeException('a known feed was asked again on the next visit: '.json_encode(array_column($sent, 'url')));
     }
+});
+step('Admin > Servers and Nodes show at once and load their rows after the nodes answered', function () use ($admin, $server) {
+    // Jeroen 29-11: these lists ask the nodes before they can be drawn. While an answer is not known, the table loads
+    // after its page with "Asking the nodes…"; while Pelican still knows every answer it comes with the page.
+    Http::fake(['*' => Http::response([], 200)]);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    // A server that is installing or suspended is not asked; this one is, for the length of this step.
+    $status = $server->status;
+    $server->forceFill(['status' => null])->save();
+    foreach ([SlowLists::SERVERS => 'servers', SlowLists::NODES => 'nodes'] as $page => $list) {
+        if (! class_exists($page)) {
+            throw new RuntimeException("Pelican has no $page: SlowLists does not know this version's $list list");
+        }
+        $keys = SlowLists::keys($list);
+        if ($keys === []) {
+            throw new RuntimeException("no answers to wait for in the $list list, with a server on a node");
+        }
+        array_map(fn (string $key) => cache()->forget($key), $keys);
+        if (! SlowLists::pending($list)) {
+            throw new RuntimeException("the $list list is not pending with its answers forgotten");
+        }
+        $shown = Livewire\Livewire::actingAs($admin)->test($page);
+        if ($shown->instance()->isTableLoaded()) {
+            throw new RuntimeException("the $list table was drawn with the page while the nodes were not asked yet");
+        }
+        if (! str_contains($shown->html(), 'data-simplify-wait') || ! str_contains($shown->html(), '--s-wait-label')) {
+            throw new RuntimeException("the $list table has no \"Asking the nodes\" while it loads");
+        }
+        $shown->call('loadTable');
+        if (! $shown->instance()->isTableLoaded()) {
+            throw new RuntimeException("the $list table did not load after its page");
+        }
+        array_map(fn (string $key) => cache()->put($key, $list === 'servers' ? ContainerStatus::Offline : [], 60), $keys);
+        if (SlowLists::pending($list) || ! Livewire\Livewire::actingAs($admin)->test($page)->instance()->isTableLoaded()) {
+            throw new RuntimeException("with every answer known the $list table still loads after its page");
+        }
+        array_map(fn (string $key) => cache()->forget($key), $keys);
+    }
+    $server->forceFill(['status' => $status])->save();
 });
 step('a power action on a server the user cannot reach is refused', function () use ($admin) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
@@ -2225,6 +2265,19 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
             if (! str_contains($settings, e($text)) && ! str_contains($settings, $text)) {
                 throw new RuntimeException('the steps for the status address miss '.$text);
             }
+        }
+        // An answer that is not remembered goes over the internet: the page shows first and asks after it (Jeroen 29-11).
+        if (str_contains($settings, 'wire:init="checkStatus"')) {
+            throw new RuntimeException('the status address waits although the save remembered its state');
+        }
+        StatusAddress::forget('status.smoke.test');
+        $settings = visit($admin, EmbedSettings::getUrl(panel: 'admin'))->getContent();
+        if (! str_contains($settings, 'wire:init="checkStatus"') || ! str_contains($settings, 'Checking the address') || StatusAddress::known('status.smoke.test')) {
+            throw new RuntimeException('the settings page checked the status address before it showed');
+        }
+        $checked = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->call('checkStatus')->html();
+        if (str_contains($checked, 'wire:init="checkStatus"') || str_contains($checked, 'Checking the address')) {
+            throw new RuntimeException('the status address was not checked after the page showed');
         }
         // The panel's own address would show only the list there: refused.
         Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->set('data.options.status_host', StatusAddress::panelHost() ?: 'localhost')

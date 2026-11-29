@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Lists on a computer: the columns of every row now stand under each other, with one quiet row of column titles above them. A text that is too long for its column ends in "…" and shows whole when you point at it. On a phone and in a narrow window the lists stay as they were.
+- Admin: a click in the menu answers at once. The clicked page is marked in the menu and a loading icon shows until the page is there.
+- Admin › Servers and Admin › Nodes show at once, with "Asking the nodes…" until the rows are ready, instead of waiting for every node before the page shows. While Pelican still knows the answers, the rows come with the page as before.
+- Settings › Website shows at once, with "Checking the address…" where the state of the status page's own address comes, instead of waiting for that check.
 - For themes: one rounding token per part (cards, buttons, fields, badges, popups) and a button height token, so a theme can set each on its own. Nothing looks different without a theme.
 - For add-ons: `Addon::overviewDefaults()` (API 12) sets the standard layout of the overview's Customize, for example a theme's full width with four wide columns. What someone chose in Customize stays theirs; Reset layout goes back to the add-on's standard.
 - Server background: on the server page (pencil › Server background) you can now drag the banner to move it and zoom it in a frame with the shape of the server's card. It changes how the banner sits in the card on the overview, not the picture itself. A server without a place looks as before.

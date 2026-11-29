@@ -74,6 +74,7 @@ return [
         'always_help' => 'Fungerar utan inställning, på panelens egen adress.',
         'manual' => 'Ställ in för hand',
         'live_tip' => 'Ser du fortfarande en annan sida? Webbläsaren kan minnas en gammal omdirigering: prova ett privat fönster.',
+        'checking_address' => 'Kontrollerar adressen…',
         'state_live' => 'Live',
         'state_live_help' => ':url visar din statussida.',
         'state_dns' => 'Inte hittad än',

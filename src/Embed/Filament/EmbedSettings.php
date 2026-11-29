@@ -66,6 +66,18 @@ final class EmbedSettings extends FormPage
         return 'Simplify';
     }
 
+    /**
+     * True once the page asked how the own address answers. A check that is not remembered goes over the internet:
+     * the page shows first, with "Checking the address…" where the state comes (Jeroen 29-11).
+     */
+    public bool $statusChecked = false;
+
+    /** Called by the page once it shows (embed/status.blade.php, wire:init): now the address is checked. */
+    public function checkStatus(): void
+    {
+        $this->statusChecked = true;
+    }
+
     public function mount(): void
     {
         $options = EmbedOptions::all();
@@ -122,7 +134,7 @@ final class EmbedSettings extends FormPage
                 ->columns(['default' => 2, 'sm' => 3, 'lg' => 4])
                 ->schema(fn () => array_map(fn (array $egg) => self::logoField($egg), self::eggs())),
             Section::make($t('status'))->description($t('status_help'))->schema([
-                View::make('simplify::embed.status-intro')->viewData(fn () => self::statusData()),
+                View::make('simplify::embed.status-intro')->viewData(fn () => self::statusData($this->statusChecked)),
                 TextInput::make('options.status_host')->label($t('status_host'))
                     ->placeholder('status.example.com')
                     ->helperText(fn () => self::safely(fn () => StatusAddress::cloudflare(), false) ? $t('status_host_help_auto') : $t('status_host_help'))
@@ -134,7 +146,7 @@ final class EmbedSettings extends FormPage
                             $fail($t('status_invalid'));
                         }
                     }),
-                View::make('simplify::embed.status')->viewData(fn () => self::statusData()),
+                View::make('simplify::embed.status')->viewData(fn () => self::statusData($this->statusChecked)),
                 // How the page of its own looks (/status and the own address); the list on other websites keeps Look.
                 TextInput::make('options.page_title')->label($t('page_title'))->helperText($t('page_title_help'))
                     ->placeholder(fn () => __('simplify::embed-list.title', ['name' => WebApp::name()]))->maxLength(EmbedOptions::PAGE_TITLE),
@@ -309,14 +321,16 @@ final class EmbedSettings extends FormPage
 
     /**
      * What the status part shows: whether Simplify can set the address up (Cloudflare under Subdomains), the
-     * always-on /status address, and how the own address answers.
+     * always-on /status address, and how the own address answers. Without $ask an answer that is not remembered is
+     * not asked for: the page says it is checking and asks once it shows.
      *
-     * @return array{host: string, cloudflare: bool, domain: string, subdomains: string, always: string, state: array{state: string, code: int, to: string, error: string}|null, message: string, record: string, panel: string, wildcard: string}
+     * @return array{host: string, cloudflare: bool, domain: string, subdomains: string, always: string, waiting: bool, state: array{state: string, code: int, to: string, error: string}|null, message: string, record: string, panel: string, wildcard: string}
      */
-    private static function statusData(): array
+    private static function statusData(bool $ask = true): array
     {
         $host = EmbedOptions::all()['status_host'];
-        $state = $host === '' ? null : self::safely(fn () => StatusAddress::state($host), null);
+        $waiting = $host !== '' && ! $ask && ! self::safely(fn () => StatusAddress::known($host), true);
+        $state = $host === '' || $waiting ? null : self::safely(fn () => StatusAddress::state($host), null);
 
         return [
             'host' => $host,
@@ -324,6 +338,7 @@ final class EmbedSettings extends FormPage
             'domain' => (string) self::safely(fn () => SubdomainSettings::domain(), ''),
             'subdomains' => self::safely(fn () => AutomaticSubdomains::getUrl(panel: 'admin'), ''),
             'always' => url('/status'),
+            'waiting' => $waiting,
             'state' => $state,
             'message' => $state === null ? '' : StatusAddress::message($state, $host),
             'record' => $host === '' ? '' : StatusAddress::record($host),

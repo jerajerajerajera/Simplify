@@ -74,6 +74,7 @@ return [
         'always_help' => 'Veikia be nustatymų, paties skydelio adresu.',
         'manual' => 'Nustatyti rankiniu būdu',
         'live_tip' => 'Vis dar matote kitą puslapį? Naršyklė gali prisiminti seną nukreipimą: pabandykite privatų langą.',
+        'checking_address' => 'Tikrinamas adresas…',
         'state_live' => 'Veikia',
         'state_live_help' => ':url rodo jūsų būsenos puslapį.',
         'state_dns' => 'Dar nerasta',

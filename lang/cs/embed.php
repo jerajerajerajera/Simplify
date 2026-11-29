@@ -74,6 +74,7 @@ return [
         'always_help' => 'Funguje bez nastavení, na vlastní adrese panelu.',
         'manual' => 'Nastavit ručně',
         'live_tip' => 'Stále vidíte jinou stránku? Prohlížeč si může pamatovat staré přesměrování: zkuste anonymní okno.',
+        'checking_address' => 'Kontroluje se adresa…',
         'state_live' => 'Funguje',
         'state_live_help' => ':url zobrazuje vaši stavovou stránku.',
         'state_dns' => 'Zatím nenalezeno',

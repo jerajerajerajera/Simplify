@@ -74,6 +74,7 @@ return [
         'always_help' => 'Działa bez ustawień, na własnym adresie panelu.',
         'manual' => 'Skonfiguruj ręcznie',
         'live_tip' => 'Nadal widzisz inną stronę? Przeglądarka może pamiętać stare przekierowanie: spróbuj okna prywatnego.',
+        'checking_address' => 'Sprawdzanie adresu…',
         'state_live' => 'Działa',
         'state_live_help' => ':url pokazuje twoją stronę statusu.',
         'state_dns' => 'Jeszcze nie znaleziono',

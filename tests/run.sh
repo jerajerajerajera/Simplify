@@ -28,6 +28,7 @@ php tests/announcements-email.php
 php tests/embed.php
 php tests/picture.php
 php tests/plugin-feeds.php
+php tests/slow-lists.php
 php tests/banner-place.php
 php tests/subdomains.php
 php tests/subdomains-import.php
@@ -74,6 +75,7 @@ node tests/health-pill-steady.cjs
 node tests/health-pill-attention.cjs
 node tests/admin-menu-page.cjs
 node tests/admin-menu-slide.cjs
+node tests/admin-loading.cjs
 node tests/embed-preview.cjs
 node tests/embed-feed-pop.cjs
 node tests/embed-uptime.cjs
@@ -89,6 +91,7 @@ node tests/files-path.cjs
 node tests/phone-badge.cjs
 node tests/toolbar-fade.cjs
 node tests/list-narrow.cjs
+node tests/list-columns.cjs
 node tests/list-descriptions.cjs
 python3 tests/hub-check.py
 # The audit scripts live on the branch audit-tools (checked out into tests/audit by audit.yml), not in the plugin.

@@ -41,5 +41,6 @@ return [
     'plugin_update_unknown' => ':name har en opdatering',
     'plugin_update_body' => 'Opdater den under Admin → Plugins; Pelican installerer den.',
     'checking_updates' => 'Søger efter opdateringer…',
+    'asking_nodes' => 'Spørger noderne…',
     'open_plugins' => 'Åbn plugins',
 ];

@@ -74,6 +74,7 @@ return [
         'always_help' => 'Virker uden indstilling, på panelets egen adresse.',
         'manual' => 'Sæt det op i hånden',
         'live_tip' => 'Ser du stadig en anden side? Din browser husker måske en gammel omdirigering: prøv et privat vindue.',
+        'checking_address' => 'Tjekker adressen…',
         'state_live' => 'Live',
         'state_live_help' => ':url viser din statusside.',
         'state_dns' => 'Ikke fundet endnu',

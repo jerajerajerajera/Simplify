@@ -74,6 +74,7 @@ return [
         'always_help' => 'Werkt zonder instelling, op het eigen adres van het paneel.',
         'manual' => 'Zelf instellen',
         'live_tip' => 'Zie je nog een andere pagina? Je browser kan een oude doorverwijzing onthouden: probeer een privévenster.',
+        'checking_address' => 'Adres wordt gecontroleerd…',
         'state_live' => 'Live',
         'state_live_help' => ':url toont je statuspagina.',
         'state_dns' => 'Nog niet gevonden',

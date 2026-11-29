@@ -74,6 +74,7 @@ return [
         'always_help' => 'Hoạt động không cần cài đặt, trên địa chỉ của chính bảng điều khiển.',
         'manual' => 'Thiết lập thủ công',
         'live_tip' => 'Vẫn thấy trang khác? Trình duyệt có thể nhớ một chuyển hướng cũ: thử cửa sổ ẩn danh.',
+        'checking_address' => 'Đang kiểm tra địa chỉ…',
         'state_live' => 'Đang chạy',
         'state_live_help' => ':url hiển thị trang trạng thái của bạn.',
         'state_dns' => 'Chưa tìm thấy',
