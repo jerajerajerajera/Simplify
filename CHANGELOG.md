@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- For add-ons: `Addon::overviewDefaults()` (API 12) sets the standard layout of the overview's Customize, for example a theme's full width with four wide columns. What someone chose in Customize stays theirs; Reset layout goes back to the add-on's standard.
+
 ## 2.0.0-beta.21
 
 - Fixed: on a phone the words in the status page's RSS panel (in German, for one) ran outside the panel; they now wrap inside it.

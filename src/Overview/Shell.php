@@ -47,6 +47,8 @@ trait Shell
 
         return [
             'user' => $user->username,
+            // An add-on's standard layout for Customize, such as a theme's (Addon::overviewDefaults).
+            'overview_defaults' => (object) OverviewDefaults::for($user),
             'avatar' => $user->getFilamentAvatarUrl(),
             'panel_name' => trim((string) $settings['brand_name']) ?: (string) config('app.name', 'Pelican'),
             'appearance' => [

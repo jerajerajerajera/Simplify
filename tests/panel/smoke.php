@@ -174,6 +174,11 @@ final class SmokeAddon extends Addon
     {
         return 'Smoke add-on';
     }
+
+    public function overviewDefaults(?User $user): array
+    {
+        return ['cardWidth' => 'wide', 'columns' => 4, 'bad key' => 1, 'user' => $user?->username ?? ''];
+    }
 }
 
 final class HostingAddon extends Addon
@@ -611,6 +616,14 @@ step('admins get the create form of Pelican as a create button', function () use
     $create = Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial()['create'];
     if (! collect($create)->contains(fn (array $button) => ($button['native'] ?? false) && str_contains($button['url'], '/create'))) {
         throw new RuntimeException('no create button: '.json_encode($create));
+    }
+});
+step('an add-on sets the standard layout of Customize for the signed-in user (Addon::overviewDefaults, API 12)', function ($app) use ($admin) {
+    $app->tag([SmokeAddon::class], AddonRegistry::TAG);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    $defaults = (array) Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial()['overview_defaults'];
+    if (($defaults['cardWidth'] ?? null) !== 'wide' || ($defaults['columns'] ?? null) !== 4 || array_key_exists('bad key', $defaults) || ($defaults['user'] ?? null) !== $admin->username) {
+        throw new RuntimeException('the overview does not carry the add-on\'s standard layout: '.json_encode($defaults));
     }
 });
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {
