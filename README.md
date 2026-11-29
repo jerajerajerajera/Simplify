@@ -143,6 +143,10 @@ Announcements are delivered every minute through Pelican's scheduler (`simplify:
 - `pint` formats the code (Laravel preset).
 - `python3 scripts/build-package.py` builds the zip for the Hub.
 
+## Thanks
+
+Thanks to **Khion**, who tested every beta of Simplify 2.0 on a real panel and shared many great ideas along the way, like the announcements and various styling choices. Many bugs were found and fixed thanks to Khion's careful reports.
+
 ## License
 
 Source available, see [LICENSE.md](LICENSE.md). Copyright (c) 2026 Jeroen (jerajerajerajera).
