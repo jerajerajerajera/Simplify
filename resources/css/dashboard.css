@@ -99,7 +99,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-account-username { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
 /* Profile and sign-out slide out beside the avatar instead of opening a menu. */
 /* The account menu: a list with words under the account button, as the account sheet on a phone (V43). */
-.ps-account-menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: var(--ps-z-dropdown); min-width: 240px; padding: 6px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-lg); background: var(--ps-surface); box-shadow: var(--ps-shadow-lg); visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity var(--ps-fast), transform var(--ps-fast), visibility var(--ps-fast); }
+.ps-account-menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: var(--ps-z-dropdown); min-width: 240px; padding: 6px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-popup); background: var(--ps-surface); box-shadow: var(--ps-shadow-lg); visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity var(--ps-fast), transform var(--ps-fast), visibility var(--ps-fast); }
 .ps-account.account-open .ps-account-menu { visibility: visible; opacity: 1; transform: none; }
 .ps-account-actions-inner { display: grid; gap: 2px; }
 .ps-account-actions-inner form { display: grid; }
@@ -165,7 +165,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--ps-accent);
-  border-radius: var(--ps-radius-lg);
+  border-radius: var(--ps-radius-card);
   background: var(--ps-surface);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ps-accent) 7%, transparent);
   transition: box-shadow var(--ps-slow), border-color var(--ps-slow);
@@ -180,7 +180,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-offline-artwork svg { position: absolute; top: 50%; inset-inline-end: -10%; width: auto; height: 80%; aspect-ratio: 1; fill: currentColor; stroke: none; transform: translateY(-50%); }
 .ps-server-open { display: flex; flex-direction: column; width: 100%; height: calc(320px + var(--ps-power-room, 0px)); padding: 18px; border: 0; background: transparent; color: var(--ps-ink); text-align: start; transition: padding var(--ps-slow); }
 .ps-server-open:disabled { cursor: default; }
-.ps-server-open:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -4px; border-radius: var(--ps-radius-lg); }
+.ps-server-open:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -4px; border-radius: var(--ps-radius-card); }
 .ps-server-open[aria-disabled="true"], .ps-list-player-count[aria-disabled="true"] { cursor: default; }
 .ps-server-grid:not(.is-list).has-motd .ps-server-open { height: calc(380px + var(--ps-power-room, 0px)); }
 .ps-server-grid:not(.is-list).no-metrics .ps-server-open { height: calc(240px + var(--ps-power-room, 0px)); }
@@ -393,7 +393,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 
 /* Host health dock: compact summary row that expands upward into node details. and can sit above the servers instead,
    or open as details under the health button in the top bar. */
-.ps-health-panel { position: relative; z-index: 1; flex: none; width: var(--ps-health-width, calc(100% - 8px)); margin: 0 var(--ps-health-left, auto) 14px var(--ps-health-left, auto); border: 1px solid var(--ps-line); border-radius: var(--ps-radius-lg); background: var(--ps-surface); box-shadow: 0 -4px 12px rgb(0 0 0 / .1); }
+.ps-health-panel { position: relative; z-index: 1; flex: none; width: var(--ps-health-width, calc(100% - 8px)); margin: 0 var(--ps-health-left, auto) 14px var(--ps-health-left, auto); border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: var(--ps-surface); box-shadow: 0 -4px 12px rgb(0 0 0 / .1); }
 .ps.dark .ps-health-panel { box-shadow: none; }
 /* Host health as a card among the servers (Customize › Host health › Cards): one line with the state, CPU and RAM under it. */
 .ps-server-entry.ps-health-entry { align-self: start; }
@@ -417,7 +417,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-health-panel.is-popover .ps-node-server > div { grid-column: 1 / -1; }
 /* The top-bar side of it: the health button and the create buttons, in front of the panel icons. */
 .ps-top-overview { display: flex; align-items: center; gap: 8px; margin-inline-end: 6px; }
-.ps-health-pill { --ps-tone: var(--ps-muted); gap: 6px; border-color: color-mix(in srgb, var(--ps-tone) 40%, var(--ps-line)); border-radius: 999px; background: color-mix(in srgb, var(--ps-tone) 10%, var(--ps-surface)); color: var(--ps-tone); font-weight: 650; }
+.ps-health-pill { --ps-tone: var(--ps-muted); gap: 6px; border-color: color-mix(in srgb, var(--ps-tone) 40%, var(--ps-line)); border-radius: var(--ps-radius-badge); background: color-mix(in srgb, var(--ps-tone) 10%, var(--ps-surface)); color: var(--ps-tone); font-weight: 650; }
 .ps-health-pill.healthy { --ps-tone: var(--ps-ok); }
 .ps-health-pill.warning { --ps-tone: var(--ps-warn); }
 .ps-health-pill.critical { --ps-tone: var(--ps-danger); }
@@ -431,7 +431,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps .ps-health-pill.ps-icon-only > span { position: absolute; visibility: hidden; pointer-events: none; }
 .ps .ps-health-pill { position: relative; transition-property: scale, background-color, border-color, color; }
 .ps-health-place button { white-space: nowrap; }
-.ps-host-health { border-radius: calc(var(--ps-radius-lg) - 1px); }
+.ps-host-health { border-radius: max(0px, calc(var(--ps-radius-card) - 1px)); }
 .ps-health-panel.expanded .ps-host-health { border-end-start-radius: 0; border-end-end-radius: 0; }
 /* The fold-open tab sticks out under the card's bottom edge, in the middle, so it reads as "pull this open". */
 .ps-health-tab { position: absolute; bottom: -14px; left: 50%; z-index: 1; display: grid; place-items: center; width: 52px; height: 14px; padding: 0; border: 1px solid var(--ps-line); border-top: 0; border-radius: 0 0 10px 10px; background: var(--ps-surface); color: var(--ps-muted); cursor: pointer; transform: translateX(-50%); transition: color var(--ps-fast), background-color var(--ps-fast); }
@@ -449,7 +449,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-health-tab svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transition: transform var(--ps-slow); }
 .ps-health-tab.expanded svg { transform: rotate(-90deg); }
 .ps-host-health { display: grid; grid-template-columns: minmax(200px, 1.2fr) repeat(4, minmax(0, 1fr)); align-items: center; gap: 18px; padding: 10px 16px; cursor: pointer; transition: background-color var(--ps-fast); }
-.ps-host-health:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -2px; border-radius: var(--ps-radius-lg); }
+.ps-host-health:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -2px; border-radius: var(--ps-radius-card); }
 .ps-host-state { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ps-host-state > div { display: grid; align-content: center; gap: 2px; min-width: 0; }
 .ps-host-metric { min-width: 0; }
@@ -540,7 +540,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 
 /* Server page -------------------------------------------------------------------------------- */
 .ps-back-overview { align-self: flex-start; }
-.ps-statusbar { position: fixed; top: 10px; left: 50%; z-index: var(--ps-z-sticky, 30); display: flex; align-items: center; gap: 14px; width: min(1400px, calc(100% - 32px)); padding: 8px 10px 8px 16px; border: 1px solid var(--ps-line); border-inline-start: 3px solid var(--ps-accent); border-radius: var(--ps-radius-lg); background: color-mix(in srgb, var(--ps-surface) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgb(0 0 0 / .18); opacity: 0; pointer-events: none; transform: translate(-50%, -16px); transition: opacity var(--ps-fast), transform var(--ps-slow); }
+.ps-statusbar { position: fixed; top: 10px; left: 50%; z-index: var(--ps-z-sticky, 30); display: flex; align-items: center; gap: 14px; width: min(1400px, calc(100% - 32px)); padding: 8px 10px 8px 16px; border: 1px solid var(--ps-line); border-inline-start: 3px solid var(--ps-accent); border-radius: var(--ps-radius-card); background: color-mix(in srgb, var(--ps-surface) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgb(0 0 0 / .18); opacity: 0; pointer-events: none; transform: translate(-50%, -16px); transition: opacity var(--ps-fast), transform var(--ps-slow); }
 /* Full screen width: the overview (Customize overview) and server pages (Customize server page) each have their own switch; host mode keeps its column, phones are full width already. */
 .ps.is-full-width:not(.server-active, .host-mode) :is(.ps-top, .ps-server-stage, .ps-server-stage.is-list) { max-width: none; }
 .ps.server-active.is-server-full-width .ps-statusbar { width: calc(100% - 32px); }
@@ -572,10 +572,10 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   /* Visible, so the ⋯ and colour menus open below the card; the artwork clips itself (.ps-info-decor). */
   overflow: visible;
   border: 1px solid var(--ps-accent);
-  border-radius: var(--ps-radius-lg);
+  border-radius: var(--ps-radius-card);
   background: var(--ps-surface);
 }
-.ps-info-decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: calc(var(--ps-radius-lg) - 1px); pointer-events: none; }
+.ps-info-decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: max(0px, calc(var(--ps-radius-card) - 1px)); pointer-events: none; }
 .ps-server-banner { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: right center; opacity: .5; filter: blur(6px); pointer-events: none; transform: scale(1.04); mask-image: linear-gradient(to right, transparent 45%, #000 100%); }
 .ps.dark .ps-server-banner { opacity: .55; }
 .ps-server-info .ps-offline-artwork { width: 100%; opacity: .42; filter: blur(1px); mask-image: linear-gradient(to right, transparent 30%, #000 78%); }
@@ -721,7 +721,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   padding: 14px;
   overflow: hidden;
   border: 1px solid var(--ps-line);
-  border-radius: var(--ps-radius-lg);
+  border-radius: var(--ps-radius-card);
   background: var(--ps-surface);
   color: var(--ps-ink);
   text-align: start;
@@ -738,7 +738,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-widget-icon svg { width: 24px; height: 24px; }
 .ps-widget strong { display: -webkit-box; overflow: hidden; font-size: 15px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .ps-widget small { display: -webkit-box; overflow: hidden; margin-top: 6px; color: var(--ps-muted); font-size: 12px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.ps-console { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--ps-console-line); border-radius: var(--ps-radius-lg); background: var(--ps-console-bg); color: var(--ps-console-ink); }
+.ps-console { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--ps-console-line); border-radius: var(--ps-radius-card); background: var(--ps-console-bg); color: var(--ps-console-ink); }
 .ps-console-title { display: flex; flex: none; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--ps-console-line); font-size: 13px; white-space: nowrap; }
 .ps-terminal-icon { color: var(--ps-console-muted); font: 700 17px var(--ps-mono); }
 .ps-console-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ps-console-muted); }
@@ -779,7 +779,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   .ps-mobile-label { display: block !important; font-size: 14px; font-weight: 500; }
   .ps-nav-items > .ps-nav-admin, .ps-nav-items > .ps-nav-view { order: 0; }
   .ps-nav-heading { display: block; margin: 6px 12px 0; }
-  .ps-nav-items { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: var(--ps-z-dropdown); display: none; flex-direction: column; align-items: stretch; gap: 4px; width: 250px; max-width: calc(100vw - 28px); max-height: calc(100dvh - 100px); padding: 8px; overflow-y: auto; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-lg); background: var(--ps-surface); box-shadow: var(--ps-shadow-lg); }
+  .ps-nav-items { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: var(--ps-z-dropdown); display: none; flex-direction: column; align-items: stretch; gap: 4px; width: 250px; max-width: calc(100vw - 28px); max-height: calc(100dvh - 100px); padding: 8px; overflow-y: auto; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: var(--ps-surface); box-shadow: var(--ps-shadow-lg); }
   .nav-open .ps-nav-items { display: flex; }
   .ps-nav-items > .ps-btn.is-icon, .ps-nav-items > div > .ps-btn.is-icon { justify-content: flex-start; gap: 12px; width: 100%; padding: 0 12px; }
   .ps-nav-items > div { width: 100%; }
@@ -901,7 +901,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-frame-tools .s-sort { display: flex; flex: none; align-items: center; gap: 4px; }
 .ps-frame-tools .s-sort-select { width: auto; max-width: 180px; height: var(--ps-h-sm); min-height: 0; padding-block: 0; font-size: 13px; }
 .ps-frame-search svg { position: absolute; top: 50%; inset-inline-start: 10px; width: 16px; height: 16px; color: var(--ps-muted); transform: translateY(-50%); pointer-events: none; }
-.ps-frame-search input { box-sizing: border-box; width: 100%; height: var(--ps-h-sm); padding: 0 10px 0 33px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-sm); background: var(--ps-field); color: var(--ps-ink); font: 500 13px/1 var(--ps-font); outline: none; }
+.ps-frame-search input { box-sizing: border-box; width: 100%; height: var(--ps-h-sm); padding: 0 10px 0 33px; border: 1px solid var(--ps-line); border-radius: calc(var(--ps-radius-field) * 7 / 10); background: var(--ps-field); color: var(--ps-ink); font: 500 13px/1 var(--ps-font); outline: none; }
 .ps-frame-search input:focus { border-color: var(--ps-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-accent) 20%, transparent); }
 .ps-frame-tools .ps-btn svg { width: 16px; height: 16px; }
 .ps-frame-segments { flex: none; margin-inline-end: auto; }
@@ -920,7 +920,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   .ps-host-menu-toggle > span { flex: 1; min-width: 0; overflow: hidden; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
   .ps-host-menu-chevron { flex: none; width: 16px; height: 16px; transform: rotate(90deg); }
   .ps-host-main { flex: 1 0 auto; height: max(440px, calc(100dvh - 190px)); overflow: hidden; }
-  .ps-host-side { position: fixed; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; z-index: var(--ps-z-modal, 80); max-height: 82dvh; border: 0; border-top: 1px solid var(--ps-line); border-radius: 18px 18px 0 0; background: var(--ps-surface); box-shadow: var(--ps-shadow-modal); transform: translateY(105%); visibility: hidden; transition: transform var(--ps-slow), visibility var(--ps-slow); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ps-host-side { position: fixed; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; z-index: var(--ps-z-modal, 80); max-height: 82dvh; border: 0; border-top: 1px solid var(--ps-line); border-radius: calc(var(--ps-radius-popup) * 9 / 7) calc(var(--ps-radius-popup) * 9 / 7) 0 0; background: var(--ps-surface); box-shadow: var(--ps-shadow-modal); transform: translateY(105%); visibility: hidden; transition: transform var(--ps-slow), visibility var(--ps-slow); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .ps-host.menu-open .ps-host-side { transform: none; visibility: visible; }
   .ps-host-backdrop { display: block; position: fixed; inset: 0; z-index: calc(var(--ps-z-modal, 80) - 1); background: var(--ps-backdrop); }
   .ps-host-menu-close { display: inline-flex; flex: none; align-self: center; margin: 0 6px; }
@@ -992,10 +992,10 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 
 /* Cards in the style of the server page: rounder corners, a softer accent border that brightens on hover,
    and icons in rounded tinted squares. */
-.ps-server-card { border-color: color-mix(in srgb, var(--ps-accent) 38%, var(--ps-line)); border-radius: 20px; }
+.ps-server-card { border-color: color-mix(in srgb, var(--ps-accent) 38%, var(--ps-line)); border-radius: calc(var(--ps-radius-card) * 10 / 7); }
 .ps-server-card:hover { border-color: var(--ps-accent); }
 .ps-card-icon, .ps-card-egg-icon { border-radius: 14px; }
-.ps-server-grid.is-list .ps-server-card { border-radius: 16px; }
+.ps-server-grid.is-list .ps-server-card { border-radius: calc(var(--ps-radius-card) * 8 / 7); }
 /* Inside the host mode pane the pane header already names the server: no floating status bar there,
    and the section menu sticks to the top of the frame. */
 /* Docked sections are part of the page: scrolling past their content scrolls the page on. */
@@ -1018,7 +1018,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-overview > .ps-health-panel.is-popover { margin: 0; }
 .ps-server-scroll { mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent calc(100% - 4px)); }
 /* Customize overview: each option has a name, a one-line explanation and its control on the right. */
-.ps-overview-appearance-menu { width: 400px; padding: 16px; border-radius: 18px; }
+.ps-overview-appearance-menu { width: 400px; padding: 16px; border-radius: calc(var(--ps-radius-popup) * 9 / 7); }
 .ps-overview-appearance-menu .ps-dropdown-title { font-size: 15px; }
 .ps-dropdown-hint { margin: 0 0 6px; color: var(--ps-muted); font-size: 12px; }
 .ps-customize { display: grid; gap: 2px; }
@@ -1128,7 +1128,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 
   /* Compact server rows: icon, name, status and live numbers, with the main power action on the right. */
   .ps .ps-server-grid.is-list { gap: 10px; }
-  .ps .ps-server-grid.is-list .ps-server-card { border-radius: 16px; }
+  .ps .ps-server-grid.is-list .ps-server-card { border-radius: calc(var(--ps-radius-card) * 8 / 7); }
   .ps .ps-server-grid.is-list .ps-server-open,
   .ps .ps-server-grid.is-list .has-power .ps-server-open,
   .ps .ps-server-grid.is-list .has-power:is(:hover, :focus-within, .confirming-power, .power-shown) .ps-server-open { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: center; gap: 2px 12px; height: auto; min-height: 76px; padding: 12px 14px; }
@@ -1153,12 +1153,12 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   /* Power: only the main action (start when offline, otherwise stop), 48 px, always visible. */
   .ps .ps-server-grid.is-list .ps-overview-power-wrap { position: absolute; top: 50%; inset-inline-end: 12px; bottom: auto; inset-inline-start: auto; width: auto; visibility: visible; pointer-events: auto; transform: translateY(-50%); }
   .ps .ps-server-grid.is-list .ps-overview-power { display: flex; gap: 6px; height: auto; padding: 0; border: 0; background: none; }
-  .ps .ps-server-grid.is-list .ps-overview-power > .ps-btn { width: 48px; height: 48px; min-height: 48px; border-radius: 14px; background: var(--ps-surface); }
+  .ps .ps-server-grid.is-list .ps-overview-power > .ps-btn { width: 48px; height: 48px; min-height: 48px; border-radius: calc(var(--ps-radius-btn) * 7 / 5); background: var(--ps-surface); }
   .ps .ps-server-grid.is-list .ps-overview-power > .ps-btn:is(:disabled, [data-power="restart"], [data-power="kill"]) { display: none; }
   .ps .ps-server-grid.is-list .ps-overview-power > .ps-btn svg { width: 20px; height: 20px; }
   .ps .ps-server-grid.is-list .ps-overview-power.is-confirming > .ps-btn { display: none; }
   .ps .ps-server-grid.is-list .ps-power-confirm { position: static; display: flex; flex-wrap: nowrap; gap: 6px; padding: 0; background: none; }
-  .ps .ps-server-grid.is-list .ps-power-confirm > .ps-btn { width: 48px; height: 48px; border-radius: 14px; }
+  .ps .ps-server-grid.is-list .ps-power-confirm > .ps-btn { width: 48px; height: 48px; border-radius: calc(var(--ps-radius-btn) * 7 / 5); }
 
   /* Tab bar. The panel menu opens above it, so it is reachable from anywhere on the page. */
   .ps:not(.server-active, .host-mode) .ps-mobile-menu { display: none !important; }
@@ -1402,7 +1402,7 @@ body:has(.ps-server-top) .fi-page-header-main-ctn { padding-top: 0 !important; }
    The cap above sat on .fi-main-ctn, which the switch never reached (K-B69). */
 body:has(.ps-server-top):has(:is(.ps-server-top.is-server-full-width, .fi-main.fi-width-full, .fi-main.fi-width-screen)) .fi-main-ctn { max-width: none !important; }
 body:has(.ps-server-top):has(:is(.ps-server-top.is-server-full-width, .fi-main.fi-width-full, .fi-main.fi-width-screen)) .ps-server-top .ps-top { max-width: none; }
-.ps-server-menu { grid-area: nav; position: sticky; top: 14px; align-self: start; display: flex; flex-direction: column; gap: 1px; max-height: calc(100dvh - 28px); padding: 10px; overflow-y: auto; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-lg); background: var(--ps-surface); }
+.ps-server-menu { grid-area: nav; position: sticky; top: 14px; align-self: start; display: flex; flex-direction: column; gap: 1px; max-height: calc(100dvh - 28px); padding: 10px; overflow-y: auto; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: var(--ps-surface); }
 .ps-server-menu .ps-widget { display: flex; flex: none; height: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; min-height: 40px; padding: 4px 8px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--ps-ink); text-decoration: none; }
 .ps-server-menu .ps-widget:is(:hover, :focus-visible) { background: var(--ps-raised); }
 .ps-server-menu .ps-widget[aria-current="page"] { border-color: var(--ps-line-strong); background: var(--ps-raised); }
@@ -1447,7 +1447,7 @@ body:has(.ps-server-top) .fi-page-header-main-ctn:not(:has(.fi-ta, > .fi-header 
    own frame and become parts split by a line; tables run from edge to edge. */
 html.ps-fit .ps-server-menu { height: var(--ps-fit); max-height: var(--ps-fit); }
 html.ps-fit body:has(.ps-server-top) .fi-main-ctn > .fi-main { box-sizing: border-box; display: flex; flex-direction: column; height: var(--ps-fit); padding: 0 !important; overflow: hidden; }
-html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main-ctn > .fi-main { border: 1px solid var(--ps-line); border-radius: var(--ps-radius-lg); background: var(--ps-surface); }
+html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main-ctn > .fi-main { border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: var(--ps-surface); }
 html.ps-fit body:has(.ps-server-top) .fi-main > .fi-page,
 html.ps-fit body:has(.ps-server-top) .fi-page-header-main-ctn { display: flex; flex: 1; flex-direction: column; min-height: 0; row-gap: 0 !important; padding: 0 !important; }
 html.ps-fit body:has(.ps-server-top) .fi-page-main { position: relative; flex: 1; min-height: 0; padding: 0 !important; overflow-y: auto; overscroll-behavior: contain; }
@@ -1480,7 +1480,7 @@ body:has(.ps-server-top.is-console) :is([wire\:name$="\\ServerOverview"], [wire\
 /* The card is Pelican's console widget. Up to rc.2 the output is its child; from rc.3 the output sits in Pelican's
    .console-wrapper, with Pelican's own Copy and Download buttons over its top right corner. Those lay over the title
    row's tools, so they come into the title row instead (server.js consoleActions). */
-:has(> #terminal, > .console-wrapper > #terminal):not(.console-wrapper) { overflow: hidden; border: 1px solid var(--ps-console-line); border-radius: var(--ps-radius-lg); background: var(--ps-console-card) !important; color: var(--ps-console-ink); box-shadow: none !important; }
+:has(> #terminal, > .console-wrapper > #terminal):not(.console-wrapper) { overflow: hidden; border: 1px solid var(--ps-console-line); border-radius: var(--ps-radius-card); background: var(--ps-console-card) !important; color: var(--ps-console-ink); box-shadow: none !important; }
 /* Pelican's own terminal colour for the whole card, so the output has no box of its own. The room around the output is
    padding of xterm's own element: Pelican's fit counts that one, not the padding of #terminal, so the rows and columns
    fit the box and no line ends behind the command bar or the right edge. */
@@ -1492,7 +1492,7 @@ body:has(.ps-server-top.is-console) :is([wire\:name$="\\ServerOverview"], [wire\
 #terminal > .ps-console-title { position: absolute; inset: 0 0 auto; z-index: 11; height: 56px; color: var(--ps-console-ink); }
 .console-wrapper:has(.ps-console-title) > .console-tools { display: none !important; }
 :has(> #terminal, > .console-wrapper):not(.console-wrapper) > div:has(#send-command) { gap: 10px; min-height: 62px; padding: 10px 14px; border-top: 1px solid var(--ps-console-line); background: transparent !important; color: var(--ps-console-muted); border-radius: 0 !important; }
-#send-command { height: 42px; padding: 8px 10px !important; border: 1px solid var(--ps-console-line) !important; border-radius: var(--ps-radius-sm); background: var(--ps-console-bg) !important; color: var(--ps-console-ink); font: 13px var(--ps-mono); }
+#send-command { height: 42px; padding: 8px 10px !important; border: 1px solid var(--ps-console-line) !important; border-radius: calc(var(--ps-radius-field) * 7 / 10); background: var(--ps-console-bg) !important; color: var(--ps-console-ink); font: 13px var(--ps-mono); }
 #send-command:focus { border-color: var(--ps-accent) !important; }
 #send-command::placeholder { color: var(--ps-console-muted); }
 html.ps-console-window :is(.ps-server-top > .ps-main, .ps-server-menu, .ps-phone-sections, .ps-statusbar, .fi-footer, [data-ps-footer]) { display: none !important; }
@@ -1525,7 +1525,7 @@ html.ps-low .ps-server-stats .ps-stat-top span { overflow: hidden; text-overflow
 /* The installation view on the server page, as in 0.7.0: the steps and the time while Pelican installs. */
 /* Pelican's own "has not yet completed its installation" warning says what the install card above already shows. */
 body:has(.ps-install:not([style*="none"], [x-cloak])) .fi-main .fi-page .fi-callout.fi-color-warning { display: none; }
-.ps-install { display: grid; gap: 18px; margin-bottom: 14px; padding: 20px 22px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-lg); background: var(--ps-surface); }
+.ps-install { display: grid; gap: 18px; margin-bottom: 14px; padding: 20px 22px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: var(--ps-surface); }
 .ps-install-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .ps-install-icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--ps-line); border-radius: 12px; background: var(--ps-raised); color: var(--ps-muted); }
 .ps-install-icon img { width: 100%; height: 100%; object-fit: cover; }
@@ -1630,7 +1630,7 @@ body:has(.ps-install:not([style*="none"], [x-cloak])) .fi-main .fi-page .fi-call
   .ps .ps-dropdown, .ps .ps-account-menu, .ps .ps-account.account-open .ps-account-menu {
     position: fixed; inset: auto 0 0; z-index: var(--ps-z-modal); width: auto; min-width: 0; max-width: none; height: auto; max-height: 86dvh !important; margin: 0;
     padding: 26px 12px calc(14px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain;
-    border: 0; border-radius: 20px 20px 0 0; background: var(--ps-surface); box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--ps-backdrop) calc(100% - var(--ps-drag, 0%)), transparent), var(--ps-shadow-modal); transform: none; font-size: 14px;
+    border: 0; border-radius: calc(var(--ps-radius-popup) * 10 / 7) calc(var(--ps-radius-popup) * 10 / 7) 0 0; background: var(--ps-surface); box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--ps-backdrop) calc(100% - var(--ps-drag, 0%)), transparent), var(--ps-shadow-modal); transform: none; font-size: 14px;
   }
   .ps .ps-dropdown::before, .ps .ps-account-menu::before { content: ""; position: absolute; top: 9px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 99px; background: var(--ps-line); }
   .ps .ps-dropdown-title { margin-bottom: 8px; padding-inline: 4px; font-size: 16px; }
