@@ -44,6 +44,13 @@
   --ps-radius-lg: 14px;
   --ps-radius-xl: 18px;
   --ps-radius-pill: 999px;
+  /* One rounding per part, so a theme can round each part on its own (ADDONS.md). The standard is what each part
+     had before; sizes that differ within a part (a small button, a sheet on a phone) scale with it. */
+  --ps-radius-card: var(--ps-radius-lg);
+  --ps-radius-btn: var(--ps-radius);
+  --ps-radius-field: var(--ps-radius);
+  --ps-radius-badge: var(--ps-radius-pill);
+  --ps-radius-popup: var(--ps-radius-lg);
 
   --ps-space-1: 4px;
   --ps-space-2: 8px;
@@ -57,6 +64,9 @@
   --ps-h: 38px;
   --ps-h-sm: 30px;
   --ps-h-lg: 46px;
+  /* The height of Simplify's buttons (.ps-btn, .ps-btn.is-sm), for a theme's button size; fields keep --ps-h. */
+  --ps-btn-h: var(--ps-h);
+  --ps-btn-h-sm: var(--ps-h-sm);
 
   --ps-shadow-sm: 0 1px 2px rgb(0 0 0 / .05);
   --ps-shadow: 0 6px 20px rgb(0 0 0 / .08);
