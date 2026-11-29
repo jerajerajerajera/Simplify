@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-beta.22
+
 - Lists on a computer: the columns of every row now stand under each other, with one quiet row of column titles above them. A text that is too long for its column ends in "…" and shows whole when you point at it. On a phone and in a narrow window the lists stay as they were.
 - Admin: a click in the menu answers at once. The clicked page is marked in the menu and a loading icon shows until the page is there.
 - Admin › Servers and Admin › Nodes show at once, with "Asking the nodes…" until the rows are ready, instead of waiting for every node before the page shows. While Pelican still knows the answers, the rows come with the page as before.
