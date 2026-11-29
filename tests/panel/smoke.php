@@ -177,7 +177,7 @@ final class SmokeAddon extends Addon
 
     public function overviewDefaults(?User $user): array
     {
-        return ['cardWidth' => 'wide', 'columns' => 4, 'bad key' => 1, 'user' => $user?->username ?? ''];
+        return ['cardWidth' => $user === null ? 'narrow' : 'wide', 'columns' => 4, 'bad key' => 1];
     }
 }
 
@@ -622,7 +622,7 @@ step('an add-on sets the standard layout of Customize for the signed-in user (Ad
     $app->tag([SmokeAddon::class], AddonRegistry::TAG);
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
     $defaults = (array) Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial()['overview_defaults'];
-    if (($defaults['cardWidth'] ?? null) !== 'wide' || ($defaults['columns'] ?? null) !== 4 || array_key_exists('bad key', $defaults) || ($defaults['user'] ?? null) !== $admin->username) {
+    if (($defaults['cardWidth'] ?? null) !== 'wide' || ($defaults['columns'] ?? null) !== 4 || array_key_exists('bad key', $defaults)) {
         throw new RuntimeException('the overview does not carry the add-on\'s standard layout: '.json_encode($defaults));
     }
 });
