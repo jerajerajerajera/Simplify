@@ -8,8 +8,6 @@ return [
     'return' => 'Μετάβαση στο πάνελ Simplify',
     'saved' => 'Οι ρυθμίσεις αποθηκεύτηκαν',
     'page_title' => 'Ρυθμίσεις Simplify',
-    'pelican_frame_title' => 'Ρυθμίσεις Pelican: :label',
-    'pelican_frame' => 'Οι ρυθμίσεις :label του ίδιου του Pelican.',
     'save_note' => 'Οι αλλαγές ισχύουν για όλους σε αυτό το πάνελ μετά την αποθήκευση.',
     'profile' => [
         'support' => 'Σύνδεσμος υποστήριξης',

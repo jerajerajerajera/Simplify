@@ -179,8 +179,6 @@ return [
         'title' => 'Weboldalba ágyazás',
         'help' => 'Megjeleníti ezt a szervert a panel nyilvános szerverlistáján a nevével, állapotával, csatlakozási címével és azzal, amit lent kitöltesz.',
         'show' => 'Mutatás a weboldalon',
-        'shown' => 'A szerver most már a weboldalon van',
-        'hidden' => 'A szerver már nincs a weboldalon',
         'description' => 'Leírás',
         'description_placeholder' => 'A szerver leírása a Pelicanban',
         'description_help' => 'Üresen a szerver Pelicanban megadott leírását használja.',

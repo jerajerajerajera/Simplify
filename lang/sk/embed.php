@@ -179,8 +179,6 @@ return [
         'title' => 'Vloženie na web',
         'help' => 'Zobrazí tento server vo verejnom zozname serverov panela s názvom, stavom, adresou na pripojenie a tým, čo vyplníte nižšie.',
         'show' => 'Zobraziť na webe',
-        'shown' => 'Server je teraz na webe',
-        'hidden' => 'Server už nie je na webe',
         'description' => 'Popis',
         'description_placeholder' => 'Popis tohto servera v Pelicane',
         'description_help' => 'Prázdne použije popis servera v Pelicane.',

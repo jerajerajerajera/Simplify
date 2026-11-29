@@ -179,8 +179,6 @@ return [
         'title' => 'Nhúng vào trang web',
         'help' => 'Hiển thị máy chủ này trong danh sách máy chủ công khai của bảng điều khiển, với tên, trạng thái, địa chỉ tham gia và những gì bạn điền bên dưới.',
         'show' => 'Hiển thị trên trang web',
-        'shown' => 'Máy chủ này giờ đã có trên trang web',
-        'hidden' => 'Máy chủ này không còn trên trang web',
         'description' => 'Mô tả',
         'description_placeholder' => 'Mô tả của máy chủ này trong Pelican',
         'description_help' => 'Để trống sẽ dùng mô tả của máy chủ trong Pelican.',

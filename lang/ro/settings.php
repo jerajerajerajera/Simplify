@@ -8,8 +8,6 @@ return [
     'return' => 'Mergeți la panoul Simplify',
     'saved' => 'Setări salvate',
     'page_title' => 'Setări Simplify',
-    'pelican_frame_title' => 'Setări Pelican: :label',
-    'pelican_frame' => 'Setările :label proprii ale Pelican.',
     'save_note' => 'Modificările se aplică tuturor celor de pe acest panou după salvare.',
     'profile' => [
         'support' => 'Link de asistență',

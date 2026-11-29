@@ -8,8 +8,6 @@ return [
     'return' => 'Gå til Simplify-panelet',
     'saved' => 'Innstillinger lagret',
     'page_title' => 'Simplify-innstillinger',
-    'pelican_frame_title' => 'Pelican-innstillinger: :label',
-    'pelican_frame' => 'Pelicans egne :label-innstillinger.',
     'save_note' => 'Endringer gjelder for alle på dette panelet etter lagring.',
     'profile' => [
         'support' => 'Støttelenke',

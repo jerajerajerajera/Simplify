@@ -8,8 +8,6 @@ return [
     'return' => 'Ke Panel Simplify',
     'saved' => 'Pengaturan disimpan',
     'page_title' => 'Pengaturan Simplify',
-    'pelican_frame_title' => 'Pengaturan Pelican: :label',
-    'pelican_frame' => 'Pengaturan :label milik Pelican sendiri.',
     'save_note' => 'Perubahan berlaku untuk semua orang di panel ini setelah disimpan.',
     'profile' => [
         'support' => 'Tautan bantuan',

@@ -8,8 +8,6 @@ return [
     'return' => 'Aller au panel Simplify',
     'saved' => 'Paramètres enregistrés',
     'page_title' => 'Paramètres de Simplify',
-    'pelican_frame_title' => 'Paramètres de Pelican : :label',
-    'pelican_frame' => 'Paramètres :label propres à Pelican.',
     'save_note' => 'Les modifications s’appliquent à tout le monde sur ce panel après l’enregistrement.',
     'profile' => [
         'support' => 'Lien d\'aide',

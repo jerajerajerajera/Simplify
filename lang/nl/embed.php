@@ -179,8 +179,6 @@ return [
         'title' => 'Website-embed',
         'help' => 'Toont deze server in de openbare serverlijst van het paneel, met naam, status en verbindingsadres, en wat je hieronder invult.',
         'show' => 'Tonen op de website',
-        'shown' => 'Deze server staat nu op de website',
-        'hidden' => 'Deze server staat niet meer op de website',
         'description' => 'Beschrijving',
         'description_placeholder' => 'De beschrijving van deze server in Pelican',
         'description_help' => 'Leeg gebruikt de beschrijving van de server in Pelican.',

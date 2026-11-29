@@ -179,8 +179,6 @@ return [
         'title' => 'Įterpimas į svetainę',
         'help' => 'Rodo šį serverį viešame panelės serverių sąraše su pavadinimu, būsena, prisijungimo adresu ir tuo, ką įrašysite žemiau.',
         'show' => 'Rodyti svetainėje',
-        'shown' => 'Serveris dabar yra svetainėje',
-        'hidden' => 'Serverio svetainėje nebėra',
         'description' => 'Aprašymas',
         'description_placeholder' => 'Šio serverio aprašymas Pelican',
         'description_help' => 'Tuščias naudoja serverio aprašymą Pelican.',

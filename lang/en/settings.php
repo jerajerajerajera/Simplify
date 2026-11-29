@@ -8,8 +8,6 @@ return [
     'return' => 'Go to Simplify Panel',
     'saved' => 'Settings saved',
     'page_title' => 'Simplify settings',
-    'pelican_frame_title' => 'Pelican settings: :label',
-    'pelican_frame' => 'Pelican\'s own :label settings.',
     'save_note' => 'Changes apply to everyone on this panel after saving.',
     'profile' => [
         'support' => 'Support link',

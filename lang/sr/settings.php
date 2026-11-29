@@ -8,8 +8,6 @@ return [
     'return' => 'Иди на Simplify панел',
     'saved' => 'Подешавања сачувана',
     'page_title' => 'Simplify подешавања',
-    'pelican_frame_title' => 'Pelican подешавања: :label',
-    'pelican_frame' => 'Сопствена :label подешавања Pelican-а.',
     'save_note' => 'Промене важе за све на овом панелу после чувања.',
     'profile' => [
         'support' => 'Линк за подршку',

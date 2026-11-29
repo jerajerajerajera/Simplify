@@ -179,8 +179,6 @@ return [
         'title' => 'Intégration au site web',
         'help' => 'Affiche ce serveur dans la liste publique des serveurs du panel, avec son nom, son état, son adresse de connexion et ce que vous remplissez ci-dessous.',
         'show' => 'Afficher sur le site',
-        'shown' => 'Ce serveur est maintenant sur le site',
-        'hidden' => 'Ce serveur n\'est plus sur le site',
         'description' => 'Description',
         'description_placeholder' => 'La description de ce serveur dans Pelican',
         'description_help' => 'Vide utilise la description du serveur dans Pelican.',

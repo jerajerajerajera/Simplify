@@ -8,8 +8,6 @@ return [
     'return' => 'Перейти в панель Simplify',
     'saved' => 'Настройки сохранены',
     'page_title' => 'Настройки Simplify',
-    'pelican_frame_title' => 'Настройки Pelican: :label',
-    'pelican_frame' => 'Собственные настройки :label в Pelican.',
     'save_note' => 'Изменения после сохранения действуют для всех на этой панели.',
     'profile' => [
         'support' => 'Ссылка на поддержку',

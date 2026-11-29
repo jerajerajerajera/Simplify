@@ -179,8 +179,6 @@ return [
         'title' => '网站嵌入',
         'help' => '在面板的公开服务器列表中显示此服务器，包括名称、状态、加入地址以及你在下方填写的内容。',
         'show' => '在网站上显示',
-        'shown' => '这台服务器现在显示在网站上',
-        'hidden' => '这台服务器已不再显示在网站上',
         'description' => '描述',
         'description_placeholder' => '此服务器在 Pelican 中的描述',
         'description_help' => '留空则使用服务器在 Pelican 中的描述。',

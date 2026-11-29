@@ -8,8 +8,6 @@ return [
     'return' => 'Simplify Panel へ移動',
     'saved' => '設定を保存しました',
     'page_title' => 'Simplify 設定',
-    'pelican_frame_title' => 'Pelican 設定: :label',
-    'pelican_frame' => 'Pelican 自身の :label 設定です。',
     'save_note' => '保存すると、このパネルの全員に変更が適用されます。',
     'profile' => [
         'support' => 'サポートリンク',

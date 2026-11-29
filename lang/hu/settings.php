@@ -8,8 +8,6 @@ return [
     'return' => 'Ugrás a Simplify-panelre',
     'saved' => 'Beállítások mentve',
     'page_title' => 'Simplify-beállítások',
-    'pelican_frame_title' => 'Pelican-beállítások: :label',
-    'pelican_frame' => 'A Pelican saját beállításai: :label.',
     'save_note' => 'A módosítások mentés után a panel minden felhasználójára érvényesek.',
     'profile' => [
         'support' => 'Támogatási hivatkozás',

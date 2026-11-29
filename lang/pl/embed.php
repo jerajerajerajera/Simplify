@@ -179,8 +179,6 @@ return [
         'title' => 'Osadzanie na stronie',
         'help' => 'Pokazuje ten serwer na publicznej liście serwerów panelu, z nazwą, stanem, adresem połączenia i tym, co wpiszesz poniżej.',
         'show' => 'Pokazuj na stronie',
-        'shown' => 'Ten serwer jest teraz na stronie',
-        'hidden' => 'Tego serwera nie ma już na stronie',
         'description' => 'Opis',
         'description_placeholder' => 'Opis tego serwera w Pelican',
         'description_help' => 'Puste używa opisu serwera w Pelican.',

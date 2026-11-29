@@ -8,8 +8,6 @@ return [
     'return' => 'Eiti į Simplify skydelį',
     'saved' => 'Nustatymai išsaugoti',
     'page_title' => 'Simplify nustatymai',
-    'pelican_frame_title' => 'Pelican nustatymai: :label',
-    'pelican_frame' => 'Paties Pelican nustatymai: :label.',
     'save_note' => 'Išsaugoti pakeitimai galioja visiems šio skydelio naudotojams.',
     'profile' => [
         'support' => 'Pagalbos nuoroda',

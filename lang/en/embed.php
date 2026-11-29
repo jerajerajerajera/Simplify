@@ -179,8 +179,6 @@ return [
         'title' => 'Website embed',
         'help' => 'Shows this server on the panel\'s public server list, with its name, status and join address, and what you fill in below.',
         'show' => 'Show on the website',
-        'shown' => 'This server is now on the website',
-        'hidden' => 'This server is no longer on the website',
         'description' => 'Description',
         'description_placeholder' => 'Pelican\'s description of this server',
         'description_help' => 'Empty uses the server\'s description in Pelican.',

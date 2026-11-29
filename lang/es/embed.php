@@ -179,8 +179,6 @@ return [
         'title' => 'Inserción en la web',
         'help' => 'Muestra este servidor en la lista pública de servidores del panel, con su nombre, estado, dirección de conexión y lo que rellenes abajo.',
         'show' => 'Mostrar en la web',
-        'shown' => 'Este servidor ya está en la web',
-        'hidden' => 'Este servidor ya no está en la web',
         'description' => 'Descripción',
         'description_placeholder' => 'La descripción de este servidor en Pelican',
         'description_help' => 'Vacío usa la descripción del servidor en Pelican.',
