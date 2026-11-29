@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'The action could not be completed.',
         'server_background_saved' => 'Server background saved',
         'server_color_saved' => 'Server color saved',
+        'server_logo_saved' => 'Server logo saved',
         'traffic_used' => 'Used :traffic · since server start',
         'of_allocated' => 'of :amount allocated',
         'share_of' => ':percent of :amount',

@@ -90,6 +90,9 @@
       lookMenu: false,
       bannerMenu: false,
       bannerChoices: [],
+      // Where the background sits in the card while it is being moved, and the drag that is going on.
+      placeDraft: { x: 50, y: 50, zoom: 100 },
+      placeDrag: null,
       // Set while a power action, rename or look change is on its way; Alpine treats an undefined name as an error.
       busy: false,
       // The last state Wings reported over the console socket, for Pelican versions without window.ServerStats.
@@ -611,10 +614,66 @@
           this.busy = false;
         }
       },
+      /** The saved place of the background (Looks::place), the middle when there is none. */
+      savedPlace() {
+        const p = this.server?.background_place;
+        return p ? { x: Number(p.x), y: Number(p.y), zoom: Number(p.zoom) } : { x: 50, y: 50, zoom: 100 };
+      },
+      placeIsMiddle() {
+        return this.placeDraft.x === 50 && this.placeDraft.y === 50 && Number(this.placeDraft.zoom) === 100;
+      },
+      placeChanged() {
+        const saved = this.savedPlace();
+        return ['x', 'y', 'zoom'].some((k) => Math.round(Number(this.placeDraft[k])) !== Math.round(saved[k]));
+      },
+      placeStart(event) {
+        if (this.busy || event.button > 0) return;
+        event.preventDefault();
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+        this.placeDrag = { px: event.clientX, py: event.clientY, x: this.placeDraft.x, y: this.placeDraft.y };
+      },
+      /** Dragging the picture right shows more of its left side: object-position goes down, slower when zoomed in. */
+      placeMove(event) {
+        const drag = this.placeDrag;
+        if (!drag) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        const zoom = Number(this.placeDraft.zoom) / 100 || 1;
+        const clamp = (v) => Math.round(Math.min(100, Math.max(0, v)));
+        this.placeDraft.x = clamp(drag.x - ((event.clientX - drag.px) / Math.max(1, box.width)) * 100 / zoom);
+        this.placeDraft.y = clamp(drag.y - ((event.clientY - drag.py) / Math.max(1, box.height)) * 100 / zoom);
+      },
+      async savePlace() {
+        if (this.busy) return;
+        this.busy = true;
+        try {
+          this.take(await wire.saveBannerPlace(this.placeDraft.x, this.placeDraft.y, Number(this.placeDraft.zoom)));
+          this.placeDraft = this.savedPlace();
+          this.toast(t('dashboard.server_background_saved'), 'ok');
+        } catch {
+          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+        } finally {
+          this.busy = false;
+        }
+      },
+      /** The server's own logo: a chosen file goes up and is stored at once, like a new banner; remove drops it. */
+      async saveLogo(file = null, remove = false) {
+        if (this.busy) return;
+        this.busy = true;
+        try {
+          if (file) await new Promise((resolve, reject) => wire.upload('logo', file, resolve, reject));
+          this.take(await wire.saveLogo(remove));
+          this.toast(t('dashboard.server_logo_saved'), 'ok');
+        } catch {
+          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+        } finally {
+          this.busy = false;
+        }
+      },
       async openBannerMenu() {
         this.infoMenu = false;
         this.colorMenu = false;
         this.bannerMenu = true;
+        this.placeDraft = this.savedPlace();
         try {
           this.bannerChoices = await wire.banners();
         } catch {}
@@ -624,6 +683,7 @@
         this.busy = true;
         try {
           this.take(await wire.chooseBanner(id));
+          this.placeDraft = this.savedPlace();
           this.toast(t('dashboard.server_background_saved'), 'ok');
         } catch {
           this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
@@ -643,6 +703,7 @@
         try {
           if (file) await new Promise((resolve, reject) => wire.upload('banner', file, resolve, reject));
           this.take(await wire.saveLook(color, remove));
+          this.placeDraft = this.savedPlace();
           this.colorMenu = false;
           if (file) this.bannerChoices = await wire.banners();
           this.toast(file || remove ? t('dashboard.server_background_saved') : t('dashboard.server_color_saved'), 'ok');

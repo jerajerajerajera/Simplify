@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Eylem tamamlanamadı.',
         'server_background_saved' => 'Sunucu arka planı kaydedildi',
         'server_color_saved' => 'Sunucu rengi kaydedildi',
+        'server_logo_saved' => 'Sunucu logosu kaydedildi',
         'traffic_used' => 'Kullanılan: :traffic · sunucu başlangıcından beri',
         'of_allocated' => 'ayrılan :amount içinden',
         'share_of' => ':amount içinden :percent',

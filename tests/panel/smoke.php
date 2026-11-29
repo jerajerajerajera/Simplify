@@ -80,6 +80,7 @@ use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
 use Simplify\Core\Health\HostHealth;
 use Simplify\Core\Models\Setting;
+use Simplify\Core\Overview\Artwork;
 use Simplify\Core\Overview\Bell as OverviewBell;
 use Simplify\Core\Overview\Listing;
 use Simplify\Core\Overview\Power;
@@ -174,6 +175,11 @@ final class SmokeAddon extends Addon
     public function name(): string
     {
         return 'Smoke add-on';
+    }
+
+    public function overviewDefaults(?User $user): array
+    {
+        return ['cardWidth' => $user === null ? 'narrow' : 'wide', 'columns' => 4, 'bad key' => 1];
     }
 }
 
@@ -614,6 +620,14 @@ step('admins get the create form of Pelican as a create button', function () use
         throw new RuntimeException('no create button: '.json_encode($create));
     }
 });
+step('an add-on sets the standard layout of Customize for the signed-in user (Addon::overviewDefaults, API 12)', function ($app) use ($admin) {
+    $app->tag([SmokeAddon::class], AddonRegistry::TAG);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    $defaults = (array) Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial()['overview_defaults'];
+    if (($defaults['cardWidth'] ?? null) !== 'wide' || ($defaults['columns'] ?? null) !== 4 || array_key_exists('bad key', $defaults)) {
+        throw new RuntimeException('the overview does not carry the add-on\'s standard layout: '.json_encode($defaults));
+    }
+});
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
     $initial = Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial();
@@ -993,6 +1007,44 @@ step('a server gets a colour and banner from its page, shown on its card', funct
         throw new RuntimeException('the card does not show the banner and colour: '.json_encode($card));
     }
     Looks::save($server, null, null);
+});
+step('the background sits where it is moved in the card, and a server can have its own logo (Themes)', function () use ($admin, $server) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
+    auth()->setUser($admin);
+    Filament\Facades\Filament::setTenant($server);
+    $page = Livewire\Livewire::actingAs($admin)->test(ServerPage::class, ['server' => $server]);
+    $page->call('saveBannerPlace', 120, 20, 900)->assertHasNoErrors();
+    $card = collect(Listing::for($admin))->firstWhere('uuid', $server->uuid);
+    if ($card['background_place'] !== ['x' => 100, 'y' => 20, 'zoom' => 300]) {
+        throw new RuntimeException('the place is not saved within range: '.json_encode($card['background_place']));
+    }
+    $page->set('logo', UploadedFile::fake()->image('logo.png', 200, 200))->call('saveLogo')->assertHasNoErrors();
+    $logo = Looks::for($server)['logo'];
+    $card = collect(Listing::for($admin))->firstWhere('uuid', $server->uuid);
+    if ($logo === null || $card['logo'] !== $logo) {
+        throw new RuntimeException('the logo is not on the card: '.json_encode($card['logo']));
+    }
+    expectOk(visit($admin, (string) parse_url($logo, PHP_URL_PATH)), 'the logo');
+    // A new background starts in the middle again; the logo stays.
+    Looks::save($server, null, Looks::SCENE.Artwork::OTHER);
+    if (Looks::for($server)['place'] !== null || Looks::for($server)['logo'] !== $logo) {
+        throw new RuntimeException('a new background kept the old place, or lost the logo');
+    }
+    $page->call('saveLogo', true)->assertHasNoErrors();
+    $stranger = User::withoutEvents(fn () => User::factory()->create());
+    Livewire\Livewire::actingAs($stranger)->test(ServerPage::class, ['server' => $server])->call('saveBannerPlace', 10, 10, 150)->assertForbidden();
+    Livewire\Livewire::actingAs($stranger)->test(ServerPage::class, ['server' => $server])->call('saveLogo', true)->assertForbidden();
+    auth()->setUser($admin);
+    $stranger->delete();
+    if (Looks::for($server)['logo'] !== null) {
+        throw new RuntimeException('None did not remove the logo');
+    }
+    Looks::save($server, null, null);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+    $html = Livewire\Livewire::actingAs($admin)->test(Overview::class)->html();
+    if (! str_contains($html, 'ps-card-logo') || ! str_contains($html, 'placeStyle(s.background_place)')) {
+        throw new RuntimeException('the overview card has no logo place or background place');
+    }
 });
 step('the server page renames the server, and someone without access cannot use it', function () use ($admin, $server) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));

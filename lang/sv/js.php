@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Åtgärden kunde inte slutföras.',
         'server_background_saved' => 'Serverbakgrund sparad',
         'server_color_saved' => 'Serverfärg sparad',
+        'server_logo_saved' => 'Serverns logotyp sparad',
         'traffic_used' => 'Använt :traffic · sedan serverstart',
         'of_allocated' => 'av :amount tilldelat',
         'share_of' => ':percent av :amount',

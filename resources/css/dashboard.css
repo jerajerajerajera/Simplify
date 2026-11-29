@@ -173,6 +173,8 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-server-card:hover { box-shadow: 0 5px 22px color-mix(in srgb, var(--ps-accent) 12%, transparent); }
 .ps-card-background { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; height: 100%; object-fit: cover; opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-slow); }
 .ps.dark .ps-card-background { opacity: .32; }
+/* A server's own logo: Simplify shows the name; a theme may show this instead (ADDONS.md). */
+.ps-card-logo { display: none; }
 .ps-offline-artwork { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; color: var(--ps-muted); opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-slow); }
 .ps.dark .ps-offline-artwork { opacity: .32; }
 .ps-offline-artwork svg { position: absolute; top: 50%; inset-inline-end: -10%; width: auto; height: 80%; aspect-ratio: 1; fill: currentColor; stroke: none; transform: translateY(-50%); }
@@ -676,6 +678,21 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-banner-choice svg { width: 14px; height: 14px; }
 .ps-banner-choice[aria-pressed="true"] { border-color: var(--ps-accent); }
 .ps-banner-choice:disabled { cursor: wait; }
+/* The frame has the shape of an overview card and shows the banner as the card does (right 80 %, fading left). */
+.ps-banner-frame { position: relative; aspect-ratio: 9 / 4; max-width: 100%; margin: 0 0 8px; overflow: hidden; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-sm); background: var(--ps-raised); cursor: grab; touch-action: none; user-select: none; }
+.ps-banner-frame.is-dragging { cursor: grabbing; }
+.ps-banner-frame img { position: absolute; inset: 0 0 0 auto; width: 80%; height: 100%; object-fit: cover; pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); }
+.ps-banner-frame-hint { position: absolute; inset-inline-start: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--ps-surface); color: var(--ps-muted); font-size: 12px; pointer-events: none; }
+.ps-banner-frame-hint svg { width: 14px; height: 14px; }
+.ps-banner-zoom { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--ps-muted); font-size: 12px; }
+.ps-banner-zoom input { flex: 1 1 auto; min-width: 0; accent-color: var(--ps-accent); }
+.ps-banner-place-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 0 0 12px; }
+.ps-banner-place-actions .ps-changes { margin-inline-end: auto; color: var(--ps-muted); font-size: 12px; }
+.ps-logo-row { display: flex; align-items: center; gap: 6px; margin: 6px 0 8px; }
+.ps-logo-preview { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-sm); background: var(--ps-raised); color: var(--ps-muted); }
+.ps-logo-preview img { width: 100%; height: 100%; object-fit: contain; }
+.ps-logo-preview svg { width: 18px; height: 18px; }
+.ps-banner-help { margin: 0 0 10px; }
 .ps-color-presets { margin: 8px 0 14px; }
 .ps-custom-color { justify-content: space-between; width: 100%; }
 

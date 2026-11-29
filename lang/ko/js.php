@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => '작업을 완료할 수 없습니다.',
         'server_background_saved' => '서버 배경 저장됨',
         'server_color_saved' => '서버 색 저장됨',
+        'server_logo_saved' => '서버 로고를 저장했습니다',
         'traffic_used' => '사용량 :traffic · 서버 시작 이후',
         'of_allocated' => '할당량 :amount 중',
         'share_of' => ':amount 중 :percent',

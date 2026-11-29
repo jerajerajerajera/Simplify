@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Nepavyko užbaigti veiksmo.',
         'server_background_saved' => 'Serverio fonas išsaugotas',
         'server_color_saved' => 'Serverio spalva išsaugota',
+        'server_logo_saved' => 'Serverio logotipas išsaugotas',
         'traffic_used' => 'Sunaudota :traffic · nuo serverio paleidimo',
         'of_allocated' => 'iš :amount paskirta',
         'share_of' => ':percent iš :amount',

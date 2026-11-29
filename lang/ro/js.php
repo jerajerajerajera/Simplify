@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Acțiunea nu a putut fi finalizată.',
         'server_background_saved' => 'Fundalul serverului a fost salvat',
         'server_color_saved' => 'Culoarea serverului a fost salvată',
+        'server_logo_saved' => 'Logoul serverului a fost salvat',
         'traffic_used' => 'Folosit :traffic · de la pornirea serverului',
         'of_allocated' => 'din :amount alocat',
         'share_of' => ':percent din :amount',

@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'No se pudo completar la acción.',
         'server_background_saved' => 'Fondo del servidor guardado',
         'server_color_saved' => 'Color del servidor guardado',
+        'server_logo_saved' => 'Logo del servidor guardado',
         'traffic_used' => ':traffic usados · desde el arranque del servidor',
         'of_allocated' => 'de :amount asignados',
         'share_of' => ':percent de :amount',

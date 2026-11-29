@@ -29,6 +29,7 @@ php tests/embed.php
 php tests/picture.php
 php tests/plugin-feeds.php
 php tests/slow-lists.php
+php tests/banner-place.php
 php tests/subdomains.php
 php tests/subdomains-import.php
 php tests/assets.php
@@ -67,6 +68,7 @@ node tests/overview-footer.cjs
 node tests/server-stats.cjs
 node tests/overview-filters.cjs
 node tests/customize-reset.cjs
+node tests/banner-place.cjs
 node tests/card-bars.cjs
 node tests/health-pill-steady.cjs
 node tests/health-pill-attention.cjs

@@ -6,10 +6,12 @@ declare(strict_types=1);
 require __DIR__.'/../src/Addons/Addon.php';
 require __DIR__.'/../src/Addons/Button.php';
 require __DIR__.'/../src/Addons/AddonRegistry.php';
+require __DIR__.'/../src/Overview/OverviewDefaults.php';
 
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
 use Simplify\Core\Addons\Button;
+use Simplify\Core\Overview\OverviewDefaults;
 
 final class MakerAddon extends Addon
 {
@@ -109,6 +111,10 @@ check($required === ['id', 'name'], 'only id() and name() are abstract: '.json_e
 check(is_int(Addon::API) && Addon::API >= 5, 'Addon::API names the contract version');
 $plain->saveSetup(['anything' => true]);
 check($plain->setupFields() === [] && $plain->setupState() === [], 'an add-on asks nothing in the setup unless it wants to');
+// API 12: an add-on (a theme) may set the overview's standard layout; the core passes only plain values on.
+check(Addon::API >= 12 && $plain->overviewDefaults(null) === [], 'an add-on sets no standard layout unless it wants to');
+check(OverviewDefaults::merge([['fullWidth' => true, 'columns' => 4, 'cardWidth' => 'normal'], 'not a list', ['cardWidth' => 'wide', 'bad key!' => 1, 'nested' => ['x'], 'long' => str_repeat('a', 21), 'gone' => null]])
+    === ['fullWidth' => true, 'columns' => 4, 'cardWidth' => 'wide'], 'add-on layouts merge in order, a later one wins, only plain values come through');
 
 if ($failures) {
     echo "FAIL add-ons:\n  ".implode("\n  ", $failures)."\n";

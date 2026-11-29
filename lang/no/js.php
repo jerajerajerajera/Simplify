@@ -156,6 +156,7 @@ return [
         'the_action_could_not_be_completed' => 'Handlingen kunne ikke fullføres.',
         'server_background_saved' => 'Serverbakgrunn lagret',
         'server_color_saved' => 'Serverfarge lagret',
+        'server_logo_saved' => 'Serverlogo lagret',
         'traffic_used' => 'Brukt :traffic · siden serverstart',
         'of_allocated' => 'av :amount tildelt',
         'share_of' => ':percent av :amount',

@@ -27,9 +27,10 @@ abstract class Addon
      * The contract version: 1 in Simplify 1.0, 2 since 1.1 (serverInfo, serverLinks, customerLinks, hostModeDefault),
      * 3 since 1.3 (setupFields, setupState, saveSetup), 4 since 1.5.5 (accountPages), 5 since 1.5.6 (startUrl), 6 since
      * 2.0 (connections), 7 since 2.0 (serverSections gone), 8 since 2.0 (settingsForm), 9 since 2.0 (serverTabs,
-     * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody). Raised whenever a method is added or removed.
+     * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults). Raised whenever a method is added or
+     * removed.
      */
-    public const API = 11;
+    public const API = 12;
 
     /** The add-on's plugin id, for example "simplify-servermaker". */
     abstract public function id(): string;
@@ -247,5 +248,18 @@ abstract class Addon
     public function statusPageBody(): string
     {
         return '';
+    }
+
+    /**
+     * The standard layout of the overview's Customize for $user (null: nobody signed in), for example from a theme:
+     * fullWidth (bool), columns ('auto', 2-6), cardWidth ('narrow', 'normal', 'wide') and the other Customize choices
+     * by their key. Unknown keys and values are left out. What someone chose in Customize stays theirs; Reset layout goes
+     * back to this. With several add-ons, a later one wins per key.
+     *
+     * @return array<string, bool|int|string>
+     */
+    public function overviewDefaults(?User $user): array
+    {
+        return [];
     }
 }
