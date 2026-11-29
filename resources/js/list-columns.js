@@ -47,12 +47,16 @@
 
   let queued = 0;
   const queue = () => (queued ||= requestAnimationFrame(() => { queued = 0; mark(); }));
+  // Livewire redraws a list in place (a sort, a search, the next page) and takes the marks along. wire:navigate puts
+  // a new <body> in place, so every page that comes in is watched anew (K-B113).
+  let observer = null;
   const start = () => {
+    observer?.disconnect();
+    observer = new MutationObserver(queue);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-ps-col'] });
     mark();
-    // Livewire redraws a list in place (a sort, a search, the next page) and takes the marks along.
-    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-ps-col'] });
   };
-  document.addEventListener('livewire:navigated', queue);
+  document.addEventListener('livewire:navigated', start);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start);
   else start();
 })();
