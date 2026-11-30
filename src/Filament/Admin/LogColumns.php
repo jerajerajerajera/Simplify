@@ -29,11 +29,16 @@ final class LogColumns
             return;
         }
         self::$listening = true;
-        // Before the page draws its table: the table and its columns are built by then, their titles not yet drawn.
-        on('render', function (mixed $component): void {
-            if ($component instanceof ListLogs && ! Legacy::on()) {
-                self::name($component->getTable()->getColumns());
-            }
+        // Only once Laravel has booted: Livewire makes its event bus one shared object while it boots, and a listener
+        // added before that goes to a bus nobody fires (a panel's plugins register before then). booted() runs the
+        // callback at once if the app has already booted.
+        app()->booted(function (): void {
+            // Before the page draws its table: the table and its columns are built by then, their titles not yet drawn.
+            on('render', function (mixed $component): void {
+                if ($component instanceof ListLogs && ! Legacy::on()) {
+                    self::name($component->getTable()->getColumns());
+                }
+            });
         });
     }
 
