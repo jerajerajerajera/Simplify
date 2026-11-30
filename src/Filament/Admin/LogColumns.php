@@ -18,6 +18,9 @@ use Simplify\Core\Support\Legacy;
  */
 final class LogColumns
 {
+    /** @var array<int, mixed> */
+    public static array $calls = [];
+
     private const LEVELS = ['all', 'emergency', 'alert', 'critical', 'error', 'warning', 'notice', 'info', 'debug'];
 
     /**
@@ -29,6 +32,7 @@ final class LogColumns
      */
     public static function pageStart(array $scopes = []): string
     {
+        self::$calls[] = [$scopes, is_object($c = Livewire::current()) ? $c::class : null];
         if (! class_exists(ListLogs::class) || Legacy::on()) {
             return '';
         }
