@@ -17,7 +17,6 @@ use App\Services\Helpers\HubCredentials;
 use Boquizo\FilamentLogViewer\Pages\ListLogs as LogViewerPage;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
-use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Contracts\Console\Kernel;
@@ -3019,7 +3018,7 @@ step('maintenance mode closes the panel pages for everyone but root admins and "
             throw new RuntimeException('a root admin got no maintenance bar');
         }
         // Signing in stays open, so whoever may pass can get in; the panel itself is closed to guests.
-        $login = Filament::getPanel('app')->getLoginUrl();
+        $login = Filament\Facades\Filament::getPanel('app')->getLoginUrl();
         expectOk($guest->get($login), $login);
         if ($guest->get($overview)->getStatusCode() !== 503) {
             throw new RuntimeException('a guest was not shown the maintenance page');
