@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Linki do płatności, strefa klienta i tryb hosta dla dużych paneli.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Stwórz własny wygląd panelu: kolory, tło, czcionki i kształty, z podglądem na żywo.',
+        ],
     ],
     'addons_title' => 'Zrób więcej z Simplify',
     'addons_count' => 'Zainstalowano :installed z :total',

@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Laskutuslinkit, asiakasalue asiakkaille ja isäntätila suurille paneeleille.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Tee paneelille oma ulkoasu: värit, tausta, fontit ja muodot, suoralla esikatselulla.',
+        ],
     ],
     'addons_title' => 'Saa Simplifystä enemmän irti',
     'addons_count' => ':installed / :total asennettu',

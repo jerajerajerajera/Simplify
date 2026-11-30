@@ -56,6 +56,10 @@ return [
             'name' => 'Hébergement',
             'description' => 'Liens de facturation, un espace client et le mode hôte pour les grands panneaux.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Créez votre propre style pour le panel : couleurs, arrière-plan, polices et formes, avec un aperçu en direct.',
+        ],
     ],
     'addons_title' => 'Faites-en plus avec Simplify',
     'addons_count' => ':installed sur :total installés',

@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Abrechnungslinks, ein Kundenbereich für Kunden und der Host-Modus für große Panels.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Gestalte deinen eigenen Look für das Panel: Farben, Hintergrund, Schriften und Formen, mit Live-Vorschau.',
+        ],
     ],
     'addons_title' => 'Mehr aus Simplify herausholen',
     'addons_count' => ':installed von :total installiert',

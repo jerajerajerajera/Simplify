@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Enlaces de facturación, un área de clientes y el modo anfitrión para paneles grandes.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Crea tu propio aspecto para el panel: colores, fondo, fuentes y formas, con vista previa en directo.',
+        ],
     ],
     'addons_title' => 'Saca más partido a Simplify',
     'addons_count' => ':installed de :total instalados',

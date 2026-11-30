@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Betalingslinks, et kundeområde for kunder og værtstilstand til store paneler.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Lav dit eget udseende til panelet: farver, baggrund, skrifttyper og former, med live forhåndsvisning.',
+        ],
     ],
     'addons_title' => 'Få mere ud af Simplify',
     'addons_count' => ':installed af :total installeret',

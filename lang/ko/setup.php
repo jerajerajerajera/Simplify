@@ -56,6 +56,10 @@ return [
             'name' => '호스팅',
             'description' => '청구 링크, 고객용 클라이언트 영역, 대규모 패널을 위한 호스트 모드.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => '패널을 위한 나만의 모습을 만드세요: 색상, 배경, 글꼴, 모양을 실시간 미리보기와 함께.',
+        ],
     ],
     'addons_title' => 'Simplify로 더 많은 일을',
     'addons_count' => ':total개 중 :installed개 설치됨',

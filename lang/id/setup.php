@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Tautan tagihan, area klien untuk pelanggan, dan mode host untuk panel besar.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Buat tampilan sendiri untuk panel: warna, latar, font, dan bentuk, dengan pratinjau langsung.',
+        ],
     ],
     'addons_title' => 'Lakukan lebih banyak dengan Simplify',
     'addons_count' => ':installed dari :total terpasang',

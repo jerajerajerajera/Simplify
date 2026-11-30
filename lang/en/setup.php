@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Billing links, a client area for customers, and host mode for large panels.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Make your own look for the panel: colours, background, fonts and shapes, with a live preview.',
+        ],
     ],
     'addons_title' => 'Make Simplify do more',
     'addons_count' => ':installed of :total installed',

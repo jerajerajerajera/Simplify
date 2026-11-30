@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Link di fatturazione, un\'area clienti e la modalità host per pannelli grandi.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Crea il tuo aspetto per il pannello: colori, sfondo, caratteri e forme, con anteprima dal vivo.',
+        ],
     ],
     'addons_title' => 'Fai di più con Simplify',
     'addons_count' => ':installed di :total installati',

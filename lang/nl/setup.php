@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Factuurlinks, een klantportaal voor klanten en hostmodus voor grote panelen.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Maak je eigen look voor het paneel: kleuren, achtergrond, lettertypen en vormen, met een live voorbeeld.',
+        ],
     ],
     'addons_title' => 'Haal meer uit Simplify',
     'addons_count' => ':installed van :total geïnstalleerd',

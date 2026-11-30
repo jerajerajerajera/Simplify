@@ -419,6 +419,12 @@ step('a panel with settings opens them, a new panel opens the setup, and finishi
     if (! str_contains($page->getContent(), 'hub.pelican.dev/plugins/simplify-servermaker') || ! str_contains($page->getContent(), 's-addon-card')) {
         throw new RuntimeException('the setup does not recommend the add-ons');
     }
+    // Themes is one of the add-ons made for Simplify: its card names it, says what it does and links to its Hub page.
+    foreach (['hub.pelican.dev/plugins/simplify-themes', '</small>Themes</span>', 'Make your own look for the panel: colours, background, fonts and shapes, with a live preview.'] as $part) {
+        if (! str_contains($page->getContent(), $part)) {
+            throw new RuntimeException('the setup does not recommend Themes: no '.$part);
+        }
+    }
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     $setup = Livewire\Livewire::actingAs($admin)->test(Setup::class)
         ->set('data.support_url', 'mailto:help@example.com')->set('data.accent', '#a9b4f2')
