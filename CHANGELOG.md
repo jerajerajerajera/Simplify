@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: after the setup, Settings › Appearance still let you upload a logo, but its size and what the top bar shows (logo, name or both) were only in the setup. With a logo they are on the settings page again.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.
