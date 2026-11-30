@@ -678,7 +678,7 @@ step('Panel logs: a level column\'s title says its level in words, and "Sort by"
         $titles[$name] = trim(strip_tags($label instanceof Htmlable ? $label->toHtml() : (string) $label));
     }
     if (count($titles) < 2 || ! str_contains($titles['error'] ?? '', 'Error') || ! str_contains(implode(' ', $titles), 'Total')) {
-        throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns), \Simplify\Core\Filament\Admin\LogColumns::$calls, substr_count($html = $test->html(), 'fi-ta-header-cell'), str_contains($html, 'announcement-bars'), strlen($html)]));
+        throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([count(\Simplify\Core\Filament\Admin\LogColumns::$calls), array_values(array_filter(\Simplify\Core\Filament\Admin\LogColumns::$calls, fn ($c) => str_contains(json_encode($c), 'Log'))), substr_count($html = $test->html(), 'fi-ta-header-cell'), strlen($html), $titles]));
     }
 });
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {
