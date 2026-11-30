@@ -8,8 +8,6 @@ return [
     'return' => 'Simplify Panel へ移動',
     'saved' => '設定を保存しました',
     'page_title' => 'Simplify 設定',
-    'pelican_frame_title' => 'Pelican 設定: :label',
-    'pelican_frame' => 'Pelican 自身の :label 設定です。',
     'save_note' => '保存すると、このパネルの全員に変更が適用されます。',
     'profile' => [
         'support' => 'サポートリンク',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => '一般',
-        'refresh' => '更新',
-        'overview_seconds' => '概要の更新間隔',
-        'overview_seconds_help' => '開いている概要が新しい数値を読み込む頻度。非表示のタブは更新されません。',
         'visibility' => '公開範囲',
         'setup' => 'セットアップ',
         'setup_help' => '現在の設定が入力された状態で、セットアップの質問をもう一度確認します。「セットアップを完了」を押すまで何も変わりません。',

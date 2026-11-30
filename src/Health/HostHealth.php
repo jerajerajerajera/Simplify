@@ -249,7 +249,7 @@ final class HostHealth
     }
 
     /**
-     * Adds up the nodes. Anything over 85% is a warning, over 95% critical.
+     * Adds up the nodes. A load over the warning limit is a warning, over the critical limit critical (limits()).
      *
      * @param  list<array{maintenance: bool, stats: array<string, mixed>}>  $samples
      * @return array<string, mixed>

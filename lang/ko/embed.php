@@ -179,8 +179,6 @@ return [
         'title' => '웹사이트 임베드',
         'help' => '이 서버를 패널의 공개 서버 목록에 이름, 상태, 접속 주소, 그리고 아래에 입력한 내용과 함께 표시합니다.',
         'show' => '웹사이트에 표시',
-        'shown' => '이 서버가 이제 웹사이트에 표시됩니다',
-        'hidden' => '이 서버가 더 이상 웹사이트에 표시되지 않습니다',
         'description' => '설명',
         'description_placeholder' => 'Pelican에 있는 이 서버의 설명',
         'description_help' => '비워 두면 Pelican의 서버 설명을 사용합니다.',

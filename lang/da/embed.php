@@ -179,8 +179,6 @@ return [
         'title' => 'Webindlejring',
         'help' => 'Viser denne server på panelets offentlige serverliste med navn, status, forbindelsesadresse og det, du udfylder nedenfor.',
         'show' => 'Vis på hjemmesiden',
-        'shown' => 'Serveren er nu på hjemmesiden',
-        'hidden' => 'Serveren er ikke længere på hjemmesiden',
         'description' => 'Beskrivelse',
         'description_placeholder' => 'Pelicans beskrivelse af denne server',
         'description_help' => 'Tom bruger serverens beskrivelse i Pelican.',

@@ -8,8 +8,6 @@ return [
     'return' => 'Aller au panel Simplify',
     'saved' => 'Paramètres enregistrés',
     'page_title' => 'Paramètres de Simplify',
-    'pelican_frame_title' => 'Paramètres de Pelican : :label',
-    'pelican_frame' => 'Paramètres :label propres à Pelican.',
     'save_note' => 'Les modifications s’appliquent à tout le monde sur ce panel après l’enregistrement.',
     'profile' => [
         'support' => 'Lien d\'aide',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Général',
-        'refresh' => 'Actualisation',
-        'overview_seconds' => 'Actualisation de la vue d\'ensemble',
-        'overview_seconds_help' => 'La fréquence à laquelle une vue d\'ensemble ouverte charge de nouveaux chiffres. Les onglets masqués ne s\'actualisent jamais.',
         'visibility' => 'Visibilité',
         'setup' => 'Configuration',
         'setup_help' => 'Reprenez les questions de la configuration, avec vos réglages actuels déjà remplis. Rien ne change tant que vous n\'appuyez pas sur Terminer la configuration.',

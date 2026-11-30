@@ -179,8 +179,6 @@ return [
         'title' => 'Website-Einbettung',
         'help' => 'Zeigt diesen Server in der öffentlichen Serverliste des Panels, mit Name, Status und Verbindungsadresse, und dem, was du unten einträgst.',
         'show' => 'Auf der Website zeigen',
-        'shown' => 'Dieser Server ist jetzt auf der Website',
-        'hidden' => 'Dieser Server ist nicht mehr auf der Website',
         'description' => 'Beschreibung',
         'description_placeholder' => 'Die Beschreibung dieses Servers in Pelican',
         'description_help' => 'Leer verwendet die Beschreibung des Servers in Pelican.',

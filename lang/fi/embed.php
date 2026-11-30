@@ -179,8 +179,6 @@ return [
         'title' => 'Verkkosivuupotus',
         'help' => 'Näyttää tämän palvelimen paneelin julkisessa palvelinluettelossa nimen, tilan, liittymisosoitteen ja alla täyttämiesi tietojen kanssa.',
         'show' => 'Näytä verkkosivulla',
-        'shown' => 'Palvelin on nyt verkkosivulla',
-        'hidden' => 'Palvelin ei ole enää verkkosivulla',
         'description' => 'Kuvaus',
         'description_placeholder' => 'Pelicanin kuvaus tästä palvelimesta',
         'description_help' => 'Tyhjä käyttää palvelimen kuvausta Pelicanissa.',

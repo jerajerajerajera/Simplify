@@ -179,8 +179,6 @@ return [
         'title' => '網站嵌入',
         'help' => '在面板的公開伺服器清單中顯示此伺服器，包括名稱、狀態、加入位址以及你在下方填寫的內容。',
         'show' => '在網站上顯示',
-        'shown' => '這台伺服器現在顯示在網站上',
-        'hidden' => '這台伺服器已不再顯示在網站上',
         'description' => '描述',
         'description_placeholder' => '此伺服器在 Pelican 中的描述',
         'description_help' => '留空則使用伺服器在 Pelican 中的描述。',

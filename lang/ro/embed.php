@@ -179,8 +179,6 @@ return [
         'title' => 'Încorporare pe site',
         'help' => 'Afișează acest server în lista publică de servere a panoului, cu numele, starea, adresa de conectare și ce completezi mai jos.',
         'show' => 'Arată pe site',
-        'shown' => 'Serverul este acum pe site',
-        'hidden' => 'Serverul nu mai este pe site',
         'description' => 'Descriere',
         'description_placeholder' => 'Descrierea acestui server în Pelican',
         'description_help' => 'Gol folosește descrierea serverului din Pelican.',

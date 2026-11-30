@@ -8,8 +8,6 @@ return [
     'return' => 'Go to Simplify Panel',
     'saved' => 'Settings saved',
     'page_title' => 'Simplify settings',
-    'pelican_frame_title' => 'Pelican settings: :label',
-    'pelican_frame' => 'Pelican\'s own :label settings.',
     'save_note' => 'Changes apply to everyone on this panel after saving.',
     'profile' => [
         'support' => 'Support link',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'General',
-        'refresh' => 'Refresh',
-        'overview_seconds' => 'Overview refresh',
-        'overview_seconds_help' => 'How often an open overview loads new numbers. Hidden tabs never refresh.',
         'visibility' => 'Visibility',
         'setup' => 'Setup',
         'setup_help' => 'Go through the setup questions again, with your current settings filled in. Nothing changes until you press Finish setup.',

@@ -8,8 +8,6 @@ return [
     'return' => 'Ke Panel Simplify',
     'saved' => 'Pengaturan disimpan',
     'page_title' => 'Pengaturan Simplify',
-    'pelican_frame_title' => 'Pengaturan Pelican: :label',
-    'pelican_frame' => 'Pengaturan :label milik Pelican sendiri.',
     'save_note' => 'Perubahan berlaku untuk semua orang di panel ini setelah disimpan.',
     'profile' => [
         'support' => 'Tautan bantuan',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Umum',
-        'refresh' => 'Penyegaran',
-        'overview_seconds' => 'Penyegaran ringkasan',
-        'overview_seconds_help' => 'Seberapa sering ringkasan yang terbuka memuat angka baru. Tab tersembunyi tidak pernah disegarkan.',
         'visibility' => 'Visibilitas',
         'setup' => 'Penyiapan',
         'setup_help' => 'Telusuri lagi pertanyaan penyiapan, dengan pengaturan saat ini sudah terisi. Tidak ada yang berubah sampai Anda menekan Selesaikan penyiapan.',

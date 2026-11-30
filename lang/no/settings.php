@@ -8,8 +8,6 @@ return [
     'return' => 'Gå til Simplify-panelet',
     'saved' => 'Innstillinger lagret',
     'page_title' => 'Simplify-innstillinger',
-    'pelican_frame_title' => 'Pelican-innstillinger: :label',
-    'pelican_frame' => 'Pelicans egne :label-innstillinger.',
     'save_note' => 'Endringer gjelder for alle på dette panelet etter lagring.',
     'profile' => [
         'support' => 'Støttelenke',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Generelt',
-        'refresh' => 'Oppdatering',
-        'overview_seconds' => 'Oppdatering av oversikten',
-        'overview_seconds_help' => 'Hvor ofte en åpen oversikt henter nye tall. Skjulte faner oppdateres aldri.',
         'visibility' => 'Synlighet',
         'setup' => 'Oppsett',
         'setup_help' => 'Gå gjennom spørsmålene i oppsettet igjen, med dine nåværende innstillinger fylt ut. Ingenting endres før du trykker Fullfør oppsettet.',

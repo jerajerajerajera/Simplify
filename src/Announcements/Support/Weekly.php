@@ -10,17 +10,13 @@ use Throwable;
 
 /**
  * "Send: on days of the week" as plain functions, so they are tested without a panel (Khion 15-11). An announcement
- * goes out on each chosen day at one time, in the time zone of the admin who wrote it, and stays a bar for a few hours.
+ * goes out on each chosen day at its times, in the time zone of the admin who wrote it; how long its bar stays is the
+ * announcement's own "stay" (Rules).
  * Its "Active from" and "Active until" limit the weeks it does that in.
  */
 final class Weekly
 {
     public const SEND_ON = 'weekly';
-
-    /** How long the bar stays each time, in hours. */
-    public const HOURS = [1, 2, 3, 6, 12, 24];
-
-    public const DEFAULT_HOURS = 24;
 
     /** At most this many times per day. */
     public const TIMES = 6;
@@ -75,11 +71,6 @@ final class Weekly
         ksort($clean);
 
         return array_slice(array_values($clean), 0, self::TIMES);
-    }
-
-    public static function hours(mixed $hours): int
-    {
-        return is_numeric($hours) && in_array((int) $hours, self::HOURS, true) ? (int) $hours : self::DEFAULT_HOURS;
     }
 
     /** A time zone PHP knows, or UTC. */
@@ -163,12 +154,6 @@ final class Weekly
     public static function day(string $zone, int $now): string
     {
         return (new DateTimeImmutable('@'.$now))->setTimezone(new DateTimeZone(self::zone($zone)))->format('Y-m-d');
-    }
-
-    /** Whether the bar of the turn that went out at $last still shows. */
-    public static function showing(?int $last, int $hours, int $now): bool
-    {
-        return $last !== null && $last <= $now && $now < $last + self::hours($hours) * 3600;
     }
 
     /** @param  list<int>  $days */

@@ -454,11 +454,7 @@
           : this.hostSections().find((x) => x.key === decodeURIComponent(admin[1]))?.pages.find((x) => x.key === decodeURIComponent(admin[2]));
         if (page?.url) location.assign(page.url);
       },
-      /** Latest results of Pelican's health checks (admins only); empty until the checks have run once. */
-      healthChecks() {
-        return this.boot.health_checks || [];
-      },
-      /** The Health page of the Admin page, for the health checks' marks. */
+      /** The Health page of the Admin page. */
       healthUrl() {
         return this.hostSections().find((x) => x.key === 'health')?.pages[0]?.url || this.boot.admin_url || '';
       },
@@ -862,12 +858,6 @@
         const version = s.game === 'minecraft' ? raw.match(MINECRAFT_VERSION)?.[1] || '' : raw;
         const label = software + (version ? ' · ' + version : '');
         return s.status === 'running' ? t('dashboard.running_software', { software: label }) : label;
-      },
-      gameLabel(s) {
-        return s.game === 'minecraft' ? 'Minecraft' : String(s.game_label || t('dashboard.other_egg')).trim() || t('dashboard.other_egg');
-      },
-      gameKey(s) {
-        return this.gameLabel(s).toLocaleLowerCase();
       },
       /** The overview filters per egg, not per game: not every server is a game (Jeroen, 3-11). */
       eggKey(s) {

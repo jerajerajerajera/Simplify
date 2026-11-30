@@ -4,7 +4,6 @@
 declare(strict_types=1);
 
 require __DIR__.'/../src/Overview/Usage.php';
-require __DIR__.'/../src/Overview/Power.php';
 require __DIR__.'/../src/Overview/NodeUsage.php';
 require __DIR__.'/../src/Overview/EggKind.php';
 require __DIR__.'/../src/Embed/Services/PublicAddress.php';
@@ -13,7 +12,6 @@ require __DIR__.'/../src/Overview/Listing.php';
 use Simplify\Core\Overview\EggKind;
 use Simplify\Core\Overview\Listing;
 use Simplify\Core\Overview\NodeUsage;
-use Simplify\Core\Overview\Power;
 use Simplify\Core\Overview\Usage;
 
 $failures = [];
@@ -58,9 +56,6 @@ foreach ([
 ] as $text => $kind) {
     check(EggKind::match($text) === $kind, "egg kind of \"$text\" is ".var_export(EggKind::match($text), true).', expected '.var_export($kind, true));
 }
-
-check(Power::actionsFor('offline') === ['start'] && Power::actionsFor('running') === ['restart', 'stop'], 'power buttons follow the state');
-check(Power::actionsFor('stopping') === ['kill'] && Power::actionsFor(null) === [] && Power::actionsFor('installing') === [], 'no buttons while loading or installing; kill only while stopping');
 
 $node = NodeUsage::fromList([
     ['state' => 'running', 'utilization' => ['cpu_absolute' => 5, 'memory_bytes' => 10, 'disk_bytes' => 20], 'configuration' => ['uuid' => 'a']],

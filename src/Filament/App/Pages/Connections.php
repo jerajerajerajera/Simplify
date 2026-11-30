@@ -6,6 +6,7 @@ namespace Simplify\Core\Filament\App\Pages;
 
 use Filament\Pages\Page;
 use Illuminate\Contracts\Support\Htmlable;
+use Livewire\Attributes\Locked;
 use Simplify\Core\Account\Connections as Rows;
 
 /**
@@ -21,7 +22,12 @@ final class Connections extends Page
 
     protected string $view = 'simplify::pages.connections';
 
-    /** @var list<class-string> */
+    /**
+     * The view mounts each of these as a Livewire component, so the browser may never change the list.
+     *
+     * @var list<class-string>
+     */
+    #[Locked]
     public array $rows = [];
 
     public function mount(): void

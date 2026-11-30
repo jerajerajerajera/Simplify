@@ -179,8 +179,6 @@ return [
         'title' => 'Vložení na web',
         'help' => 'Zobrazí tento server ve veřejném seznamu serverů panelu s názvem, stavem, adresou pro připojení a tím, co vyplníte níže.',
         'show' => 'Zobrazit na webu',
-        'shown' => 'Server je teď na webu',
-        'hidden' => 'Server už není na webu',
         'description' => 'Popis',
         'description_placeholder' => 'Popis tohoto serveru v Pelicanu',
         'description_help' => 'Prázdné použije popis serveru v Pelicanu.',

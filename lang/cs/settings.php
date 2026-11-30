@@ -8,8 +8,6 @@ return [
     'return' => 'Přejít do panelu Simplify',
     'saved' => 'Nastavení uloženo',
     'page_title' => 'Nastavení Simplify',
-    'pelican_frame_title' => 'Nastavení Pelican: :label',
-    'pelican_frame' => 'Vlastní nastavení :label v Pelican.',
     'save_note' => 'Změny po uložení platí pro všechny na tomto panelu.',
     'profile' => [
         'support' => 'Odkaz na podporu',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Obecné',
-        'refresh' => 'Obnovování',
-        'overview_seconds' => 'Obnovování přehledu',
-        'overview_seconds_help' => 'Jak často otevřený přehled načítá nová čísla. Skryté karty se nikdy neobnovují.',
         'visibility' => 'Viditelnost',
         'setup' => 'Nastavení',
         'setup_help' => 'Projděte znovu otázky nastavení, s vyplněným současným nastavením. Nic se nezmění, dokud nestisknete Dokončit nastavení.',

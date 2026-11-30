@@ -8,8 +8,6 @@ return [
     'return' => 'Ir para o painel do Simplify',
     'saved' => 'Configurações salvas',
     'page_title' => 'Configurações do Simplify',
-    'pelican_frame_title' => 'Configurações do Pelican: :label',
-    'pelican_frame' => 'As configurações de :label do próprio Pelican.',
     'save_note' => 'As alterações valem para todos neste painel depois de salvar.',
     'profile' => [
         'support' => 'Link de suporte',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Geral',
-        'refresh' => 'Atualização',
-        'overview_seconds' => 'Atualizar a visão geral',
-        'overview_seconds_help' => 'Com que frequência uma visão geral aberta carrega números novos. Abas ocultas nunca atualizam.',
         'visibility' => 'Visibilidade',
         'setup' => 'Configuração',
         'setup_help' => 'Passe de novo pelas perguntas da configuração, com suas configurações atuais já preenchidas. Nada muda até você clicar em Concluir a configuração.',

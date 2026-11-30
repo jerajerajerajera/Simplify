@@ -179,8 +179,6 @@ return [
         'title' => 'Sematan situs web',
         'help' => 'Menampilkan server ini di daftar server publik panel, dengan nama, status, alamat untuk bergabung, dan yang Anda isi di bawah.',
         'show' => 'Tampilkan di situs web',
-        'shown' => 'Server ini sekarang ada di situs web',
-        'hidden' => 'Server ini tidak lagi ada di situs web',
         'description' => 'Deskripsi',
         'description_placeholder' => 'Deskripsi server ini di Pelican',
         'description_help' => 'Kosong memakai deskripsi server di Pelican.',

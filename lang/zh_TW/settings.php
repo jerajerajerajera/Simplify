@@ -8,8 +8,6 @@ return [
     'return' => '前往 Simplify 面板',
     'saved' => '設定已儲存',
     'page_title' => 'Simplify 設定',
-    'pelican_frame_title' => 'Pelican 設定：:label',
-    'pelican_frame' => 'Pelican 自己的 :label 設定。',
     'save_note' => '儲存後，變更將對此面板上的所有人生效。',
     'profile' => [
         'support' => '支援連結',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => '一般',
-        'refresh' => '重新整理',
-        'overview_seconds' => '總覽重新整理間隔',
-        'overview_seconds_help' => '開啟中的總覽多久載入一次新數據。隱藏的分頁永遠不會重新整理。',
         'visibility' => '可見性',
         'setup' => '設定',
         'setup_help' => '再次完成設定中的問題，目前的設定已預先填好。在按下「完成設定」之前不會有任何變更。',
