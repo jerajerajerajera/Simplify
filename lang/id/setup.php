@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Perbaiki disk penyimpanan Laravel lokal dan beri panel akses tulis.',
         'queue' => 'Antrean latar belakang dikonfigurasi',
         'queue_fix' => 'Konfigurasikan koneksi antrean Pelican yang persisten dan jalankan queue worker-nya.',
+        'uploads' => 'PHP menerima unggahan hingga :size MB',
+        'uploads_fix' => 'Latar belakang boleh hingga :max MB. Atur upload_max_filesize dan post_max_size di PHP serta client_max_body_size di NGINX menjadi setidaknya :max MB, lalu mulai ulang PHP-FPM dan NGINX.',
         'title' => 'Diagnostik sistem',
         'ready_all' => 'Panel Anda siap',
         'attention' => 'Beberapa hal perlu diperhatikan',

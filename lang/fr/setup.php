@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Réparez le disque de stockage local de Laravel et donnez au panel l’accès en écriture.',
         'queue' => 'File d’attente en arrière-plan configurée',
         'queue_fix' => 'Configurez une connexion de file d’attente persistante pour Pelican et démarrez son queue worker.',
+        'uploads' => 'PHP accepte les envois jusqu\'à :size Mo',
+        'uploads_fix' => 'Les arrière-plans peuvent atteindre :max Mo. Réglez upload_max_filesize et post_max_size dans PHP et client_max_body_size dans NGINX sur au moins :max Mo, puis redémarrez PHP-FPM et NGINX.',
         'title' => 'Diagnostic système',
         'ready_all' => 'Votre panel est prêt',
         'attention' => 'Quelques points demandent votre attention',

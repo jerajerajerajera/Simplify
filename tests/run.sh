@@ -18,6 +18,7 @@ php tests/migrations-keep.php
 php tests/push.php
 php tests/app-icon.php
 php tests/storage-owner.php
+php tests/installation.php
 php tests/announcements-rules.php
 php tests/announcements-game-chat.php
 php tests/announcements-task.php
@@ -27,6 +28,7 @@ php tests/announcements-form.php
 php tests/announcements-email.php
 php tests/embed.php
 php tests/picture.php
+php tests/upload-limit.php
 php tests/plugin-feeds.php
 php tests/slow-lists.php
 php tests/banner-place.php

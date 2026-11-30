@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Korjaa paikallinen Laravel-tallennuslevy ja anna paneelille kirjoitusoikeus.',
         'queue' => 'Taustajono määritetty',
         'queue_fix' => 'Määritä pysyvä Pelican-jonoyhteys ja käynnistä sen queue worker.',
+        'uploads' => 'PHP ottaa vastaan enintään :size Mt:n lataukset',
+        'uploads_fix' => 'Taustakuvat voivat olla enintään :max Mt. Aseta PHP:n upload_max_filesize ja post_max_size sekä NGINXin client_max_body_size vähintään arvoon :max Mt ja käynnistä sitten PHP-FPM ja NGINX uudelleen.',
         'title' => 'Järjestelmädiagnostiikka',
         'ready_all' => 'Paneelisi on valmis',
         'attention' => 'Muutama asia vaatii huomiota',

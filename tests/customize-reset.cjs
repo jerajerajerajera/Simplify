@@ -70,4 +70,19 @@ const t3 = themed('anna');
 t3.restoreOverviewPreferences();
 check('after an update the add-on\'s standard applies, an old own choice stays', t3.overviewPreferences.fullWidth === true && t3.overviewPreferences.columns === '4' && t3.overviewPreferences.cardWidth === 'narrow', t3.overviewPreferences);
 
+// The game badge in the corner of each card (tester, rc.1): on by default, can be switched off and stays off, and a
+// theme can hide it for everyone.
+for (const k of Object.keys(store)) delete store[k];
+const g = make();
+g.restoreOverviewPreferences();
+check('the game badge shows by default', g.overviewPreferences.showGame === true, g.overviewPreferences);
+g.setOverviewPreference('showGame', false);
+const g2 = make();
+g2.restoreOverviewPreferences();
+check('switched off, the game badge stays hidden', g2.overviewPreferences.showGame === false, g2.overviewPreferences);
+for (const k of Object.keys(store)) delete store[k];
+const g3 = window.pelicanSimplify({}, { servers: [], user: 'kirby', overview_defaults: { showGame: false } });
+g3.restoreOverviewPreferences();
+check('a theme can hide the game badge for everyone', g3.overviewPreferences.showGame === false, g3.overviewPreferences);
+
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

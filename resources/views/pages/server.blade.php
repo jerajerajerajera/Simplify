@@ -130,6 +130,8 @@
                         <button type="button" class="ps-btn is-sm" x-show="server.logo" :disabled="busy" x-on:click="saveLogo(null, true)">{{ $u('none') }}</button>
                     </div>
                     <p class="ps-menu-note ps-banner-help">{{ $u('banner_frame_help') }}</p>
+                    {{-- How big a background may be here; only root admins can change PHP and NGINX, so only they read where. --}}
+                    <p class="ps-menu-note ps-banner-limit">{{ $u('banner_limit', ['size' => \Simplify\Core\Support\UploadLimit::megabytes()]) }}@if (auth()->user()?->isRootAdmin()) {{ $u('upload_limit_admin') }}@endif</p>
                     <div class="ps-dropdown-actions">
                         <label class="ps-btn is-sm"><svg aria-hidden="true"><use href="#ps-plus"/></svg><span>{{ $u('upload_a_banner') }}</span><input type="file" accept="image/png,image/jpeg,image/webp" hidden x-on:change="$event.target.files[0] && saveLook(server.color, $event.target.files[0]); $event.target.value=''"></label>
                         <button type="button" class="ps-btn is-sm" x-on:click="bannerMenu=false">{{ $u('close') }}</button>

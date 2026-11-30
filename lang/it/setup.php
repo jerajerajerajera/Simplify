@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Ripara il disco di archiviazione locale di Laravel e dai al pannello accesso in scrittura.',
         'queue' => 'Coda in background configurata',
         'queue_fix' => 'Configura una connessione di coda persistente di Pelican e avvia il suo queue worker.',
+        'uploads' => 'PHP accetta caricamenti fino a :size MB',
+        'uploads_fix' => 'Gli sfondi possono arrivare a :max MB. Porta upload_max_filesize e post_max_size in PHP e client_max_body_size in NGINX ad almeno :max MB, poi riavvia PHP-FPM e NGINX.',
         'title' => 'Diagnostica di sistema',
         'ready_all' => 'Il tuo pannello è pronto',
         'attention' => 'Alcune cose richiedono attenzione',
