@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Napraw lokalny dysk storage Laravela i daj panelowi prawo zapisu.',
         'queue' => 'Skonfigurowana kolejka w tle',
         'queue_fix' => 'Skonfiguruj trwałe połączenie kolejki Pelican i uruchom jej queue worker.',
+        'uploads' => 'PHP przyjmuje pliki do :size MB',
+        'uploads_fix' => 'Tła mogą mieć do :max MB. Ustaw upload_max_filesize i post_max_size w PHP oraz client_max_body_size w NGINX na co najmniej :max MB, a potem uruchom ponownie PHP-FPM i NGINX.',
         'title' => 'Diagnostyka systemu',
         'ready_all' => 'Twój panel jest gotowy',
         'attention' => 'Kilka rzeczy wymaga uwagi',

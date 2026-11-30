@@ -37,6 +37,8 @@ final class SystemCheck
         $checks[] = self::row(self::cache(), __(self::T.'cache'), __(self::T.'cache_fix'));
         $checks[] = self::row(self::storage(), __(self::T.'storage'), __(self::T.'storage_fix'));
         $checks[] = self::row(! in_array(config('queue.default'), [null, '', 'sync', 'null'], true), __(self::T.'queue'), __(self::T.'queue_fix'));
+        $max = intdiv(UploadLimit::KILOBYTES, 1024);
+        $checks[] = self::row(UploadLimit::phpTakesAll(), __(self::T.'uploads', ['size' => UploadLimit::megabytes()]), __(self::T.'uploads_fix', ['max' => $max]));
         $checks[] = [...self::row(! Scheduler::stalled(), __('simplify::push.scheduler'), __('simplify::push.scheduler_admin')), 'code' => Scheduler::cron()];
 
         return $checks;

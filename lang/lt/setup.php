@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Sutaisykite vietinį Laravel storage diską ir suteikite skydeliui rašymo prieigą.',
         'queue' => 'Foninė eilė nustatyta',
         'queue_fix' => 'Nustatykite nuolatinį Pelican eilės ryšį ir paleiskite jo queue worker.',
+        'uploads' => 'PHP priima įkėlimus iki :size MB',
+        'uploads_fix' => 'Fonai gali būti iki :max MB. Nustatykite PHP upload_max_filesize ir post_max_size bei NGINX client_max_body_size bent :max MB, tada iš naujo paleiskite PHP-FPM ir NGINX.',
         'title' => 'Sistemos diagnostika',
         'ready_all' => 'Jūsų skydelis paruoštas',
         'attention' => 'Keletui dalykų reikia dėmesio',

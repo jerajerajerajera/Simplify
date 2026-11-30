@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Поправите локални Laravel диск за складиштење и дајте панелу право уписа.',
         'queue' => 'Позадински ред је подешен',
         'queue_fix' => 'Подесите трајну Pelican везу реда и покрените њен queue worker.',
+        'uploads' => 'PHP прима отпремања до :size MB',
+        'uploads_fix' => 'Позадине могу имати до :max MB. Подесите upload_max_filesize и post_max_size у PHP-у и client_max_body_size у NGINX-у на најмање :max MB, па поново покрените PHP-FPM и NGINX.',
         'title' => 'Дијагностика система',
         'ready_all' => 'Ваш панел је спреман',
         'attention' => 'Неколико ствари захтева пажњу',

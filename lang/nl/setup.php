@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Herstel de lokale Laravel-opslag en geef het paneel schrijfrechten.',
         'queue' => 'Achtergrondwachtrij ingesteld',
         'queue_fix' => 'Stel een blijvende wachtrijverbinding voor Pelican in en start de queue worker.',
+        'uploads' => 'PHP neemt uploads aan tot :size MB',
+        'uploads_fix' => 'Achtergronden mogen tot :max MB zijn. Zet upload_max_filesize en post_max_size in PHP en client_max_body_size in NGINX op minstens :max MB en herstart daarna PHP-FPM en NGINX.',
         'title' => 'Systeemdiagnose',
         'ready_all' => 'Je paneel is klaar',
         'attention' => 'Een paar dingen hebben aandacht nodig',

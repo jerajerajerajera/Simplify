@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Laravel のローカルストレージディスクを修復し、パネルに書き込み権限を与えてください。',
         'queue' => 'バックグラウンドキューの設定',
         'queue_fix' => '永続的な Pelican キュー接続を設定し、キューワーカーを起動してください。',
+        'uploads' => 'PHP は最大 :size MB のアップロードを受け付けます',
+        'uploads_fix' => '背景は最大 :max MB まで使えます。PHP の upload_max_filesize と post_max_size、NGINX の client_max_body_size を :max MB 以上にして、PHP-FPM と NGINX を再起動してください。',
         'title' => 'システム診断',
         'ready_all' => 'パネルの準備ができました',
         'attention' => 'いくつか対応が必要な項目があります',
