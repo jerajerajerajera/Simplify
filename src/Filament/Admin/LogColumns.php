@@ -23,6 +23,9 @@ final class LogColumns
 
     private static bool $listening = false;
 
+    /** @var array<string, int> */
+    public static array $seen = [];
+
     public static function register(): void
     {
         if (self::$listening || ! class_exists(ListLogs::class) || ! function_exists('Livewire\on')) {
@@ -35,6 +38,7 @@ final class LogColumns
         app()->booted(function (): void {
             // Before the page draws its table: the table and its columns are built by then, their titles not yet drawn.
             on('render', function (mixed $component): void {
+                self::$seen[is_object($component) ? $component::class : gettype($component)] = (self::$seen[is_object($component) ? $component::class : gettype($component)] ?? 0) + 1;
                 if ($component instanceof ListLogs && ! Legacy::on()) {
                     self::name($component->getTable()->getColumns());
                 }

@@ -671,7 +671,9 @@ step('Panel logs: a level column\'s title says its level in words, and "Sort by"
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     $test = Livewire\Livewire::actingAs($admin)->test(ListLogs::class);
     $columns = $test->instance()->getTable()->getColumns();
-    $why = ['listening' => LogColumns::listening(), 'on' => function_exists('Livewire\\on'), 'legacy' => Legacy::on(), 'html' => str_contains($test->html(), 's-log-level-title'), 'class' => get_class($test->instance())];
+    $why = ['listening' => LogColumns::listening(), 'on' => function_exists('Livewire\\on'), 'legacy' => Legacy::on(), 'html' => str_contains($test->html(), 's-log-level-title'), 'class' => get_class($test->instance()), 'seen' => LogColumns::$seen];
+    LogColumns::name($columns);
+    $why['direct'] = (string) (($l = $columns['error']?->getLabel()) instanceof Htmlable ? $l->toHtml() : $l);
     $titles = [];
     foreach (['all' => 'Total', 'error' => 'Error', 'warning' => 'Warning'] as $name => $word) {
         if (! isset($columns[$name])) {
