@@ -77,11 +77,10 @@
      }"
      x-init="locate(); remember(); swipe(); accent(); crumbWidth()" x-on:livewire:navigate.window="$event.defaultPrevented || locate(true, $event.detail?.url)" x-on:livewire:navigated.window="locate(true)" x-on:simplify:admin-menu.window="slide(!open)" x-on:simplify:theme.window="dark = $event.detail.dark; accent()" x-on:keydown.escape.window="slide(false)">
     <div class="ps-host-backdrop" x-show="open" x-cloak x-on:click="slide(false)"></div>
-    {{-- Where you are, as the page's title: All servers (computers; on a phone the bottom bar has it) › group › page. --}}
+    {{-- Where you are, as the page's title: group › page. It starts at the group (Jeroen 30-11): the way back to your
+         servers is the panel's name at the top and, on a phone, the bottom bar. --}}
     <nav class="ps-admin-crumb" aria-label="{{ $u('admin_sections') }}" x-show="crumb && !open" x-cloak>
-        <a class="ps-admin-crumb-home" href="{{ $overviewUrl }}" wire:navigate><svg aria-hidden="true"><use href="#ps-grid"/></svg><span>{{ $u('all_servers') }}</span></a>
-        <svg class="ps-admin-crumb-sep ps-admin-crumb-home" aria-hidden="true"><use href="#ps-chevron"/></svg>
-        <button type="button" aria-controls="ps-admin-side" :aria-expanded="open" x-on:click.stop="group()" :class="{'is-last': !crumb?.page && !crumb?.sub}" :style="'--ps-tone: ' + (crumb?.color ?? 'currentColor')"><svg aria-hidden="true"><use :href="'#ps-' + (crumb?.icon ?? 'shield')"/></svg><span x-text="crumb?.group"></span></button>
+        <button type="button" class="ps-admin-crumb-group" aria-controls="ps-admin-side" :aria-expanded="open" x-on:click.stop="group()" :class="{'is-last': !crumb?.page && !crumb?.sub}" :style="'--ps-tone: ' + (crumb?.color ?? 'currentColor')"><svg aria-hidden="true"><use :href="'#ps-' + (crumb?.icon ?? 'shield')"/></svg><span x-text="crumb?.group"></span></button>
         <template x-if="siblings().length > 1">
             <span class="ps-admin-crumb-part ps-admin-crumb-switch" x-on:click.outside="switcher = false" x-on:keydown.escape.stop="switcher = false">
                 <svg class="ps-admin-crumb-sep" aria-hidden="true"><use href="#ps-chevron"/></svg>

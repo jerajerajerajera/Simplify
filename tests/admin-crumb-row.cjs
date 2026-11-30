@@ -38,7 +38,7 @@ const page = (subheading) => `<!doctype html><html class="ps-shell ps-shell-menu
 <div class="fi-layout">
   <div x-persist="simplify-admin-top"><div class="ps ps-admin-top" style="height:70px">Panel</div></div>
   <div x-persist="simplify-admin-side"><div class="ps ps-admin-side">
-    <nav class="ps-admin-crumb"><a class="ps-admin-crumb-home"><span>All servers</span></a><button class="is-last"><span>Settings</span></button></nav>
+    <nav class="ps-admin-crumb"><button class="is-last"><span>Settings</span></button></nav>
     <aside class="ps-host-side">Menu</aside>
   </div></div>
   <div class="fi-main-ctn">

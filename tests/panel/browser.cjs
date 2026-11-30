@@ -320,6 +320,27 @@ async function run(viewport) {
       say('settings: a page picked from the breadcrumb opens, and the breadcrumb names it', !!after && after.pick === label && !after.open, { label, after });
     }
   }
+  // Jeroen 30-11: the breadcrumb starts at the group (no "All servers"), and on a computer the group's name is plain text.
+  const crumbStart = await page.evaluate(() => { const g = document.querySelector('.ps-admin-crumb-group'); return { home: !!document.querySelector('.ps-admin-crumb-home'), first: document.querySelector('.ps-admin-crumb > :not(template)')?.className ?? null, pointer: g ? getComputedStyle(g).pointerEvents : null }; }).catch(() => null);
+  say('the Admin breadcrumb starts at the group, which is plain text on a computer', !!crumbStart && !crumbStart.home && /ps-admin-crumb-group/.test(crumbStart.first || '') && (phone ? crumbStart.pointer !== 'none' : crumbStart.pointer === 'none'), crumbStart);
+  if (!phone) {
+    // Checkboxes in a list (Admin › People › Users): Simplify's field, edge and accent (Jeroen 30-11), not a dark square.
+    await goto('/admin/users');
+    const box = await page.evaluate(() => {
+      const input = document.querySelector('.fi-ta-record-checkbox, .fi-ta-page-checkbox');
+      if (!input) return null;
+      const css = getComputedStyle(input), root = getComputedStyle(document.documentElement);
+      const before = { border: css.borderTopColor, width: css.borderTopWidth, size: Math.round(input.getBoundingClientRect().width) };
+      input.click();
+      const on = getComputedStyle(input).backgroundColor;
+      input.click();
+      const probe = document.createElement('div'); probe.style.color = root.getPropertyValue('--ps-line-strong'); document.body.append(probe);
+      const strong = getComputedStyle(probe).color; probe.style.color = 'var(--ps-accent)'; const accent = getComputedStyle(probe).color; probe.remove();
+      return { ...before, strong, on, accent };
+    }).catch(() => null);
+    await shot('users-checkboxes');
+    say('list checkboxes have Simplify\'s edge, size and accent', !!box && parseFloat(box.width) >= 1 && box.border === box.strong && box.size === 18 && box.on === box.accent, box);
+  }
   // A page under the settings (Setup done) has no tabs of its own: no switcher in its breadcrumb, nothing of the tab row
   // hidden there, and it looks the same opened from a link as loaded fresh (the audit's overview-to-admin-look).
   await goto('/admin/simplify/setup-done');

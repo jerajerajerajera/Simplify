@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Admin: checkboxes in lists and forms have one look from Simplify's colours: an edge you can see, the accent with a check mark when on, and a focus ring. Panel logs names each level next to its icon (Total, Error, Warning and so on), also in "Sort by". The breadcrumb starts at the group, without "All servers", and on a computer the group's name is plain text without a hover.
 - Fixed: on Admin › Panel logs the "Sort by" menu had empty choices, because those columns have only an icon as their title. A column is now listed by its name, and a column without a name is left out.
 - Fixed: on a phone the page name in the breadcrumb of the settings ("General" with its arrow) touched the left edge of its button. It now has the same room on both sides.
 - Fixed: a user who is not an admin saw "Legacy panel" in the account menu, and it only opened Profile settings in Pelican's own look. The legacy panel is for the admin pages, so the button is now only there for admins.

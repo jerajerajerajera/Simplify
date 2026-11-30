@@ -659,6 +659,29 @@ step('an add-on sets the standard layout of Customize for the signed-in user (Ad
         throw new RuntimeException('the overview does not carry the add-on\'s standard layout: '.json_encode($defaults));
     }
 });
+step('Panel logs: a level column\'s title says its level in words, and "Sort by" can name it', function () {
+    if (! class_exists(Boquizo\FilamentLogViewer\Tables\Columns\LevelColumn::class)) {
+        return;
+    }
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $level = Boquizo\FilamentLogViewer\Utils\Level::class;
+    $titles = [];
+    foreach (['ALL' => 'Total', 'Error' => 'Error', 'Warning' => 'Warning'] as $name => $word) {
+        $value = defined($level.'::'.$name) ? constant($level.'::'.$name) : null;
+        if ($value === null) {
+            continue;
+        }
+        $label = Boquizo\FilamentLogViewer\Tables\Columns\LevelColumn::make($value)->getLabel();
+        $text = trim(strip_tags($label instanceof Illuminate\Contracts\Support\Htmlable ? $label->toHtml() : (string) $label));
+        $titles[$name] = $text;
+        if (! str_contains($text, $word)) {
+            throw new RuntimeException('a level column of Panel logs has no title in words (K-B122): '.json_encode([$name => $text]));
+        }
+    }
+    if (! $titles) {
+        throw new RuntimeException('Panel logs: no log levels found to check');
+    }
+});
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
     $initial = Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial();
