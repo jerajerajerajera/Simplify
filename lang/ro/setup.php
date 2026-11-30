@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Reparați discul local de stocare Laravel și acordați panoului acces de scriere.',
         'queue' => 'Coadă de fundal configurată',
         'queue_fix' => 'Configurați o conexiune de coadă Pelican persistentă și porniți queue worker-ul.',
+        'uploads' => 'PHP acceptă încărcări de până la :size MB',
+        'uploads_fix' => 'Fundalurile pot avea până la :max MB. Setează upload_max_filesize și post_max_size în PHP și client_max_body_size în NGINX la cel puțin :max MB, apoi repornește PHP-FPM și NGINX.',
         'title' => 'Diagnosticare sistem',
         'ready_all' => 'Panoul este pregătit',
         'attention' => 'Câteva lucruri necesită atenție',

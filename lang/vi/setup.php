@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Sửa ổ lưu trữ Laravel cục bộ và cấp quyền ghi cho panel.',
         'queue' => 'Đã cấu hình hàng đợi nền',
         'queue_fix' => 'Cấu hình kết nối hàng đợi Pelican bền vững và khởi động queue worker.',
+        'uploads' => 'PHP nhận tệp tải lên tối đa :size MB',
+        'uploads_fix' => 'Ảnh nền có thể tới :max MB. Đặt upload_max_filesize và post_max_size trong PHP và client_max_body_size trong NGINX ít nhất :max MB, rồi khởi động lại PHP-FPM và NGINX.',
         'title' => 'Chẩn đoán hệ thống',
         'ready_all' => 'Panel của bạn đã sẵn sàng',
         'attention' => 'Có vài điều cần chú ý',
