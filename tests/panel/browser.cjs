@@ -332,6 +332,8 @@ async function run(viewport) {
       if (!input) return null;
       const css = getComputedStyle(input), root = getComputedStyle(document.documentElement);
       const before = { border: css.borderTopColor, width: css.borderTopWidth, size: Math.round(input.getBoundingClientRect().width) };
+      // Without its fade, so the checked colour is read at once rather than the colour it fades from.
+      input.style.transition = 'none';
       input.click();
       const on = getComputedStyle(input).backgroundColor;
       input.click();
