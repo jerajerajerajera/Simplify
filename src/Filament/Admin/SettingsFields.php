@@ -90,8 +90,8 @@ final class SettingsFields
      * The Look: the accent colour, then the name and logo, then the name's style, with one preview beside them that
      * stays in view while they scroll. Without a logo the top bar shows the name, so "what shows" only asks with one.
      *
-     * @param  bool  $full  the setup's whole Look; the settings page keeps colour, name and logo (V53). The logo's
-     *                      height, what shows and the name's style keep their saved values there.
+     * @param  bool  $full  the setup's whole Look; the settings page keeps colour, name and logo (V53), with the
+     *                      logo's size and what shows (K-B123). The name's style keeps its saved value there.
      */
     public static function look(bool $full = true): Section
     {
@@ -118,11 +118,11 @@ final class SettingsFields
                     Group::make([
                         self::image('brand_logo', 'appearance.logo', 'appearance.logo_help'),
                         ViewField::make('logo_height')->view('simplify::fields.logo-size')->label(__(self::T.'appearance.logo_size'))
-                            ->rules(['required', 'integer', 'min:16', 'max:64'])->visible(fn (Get $get) => $full && $hasLogo($get))
+                            ->rules(['required', 'integer', 'min:16', 'max:64'])->visible($hasLogo)
                             ->viewData(fn (Get $get) => ['image' => self::previewUrl($get('brand_logo'))]),
                     ])->extraAttributes(['class' => 's-look-logo']),
                 ]),
-                self::chips('brand_show', 'appearance.show', 'logo,text,both', 'appearance.shows.', live: true)->visible(fn (Get $get) => $full && $hasLogo($get)),
+                self::chips('brand_show', 'appearance.show', 'logo,text,both', 'appearance.shows.', live: true)->visible($hasLogo),
                 ViewField::make('brand_font')->view('simplify::fields.brand-style')->label(__(self::T.'appearance.text_style'))
                     ->rules(['required', 'in:'.implode(',', array_keys(Brand::FONTS))])
                     ->viewData(['fallback' => (string) config('app.name')])

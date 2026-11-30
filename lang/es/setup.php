@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Repara el disco de almacenamiento local de Laravel y da al panel acceso de escritura.',
         'queue' => 'Cola en segundo plano configurada',
         'queue_fix' => 'Configura una conexión de cola persistente de Pelican e inicia su queue worker.',
+        'uploads' => 'PHP acepta subidas de hasta :size MB',
+        'uploads_fix' => 'Los fondos pueden ocupar hasta :max MB. Sube upload_max_filesize y post_max_size en PHP y client_max_body_size en NGINX a al menos :max MB y reinicia PHP-FPM y NGINX.',
         'title' => 'Diagnóstico del sistema',
         'ready_all' => 'Tu panel está listo',
         'attention' => 'Algunas cosas necesitan atención',

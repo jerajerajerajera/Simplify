@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Yerel Laravel depolama diskini onar ve panele yazma erişimi ver.',
         'queue' => 'Arka plan kuyruğu yapılandırıldı',
         'queue_fix' => 'Kalıcı bir Pelican kuyruk bağlantısı yapılandır ve kuyruk çalışanını başlat.',
+        'uploads' => 'PHP en fazla :size MB yükleme kabul ediyor',
+        'uploads_fix' => 'Arka planlar en fazla :max MB olabilir. PHP\'de upload_max_filesize ve post_max_size, NGINX\'te client_max_body_size değerini en az :max MB yapın, ardından PHP-FPM ve NGINX\'i yeniden başlatın.',
         'title' => 'Sistem tanılaması',
         'ready_all' => 'Panelin hazır',
         'attention' => 'Birkaç şey ilgi bekliyor',

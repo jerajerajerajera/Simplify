@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Opravte místní disk storage Laravel a dejte panelu oprávnění k zápisu.',
         'queue' => 'Fronta na pozadí nastavena',
         'queue_fix' => 'Nastavte trvalé připojení fronty Pelican a spusťte její queue worker.',
+        'uploads' => 'PHP přijímá nahrávání do :size MB',
+        'uploads_fix' => 'Pozadí mohou mít až :max MB. Nastavte upload_max_filesize a post_max_size v PHP a client_max_body_size v NGINX alespoň na :max MB a pak restartujte PHP-FPM a NGINX.',
         'title' => 'Diagnostika systému',
         'ready_all' => 'Váš panel je připraven',
         'attention' => 'Několik věcí vyžaduje pozornost',

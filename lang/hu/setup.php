@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Javítsd ki a helyi Laravel-tárolólemezt, és adj írási jogot a panelnek.',
         'queue' => 'Háttérsor beállítva',
         'queue_fix' => 'Állíts be egy tartós Pelican-sorkapcsolatot, és indítsd el a queue workerét.',
+        'uploads' => 'A PHP legfeljebb :size MB-os feltöltést fogad',
+        'uploads_fix' => 'A hátterek legfeljebb :max MB-osak lehetnek. Állítsd a PHP upload_max_filesize és post_max_size, valamint az NGINX client_max_body_size értékét legalább :max MB-ra, majd indítsd újra a PHP-FPM-et és az NGINX-et.',
         'title' => 'Rendszerdiagnosztika',
         'ready_all' => 'A paneled készen áll',
         'attention' => 'Néhány dolog figyelmet igényel',

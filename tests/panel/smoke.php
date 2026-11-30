@@ -1245,6 +1245,28 @@ step('a save that changed a setting loads the settings again, so the top bar sho
         PanelSettings::save(['brand_name' => $name]);
     }
 });
+step('with a logo, the settings page shows its size and what the top bar shows, not only the setup (K-B123)', function () use ($admin) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $before = [PanelSettings::get('brand_logo'), PanelSettings::get('logo_height')];
+    $logo = Brand::DIRECTORY.'/'.str_repeat('a', 40).'.png';
+    Storage::disk('local')->put($logo, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='));
+    try {
+        PanelSettings::save(['brand_logo' => $logo, 'logo_height' => 32]);
+        $html = Livewire\Livewire::actingAs($admin)->test(Settings::class)->html();
+        foreach (['class="s-size"' => 'the logo size', 'data.brand_show' => 'what the top bar shows'] as $part => $what) {
+            if (! str_contains($html, $part)) {
+                throw new RuntimeException("the settings page hides $what after the setup");
+            }
+        }
+        noErrors(Livewire\Livewire::actingAs($admin)->test(Settings::class)->set('data.logo_height', 48)->call('save'));
+        if ((int) PanelSettings::get('logo_height') !== 48) {
+            throw new RuntimeException('the logo size from the settings page was not saved: '.json_encode(PanelSettings::get('logo_height')));
+        }
+    } finally {
+        PanelSettings::save(['brand_logo' => $before[0], 'logo_height' => $before[1]]);
+        Storage::disk('local')->delete($logo);
+    }
+});
 step('the accent colour and refresh rate reach the panel', function () use ($admin) {
     $url = Overview::getUrl(panel: 'app');
     $response = visit($admin, $url);

@@ -112,7 +112,8 @@ final class Picture
         return $pixels <= 40_000_000 && ($limit <= 0 || memory_get_usage() + $pixels * 10 < $limit);
     }
 
-    private static function bytes(string $value): int
+    /** A php.ini size such as "128M" in bytes; 0 or less means no limit. */
+    public static function bytes(string $value): int
     {
         $value = trim($value);
         $number = (int) $value;

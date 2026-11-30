@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A server card background can now be up to 10 MB (was 2 MB). Under the upload it says how big a picture may be on this panel; root admins also read where to raise it (NGINX and PHP). The setup's system check has a line for it.
+- Customize › Show on each card has a switch Game: the game or egg badge in the corner of each card can be hidden. It is on by default, and a theme can set it for everyone.
+- Fixed: after the setup, Settings › Appearance still let you upload a logo, but its size and what the top bar shows (logo, name or both) were only in the setup. With a logo they are on the settings page again.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.

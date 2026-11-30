@@ -106,7 +106,7 @@
                     </div>
                 </div>
                 <span class="ps-customize-sub">{{ $u('show_on_each_card') }}</span>
-                <template x-for="option in [{key:'showMotd',label:@js($u('message_of_the_day')),hint:@js($u('the_minecraft_motd_under_the_server'))},{key:'showCpu',label:@js($u('cpu_usage')),hint:@js($u('a_small_live_cpu_graph'))},{key:'showRam',label:@js($u('memory_usage')),hint:@js($u('a_small_live_ram_graph'))}]" :key="option.key">
+                <template x-for="option in [{key:'showMotd',label:@js($u('message_of_the_day')),hint:@js($u('the_minecraft_motd_under_the_server'))},{key:'showGame',label:@js($u('game_badge')),hint:@js($u('game_badge_help'))},{key:'showCpu',label:@js($u('cpu_usage')),hint:@js($u('a_small_live_cpu_graph'))},{key:'showRam',label:@js($u('memory_usage')),hint:@js($u('a_small_live_ram_graph'))}]" :key="option.key">
                     <button type="button" class="ps-customize-switch" role="switch" :aria-checked="overviewPreferences[option.key]" x-on:click="setOverviewPreference(option.key, !overviewPreferences[option.key])">
                         <span><strong x-text="option.label"></strong><small x-text="option.hint"></small></span>
                         <span class="ps-switch" :class="{'is-on': overviewPreferences[option.key]}" aria-hidden="true"></span>
