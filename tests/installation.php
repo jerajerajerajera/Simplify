@@ -34,7 +34,7 @@ namespace {
         Cache::$store = ['simplify.install-typical.7' => $cached];
         try {
             return Installation::typical(new Server(7));
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return $e::class.': '.$e->getMessage();
         }
     }
