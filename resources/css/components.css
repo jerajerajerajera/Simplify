@@ -390,6 +390,8 @@ html:has(.ps-modal-layer[data-open="true"]), html.ps-ui-locked { overflow: hidde
 .ps-toast > button { display: grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ps-muted); cursor: pointer; }
 .ps-toast > button:hover { background: var(--ps-raised); color: var(--ps-ink); }
 .ps-toast > button svg { width: 14px; height: 14px; }
+/* Explain's button after an error (ADDONS.md, Errors), between the text and the close button. */
+.ps-toast > .ps-problem { display: flex; flex: none; align-self: center; }
 @keyframes ps-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ps-toast { animation: none; } }
 

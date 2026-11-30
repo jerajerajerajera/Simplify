@@ -156,6 +156,8 @@
                         <div class="ps-notify-setting is-warn" x-show="push.scheduler" x-cloak role="alert">
                             <svg aria-hidden="true"><use href="#ps-alert"/></svg>
                             <span><strong>{{ __('simplify::push.scheduler') }}</strong><small x-text="push.scheduler?.text"></small><code x-show="push.scheduler?.cron" x-text="push.scheduler?.cron"></code></span>
+                            {{-- Explain's button (ADDONS.md, Errors): the spot simplify::problem.actions comes from the template above. --}}
+                            <span class="ps-problem" x-show="push.scheduler?.problem" x-html="problemSpot(push.scheduler?.problem)"></span>
                         </div>
                         <div class="ps-notify-setting">
                             <svg aria-hidden="true"><use href="#ps-monitor"/></svg>

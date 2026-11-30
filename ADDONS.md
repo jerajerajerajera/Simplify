@@ -367,8 +367,19 @@ final class MyPluginProblems
   log lines to someone who is not a root admin.
 - Explain adds its own checks (a saved key, who may use it, limits per person and per panel) and removes addresses,
   e-mail addresses, tokens and passwords before anything is sent.
-- The hook name `simplify::problem.actions`, the tag `simplify.problems`, the two methods and
-  `Problems::notificationAction()` are public API of Simplify and Explain under the same guarantees as above.
+- An error without a log of its own (a server that does not answer, a setting that is missing) does not need a source:
+  `Problems::remember($title, $body, $server)` keeps the message on the panel for the signed-in user and returns its
+  id, or `null` when Explain is missing or the user may not use it. Call it on the panel when the error happens, not on
+  every render. Explain then adds the server's console (or, for root admins, the panel log) itself.
+
+  ```php
+  $problem = class_exists(Explain::class) && method_exists(Explain::class, 'remember')
+      ? Explain::remember(__('my-plugin::page.unreachable'), '', $server)
+      : null;
+  ```
+- The hook name `simplify::problem.actions`, the tag `simplify.problems`, the two methods,
+  `Problems::notificationAction()` and `Problems::remember()` are public API of Simplify and Explain under the same
+  guarantees as above.
 
 Simplify puts the spot on each Health check that is Failed, Crashed or a Warning, with the id
 `simplify:health:<check>` (the check's name in lower case without spaces, for example `simplify:health:queue`).

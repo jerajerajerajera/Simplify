@@ -19,6 +19,7 @@ use Simplify\Core\Filament\App\Pages\Connections as ConnectionsPage;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Health\HostHealth;
 use Simplify\Core\Models\PushDevice;
+use Simplify\Core\Problems\ToastProblems;
 use Simplify\Core\Push\Push;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
@@ -185,13 +186,20 @@ trait Shell
         $user = $this->user();
         $current = Push::current($user, $endpoint)?->device;
 
+        // Pelican's scheduler sends the notifications: when it stopped, the window says so (with the cron job for root
+        // admins), with Explain's button when Explain is installed.
+        $scheduler = null;
+        if (Scheduler::stalled()) {
+            $text = __($user->isRootAdmin() ? 'simplify::push.scheduler_admin' : 'simplify::push.scheduler_user');
+            $scheduler = ['text' => $text, 'cron' => $user->isRootAdmin() ? Scheduler::cron() : null, 'problem' => ToastProblems::forText(__('simplify::push.scheduler').' '.$text)];
+        }
+
         return [
             'key' => Push::publicKey(),
             'current' => $current !== null,
             'messages' => Push::wants($user, 'messages'),
             'pelican' => Push::wants($user, 'pelican'),
-            // Pelican's scheduler sends the notifications: when it stopped, the window says so (with the cron job for root admins).
-            'scheduler' => Scheduler::stalled() ? ($user->isRootAdmin() ? ['text' => __('simplify::push.scheduler_admin'), 'cron' => Scheduler::cron()] : ['text' => __('simplify::push.scheduler_user'), 'cron' => null]) : null,
+            'scheduler' => $scheduler,
             'updates' => $user->isRootAdmin() ? Push::wants($user, 'updates') : null,
             'devices' => Push::devices($user)->map(fn (PushDevice $device) => [
                 'device' => $device->device,
@@ -221,7 +229,7 @@ trait Shell
 
     /**
      * @param  array<string, mixed>  $subscription
-     * @return array{ok: bool, message: string}
+     * @return array{ok: bool, message: string, problem?: ?string}
      */
     #[Renderless]
     public function pushOn(array $subscription, string $label): array
@@ -230,7 +238,9 @@ trait Shell
         try {
             Push::subscribe($this->user(), $subscription, $label);
         } catch (InvalidArgumentException) {
-            return ['ok' => false, 'message' => __('simplify::push.unsupported')];
+            $message = __('simplify::push.unsupported');
+
+            return ['ok' => false, 'message' => $message, 'problem' => ToastProblems::forText($message)];
         }
 
         return ['ok' => true, 'message' => __('simplify::push.on')];
@@ -242,14 +252,28 @@ trait Shell
         Push::remove($this->user(), $endpoint);
     }
 
-    /** @return array{ok: bool, gone: bool, message: string} */
+    /** @return array{ok: bool, gone: bool, message: string, problem: ?string} */
     #[Renderless]
     public function pushTest(?string $endpoint): array
     {
         $device = Push::current($this->user(), $endpoint);
         $result = $device ? Push::test($device, __('simplify::push.test_title'), __('simplify::push.test_body')) : 'gone';
 
-        return ['ok' => $result === 'sent', 'gone' => $result === 'gone', 'message' => __('simplify::push.test_'.$result)];
+        $message = __('simplify::push.test_'.$result);
+
+        return ['ok' => $result === 'sent', 'gone' => $result === 'gone', 'message' => $message, 'problem' => $result === 'sent' ? null : ToastProblems::forText($message)];
+    }
+
+    /**
+     * Explain's button for one of Simplify's error messages (ToastProblems::KEYS): the error id, or null without Explain.
+     * A server is only passed on when this user may see it.
+     */
+    #[Renderless]
+    public function explainError(string $key, ?string $uuid = null): ?string
+    {
+        $server = $uuid === null ? null : ServerQuery::for($this->user())->where('servers.uuid', $uuid)->first();
+
+        return ToastProblems::forKey($key, $server);
     }
 
     private function user(): User
