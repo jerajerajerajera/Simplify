@@ -18,6 +18,7 @@ php tests/migrations-keep.php
 php tests/push.php
 php tests/app-icon.php
 php tests/storage-owner.php
+php tests/installation.php
 php tests/announcements-rules.php
 php tests/announcements-game-chat.php
 php tests/announcements-task.php
