@@ -4,6 +4,7 @@
 // `php artisan p:plugin:install simplify`: php plugins/simplify/tests/panel/smoke.php
 use App\Enums\ContainerStatus;
 use App\Filament\Admin\Pages\Health;
+use App\Filament\Admin\Pages\ListLogs;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
 use App\Models\Plugin;
@@ -13,12 +14,14 @@ use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\Helpers\HubCredentials;
+use Boquizo\FilamentLogViewer\Pages\ListLogs as LogViewerPage;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithSession;
@@ -660,18 +663,18 @@ step('an add-on sets the standard layout of Customize for the signed-in user (Ad
     }
 });
 step('Panel logs: a level column\'s title says its level in words, and "Sort by" can name it', function () use ($admin) {
-    if (! class_exists(App\Filament\Admin\Pages\ListLogs::class) || ! class_exists(Boquizo\FilamentLogViewer\Pages\ListLogs::class)) {
+    if (! class_exists(ListLogs::class) || ! class_exists(LogViewerPage::class)) {
         return;
     }
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
-    $columns = Livewire\Livewire::actingAs($admin)->test(App\Filament\Admin\Pages\ListLogs::class)->instance()->getTable()->getColumns();
+    $columns = Livewire\Livewire::actingAs($admin)->test(ListLogs::class)->instance()->getTable()->getColumns();
     $titles = [];
     foreach (['all' => 'Total', 'error' => 'Error', 'warning' => 'Warning'] as $name => $word) {
         if (! isset($columns[$name])) {
             continue;
         }
         $label = $columns[$name]->getLabel();
-        $titles[$name] = trim(strip_tags($label instanceof Illuminate\Contracts\Support\Htmlable ? $label->toHtml() : (string) $label));
+        $titles[$name] = trim(strip_tags($label instanceof Htmlable ? $label->toHtml() : (string) $label));
     }
     if (count($titles) < 2 || ! str_contains($titles['error'] ?? '', 'Error') || ! str_contains(implode(' ', $titles), 'Total')) {
         throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns)]));
