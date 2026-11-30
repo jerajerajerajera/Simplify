@@ -8,6 +8,7 @@ require __DIR__.'/../src/Addons/Addon.php';
 require __DIR__.'/../src/Addons/Button.php';
 require __DIR__.'/../examples/hello-addon/src/HelloAddon.php';
 
+use Hello\Addon\HelloAddon;
 use Simplify\Core\Addons\Addon;
 
 $root = dirname(__DIR__);
@@ -62,7 +63,7 @@ foreach ((new ReflectionClass(Addon::class))->getMethods(ReflectionMethod::IS_PU
 $check(str_contains($docs, Addon::API.' since'), 'ADDONS.md lists Addon::API '.Addon::API.' under "Rules"');
 
 // The example add-on only uses what Addon has, and needs only id() and name() plus what it shows.
-$example = new ReflectionClass(Hello\Addon\HelloAddon::class);
+$example = new ReflectionClass(HelloAddon::class);
 $check($example->isSubclassOf(Addon::class), 'the example extends Addon');
 foreach ($example->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
     $check(method_exists(Addon::class, $method->name), 'the example only overrides Addon methods, not '.$method->name.'()');
