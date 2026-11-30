@@ -21,7 +21,6 @@ use Simplify\Core\Embed\Filament\Website;
 use Simplify\Core\Filament\Admin\AdminSide;
 use Simplify\Core\Filament\Admin\AdminTop;
 use Simplify\Core\Filament\Admin\CategoryFilter;
-use Simplify\Core\Filament\Admin\LogColumns;
 use Simplify\Core\Filament\Admin\LogColumnsHook;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
@@ -95,7 +94,6 @@ final class SimplifyPlugin implements Plugin
         }
         if ($panel->getId() === 'admin') {
             $panel->pages([Settings::class, Setup::class, SetupDone::class]);
-            $panel->renderHook(PanelsRenderHook::PAGE_START, fn (array $scopes = []) => LogColumns::pageStart($scopes));
             if (class_exists(ComponentHook::class)) {
                 Livewire::componentHook(LogColumnsHook::class);
             }

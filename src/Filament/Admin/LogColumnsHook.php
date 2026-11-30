@@ -14,12 +14,9 @@ use Simplify\Core\Support\Legacy;
  */
 final class LogColumnsHook extends ComponentHook
 {
-    public static int $renders = 0;
-
     public function render(mixed ...$params): void
     {
         if (class_exists(ListLogs::class) && $this->component instanceof ListLogs && ! Legacy::on()) {
-            self::$renders++;
             LogColumns::name($this->component->getTable()->getColumns());
         }
     }
