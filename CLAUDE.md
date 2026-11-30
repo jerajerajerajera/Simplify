@@ -39,6 +39,10 @@ Bij verschil tussen dit bestand, de chat en `docs/regels.md` geldt `docs/regels.
 - **Upgradetest** in `checks.yml`: oude kern + volle instellingen → nieuwe versie (de test vanaf 0.7.0-bestanden
   draait alleen nog één keer vóór de 2.0-release naar de Hub, V37). Elke nieuwe
   migratie draait daar mee. Oude instellingen (alle velden ingevuld) horen in de test, niet alleen lege.
+- **Migratie-lab** (`tests/lab/`, README daar): een paneel dat van Pterodactyl komt (echte Pterodactyl-database met
+  demodata, door Pelican gemigreerd, MariaDB, Redis als cache) en een simulatie in code die elke pagina afloopt als root
+  admin, eigenaar, subuser en bezoeker, met lege en gevulde cache. In CI de job "simulation (moved from Pterodactyl,
+  Redis)"; de add-ons halen het lab uit de kern op `main`. Nieuwe soort data die iets brak: in `ptero-seed.php`.
 - Testpaneel van de audit moet op het echte paneel lijken: 20+ servers, lange namen, een nep-plugin met een eigen
   admin-pagina (voor "Other plugins"), een server die nooit gestart is, een server die installeert.
 - Releasestappen kern: (1) functielijst bijgewerkt, (2) CI groen, (3) upgradetest groen, (4) stijlaudit groen incl.

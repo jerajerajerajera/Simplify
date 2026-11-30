@@ -1,0 +1,8 @@
+# Errors that Pelican gives on its own, without any plugin (checked on a panel without plugins). One piece of text
+# per line; an error with that text is named in the report but does not fail the walk. Take a line out when Pelican
+# has fixed it.
+#
+# Pelican 1.0.0-rc.4: /server/profile (the profile page inside the server panel, without a server) answers 500.
+Filament\Panel::getTenantBillingUrl(): Argument #1 ($tenant) must be of type
+# Pelican 1.0.0-rc.4: a schedule with a backup task on a server whose backup limit is 0 writes this every run.
+TooManyBackupsException
