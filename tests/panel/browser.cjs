@@ -301,11 +301,16 @@ async function run(viewport) {
       const current = menu?.querySelector('a[aria-current="page"]')?.textContent.trim() ?? null;
       const tabs = [...document.querySelectorAll('.fi-main .fi-sc-tabs > .fi-tabs')].some(shown);
       const r = menu?.getBoundingClientRect();
-      return { open: shown(menu), items, tree, current, pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, row: !!document.querySelector('.s-settings-nav'), tabs, inView: !!r && r.top >= 0 && r.bottom <= innerHeight + 1 };
+      // The name keeps room on both sides inside its filled chip (K-B121: on a phone it touched the left edge).
+      const chip = document.querySelector('.ps-admin-crumb-pick'), name = chip?.querySelector('span'), cr = chip?.getBoundingClientRect(), nr = name?.getBoundingClientRect(), ar = chip?.querySelector('svg')?.getBoundingClientRect();
+      const sep = chip?.parentElement?.querySelector('.ps-admin-crumb-sep')?.getBoundingClientRect();
+      const room = cr && nr && ar ? { left: Math.round(nr.left - cr.left), right: Math.round(cr.right - ar.right), afterSep: sep ? Math.round(cr.left - sep.right) : null } : null;
+      return { room, open: shown(menu), items, tree, current, pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, row: !!document.querySelector('.s-settings-nav'), tabs, inView: !!r && r.top >= 0 && r.bottom <= innerHeight + 1 };
     }).catch(() => null);
     await shot(`${name}-switcher`);
     say(`${name}: the page name in the breadcrumb opens its group's pages, in the Admin menu's order`, !!sw && sw.open && sw.inView && sw.items.length > 1 && JSON.stringify(sw.items) === JSON.stringify(sw.tree) && sw.current === sw.pick, sw);
     say(`${name}: no row of tabs over the page`, !!sw && !sw.row && !sw.tabs, sw);
+    say(`${name}: the page name has room on both sides of its button`, !!sw?.room && sw.room.left >= 6 && sw.room.right >= 6 && Math.abs(sw.room.left - sw.room.right) <= 2 && sw.room.afterSep >= 6, sw?.room);
     if (name === 'settings' && sw && sw.items.length > 1) {
       // Another page of the group from the list: the page and the name in the breadcrumb follow.
       const other = page.locator('.ps-admin-crumb-menu a.ps-menu-item:not([aria-current="page"]) >> visible=true').first();
@@ -315,6 +320,29 @@ async function run(viewport) {
       const after = await page.evaluate(() => ({ pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, open: !!document.querySelector('.ps-admin-crumb-menu:not([style*="display: none"])') })).catch(() => null);
       say('settings: a page picked from the breadcrumb opens, and the breadcrumb names it', !!after && after.pick === label && !after.open, { label, after });
     }
+  }
+  // Jeroen 30-11: the breadcrumb starts at the group (no "All servers"), and on a computer the group's name is plain text.
+  const crumbStart = await page.evaluate(() => { const g = document.querySelector('.ps-admin-crumb-group'); return { home: !!document.querySelector('.ps-admin-crumb-home'), first: document.querySelector('.ps-admin-crumb > :not(template)')?.className ?? null, pointer: g ? getComputedStyle(g).pointerEvents : null }; }).catch(() => null);
+  say('the Admin breadcrumb starts at the group, which is plain text on a computer', !!crumbStart && !crumbStart.home && /ps-admin-crumb-group/.test(crumbStart.first || '') && (phone ? crumbStart.pointer !== 'none' : crumbStart.pointer === 'none'), crumbStart);
+  if (!phone) {
+    // Checkboxes in a list (Admin › People › Users): Simplify's field, edge and accent (Jeroen 30-11), not a dark square.
+    await goto('/admin/users');
+    const box = await page.evaluate(() => {
+      const input = document.querySelector('.fi-ta-record-checkbox, .fi-ta-page-checkbox');
+      if (!input) return null;
+      const css = getComputedStyle(input), root = getComputedStyle(document.documentElement);
+      const before = { border: css.borderTopColor, width: css.borderTopWidth, size: Math.round(input.getBoundingClientRect().width) };
+      // Without its fade, so the checked colour is read at once rather than the colour it fades from.
+      input.style.transition = 'none';
+      input.click();
+      const on = getComputedStyle(input).backgroundColor;
+      input.click();
+      const probe = document.createElement('div'); probe.style.color = root.getPropertyValue('--ps-line-strong'); document.body.append(probe);
+      const strong = getComputedStyle(probe).color; probe.style.color = 'var(--ps-accent)'; const accent = getComputedStyle(probe).color; probe.remove();
+      return { ...before, strong, on, accent };
+    }).catch(() => null);
+    await shot('users-checkboxes');
+    say('list checkboxes have Simplify\'s edge, size and accent', !!box && parseFloat(box.width) >= 1 && box.border === box.strong && box.size === 18 && box.on === box.accent, box);
   }
   // A page under the settings (Setup done) has no tabs of its own: no switcher in its breadcrumb, nothing of the tab row
   // hidden there, and it looks the same opened from a link as loaded fresh (the audit's overview-to-admin-look).

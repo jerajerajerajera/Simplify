@@ -1352,7 +1352,12 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-admin-side .ps-host-backdrop, .ps-admin-side .ps-host-health-bar { display: none; }
 .ps-admin-crumb { position: relative; z-index: 12; display: flex; align-items: center; gap: 2px; align-self: start; min-width: 0; max-width: 60%; height: 52px; color: var(--ps-ink); font: 700 16px/1.25 var(--ps-font); }
 .ps-admin-crumb :is(a, button) { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; min-width: 0; min-height: 34px; padding: 0 6px; border: 0; border-radius: var(--ps-radius-sm); background: none; color: var(--ps-muted); font: 500 15px/1.2 var(--ps-font); text-decoration: none; cursor: pointer; }
-.ps-admin-crumb a.ps-admin-crumb-home { margin-inline-start: -6px; }
+.ps-admin-crumb > .ps-admin-crumb-group { margin-inline-start: -6px; }
+/* On a computer the group's name is plain text (Jeroen 30-11): its branch is already open in the menu beside it, so a
+   click there did nothing to see. On a phone it is the way back to the menu and keeps its hover. */
+@media (min-width: 601px) {
+  .ps-admin-crumb > .ps-admin-crumb-group { cursor: default; pointer-events: none; }
+}
 /* Parts give way only when the names do not fit the breadcrumb's room (K-B47: a percentage of a breadcrumb as wide as its
    names cut "All servers" short on Health with room to spare). */
 .ps-admin-crumb button.is-last { max-width: 100%; color: var(--ps-ink); font-weight: 700; font-size: 16px; }
@@ -1364,7 +1369,9 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-admin-crumb .ps-admin-crumb-sep { width: 14px; height: 14px; color: var(--ps-muted); stroke-width: 2; }
 /* The page name opens the other pages of its group (Simplify settings, Pelican settings) in the menu's order. */
 .ps-admin-crumb-switch { position: relative; }
-.ps-admin-crumb .ps-admin-crumb-pick { margin-inline-start: 2px; background: var(--ps-raised); color: var(--ps-ink); font-weight: 700; font-size: 16px; }
+/* A filled chip: room on both sides of its name, also on a phone, where the plain crumbs keep 2px (K-B121), and a
+   little more room after the › before it than plain text has (Jeroen 30-11). */
+.ps-admin-crumb .ps-admin-crumb-pick { margin-inline-start: var(--ps-space-1); padding-inline: var(--ps-space-2); background: var(--ps-raised); color: var(--ps-ink); font-weight: 700; font-size: 16px; }
 .ps-admin-crumb .ps-admin-crumb-pick > svg { width: 15px; height: 15px; color: var(--ps-muted); stroke-width: 2; }
 .ps-admin-crumb .ps-admin-crumb-pick[aria-expanded="true"] > svg { rotate: 180deg; }
 .ps-admin-crumb-menu { top: calc(100% + 6px); inset-inline-start: 0; padding: 6px; }
@@ -1384,7 +1391,6 @@ html.ps-crumb-tabs body:has(.ps-admin-crumb) .fi-main .fi-sc-tabs:not(.fi-sc-tab
   .ps-admin-side .ps-host-group-head { min-height: 44px; font-size: 15px; }
   .ps-admin-side .ps-host-leaf { min-height: 40px; font-size: 14px; }
   .ps-admin-crumb { align-self: stretch; max-width: none; height: auto; padding: 6px 0 2px; font-size: 17px; }
-  .ps-admin-crumb .ps-admin-crumb-home { display: none; }
   .ps-admin-crumb button { max-width: 55%; min-height: 36px; padding: 0 6px 0 2px; font-size: 16px; }
   .ps-admin-crumb button.is-last { font-size: 17px; }
   .ps-admin-crumb button.ps-admin-crumb-pick { max-width: none; font-size: 17px; }

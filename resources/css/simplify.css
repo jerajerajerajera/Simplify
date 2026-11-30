@@ -2820,3 +2820,21 @@ html.ps-frame .s-done {
 .s-load-ok > span > span { background: var(--success-600); }
 .s-load-warn > span > span { background: var(--warning-500); }
 .s-load-hot > span > span { background: var(--danger-600); }
+
+/* Checkboxes of Pelican's pages inside Simplify (a list's row and "select all", a form's checkbox): one look from the
+   tokens (Jeroen 30-11), where they were a dark square without a visible edge. Field colour with a strong line, the
+   accent with a check mark when on, a dash when part of a list is chosen, Simplify's focus ring. Simplify's own switches
+   (.ps-switch) are not these. The legacy panel keeps Pelican's own. */
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch) {
+  appearance: none; display: inline-grid; flex: none; place-content: center; width: 18px; height: 18px; margin: 0; padding: 0;
+  border: 1.5px solid var(--ps-line-strong); border-radius: 5px; background: var(--ps-field); box-shadow: none; color: var(--ps-on-accent);
+  cursor: pointer; transition: background-color .12s, border-color .12s;
+}
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):hover { border-color: var(--ps-accent); }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):is(:checked, :indeterminate) { border-color: var(--ps-accent); background: var(--ps-accent); }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):checked::before { content: ""; width: 10px; height: 6px; border: 2px solid currentColor; border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -1px; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):indeterminate::before { content: ""; width: 9px; height: 2px; border-radius: 2px; background: currentColor; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; box-shadow: none; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):disabled { opacity: .5; cursor: not-allowed; }
+/* Admin › Panel logs: a level's column title is its icon and its name (LogColumns). */
+.s-log-level-title { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }

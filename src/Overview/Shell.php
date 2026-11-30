@@ -71,8 +71,9 @@ trait Shell
             // The shield opens the Admin page (V52) on Health, its start page, else on the first page of its menu. It is
             // Simplify's way in: it ends the legacy panel, which only the account menu opens.
             'admin_url' => $admin ? (Legacy::on() ? Legacy::url($adminUrl, false) : $adminUrl) : null,
-            // The legacy panel: Pelican's own pages, as Pelican draws them (Legacy); everyone has the account pages.
-            'legacy_url' => Legacy::url($admin ? Filament::getPanel('admin')->getUrl() : EditProfile::getUrl(panel: 'app'), true),
+            // The legacy panel: Pelican's own admin pages, as Pelican draws them (Legacy). Only for admins: a user's servers
+            // and overview are Simplify's in both, so for them it was only the profile in Pelican's look (K-B120).
+            'legacy_url' => $admin ? Legacy::url(Filament::getPanel('admin')->getUrl(), true) : null,
             // On its first item of the Admin menu: without a tab the menu marked General over Appearance's fields (K-B77).
             'settings_url' => Settings::canAccess() ? Settings::getUrl(['tab' => 'general'], panel: 'admin') : null,
             'support_url' => $settings['support_url'],

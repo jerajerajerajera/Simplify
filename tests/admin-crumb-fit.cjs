@@ -32,9 +32,9 @@ const filament = `*{box-sizing:border-box}body{margin:0}
 .fi-ac{display:flex;flex:1;gap:12px;justify-content:flex-end}.fi-btn{height:36px;padding:0 12px}`;
 
 const crumbs = {
-  health: '<a class="ps-admin-crumb-home"><svg></svg><span>All servers</span></a><svg class="ps-admin-crumb-sep ps-admin-crumb-home"></svg><button class="is-last"><svg></svg><span>Health</span></button>',
-  page: '<a class="ps-admin-crumb-home"><svg></svg><span>All servers</span></a><svg class="ps-admin-crumb-sep ps-admin-crumb-home"></svg><button><svg></svg><span>Servers</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>Database hosts</strong></span>',
-  long: '<a class="ps-admin-crumb-home"><svg></svg><span>All servers</span></a><svg class="ps-admin-crumb-sep ps-admin-crumb-home"></svg><button><svg></svg><span>' + 'Simplify add-ons and other plugins '.repeat(3) + '</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>' + 'A very long page name '.repeat(4) + '</strong></span>',
+  health: '<button class="is-last"><svg></svg><span>Health</span></button>',
+  page: '<button><svg></svg><span>Servers</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>Database hosts</strong></span>',
+  long: '<button><svg></svg><span>' + 'Simplify add-ons and other plugins '.repeat(3) + '</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>' + 'A very long page name '.repeat(4) + '</strong></span>',
 };
 const page = (crumb) => `<!doctype html><html class="ps-shell ps-shell-menu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
