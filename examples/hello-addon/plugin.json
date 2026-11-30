@@ -1,0 +1,15 @@
+{
+    "id": "hello-addon",
+    "name": "Hello Add-on",
+    "author": "you",
+    "version": "1.0.0",
+    "description": "The smallest Simplify add-on: a badge on every server tile, set in Simplify settings.",
+    "category": "plugin",
+    "namespace": "Hello\\Addon",
+    "class": "HelloPlugin",
+    "panels": [
+        "admin"
+    ],
+    "panel_version": "^1.0.0-beta38",
+    "api_version": 1
+}

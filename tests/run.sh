@@ -2,8 +2,9 @@
 # Runs every check that needs no panel: php -l, the unit tests, the translations, the seasonal dates and the Pelican Hub checks.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-find src tests resources lang -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+find src tests resources lang examples -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
 php tests/addons.php
+php tests/public-api.php
 php tests/overview.php
 php tests/admin-tree.php
 php tests/legacy-css.php
@@ -102,6 +103,6 @@ if [ -n "$archive" ]; then
     for need in plugin.json README.md LICENSE.md src/ resources/ lang/ database/; do
         grep -qx "$need" <<<"$archive" || grep -q "^$need" <<<"$archive" || { echo "FAIL the repository download misses $need"; exit 1; }
     done
-    if grep -qE '^(docs|tests|scripts|\.github)/' <<<"$archive"; then echo "FAIL the repository download still holds docs, tests, scripts or .github"; exit 1; fi
-    echo "PASS the repository download holds the plugin without docs, tests, scripts and .github"
+    if grep -qE '^(docs|tests|scripts|examples|\.github)/' <<<"$archive"; then echo "FAIL the repository download still holds docs, tests, scripts, examples or .github"; exit 1; fi
+    echo "PASS the repository download holds the plugin without docs, tests, scripts, examples and .github"
 fi

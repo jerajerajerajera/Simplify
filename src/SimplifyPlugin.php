@@ -66,8 +66,8 @@ final class SimplifyPlugin implements Plugin
                 Action::make('simplify-notifications')->label(fn () => __('simplify::push.menu'))->icon('tabler-bell')
                     ->url(fn () => Overview::getUrl(panel: 'app').'#notifications')->visible(fn () => user() !== null && Push::enabled()),
                 Action::make('simplify-support')->label(fn () => __('simplify::settings.support'))->icon('tabler-lifebuoy')
-                    ->url(fn () => PanelSettings::get('support_url'), shouldOpenInNewTab: true)
-                    ->visible(fn () => PanelSettings::get('support_url') !== null),
+                    ->url(fn () => PanelSettings::supportUrl(), shouldOpenInNewTab: true)
+                    ->visible(fn () => PanelSettings::supportUrl() !== null),
             ]);
             if (PanelSettings::get('start_page') === 'overview') {
                 $panel->homeUrl(fn () => Overview::getUrl(panel: 'app'));

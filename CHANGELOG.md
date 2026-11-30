@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- For developers: ADDONS.md now starts with a quick start and says what the public add-on API is and what stays the same within 2.x. A small example add-on in `examples/hello-addon` shows a settings section, a toolbar button, a badge on server tiles and Explain's button after its own error. The public server list's `simplify.embed.server` event and `PanelSettings::supportUrl()` are part of that API (add-on API 14). A check now fails when something the API promises disappears.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.
