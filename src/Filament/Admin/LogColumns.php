@@ -42,6 +42,12 @@ final class LogColumns
         });
     }
 
+    /** Whether the listener is in place (for the smoke test's message). */
+    public static function listening(): bool
+    {
+        return self::$listening;
+    }
+
     /** @param  array<string, Column>  $columns */
     public static function name(array $columns): void
     {
