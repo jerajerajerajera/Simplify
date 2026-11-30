@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: a user who is not an admin saw "Legacy panel" in the account menu, and it only opened Profile settings in Pelican's own look. The legacy panel is for the admin pages, so the button is now only there for admins.
 - Fixed: on the overview a server card never showed the icon of its egg (Admin › Eggs), and the icon for the kind of server (a Discord bot, Python, a Steam game) did not look at the egg's tags. The server page already did both.
 - Fixed: a server's second address on its Website page accepted anything after the host, such as a port above 65535 or text. After the host now comes nothing or a port from 1 to 65535.
 - Hardening: the Connections page keeps its list of rows on the server, and only root admins are sent how many of Pelican's health checks need attention (only they see host health on the overview).

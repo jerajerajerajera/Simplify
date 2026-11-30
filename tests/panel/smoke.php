@@ -666,6 +666,13 @@ step('the Admin page: an admin page has Simplify\'s header and the Admin menu, t
     if (! $pages->contains('health') || ! is_string($initial['admin_url']) || ! str_contains((string) $initial['legacy_url'], 'simplify_legacy=1')) {
         throw new RuntimeException('the Admin page is missing parts: '.json_encode([$pages, $initial['admin_url'], $initial['legacy_url']]));
     }
+    // A user who is not an admin has no legacy panel: for them it only opened the profile in Pelican's look (K-B120).
+    $user = User::query()->where('email', 'smoke-legacy-user@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['username' => 'smoke-legacy-user', 'email' => 'smoke-legacy-user@example.com']));
+    $theirs = Livewire\Livewire::actingAs($user)->test(Overview::class)->instance()->initial();
+    if ($theirs['legacy_url'] !== null || $theirs['admin_url'] !== null) {
+        throw new RuntimeException('a user who is not an admin is offered the legacy panel: '.json_encode([$theirs['legacy_url'], $theirs['admin_url']]));
+    }
     $client = new class(app())
     {
         use InteractsWithAuthentication, InteractsWithSession, MakesHttpRequests;
