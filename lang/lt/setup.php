@@ -56,6 +56,10 @@ return [
             'name' => 'Talpinimas',
             'description' => 'Atsiskaitymo nuorodos, klientų zona ir pagrindinio kompiuterio režimas dideliems skydeliams.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Sukurkite savo skydelio išvaizdą: spalvos, fonas, šriftai ir formos, su gyva peržiūra.',
+        ],
     ],
     'addons_title' => 'Išnaudok Simplify daugiau',
     'addons_count' => 'Įdiegta :installed iš :total',

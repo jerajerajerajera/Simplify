@@ -56,6 +56,10 @@ return [
             'name' => 'Hospedagem',
             'description' => 'Links de cobrança, uma área do cliente e o modo host para painéis grandes.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Crie seu próprio visual para o painel: cores, fundo, fontes e formas, com pré-visualização ao vivo.',
+        ],
     ],
     'addons_title' => 'Faça mais com o Simplify',
     'addons_count' => ':installed de :total instalados',

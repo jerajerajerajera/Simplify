@@ -56,6 +56,10 @@ return [
             'name' => 'Alojamento',
             'description' => 'Ligações de faturação, uma área de cliente e o modo anfitrião para painéis grandes.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Crie o seu próprio aspeto para o painel: cores, fundo, tipos de letra e formas, com pré-visualização ao vivo.',
+        ],
     ],
     'addons_title' => 'Tire mais partido do Simplify',
     'addons_count' => ':installed de :total instalados',

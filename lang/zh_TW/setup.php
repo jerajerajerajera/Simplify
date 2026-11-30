@@ -56,6 +56,10 @@ return [
             'name' => '託管',
             'description' => '帳單連結、客戶專區，以及適合大型面板的主機模式。',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => '為面板打造專屬外觀:色彩、背景、字型和形狀,並附即時預覽。',
+        ],
     ],
     'addons_title' => '讓 Simplify 做得更多',
     'addons_count' => '已安裝 :installed / :total',

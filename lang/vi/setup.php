@@ -56,6 +56,10 @@ return [
             'name' => 'Lưu trữ',
             'description' => 'Liên kết thanh toán, khu vực khách hàng và chế độ máy chủ cho bảng điều khiển lớn.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Tạo giao diện riêng cho bảng điều khiển: màu sắc, nền, phông chữ và hình dạng, có xem trước trực tiếp.',
+        ],
     ],
     'addons_title' => 'Làm được nhiều hơn với Simplify',
     'addons_count' => 'Đã cài :installed/:total',

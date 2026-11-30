@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Odkazy na fakturáciu, klientska zóna pre zákazníkov a režim hostiteľa pre veľké panely.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Vytvorte si vlastný vzhľad panela: farby, pozadie, písma a tvary, so živým náhľadom.',
+        ],
     ],
     'addons_title' => 'Získaj zo Simplify viac',
     'addons_count' => 'Nainštalované :installed z :total',

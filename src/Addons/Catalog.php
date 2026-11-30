@@ -20,6 +20,7 @@ final class Catalog
         'simplify-explain' => ['tabler-message-question', '#e0a050'],
         'simplify-eggupdates' => ['tabler-egg', '#e7c95a'],
         'simplify-hosting' => ['tabler-receipt', '#b48cf2'],
+        'simplify-themes' => ['tabler-palette', '#f28cb1'],
     ];
 
     /** @return list<array{id: string, icon: string, tone: string, name: string, description: string, url: string, installed: bool}> */

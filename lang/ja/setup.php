@@ -56,6 +56,10 @@ return [
             'name' => 'ホスティング',
             'description' => '請求リンク、顧客向けのクライアントエリア、大きなパネル向けのホストモード。',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'パネル独自の見た目を作れます:色、背景、フォント、形をライブプレビュー付きで。',
+        ],
     ],
     'addons_title' => 'Simplify をもっと便利に',
     'addons_count' => ':total 個中 :installed 個インストール済み',

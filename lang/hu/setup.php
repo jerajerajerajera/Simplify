@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Számlázási linkek, ügyfélterület az ügyfeleknek és hoszt mód nagy panelekhez.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Készítsd el a panel saját megjelenését: színek, háttér, betűtípusok és formák, élő előnézettel.',
+        ],
     ],
     'addons_title' => 'Hozz ki többet a Simplifyból',
     'addons_count' => ':installed / :total telepítve',

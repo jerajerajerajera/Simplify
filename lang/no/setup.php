@@ -56,6 +56,10 @@ return [
             'name' => 'Hosting',
             'description' => 'Faktureringslenker, et kundeområde for kunder og vertsmodus for store paneler.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Lag ditt eget utseende for panelet: farger, bakgrunn, skrifter og former, med direkte forhåndsvisning.',
+        ],
     ],
     'addons_title' => 'Få mer ut av Simplify',
     'addons_count' => ':installed av :total installert',

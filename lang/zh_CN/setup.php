@@ -56,6 +56,10 @@ return [
             'name' => '托管',
             'description' => '账单链接、客户专区，以及适合大型面板的主机模式。',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => '为面板打造专属外观:颜色、背景、字体和形状,并带实时预览。',
+        ],
     ],
     'addons_title' => '让 Simplify 做得更多',
     'addons_count' => '已安装 :installed / :total',

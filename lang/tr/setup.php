@@ -56,6 +56,10 @@ return [
             'name' => 'Barındırma',
             'description' => 'Fatura bağlantıları, müşteriler için bir müşteri alanı ve büyük paneller için ana bilgisayar modu.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Panel için kendi görünümünüzü yapın: renkler, arka plan, yazı tipleri ve şekiller, canlı önizlemeyle.',
+        ],
     ],
     'addons_title' => 'Simplify ile daha fazlasını yap',
     'addons_count' => ':total eklentiden :installed tanesi kurulu',

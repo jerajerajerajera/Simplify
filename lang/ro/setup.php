@@ -56,6 +56,10 @@ return [
             'name' => 'Găzduire',
             'description' => 'Linkuri de facturare, o zonă pentru clienți și modul gazdă pentru panouri mari.',
         ],
+        'themes' => [
+            'name' => 'Themes',
+            'description' => 'Creează-ți propriul aspect pentru panou: culori, fundal, fonturi și forme, cu previzualizare live.',
+        ],
     ],
     'addons_title' => 'Fă mai mult cu Simplify',
     'addons_count' => ':installed din :total instalate',
