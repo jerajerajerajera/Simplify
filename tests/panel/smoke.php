@@ -672,8 +672,6 @@ step('Panel logs: a level column\'s title says its level in words, and "Sort by"
     $test = Livewire\Livewire::actingAs($admin)->test(ListLogs::class);
     $columns = $test->instance()->getTable()->getColumns();
     $why = ['listening' => LogColumns::listening(), 'on' => function_exists('Livewire\\on'), 'legacy' => Legacy::on(), 'html' => str_contains($test->html(), 's-log-level-title'), 'class' => get_class($test->instance()), 'seen' => LogColumns::$seen];
-    LogColumns::name($columns);
-    $why['direct'] = (string) (($l = $columns['error']?->getLabel()) instanceof Htmlable ? $l->toHtml() : $l);
     $titles = [];
     foreach (['all' => 'Total', 'error' => 'Error', 'warning' => 'Warning'] as $name => $word) {
         if (! isset($columns[$name])) {
@@ -683,6 +681,8 @@ step('Panel logs: a level column\'s title says its level in words, and "Sort by"
         $titles[$name] = trim(strip_tags($label instanceof Htmlable ? $label->toHtml() : (string) $label));
     }
     if (count($titles) < 2 || ! str_contains($titles['error'] ?? '', 'Error') || ! str_contains(implode(' ', $titles), 'Total')) {
+        LogColumns::name($columns);
+        $why['direct'] = (string) (($l = $columns['error']?->getLabel()) instanceof Htmlable ? $l->toHtml() : $l);
         throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns), $why]));
     }
 });
