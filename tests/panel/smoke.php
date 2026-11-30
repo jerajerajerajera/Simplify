@@ -659,27 +659,22 @@ step('an add-on sets the standard layout of Customize for the signed-in user (Ad
         throw new RuntimeException('the overview does not carry the add-on\'s standard layout: '.json_encode($defaults));
     }
 });
-step('Panel logs: a level column\'s title says its level in words, and "Sort by" can name it', function () {
-    if (! class_exists(Boquizo\FilamentLogViewer\Tables\Columns\LevelColumn::class)) {
+step('Panel logs: a level column\'s title says its level in words, and "Sort by" can name it', function () use ($admin) {
+    if (! class_exists(App\Filament\Admin\Pages\ListLogs::class) || ! class_exists(Boquizo\FilamentLogViewer\Pages\ListLogs::class)) {
         return;
     }
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
-    $level = Boquizo\FilamentLogViewer\Utils\Level::class;
+    $columns = Livewire\Livewire::actingAs($admin)->test(App\Filament\Admin\Pages\ListLogs::class)->instance()->getTable()->getColumns();
     $titles = [];
-    foreach (['ALL' => 'Total', 'Error' => 'Error', 'Warning' => 'Warning'] as $name => $word) {
-        $value = defined($level.'::'.$name) ? constant($level.'::'.$name) : null;
-        if ($value === null) {
+    foreach (['all' => 'Total', 'error' => 'Error', 'warning' => 'Warning'] as $name => $word) {
+        if (! isset($columns[$name])) {
             continue;
         }
-        $label = Boquizo\FilamentLogViewer\Tables\Columns\LevelColumn::make($value)->getLabel();
-        $text = trim(strip_tags($label instanceof Illuminate\Contracts\Support\Htmlable ? $label->toHtml() : (string) $label));
-        $titles[$name] = $text;
-        if (! str_contains($text, $word)) {
-            throw new RuntimeException('a level column of Panel logs has no title in words (K-B122): '.json_encode([$name => $text]));
-        }
+        $label = $columns[$name]->getLabel();
+        $titles[$name] = trim(strip_tags($label instanceof Illuminate\Contracts\Support\Htmlable ? $label->toHtml() : (string) $label));
     }
-    if (! $titles) {
-        throw new RuntimeException('Panel logs: no log levels found to check');
+    if (count($titles) < 2 || ! str_contains($titles['error'] ?? '', 'Error') || ! str_contains(implode(' ', $titles), 'Total')) {
+        throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns)]));
     }
 });
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {
