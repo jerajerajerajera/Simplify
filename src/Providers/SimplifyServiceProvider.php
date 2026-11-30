@@ -44,6 +44,7 @@ use Simplify\Core\Subdomains\Subdomains;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
+use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\StaleCode;
 use Throwable;
 
@@ -124,6 +125,8 @@ final class SimplifyServiceProvider extends ServiceProvider
         // Pelican's Health page in Simplify's look: this folder only holds views that replace one of Pelican's.
         $this->app['view']->getFinder()->prependLocation(dirname(__DIR__, 2).'/resources/overrides');
         Gate::policy(Announcement::class, AnnouncementPolicy::class);
+        // "Bypass maintenance" in People › Roles: who may use the panel during maintenance mode.
+        Maintenance::registerPermission();
         Livewire::component('simplify-core-announcement-bars', AnnouncementBars::class);
         // Files: a file's Delete goes into its ⋯ menu, once Pelican's page has built its table (on its first load and on
         // every later request).

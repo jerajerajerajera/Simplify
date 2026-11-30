@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Eski Wings olan node\'lar: :nodes.',
     'plugin_update' => ':name :version kullanılabilir',
     'plugin_update_unknown' => ':name için güncelleme var',
-    'plugin_update_body' => 'Admin → Plugins üzerinden güncelleyin; Pelican kurar.',
+    'plugin_update_body' => 'Admin → Plugins üzerinden güncelleyin.',
     'checking_updates' => 'Güncellemeler denetleniyor…',
     'asking_nodes' => 'Node\'lara soruluyor…',
     'open_plugins' => 'Eklentileri aç',

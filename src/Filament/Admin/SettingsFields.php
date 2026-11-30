@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Simplify\Core\Filament\Admin;
 
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ViewField;
@@ -19,6 +21,7 @@ use Filament\Schemas\Components\View;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
+use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\WebApp\WebApp;
 use Throwable;
@@ -41,6 +44,27 @@ final class SettingsFields
             TextInput::make('support_url')->hiddenLabel()->maxLength(255)
                 ->regex(PanelSettings::SUPPORT_URL)->placeholder('https://example.com/support')
                 ->helperText(__(self::T.'profile.support_help')),
+        ]);
+    }
+
+    /**
+     * Maintenance mode: closes the panel's pages for everyone except root admins and roles with "bypass maintenance".
+     * The countdown and turning off by itself need an expected end, so they wait for one.
+     */
+    public static function maintenance(): Section
+    {
+        $m = 'simplify::maintenance.';
+        $noEnd = fn (Get $get) => blank($get('maintenance_until'));
+        $needsEnd = fn (string $help) => fn (Get $get) => blank($get('maintenance_until')) ? __($m.'needs_until') : __($m.$help);
+
+        return Section::make(__($m.'heading'))->description(__($m.'help'))->schema([
+            Toggle::make('maintenance')->label(__($m.'on'))->helperText(__($m.'on_help')),
+            Textarea::make('maintenance_message')->label(__($m.'message'))->helperText(__($m.'message_help'))
+                ->placeholder(fn () => Maintenance::message())->maxLength(500)->rows(2)->autosize(),
+            DateTimePicker::make('maintenance_until')->label(__($m.'until'))->helperText(__($m.'until_help'))
+                ->seconds(false)->timezone(user()?->timezone ?: (string) config('app.timezone', 'UTC'))->live(),
+            Toggle::make('maintenance_countdown')->label(__($m.'countdown'))->helperText($needsEnd('countdown_help'))->disabled($noEnd),
+            Toggle::make('maintenance_auto_off')->label(__($m.'auto_off'))->helperText($needsEnd('auto_off_help'))->disabled($noEnd),
         ]);
     }
 

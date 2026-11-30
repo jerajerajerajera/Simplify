@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Wings más antiguo en: :nodes.',
     'plugin_update' => ':name :version está disponible',
     'plugin_update_unknown' => ':name tiene una actualización',
-    'plugin_update_body' => 'Actualízalo en Admin → Plugins; Pelican lo instala.',
+    'plugin_update_body' => 'Actualízalo en Admin → Plugins.',
     'checking_updates' => 'Buscando actualizaciones…',
     'asking_nodes' => 'Consultando los nodes…',
     'open_plugins' => 'Abrir plugins',

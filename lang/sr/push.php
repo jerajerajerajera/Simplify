@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Старији Wings на: :nodes.',
     'plugin_update' => ':name :version је доступан',
     'plugin_update_unknown' => ':name има ажурирање',
-    'plugin_update_body' => 'Ажурирајте у Admin → Plugins; Pelican га инсталира.',
+    'plugin_update_body' => 'Ажурирајте у Admin → Plugins.',
     'checking_updates' => 'Провера ажурирања…',
     'asking_nodes' => 'Упит чворовима…',
     'open_plugins' => 'Отвори додатке',

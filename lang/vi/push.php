@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Wings cũ trên: :nodes.',
     'plugin_update' => ':name :version đã có',
     'plugin_update_unknown' => ':name có bản cập nhật',
-    'plugin_update_body' => 'Cập nhật trong Admin → Plugins; Pelican sẽ cài đặt.',
+    'plugin_update_body' => 'Cập nhật trong Admin → Plugins.',
     'checking_updates' => 'Đang kiểm tra cập nhật…',
     'asking_nodes' => 'Đang hỏi các node…',
     'open_plugins' => 'Mở plugin',

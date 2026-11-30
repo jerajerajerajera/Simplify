@@ -104,6 +104,7 @@ use Simplify\Core\Subdomains\Subdomains;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
+use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\Support\Preferences;
 use Simplify\Core\Support\SafeCache;
@@ -2982,6 +2983,73 @@ step('a component missing right after an update opens the page once more instead
     $call->headers->set('X-Livewire', 'true');
     if ($handler->render($call, $missing)->getStatusCode() !== 419) {
         throw new RuntimeException('a Livewire call did not ask to load the page again');
+    }
+});
+step('maintenance mode closes the panel pages for everyone but root admins and "bypass maintenance", and turns off by itself', function () use ($admin) {
+    $player = User::where('email', 'smoke-player@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['email' => 'smoke-player@example.com']));
+    $helper = User::where('email', 'smoke-bypass@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['email' => 'smoke-bypass@example.com']));
+    $role = Role::findOrCreate('Smoke bypass', 'web');
+    $role->givePermissionTo(Permission::findOrCreate(Maintenance::PERMISSION, 'web'));
+    $helper->syncRoles($role);
+    $guest = new class(app())
+    {
+        use InteractsWithAuthentication, InteractsWithSession, MakesHttpRequests;
+
+        public function __construct(public $app) {}
+    };
+    $overview = Overview::getUrl(panel: 'app');
+    try {
+        PanelSettings::save(['maintenance' => true, 'maintenance_message' => 'Smoke maintenance message', 'maintenance_until' => null, 'maintenance_auto_off' => false]);
+        // First as a guest: visit() signs in for this application, after which the sign-in page sends you on.
+        // Signing in stays open, so whoever may pass can get in; the panel itself is closed to guests.
+        $login = Filament\Facades\Filament::getPanel('app')->getLoginUrl();
+        // Only the gate is checked here: drawing Pelican's sign-in page needs Blade's anonymous components, which a
+        // script without a browser request does not set up ("No hint path defined for [__components]").
+        if ($guest->get($login)->getStatusCode() === 503) {
+            throw new RuntimeException('maintenance mode closed the sign-in page');
+        }
+        if ($guest->get($overview)->getStatusCode() !== 503) {
+            throw new RuntimeException('a guest was not shown the maintenance page');
+        }
+        // The API is no panel page: it still answers as it always does.
+        if ($guest->get('/api/application/servers')->getStatusCode() === 503) {
+            throw new RuntimeException('maintenance mode closed the API');
+        }
+        $closed = visit($player, $overview);
+        if ($closed->getStatusCode() !== 503 || ! str_contains((string) $closed->getContent(), 'Smoke maintenance message')) {
+            throw new RuntimeException('a player was not shown the maintenance page: HTTP '.$closed->getStatusCode());
+        }
+        if (! str_contains((string) $closed->getContent(), (string) __('simplify::maintenance.sign_out'))) {
+            throw new RuntimeException('the maintenance page has no way to sign out');
+        }
+        expectOk(visit($admin, $overview), $overview);
+        expectOk(visit($helper->fresh(), $overview), $overview);
+        $settings = Settings::getUrl(['tab' => 'general'], panel: 'admin');
+        $page = visit($admin, $settings);
+        expectOk($page, $settings);
+        if (! str_contains((string) $page->getContent(), 'data-simplify-maintenance')) {
+            throw new RuntimeException('a root admin got no maintenance bar');
+        }
+        // At the expected end with "Turn off automatically" the panel opens again and root admins are told.
+        $admin->notifications()->where('data->title', __('simplify::maintenance.ended'))->delete();
+        PanelSettings::save(['maintenance_until' => now()->subMinute()->format('Y-m-d H:i:s'), 'maintenance_auto_off' => true]);
+        expectOk(visit($player, $overview), $overview);
+        if (PanelSettings::get('maintenance') || $admin->notifications()->where('data->title', __('simplify::maintenance.ended'))->count() !== 1) {
+            throw new RuntimeException('maintenance did not turn off by itself with one notice to the root admin');
+        }
+        // Without "Turn off automatically" it stays on past the end: the page says it is taking longer.
+        PanelSettings::save(['maintenance' => true, 'maintenance_auto_off' => false]);
+        $late = visit($player, $overview);
+        if ($late->getStatusCode() !== 503 || ! str_contains((string) $late->getContent(), (string) __('simplify::maintenance.longer'))) {
+            throw new RuntimeException('maintenance past its end without auto-off did not stay on');
+        }
+    } finally {
+        PanelSettings::save(['maintenance' => false, 'maintenance_message' => null, 'maintenance_until' => null, 'maintenance_auto_off' => false]);
+        $helper->syncRoles([]);
+        $role->delete();
+        DB::table('users')->where('id', $helper->id)->delete();
     }
 });
 if ($failed || $passed === 0) {

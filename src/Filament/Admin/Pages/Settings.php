@@ -114,6 +114,8 @@ final class Settings extends Page implements HasForms
                     SettingsFields::look(full: false),
                 ]),
                 Tab::make(__('simplify::settings.general.tab'))->key('general')->icon('tabler-adjustments')->schema([
+                    // On top, so "Turn off" on the maintenance bar lands on the switch (VoiceCrack93's request, Jeroen 30-11).
+                    SettingsFields::maintenance(),
                     SettingsFields::support(),
                     SettingsFields::visibility(),
                     SettingsFields::health(),
