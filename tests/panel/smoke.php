@@ -3002,6 +3002,17 @@ step('maintenance mode closes the panel pages for everyone but root admins and "
     $overview = Overview::getUrl(panel: 'app');
     try {
         PanelSettings::save(['maintenance' => true, 'maintenance_message' => 'Smoke maintenance message', 'maintenance_until' => null, 'maintenance_auto_off' => false]);
+        // First as a guest: visit() signs in for this application, after which the sign-in page sends you on.
+        // Signing in stays open, so whoever may pass can get in; the panel itself is closed to guests.
+        $login = Filament\Facades\Filament::getPanel('app')->getLoginUrl();
+        expectOk($guest->get($login), $login);
+        if ($guest->get($overview)->getStatusCode() !== 503) {
+            throw new RuntimeException('a guest was not shown the maintenance page');
+        }
+        // The API is no panel page: it still answers as it always does.
+        if ($guest->get('/api/application/servers')->getStatusCode() === 503) {
+            throw new RuntimeException('maintenance mode closed the API');
+        }
         $closed = visit($player, $overview);
         if ($closed->getStatusCode() !== 503 || ! str_contains((string) $closed->getContent(), 'Smoke maintenance message')) {
             throw new RuntimeException('a player was not shown the maintenance page: HTTP '.$closed->getStatusCode());
@@ -3016,16 +3027,6 @@ step('maintenance mode closes the panel pages for everyone but root admins and "
         expectOk($page, $settings);
         if (! str_contains((string) $page->getContent(), 'data-simplify-maintenance')) {
             throw new RuntimeException('a root admin got no maintenance bar');
-        }
-        // Signing in stays open, so whoever may pass can get in; the panel itself is closed to guests.
-        $login = Filament\Facades\Filament::getPanel('app')->getLoginUrl();
-        expectOk($guest->get($login), $login);
-        if ($guest->get($overview)->getStatusCode() !== 503) {
-            throw new RuntimeException('a guest was not shown the maintenance page');
-        }
-        // The API is no panel page: it still answers as it always does.
-        if ($guest->get('/api/application/servers')->getStatusCode() === 503) {
-            throw new RuntimeException('maintenance mode closed the API');
         }
         // At the expected end with "Turn off automatically" the panel opens again and root admins are told.
         $admin->notifications()->where('data->title', __('simplify::maintenance.ended'))->delete();
