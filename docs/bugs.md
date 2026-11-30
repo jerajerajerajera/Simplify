@@ -29,7 +29,7 @@ Bugs met dezelfde oorzaak, en de regel of check die het hele patroon voorkomt.
 - **Updatepad** (B11, kern 1.4.4 en 1.5.1): P-28. Upgradetest met echte 0.7.0-instellingen in `checks.yml`.
 - **Testpaneel lijkt niet op het echte paneel** (B15 Egg Updates 1.1.3/1.1.4, kern-audit): P-31. Smoke en audit bootsen
   het echte paneel na (volle nodes, echte eggs, 20+ servers, nep-plugin).
-- **Tekst past niet in een andere taal** (K-B103, K-B104, K-B119; Themes TH-B21): P-29. Eén regel in `tokens.css` laat elk
+- **Tekst past niet in een andere taal** (K-B103, K-B104, K-B119; Themes TH-B22): P-29. Eén regel in `tokens.css` laat elk
   woord breken binnen zijn vak; `tests/panel/text-fit.cjs` opent elk scherm met de langste vertaling van elke tekst en
   faalt op elke tekst die uit zijn vak steekt. Een onderdeel dat op één regel blijft, kort zelf in met "…".
 | K-B8 | 1.5.0–2.0.0-beta.11 | Servernaam wijzigen: de popup selecteerde de tekst niet en ging dicht bij een klik ernaast, ook met een getypte nieuwe naam (melding Jeroen 3-11) | Het potlood opende de algemene `Simplify.prompt`, die bij een klik op de achtergrond sluit en het veld niet selecteert | Unreleased: naam bewerken in de titelkaart zelf | `tests/panel/browser.cjs` (`name edit: …`, rood op main: geen veld na een klik op de naam) | 0× | P-38 |
