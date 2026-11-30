@@ -17,7 +17,7 @@ use Throwable;
 
 /**
  * Tells root admins once per version that a plugin has an update, in the bell (and as an app notification), with a
- * button to Admin → Plugins. Pelican's own update check finds it and Pelican installs it: Simplify downloads nothing.
+ * button to Admin → Plugins, where Pelican's own update check finds it: Simplify downloads nothing.
  * Without this Pelican only shows an update when someone opens Admin → Plugins.
  */
 final class PluginUpdates

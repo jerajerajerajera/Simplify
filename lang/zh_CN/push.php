@@ -39,7 +39,7 @@ return [
     'wings_update_body' => '运行旧版 Wings 的节点：:nodes。',
     'plugin_update' => ':name :version 可用',
     'plugin_update_unknown' => ':name 有更新',
-    'plugin_update_body' => '请在 Admin → Plugins 中更新，由 Pelican 安装。',
+    'plugin_update_body' => '请在 Admin → Plugins 中更新。',
     'checking_updates' => '正在检查更新…',
     'asking_nodes' => '正在询问节点…',
     'open_plugins' => '打开插件',

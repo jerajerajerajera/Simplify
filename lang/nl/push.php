@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Oudere Wings op: :nodes.',
     'plugin_update' => ':name :version is beschikbaar',
     'plugin_update_unknown' => ':name heeft een update',
-    'plugin_update_body' => 'Werk hem bij via Admin → Plugins; Pelican installeert hem.',
+    'plugin_update_body' => 'Werk hem bij via Admin → Plugins.',
     'checking_updates' => 'Zoeken naar updates…',
     'asking_nodes' => 'Nodes worden gevraagd…',
     'open_plugins' => 'Plugins openen',

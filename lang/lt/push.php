@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Senesnis Wings: :nodes.',
     'plugin_update' => ':name :version jau prieinamas',
     'plugin_update_unknown' => ':name turi atnaujinimą',
-    'plugin_update_body' => 'Atnaujinkite Admin → Plugins; Pelican jį įdiegs.',
+    'plugin_update_body' => 'Atnaujinkite Admin → Plugins.',
     'checking_updates' => 'Ieškoma atnaujinimų…',
     'asking_nodes' => 'Klausiama nodes…',
     'open_plugins' => 'Atidaryti įskiepius',

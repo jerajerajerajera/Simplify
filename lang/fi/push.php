@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Vanhempi Wings solmuissa: :nodes.',
     'plugin_update' => ':name :version on saatavilla',
     'plugin_update_unknown' => ':name-päivitys on saatavilla',
-    'plugin_update_body' => 'Päivitä kohdassa Admin → Plugins; Pelican asentaa sen.',
+    'plugin_update_body' => 'Päivitä kohdassa Admin → Plugins.',
     'checking_updates' => 'Tarkistetaan päivityksiä…',
     'asking_nodes' => 'Kysytään solmuilta…',
     'open_plugins' => 'Avaa lisäosat',

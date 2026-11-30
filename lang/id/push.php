@@ -39,7 +39,7 @@ return [
     'wings_update_body' => 'Wings lama di: :nodes.',
     'plugin_update' => ':name :version tersedia',
     'plugin_update_unknown' => ':name punya pembaruan',
-    'plugin_update_body' => 'Perbarui di Admin → Plugins; Pelican yang memasangnya.',
+    'plugin_update_body' => 'Perbarui di Admin → Plugins.',
     'checking_updates' => 'Memeriksa pembaruan…',
     'asking_nodes' => 'Menanyakan ke node…',
     'open_plugins' => 'Buka plugin',

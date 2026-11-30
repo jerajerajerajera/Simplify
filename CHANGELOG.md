@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The notification about a plugin update says only where to update it (Admin → Plugins), without "Pelican installs it".
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.
