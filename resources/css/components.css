@@ -37,7 +37,7 @@
   cursor: pointer;
   transition: background-color var(--ps-fast), border-color var(--ps-fast), color var(--ps-fast);
 }
-/* A button is one line and never wider than the box it stands in: a label that is too long ends in "…" (K-B115). */
+/* A button is one line and never wider than the box it stands in: a label that is too long ends in "…" (K-B119). */
 .ps-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ps-btn svg { width: 18px; height: 18px; }
 .ps-btn:hover:not(:disabled) { background: var(--ps-raised); border-color: var(--ps-accent); }
@@ -87,7 +87,7 @@
   justify-content: center;
   gap: 6px;
   flex: 1 1 0;
-  /* Equal parts while every label fits; a longer label takes the room it needs (K-B115). */
+  /* Equal parts while every label fits; a longer label takes the room it needs (K-B119). */
   min-width: fit-content;
   min-height: var(--ps-h-sm);
   padding: 0 8px;

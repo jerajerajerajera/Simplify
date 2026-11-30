@@ -179,8 +179,6 @@ return [
         'title' => 'Webbinbäddning',
         'help' => 'Visar servern i panelens offentliga serverlista, med namn, status, anslutningsadress och det du fyller i nedan.',
         'show' => 'Visa på webbplatsen',
-        'shown' => 'Servern finns nu på webbplatsen',
-        'hidden' => 'Servern finns inte längre på webbplatsen',
         'description' => 'Beskrivning',
         'description_placeholder' => 'Pelicans beskrivning av servern',
         'description_help' => 'Tomt använder serverns beskrivning i Pelican.',

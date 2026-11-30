@@ -1,7 +1,7 @@
 <?php
 
 // The widest text every translation key has in any language, as one set of language files: what a screen looks like
-// when every label is as long as its longest translation (K-B115). For tests only; the plugin never loads this.
+// when every label is as long as its longest translation (K-B119). For tests only; the plugin never loads this.
 //
 //   php tests/lib/longest-lang.php <word|text> <plugin folder> <file in lang/en, such as dashboard.php>  > that file
 //

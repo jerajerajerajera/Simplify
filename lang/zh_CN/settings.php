@@ -8,8 +8,6 @@ return [
     'return' => '前往 Simplify 面板',
     'saved' => '设置已保存',
     'page_title' => 'Simplify 设置',
-    'pelican_frame_title' => 'Pelican 设置：:label',
-    'pelican_frame' => 'Pelican 自己的 :label 设置。',
     'save_note' => '保存后，更改将对此面板上的所有人生效。',
     'profile' => [
         'support' => '支持链接',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => '常规',
-        'refresh' => '刷新',
-        'overview_seconds' => '概览刷新间隔',
-        'overview_seconds_help' => '打开的概览多久加载一次新数据。隐藏的标签页从不刷新。',
         'visibility' => '可见性',
         'setup' => '设置',
         'setup_help' => '再次完成设置中的问题，当前设置已预先填好。在点击“完成设置”之前不会有任何改动。',

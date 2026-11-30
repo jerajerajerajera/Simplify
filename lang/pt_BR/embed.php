@@ -179,8 +179,6 @@ return [
         'title' => 'Incorporação no site',
         'help' => 'Mostra este servidor na lista pública de servidores do painel, com nome, status, endereço de conexão e o que você preencher abaixo.',
         'show' => 'Mostrar no site',
-        'shown' => 'Este servidor agora está no site',
-        'hidden' => 'Este servidor não está mais no site',
         'description' => 'Descrição',
         'description_placeholder' => 'A descrição deste servidor no Pelican',
         'description_help' => 'Vazio usa a descrição do servidor no Pelican.',

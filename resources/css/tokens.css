@@ -187,7 +187,7 @@
   --ps-field: #0a0a0c;
 }
 
-/* Text fits its box in every language (K-B115). Translations are up to twice as long as the English text, and a German,
+/* Text fits its box in every language (K-B119). Translations are up to twice as long as the English text, and a German,
    Finnish or Hungarian word does not fit a tile or a tab that fits the English one. So everywhere in Simplify:
    - a word too long for its box breaks instead of sticking out of it, and a row or grid may make a cell narrower than
      its longest word (overflow-wrap: anywhere), so one long label never pushes its neighbours out of the box;

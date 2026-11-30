@@ -179,8 +179,6 @@ return [
         'title' => 'Incorporamento nel sito',
         'help' => 'Mostra questo server nell\'elenco pubblico dei server del pannello, con nome, stato, indirizzo di connessione e ciò che compili qui sotto.',
         'show' => 'Mostra sul sito',
-        'shown' => 'Questo server ora è sul sito',
-        'hidden' => 'Questo server non è più sul sito',
         'description' => 'Descrizione',
         'description_placeholder' => 'La descrizione di questo server in Pelican',
         'description_help' => 'Vuoto usa la descrizione del server in Pelican.',

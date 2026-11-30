@@ -1673,7 +1673,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 }
 
 /* The name stays whole on one line; a state that is long in another language ("Εκτελείται") moves under it instead of
-   pushing into it (K-B115). */
+   pushing into it (K-B119). */
 .s-preview-server-name strong { color: var(--s-ink); font-size: 14px; overflow-wrap: normal; white-space: nowrap; }
 .s-preview-server-name small { color: var(--s-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

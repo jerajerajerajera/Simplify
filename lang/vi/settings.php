@@ -8,8 +8,6 @@ return [
     'return' => 'Đến Simplify Panel',
     'saved' => 'Đã lưu cài đặt',
     'page_title' => 'Cài đặt Simplify',
-    'pelican_frame_title' => 'Cài đặt Pelican: :label',
-    'pelican_frame' => 'Cài đặt :label của chính Pelican.',
     'save_note' => 'Thay đổi áp dụng cho mọi người trên panel này sau khi lưu.',
     'profile' => [
         'support' => 'Liên kết hỗ trợ',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Chung',
-        'refresh' => 'Làm mới',
-        'overview_seconds' => 'Làm mới tổng quan',
-        'overview_seconds_help' => 'Tổng quan đang mở tải số liệu mới bao lâu một lần. Thẻ trình duyệt bị ẩn không bao giờ làm mới.',
         'visibility' => 'Hiển thị',
         'setup' => 'Thiết lập',
         'setup_help' => 'Xem lại các câu hỏi thiết lập, với cài đặt hiện tại đã được điền sẵn. Không có gì thay đổi cho đến khi bạn bấm Hoàn tất thiết lập.',

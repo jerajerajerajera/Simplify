@@ -179,8 +179,6 @@ return [
         'title' => 'Web sitesine yerleştirme',
         'help' => 'Bu sunucuyu panelin herkese açık sunucu listesinde adı, durumu, bağlantı adresi ve aşağıda doldurduklarınızla gösterir.',
         'show' => 'Web sitesinde göster',
-        'shown' => 'Bu sunucu artık web sitesinde',
-        'hidden' => 'Bu sunucu artık web sitesinde değil',
         'description' => 'Açıklama',
         'description_placeholder' => 'Bu sunucunun Pelican\'daki açıklaması',
         'description_help' => 'Boş bırakılırsa sunucunun Pelican\'daki açıklaması kullanılır.',

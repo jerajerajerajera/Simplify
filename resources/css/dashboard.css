@@ -230,7 +230,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-card-usage-label { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: var(--ps-muted); font-size: 11px; }
 .ps-card-usage-label strong { color: var(--ps-ink); font-size: inherit; line-height: 1; font-weight: 600; white-space: nowrap; }
 /* Bars from 0 to what the server may use, as on the server page; only the bars take the colour of the load (W4). */
-/* The value always shows whole; a long name ("Suoritin", "Processeur") gives way with "…" behind its icon (K-B115). */
+/* The value always shows whole; a long name ("Suoritin", "Processeur") gives way with "…" behind its icon (K-B119). */
 .ps-card-metric-name { display: flex; align-items: center; gap: 4px; min-width: 0; line-height: 1; }
 .ps-card-metric-name > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
 .ps-card-metric-name > svg, .ps-card-usage-label > strong { flex: none; }
@@ -621,7 +621,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 @media (min-width: 601px) {
   .ps-info-meta { flex-wrap: nowrap; }
   .ps-info-meta > .ps-address { flex: none; }
-  /* Short of room (a long status such as "Installation fehlgeschlagen", K-B115), the software name gives way first and
+  /* Short of room (a long status such as "Installation fehlgeschlagen", K-B119), the software name gives way first and
      then the status, each with "…"; the address stays whole. */
   .ps-info-meta > .ps-badge { flex: 0 1 auto; }
   .ps-info-meta-item { flex: 0 100 auto; }

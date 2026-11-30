@@ -27,13 +27,15 @@ check(Rules::state($now + 60, null, $now) === 'scheduled', 'a later start is sch
 check(Rules::state(null, $now + 60, $now) === 'live', 'a later end is live');
 check(Rules::state($now + 60, $now - 60, $now) === 'ended', 'a past end is ended, whatever the start');
 
+// The button's link, by the form's two rules: its pattern and its length.
+$isLink = fn (string $url): bool => strlen($url) <= Rules::URL_LENGTH && preg_match(Rules::URL_PATTERN, $url) === 1;
 foreach (['https://example.com', 'https://example.com/news?id=1', '/server/abc123', '/'] as $url) {
-    check(Rules::isLink($url), "$url is a link");
+    check($isLink($url), "$url is a link");
 }
 foreach (['http://example.com', '//evil.example', 'javascript:alert(1)', 'https://', 'https://a b', '/a b', ''] as $url) {
-    check(! Rules::isLink($url), "$url is not a link");
+    check(! $isLink($url), "$url is not a link");
 }
-check(! Rules::isLink('/'.str_repeat('a', Rules::URL_LENGTH)), 'a link is at most '.Rules::URL_LENGTH.' characters');
+check(! $isLink('/'.str_repeat('a', Rules::URL_LENGTH)), 'a link is at most '.Rules::URL_LENGTH.' characters');
 
 check(Rules::color('warning') === 'warning' && Rules::icon('success') === 'tabler-circle-check', 'each category has a color and an icon');
 check(Rules::color('other') === 'info', 'an unknown category looks like Info');

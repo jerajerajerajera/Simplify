@@ -36,7 +36,8 @@ final class ServerQuery
      */
     private static function shown(Builder $query): Builder
     {
-        $query->with(['allocation', 'egg:id,name,features', 'node', 'user:id,username']);
+        // The egg columns a card reads: the uuid for its icon (Pelican stores it under that name), the tags for its kind.
+        $query->with(['allocation', 'egg:id,uuid,name,features,tags', 'node', 'user:id,username']);
         $prefixes = app(AddonRegistry::class)->collect(fn (Addon $addon) => $addon->hiddenServerPrefixes());
         foreach (array_unique($prefixes) as $prefix) {
             $query->where(fn (Builder $q) => $q

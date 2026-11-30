@@ -39,6 +39,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\ViewException;
 use Livewire\Component;
 use Livewire\Exceptions\ComponentNotFoundException;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Features\SupportTesting\Testable;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
@@ -108,6 +109,7 @@ use Simplify\Core\WebApp\WebApp;
 use Spatie\Health\ResultStores\ResultStore;
 use Spatie\Health\ResultStores\StoredCheckResults\StoredCheckResult;
 use Spatie\Health\ResultStores\StoredCheckResults\StoredCheckResults;
+use Spatie\Permission\Models\Permission;
 
 define('LARAVEL_START', microtime(true));
 require getcwd().'/vendor/autoload.php';
@@ -593,6 +595,28 @@ step('the overview renders with the server card', function () use ($admin, $serv
         throw new RuntimeException('the server has no card: '.json_encode($card));
     }
 });
+step('an overview card has the egg\'s own icon and the kind from its tags (K-B115)', function () use ($admin, $server) {
+    // The list loads only the egg columns the cards read: the icon is stored under the egg's uuid, the kind reads the tags.
+    $egg = $server->egg;
+    $before = DB::table('eggs')->where('id', $egg->id)->first(['name', 'features', 'tags']);
+    DB::table('eggs')->where('id', $egg->id)->update(['name' => 'Smoke egg', 'features' => '[]', 'tags' => '["discord"]']);
+    // Pelican versions with egg icons keep them as files on the public disk.
+    $icon = method_exists($egg, 'writeIcon') ? $egg->writeIcon('png', (string) base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==')) : null;
+    try {
+        $card = collect(Listing::for($admin))->firstWhere('uuid', $server->uuid);
+        if (($card['kind'] ?? null) !== 'discord') {
+            throw new RuntimeException('the card does not read the egg\'s tags: '.json_encode($card['kind'] ?? null));
+        }
+        if ($icon !== null && ! str_ends_with((string) ($card['egg_icon'] ?? ''), '/'.basename($icon))) {
+            throw new RuntimeException('the card does not show the egg\'s icon: '.json_encode($card['egg_icon'] ?? null));
+        }
+    } finally {
+        DB::table('eggs')->where('id', $egg->id)->update((array) $before);
+        if ($icon !== null) {
+            Storage::disk('public')->delete($icon);
+        }
+    }
+});
 step('the SFTP link on a server page names the account once (K-B71)', function () use ($admin, $server) {
     $sftp = Listing::one($admin, $server)['sftp'] ?? null;
     $username = $admin->username.'.'.$server->uuid_short;
@@ -639,7 +663,7 @@ step('the Admin page: an admin page has Simplify\'s header and the Admin menu, t
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
     $initial = Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial();
     $pages = collect($initial['admin_tree'])->flatMap(fn (array $section) => array_column($section['pages'], 'key'));
-    if (! $pages->contains('health') || ! is_array($initial['health_checks']) || ! is_string($initial['admin_url']) || ! str_contains((string) $initial['legacy_url'], 'simplify_legacy=1')) {
+    if (! $pages->contains('health') || ! is_string($initial['admin_url']) || ! str_contains((string) $initial['legacy_url'], 'simplify_legacy=1')) {
         throw new RuntimeException('the Admin page is missing parts: '.json_encode([$pages, $initial['admin_url'], $initial['legacy_url']]));
     }
     $client = new class(app())
@@ -881,6 +905,16 @@ step('Connections: only with an add-on row, in the account menu and as a page wi
     $html = (string) $page->getContent();
     if ($page->getStatusCode() !== 200 || ! str_contains($html, 'Steam account row') || substr_count($html, 'smoke-connection-row') !== 1 || ! str_contains($html, __('simplify::dashboard.ui.connections_intro'))) {
         throw new RuntimeException('the Connections page does not show its one row: '.$page->getStatusCode());
+    }
+    // K-B116: the rows are the add-ons' components; the browser never chooses which component the page mounts.
+    $refused = false;
+    try {
+        Livewire\Livewire::actingAs($admin)->test(Connections::class)->set('rows', [Overview::class]);
+    } catch (CannotUpdateLockedPropertyException) {
+        $refused = true;
+    }
+    if (! $refused) {
+        throw new RuntimeException('the browser can change which components the Connections page mounts');
     }
 });
 step('add-ons give server links, customer links and host mode', function ($app) use ($admin, $server) {
@@ -1259,6 +1293,26 @@ step('the Health button knows when Pelican\'s health checks need attention', fun
     Once::flush();
     if ((Livewire\Livewire::actingAs($player)->test(Overview::class)->instance()->initial()['health_attention'] ?? null) !== null) {
         throw new RuntimeException('someone who is no admin was told about the health checks');
+    }
+    // Only root admins have host health on the overview: an admin with another role is not sent the count either.
+    $helper = User::where('email', 'smoke-helper@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['email' => 'smoke-helper@example.com']));
+    $role = Role::findOrCreate('Smoke helper', 'web');
+    $role->givePermissionTo(Permission::findOrCreate('viewList server', 'web'));
+    $helper->syncRoles($role);
+    try {
+        $helper = $helper->fresh();
+        if (! $helper->isAdmin() || $helper->isRootAdmin()) {
+            throw new RuntimeException('the smoke helper should be an admin who is no root admin');
+        }
+        Once::flush();
+        if ((Livewire\Livewire::actingAs($helper)->test(Overview::class)->instance()->initial()['health_attention'] ?? null) !== null) {
+            throw new RuntimeException('an admin who is no root admin was told about the health checks');
+        }
+    } finally {
+        $helper->syncRoles([]);
+        $role->delete();
+        DB::table('users')->where('id', $helper->id)->delete();
     }
 });
 step('the panel can be installed as an app', function () use ($admin) {

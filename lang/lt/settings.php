@@ -8,8 +8,6 @@ return [
     'return' => 'Eiti į Simplify skydelį',
     'saved' => 'Nustatymai išsaugoti',
     'page_title' => 'Simplify nustatymai',
-    'pelican_frame_title' => 'Pelican nustatymai: :label',
-    'pelican_frame' => 'Paties Pelican nustatymai: :label.',
     'save_note' => 'Išsaugoti pakeitimai galioja visiems šio skydelio naudotojams.',
     'profile' => [
         'support' => 'Pagalbos nuoroda',
@@ -24,9 +22,6 @@ return [
     ],
     'general' => [
         'tab' => 'Bendra',
-        'refresh' => 'Atnaujinimas',
-        'overview_seconds' => 'Apžvalgos atnaujinimas',
-        'overview_seconds_help' => 'Kaip dažnai atidaryta apžvalga įkelia naujus skaičius. Paslėpti skirtukai niekada neatnaujinami.',
         'visibility' => 'Matomumas',
         'setup' => 'Sąranka',
         'setup_help' => 'Dar kartą pereikite sąrankos klausimus su jau užpildytais dabartiniais nustatymais. Niekas nepasikeis, kol nepaspausite Baigti sąranką.',

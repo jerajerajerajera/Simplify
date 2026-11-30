@@ -55,6 +55,15 @@ foreach (['192.168.1.10:25565', '10.0.0.2:1', '127.0.0.1:25565', '100.101.102.10
     'server.local:25565', 'localhost:25565', '[fd7a:115c:a1e0::1]:25565', '[::1]:25565', 'nodots:25565'] as $address) {
     same("unreachable $address", false, PublicAddress::reachable($address));
 }
+// K-B117: after the host comes nothing or a port from 1 to 65535, never free text.
+foreach (['play.example.com', '2001:4860::1', '[2001:4860::1]', 'play.example.com:1', 'play.example.com:65535'] as $address) {
+    same("reachable $address", true, PublicAddress::reachable($address));
+}
+foreach (['play.example.com:<img src=x onerror=alert(1)>', 'play.example.com:99999', 'play.example.com:65536', 'play.example.com:0', 'play.example.com:abc',
+    'play.example.com:', 'play.example.com:25565/x', '203.0.113.9:25565 x', '[2001:4860::1]:x', '[2001:4860::1]25565', '[2001:4860::1]:70000'] as $address) {
+    same("not an address $address", false, PublicAddress::reachable($address));
+}
+same('an address with free text after the host is never published', null, PublicAddress::first(['play.example.com:<b>']));
 same('join ipv4', '203.0.113.9:25565', PublicAddress::join('203.0.113.9', 25565));
 same('join ipv6', '[2001:db8::1]:25565', PublicAddress::join('2001:db8::1', 25565));
 same('join without port', null, PublicAddress::join('203.0.113.9', 0));

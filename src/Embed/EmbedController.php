@@ -214,17 +214,17 @@ final class EmbedController
         ]);
     }
 
-    /**
-     * The status page's logo: the panel's logo from Settings › Branding, the one uploaded for the page, or none.
-     *
-     * @param  array{page_logo: string, page_logo_file: string}  $options
-     */
     /** @param  Closure(Addon): string  $read */
     private static function addonHtml(Closure $read): string
     {
         return implode('', app(AddonRegistry::class)->collect(fn (Addon $addon) => [$read($addon)]));
     }
 
+    /**
+     * The status page's logo: the panel's logo from Settings › Branding, the one uploaded for the page, or none.
+     *
+     * @param  array{page_logo: string, page_logo_file: string}  $options
+     */
     private static function pageLogo(array $options): ?string
     {
         if ($options['page_logo'] === 'upload') {

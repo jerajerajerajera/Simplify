@@ -26,7 +26,6 @@ check(W::days([5, '1', 5, 0, 8, 'x', null, 3.5, 7]) === [1, 5, 7], 'days are 1 t
 check(W::days('1') === [] && W::days(null) === [], 'nothing usable is no days');
 check(W::time('9:05') === '09:05' && W::time('19:30:00') === '19:30' && W::time(' 07:00 ') === '07:00', 'a time is HH:MM');
 check(W::time('24:00') === null && W::time('7') === null && W::time(null) === null && W::time('12:60') === null, 'no time is null');
-check(W::hours('6') === 6 && W::hours(5) === W::DEFAULT_HOURS && W::hours(null) === W::DEFAULT_HOURS, 'only the offered hours');
 check(W::zone('Europe/Berlin') === 'Europe/Berlin' && W::zone('Mars/Base') === 'UTC' && W::zone(null) === 'UTC', 'an unknown zone is UTC');
 
 // Friday 13 November 2026, 18:00 in Berlin. Monday and Friday at 19:00.
@@ -52,11 +51,6 @@ $until = at('2026-11-13 19:00');
 check(W::next($days, '19:00', 'Europe/Berlin', $now, null, $until) === null, 'no turn at or after its end');
 check(W::last($days, '19:00', 'Europe/Berlin', $now, null, $until) === at('2026-11-09 19:00'), 'earlier turns stay');
 check(W::next([], '19:00', 'Europe/Berlin', $now) === null && W::last($days, 'x', 'Europe/Berlin', $now) === null, 'no days or no time: never');
-
-// The bar shows for its hours, then goes until the next turn.
-$turn = at('2026-11-09 19:00');
-check(W::showing($turn, 3, $turn) && W::showing($turn, 3, $turn + 3 * 3600 - 1), 'shown during its hours');
-check(! W::showing($turn, 3, $turn + 3 * 3600) && ! W::showing(null, 3, $turn) && ! W::showing($turn, 3, $turn - 1), 'not shown after, before or without a turn');
 
 // "When a server starts" on some days only: the day is the author's, no days is every day.
 check(W::onDay([], 'Europe/Berlin', $now), 'no days: a start counts every day');

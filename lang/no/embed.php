@@ -179,8 +179,6 @@ return [
         'title' => 'Nettsideinnbygging',
         'help' => 'Viser denne serveren i panelets offentlige serverliste, med navn, status, tilkoblingsadresse og det du fyller inn nedenfor.',
         'show' => 'Vis på nettsiden',
-        'shown' => 'Serveren er nå på nettsiden',
-        'hidden' => 'Serveren er ikke lenger på nettsiden',
         'description' => 'Beskrivelse',
         'description_placeholder' => 'Pelicans beskrivelse av denne serveren',
         'description_help' => 'Tom bruker serverens beskrivelse i Pelican.',

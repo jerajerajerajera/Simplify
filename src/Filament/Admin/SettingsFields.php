@@ -86,20 +86,10 @@ final class SettingsFields
         ]);
     }
 
-    public static function refresh(): Section
-    {
-        return Section::make(__(self::T.'general.refresh'))->schema([
-            TextInput::make('overview_seconds')->label(__(self::T.'general.overview_seconds'))
-                ->helperText(__(self::T.'general.overview_seconds_help'))
-                ->integer()->minValue(5)->maxValue(300)->suffix('s')->required(),
-        ]);
-    }
-
     /**
      * The Look: the accent colour, then the name and logo, then the name's style, with one preview beside them that
      * stays in view while they scroll. Without a logo the top bar shows the name, so "what shows" only asks with one.
-     */
-    /**
+     *
      * @param  bool  $full  the setup's whole Look; the settings page keeps colour, name and logo (V53). The logo's
      *                      height, what shows and the name's style keep their saved values there.
      */

@@ -1,4 +1,4 @@
-// Text fits its box in every language (K-B115), in a real panel (checks.yml, job browser): the plugin's English texts
+// Text fits its box in every language (K-B119), in a real panel (checks.yml, job browser): the plugin's English texts
 // are replaced by the longest translation of every key (tests/lib/longest-lang.php, once per word and once per whole
 // text), and a real browser opens the overview with Customize and the account menu, a server's console and every page
 // of its menu, the phone's More sheet, and Simplify's own Admin and account pages with every settings tab, on a

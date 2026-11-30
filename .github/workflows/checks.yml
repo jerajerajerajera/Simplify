@@ -304,7 +304,7 @@ jobs:
               --only-categories=performance,accessibility,best-practices --output json --output html --output-path "../result/lh-$name" --quiet || true
           done
           node tests/panel/lighthouse.cjs --out ../result
-      # K-B115: every text as long as its longest translation (first the longest word of each, then the longest whole
+      # K-B119: every text as long as its longest translation (first the longest word of each, then the longest whole
       # text); no text may stick out of its box on any of Simplify's screens. Last, because it replaces the English texts.
       - name: Text fits its box in every language
         if: ${{ !cancelled() && matrix.pelican != '1.0.0-rc.2' }}

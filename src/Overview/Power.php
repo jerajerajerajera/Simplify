@@ -16,18 +16,6 @@ final class Power
 {
     public const ACTIONS = ['start', 'stop', 'restart', 'kill'];
 
-    /** Which buttons a tile shows for a state. */
-    public static function actionsFor(?string $state): array
-    {
-        return match ($state) {
-            'offline', 'exited', 'dead' => ['start'],
-            'running' => ['restart', 'stop'],
-            'starting', 'restarting' => ['stop'],
-            'stopping' => ['kill'],
-            default => [],
-        };
-    }
-
     public static function allowed(User $user, Server $server, string $action): bool
     {
         $permission = match ($action) {
