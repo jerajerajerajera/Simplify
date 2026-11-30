@@ -11,7 +11,7 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 
 - An overview of all your servers as cards, compact rows or a list, with live numbers, players, filters, a section
   per node and your own groups. Start, stop and restart from each card. A server without a picture of its own shows an
-  icon for its kind of server.
+  icon for its kind of server. Customize › Show on each card chooses what a card shows, such as the game badge.
 - A server page that fits the window: a header card with status, address and power, number cards, a short menu and
   the live console. While a server installs, a card shows the steps and how long it usually takes; after that, First
   start asks for the Minecraft EULA when it is still open. The menu changes only the page next to it. A suspended
@@ -25,7 +25,7 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 - Your servers on your own website, with a script, an iframe or a status page: uptime of the last 30 days, the order
   you drag, a logo per egg, and a status page on an address of its own.
 - A subdomain for every server under your own domain, made in Cloudflare and removed with the server.
-- Your own name, logo, colours and app icon. Install the panel as an app with notifications per device; every
+- Your own name, logo (and how big it shows), colours and app icon. Install the panel as an app with notifications per device; every
   notification option sits in the bell's window.
 - On a phone one frame with a bar at the bottom and menus that open as a sheet from the bottom. Pull down on the
   overview to reload.
@@ -46,6 +46,10 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 ## Install
 
 Install Simplify from the [Pelican Hub](https://hub.pelican.dev). Updates come from the Hub only.
+
+A server card background may be up to 10 MB. Under each upload Simplify says how big a picture may be on your panel;
+when nginx or PHP allows less, root admins read there where to raise it, and the setup's system check has a line for
+it.
 
 ## Status page on its own address
 

@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Исправьте локальный диск storage Laravel и дайте панели права на запись.',
         'queue' => 'Фоновая очередь настроена',
         'queue_fix' => 'Настройте постоянное подключение очереди Pelican и запустите её queue worker.',
+        'uploads' => 'PHP принимает загрузки до :size МБ',
+        'uploads_fix' => 'Фон может весить до :max МБ. Установите upload_max_filesize и post_max_size в PHP и client_max_body_size в NGINX не меньше :max МБ, затем перезапустите PHP-FPM и NGINX.',
         'title' => 'Диагностика системы',
         'ready_all' => 'Ваша панель готова',
         'attention' => 'Несколько вещей требуют внимания',

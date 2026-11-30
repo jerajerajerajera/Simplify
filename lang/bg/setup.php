@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Поправете локалния Laravel диск за съхранение и дайте на панела права за запис.',
         'queue' => 'Фоновата опашка е настроена',
         'queue_fix' => 'Настройте постоянна връзка за опашка в Pelican и стартирайте нейния queue worker.',
+        'uploads' => 'PHP приема качвания до :size MB',
+        'uploads_fix' => 'Фоновете може да са до :max MB. Задайте upload_max_filesize и post_max_size в PHP и client_max_body_size в NGINX поне на :max MB, след това рестартирайте PHP-FPM и NGINX.',
         'title' => 'Системна диагностика',
         'ready_all' => 'Панелът ви е готов',
         'attention' => 'Няколко неща изискват внимание',

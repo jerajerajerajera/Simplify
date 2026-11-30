@@ -28,6 +28,7 @@ use Simplify\Core\Server\Looks;
 use Simplify\Core\Server\ServerMenu;
 use Simplify\Core\Subdomains\Services\Games;
 use Simplify\Core\Support\Picture;
+use Simplify\Core\Support\UploadLimit;
 use Throwable;
 
 /**
@@ -232,7 +233,7 @@ final class ServerPage extends Component
         abort_unless(Looks::canEdit($this->user(), $this->server), 403);
         $banner = $removeBanner ? null : false;
         if ($this->banner instanceof TemporaryUploadedFile) {
-            $this->validate(['banner' => ['image', 'mimes:png,jpg,jpeg,webp', 'max:2048']]);
+            $this->validate(['banner' => ['image', 'mimes:png,jpg,jpeg,webp', 'max:'.UploadLimit::KILOBYTES]]);
             $banner = Picture::store($this->banner, Looks::DIRECTORY);
             $this->banner = null;
         }

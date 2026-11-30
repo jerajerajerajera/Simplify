@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Laravel 로컬 저장소 디스크를 고치고 패널에 쓰기 권한을 주세요.',
         'queue' => '백그라운드 큐 설정됨',
         'queue_fix' => '지속형 Pelican 큐 연결을 설정하고 큐 워커를 시작하세요.',
+        'uploads' => 'PHP가 최대 :size MB까지 업로드를 받습니다',
+        'uploads_fix' => '배경은 최대 :max MB까지 가능합니다. PHP의 upload_max_filesize와 post_max_size, NGINX의 client_max_body_size를 :max MB 이상으로 설정한 뒤 PHP-FPM과 NGINX를 다시 시작하세요.',
         'title' => '시스템 진단',
         'ready_all' => '패널이 준비되었습니다',
         'attention' => '몇 가지 확인이 필요합니다',

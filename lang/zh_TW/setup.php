@@ -26,6 +26,8 @@ return [
         'storage_fix' => '修復 Laravel 本地儲存磁碟，並授予面板寫入權限。',
         'queue' => '已設定後台佇列',
         'queue_fix' => '設定持久的 Pelican 佇列連接並啟動其佇列工作進程。',
+        'uploads' => 'PHP 接受最大 :size MB 的上傳',
+        'uploads_fix' => '背景最大可為 :max MB。請將 PHP 的 upload_max_filesize 和 post_max_size 以及 NGINX 的 client_max_body_size 設為至少 :max MB，然後重新啟動 PHP-FPM 和 NGINX。',
         'title' => '系統診斷',
         'ready_all' => '面板已就緒',
         'attention' => '有幾項需要處理',

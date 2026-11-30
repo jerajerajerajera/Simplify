@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'أصلح قرص التخزين المحلي في Laravel وامنح اللوحة صلاحية الكتابة.',
         'queue' => 'طابور الخلفية مضبوط',
         'queue_fix' => 'اضبط اتصال طابور Pelican دائمًا وشغّل عامل الطابور الخاص به.',
+        'uploads' => 'يقبل PHP رفع ملفات حتى :size ميغابايت',
+        'uploads_fix' => 'يمكن أن تصل الخلفيات إلى :max ميغابايت. اضبط upload_max_filesize وpost_max_size في PHP وclient_max_body_size في NGINX على :max ميغابايت على الأقل، ثم أعد تشغيل PHP-FPM وNGINX.',
         'title' => 'تشخيص النظام',
         'ready_all' => 'لوحتك جاهزة',
         'attention' => 'بعض الأمور تحتاج إلى انتباه',

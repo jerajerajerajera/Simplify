@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Выпраўце лакальны дыск storage Laravel і дайце панэлі правы на запіс.',
         'queue' => 'Фонавая чарга наладжана',
         'queue_fix' => 'Наладзьце пастаяннае падключэнне чаргі Pelican і запусціце яе queue worker.',
+        'uploads' => 'PHP прымае загрузкі да :size МБ',
+        'uploads_fix' => 'Фон можа быць да :max МБ. Усталюйце upload_max_filesize і post_max_size у PHP і client_max_body_size у NGINX не менш за :max МБ, потым перазапусціце PHP-FPM і NGINX.',
         'title' => 'Дыягностыка сістэмы',
         'ready_all' => 'Ваша панэль гатовая',
         'attention' => 'Некалькі рэчаў патрабуюць увагі',

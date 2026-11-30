@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Repariere den lokalen Laravel-Speicher und gib dem Panel Schreibzugriff.',
         'queue' => 'Hintergrund-Queue eingerichtet',
         'queue_fix' => 'Richte eine dauerhafte Queue-Verbindung für Pelican ein und starte den Queue Worker.',
+        'uploads' => 'PHP nimmt Uploads bis :size MB an',
+        'uploads_fix' => 'Hintergründe dürfen bis zu :max MB groß sein. Setze upload_max_filesize und post_max_size in PHP und client_max_body_size in NGINX auf mindestens :max MB und starte danach PHP-FPM und NGINX neu.',
         'title' => 'Systemdiagnose',
         'ready_all' => 'Dein Panel ist bereit',
         'attention' => 'Ein paar Dinge brauchen Aufmerksamkeit',

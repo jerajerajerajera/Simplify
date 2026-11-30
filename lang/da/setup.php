@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Reparér den lokale Laravel-lagerdisk, og giv panelet skriveadgang.',
         'queue' => 'Baggrundskø konfigureret',
         'queue_fix' => 'Konfigurér en vedvarende Pelican-køforbindelse, og start dens queue worker.',
+        'uploads' => 'PHP tager imod uploads op til :size MB',
+        'uploads_fix' => 'Baggrunde må være op til :max MB. Sæt upload_max_filesize og post_max_size i PHP og client_max_body_size i NGINX til mindst :max MB, og genstart derefter PHP-FPM og NGINX.',
         'title' => 'Systemdiagnose',
         'ready_all' => 'Dit panel er klar',
         'attention' => 'Et par ting kræver opmærksomhed',

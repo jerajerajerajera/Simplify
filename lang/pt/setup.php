@@ -26,6 +26,8 @@ return [
         'storage_fix' => 'Corrija o disco de armazenamento local do Laravel e dê ao painel acesso de gravação.',
         'queue' => 'Fila em segundo plano configurada',
         'queue_fix' => 'Configure uma ligação de fila persistente do Pelican e inicie o queue worker.',
+        'uploads' => 'O PHP aceita envios até :size MB',
+        'uploads_fix' => 'Os fundos podem ter até :max MB. Defina upload_max_filesize e post_max_size no PHP e client_max_body_size no NGINX para pelo menos :max MB e reinicie o PHP-FPM e o NGINX.',
         'title' => 'Diagnóstico do sistema',
         'ready_all' => 'O seu painel está pronto',
         'attention' => 'Algumas coisas precisam de atenção',
