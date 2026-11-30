@@ -89,8 +89,11 @@ panel)
     echo "Panel $name ($data data, $cache cache, Pelican $version) is in $panel"
     ;;
 plugins)
-    cd "$LAB/panel-$2"; shift 2
-    for folder in "$@"; do
+    name="$2"; shift 2
+    folders=()
+    for folder in "$@"; do folders+=("$(cd "$folder" && pwd)"); done
+    cd "$LAB/panel-$name"
+    for folder in "${folders[@]}"; do
         id="$(php -r 'echo json_decode(file_get_contents($argv[1]."/plugin.json"), true)["id"];' "$folder")"
         mkdir -p "plugins/$id"
         tar -C "$folder" --exclude=.git --exclude=dist --exclude=node_modules -cf - . | tar -C "plugins/$id" -xf -
