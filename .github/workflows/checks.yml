@@ -304,6 +304,18 @@ jobs:
               --only-categories=performance,accessibility,best-practices --output json --output html --output-path "../result/lh-$name" --quiet || true
           done
           node tests/panel/lighthouse.cjs --out ../result
+      # K-B119: every text as long as its longest translation (first the longest word of each, then the longest whole
+      # text); no text may stick out of its box on any of Simplify's screens. Last, because it replaces the English texts.
+      - name: Text fits its box in every language
+        if: ${{ !cancelled() && matrix.pelican != '1.0.0-rc.2' }}
+        working-directory: simplify
+        run: |
+          for texts in word text; do
+            for file in lang/en/*.php; do php tests/lib/longest-lang.php "$texts" . "$(basename "$file")" > "../panel/plugins/simplify/lang/en/$(basename "$file")"; done
+            (cd ../panel && php artisan optimize:clear > /dev/null)
+            node tests/panel/text-fit.cjs --base http://127.0.0.1:8001 --urls ../panel/urls.json --out ../result --texts "$texts" | tee "../result/text-fit-$texts.txt"
+            tail -n 1 "../result/text-fit-$texts.txt" | grep -qx 'All steps passed'
+          done
       - if: always()
         uses: actions/upload-artifact@v7
         with:

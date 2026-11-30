@@ -7,6 +7,7 @@
 - Hardening: the Connections page keeps its list of rows on the server, and only root admins are sent how many of Pelican's health checks need attention (only they see host health on the overview).
 - Cleaned up: the MOTD editor that moved to the Toolkit, the health marks of the old host mode and a few helpers nothing used any more, with their texts in all 32 languages. Nothing looks or works different.
 - README: "What it sends where" now also lists the status page's own address, Discord alerts, announcement emails, the plugin update feeds and the remaining open routes.
+- Fixed: text that is longer in another language no longer sticks out of its box. A word that is too long for a tile, a tab or a column breaks inside it (with a hyphen where the browser knows the language), the choice buttons in Customize make room for a long label, and a button or badge that stays on one line ends in "…". This holds for every page inside Simplify, also those of add-ons. Found with every text set to its longest translation out of the 32 languages; that check now runs on every change.
 
 ## 2.0.0-beta.23
 

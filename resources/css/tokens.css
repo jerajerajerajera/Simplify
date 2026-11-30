@@ -186,3 +186,23 @@
   --ps-raised: #1a1a1e;
   --ps-field: #0a0a0c;
 }
+
+/* Text fits its box in every language (K-B119). Translations are up to twice as long as the English text, and a German,
+   Finnish or Hungarian word does not fit a tile or a tab that fits the English one. So everywhere in Simplify:
+   - a word too long for its box breaks instead of sticking out of it, and a row or grid may make a cell narrower than
+     its longest word (overflow-wrap: anywhere), so one long label never pushes its neighbours out of the box;
+   - the label of a control, a heading or a table head breaks with a hyphen where the browser knows the language
+     (<html lang>). Short words never get a hyphen.
+   A part that keeps its text on one line (white-space: nowrap) shortens it with "…" itself. tests/panel/text-fit.cjs
+   checks all of this with the longest translation of every text. No specificity (:where): any rule of a part still
+   decides for that part. */
+:where(html.ps-shell, html.ps-frame, body:has(.ps), .ps-ui) { overflow-wrap: anywhere; }
+:where(html.ps-shell, html.ps-frame, body:has(.ps), .ps-ui) :where(button, [role="tab"], [role="button"], label, summary, legend, h1, h2, h3, h4, th, dt, b, strong) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+}
+/* A description inside a control (the grey line of a tile) is running text: it wraps at its spaces as before. */
+:where(html.ps-shell, html.ps-frame, body:has(.ps), .ps-ui) :where(button, [role="tab"], [role="button"], label, summary) :where(small, p) { -webkit-hyphens: manual; hyphens: manual; }

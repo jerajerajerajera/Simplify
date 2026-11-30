@@ -24,6 +24,7 @@
   justify-content: center;
   gap: 8px;
   min-width: 0;
+  max-width: 100%;
   min-height: var(--ps-btn-h);
   padding: 0 14px;
   border: 1px solid var(--ps-line);
@@ -36,6 +37,8 @@
   cursor: pointer;
   transition: background-color var(--ps-fast), border-color var(--ps-fast), color var(--ps-fast);
 }
+/* A button is one line and never wider than the box it stands in: a label that is too long ends in "…" (K-B119). */
+.ps-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ps-btn svg { width: 18px; height: 18px; }
 .ps-btn:hover:not(:disabled) { background: var(--ps-raised); border-color: var(--ps-accent); }
 .ps-btn:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
@@ -77,14 +80,15 @@
 .ps-chip:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
 
 /* Segmented choice (theme, layout, icon preference). */
-.ps-segmented { display: flex; gap: 3px; padding: 3px; border-radius: var(--ps-radius); background: var(--ps-raised); }
+.ps-segmented { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: var(--ps-radius); background: var(--ps-raised); }
 .ps-segmented > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   flex: 1 1 0;
-  min-width: 0;
+  /* Equal parts while every label fits; a longer label takes the room it needs (K-B119). */
+  min-width: fit-content;
   min-height: var(--ps-h-sm);
   padding: 0 8px;
   border: 0;
@@ -194,6 +198,7 @@ input[type="file"].ps-input::file-selector-button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   min-height: 22px;
   max-width: 100%;
   padding: 3px 9px;
