@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: the server page answered 500 while a server was installing, on a panel whose cache is Redis (usual on a panel that came from Pterodactyl). Redis gives the cached usual installation time back as text; Simplify now reads it as a number, and a broken cached value simply shows no usual time.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.
