@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 find src tests resources lang examples -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
 php tests/addons.php
 php tests/public-api.php
+php tests/koppelingen.php
+php tests/toast-problems.php
 php tests/overview.php
 php tests/admin-tree.php
 php tests/legacy-css.php

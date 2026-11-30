@@ -247,6 +247,7 @@
     const entry = { id: Date.now() + Math.random(), text, tone, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
     ui.history = [entry, ...ui.history].slice(0, 20);
     window.dispatchEvent(new CustomEvent('simplify:notice', { detail: entry }));
+    return node;
   };
 
   /**

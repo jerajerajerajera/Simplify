@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Simplify's own error messages (a power action, renaming or deleting a server, saving its background or logo, the notifications, your groups, a server error, a failed push test, a stopped scheduler) get Explain's button when Simplify Explain is installed, like the red messages of every add-on. Without Explain nothing changes.
+- For developers: `docs/koppelingen.md` lists every connection between Simplify and its add-ons and who has to follow a change; a check fails when a new connection has no row or an error message cannot get Explain's button. ADDONS.md describes `Problems::remember()` for errors without a log of their own.
+
 - For developers: ADDONS.md now starts with a quick start and says what the public add-on API is and what stays the same within 2.x. A small example add-on in `examples/hello-addon` shows a settings section, a toolbar button, a badge on server tiles and Explain's button after its own error. The public server list's `simplify.embed.server` event and `PanelSettings::supportUrl()` are part of that API (add-on API 14). A check now fails when something the API promises disappears.
 - A server card background can now be up to 10 MB (was 2 MB). Under the upload it says how big a picture may be on this panel; root admins also read where to raise it (NGINX and PHP). The setup's system check has a line for it.
 - Customize › Show on each card has a switch Game: the game or egg badge in the corner of each card can be hidden. It is on by default, and a theme can set it for everyone.

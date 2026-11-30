@@ -13,7 +13,10 @@
     window.Livewire.hook('request', ({ fail }) => fail(({ status, preventDefault }) => {
       if (status < 500 || !document.querySelector('[data-simplify-root]')) return;
       preventDefault();
-      window.Simplify?.toast(t('dashboard.server_error'), 'danger');
+      // With Explain's button when the page's own component can ask for it (failed() below).
+      const page = window.Alpine?.$data?.(document.querySelector('[data-simplify-root]'));
+      if (page?.failed) page.failed('dashboard.server_error');
+      else window.Simplify?.toast(t('dashboard.server_error'), 'danger'); // explain: none (no Simplify page to ask)
     }));
   };
   if (window.Livewire) quietServerErrors();
@@ -306,7 +309,7 @@
           }
           subscription ||= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
           const result = await wire.pushOn(subscription.toJSON(), this.pushLabel());
-          this.toast(result.message, result.ok ? 'ok' : 'warn');
+          this.toastResult(result);
           if (result.ok) {
             this.push.endpoint = subscription.endpoint;
             this.push.state = 'on';
@@ -334,7 +337,7 @@
         try {
           const result = await wire.pushTest(this.push.endpoint);
           if (result.gone) this.push.state = 'off';
-          this.toast(result.message, result.ok ? 'ok' : 'warn');
+          this.toastResult(result);
         } catch {} finally {
           this.push.busy = false;
         }
@@ -364,7 +367,7 @@
           this.feed = { items: reset ? result.items : [...this.feed.items, ...result.items.filter((n) => !known.has(n.key))], pinned: result.pinned || [], page, more: !!result.more, unread: result.unread, archived: !!result.archived, storage: result.storage, loading: false };
         } catch {
           this.feed.loading = false;
-          if (!reset) this.toast(t('dashboard.older_notifications_could_not_be_loaded'), 'warn');
+          if (!reset) this.failed('dashboard.older_notifications_could_not_be_loaded', 'warn');
         }
       },
       /** Marks the given notifications (all of them for []) read or unread again; unread takes one out of Archived. */
@@ -374,7 +377,7 @@
           this.feed = { ...result, page: 1, loading: false };
           if (!read && this.archive.items.some((n) => keys.includes(n.key))) this.reloadArchive();
         } catch {
-          this.toast(t('dashboard.the_notification_could_not_be_marked'), 'warn');
+          this.failed('dashboard.the_notification_could_not_be_marked', 'warn');
         }
       },
       /** "Clear read" shows while the list has read notifications. */
@@ -388,7 +391,7 @@
           this.feed = { ...result, page: 1, loading: false };
           this.reloadArchive();
         } catch {
-          this.toast(t('dashboard.the_notification_could_not_be_cleared'), 'warn');
+          this.failed('dashboard.the_notification_could_not_be_cleared', 'warn');
         }
       },
       async toggleArchive() {
@@ -410,7 +413,7 @@
           this.archive = { ...this.archive, items: reset ? result.items : [...this.archive.items, ...result.items.filter((n) => !known.has(n.key))], page, more: !!result.more, loaded: true, loading: false };
         } catch {
           this.archive.loading = false;
-          this.toast(t('dashboard.archived_notifications_could_not_be_loaded'), 'warn');
+          this.failed('dashboard.archived_notifications_could_not_be_loaded', 'warn');
         }
       },
 
@@ -423,7 +426,7 @@
           try {
             await wire.saveOverviewGroups(this.overviewGroups, this.overviewServerOrder);
           } catch {
-            this.toast(t('dashboard.your_groups_could_not_be_saved'), 'danger');
+            this.failed('dashboard.your_groups_could_not_be_saved');
           }
         }, 400);
       },
@@ -689,7 +692,31 @@
       },
       toast(message, tone = 'info') {
         this.notice = String(message || '');
-        window.Simplify?.toast(this.notice, tone);
+        return window.Simplify?.toast(this.notice, tone);
+      },
+      /**
+       * One of Simplify's error messages (ToastProblems::KEYS in PHP), with Explain's button when Explain is installed.
+       * The browser only names the message; the server keeps its text. `text` shows a more precise message instead.
+       */
+      async failed(key, tone = 'danger', uuid = null, text = null) {
+        const node = this.toast(text || t(key), tone);
+        if (!node) return;
+        try {
+          this.withProblem(node, await wire.explainError(key, uuid));
+        } catch {}
+      },
+      /** A result from the server as a toast, with Explain's button when the server gave an error id. */
+      toastResult(result) {
+        this.withProblem(this.toast(result.message, result.ok ? 'ok' : 'warn'), result.problem);
+      },
+      /** The add-ons' spot after an error (Explain's button) in a toast that is still shown. */
+      withProblem(node, id) {
+        const html = this.problemSpot(id);
+        if (!node?.isConnected || !html) return;
+        const spot = document.createElement('div');
+        spot.className = 'ps-problem';
+        spot.innerHTML = html;
+        node.querySelector('span')?.after(spot);
       },
       enhanceCopyright() {
         if (!document.querySelectorAll) return;
@@ -807,7 +834,7 @@
           this.toast(t('dashboard.power_sent', { action: POWER_LABELS[action], server: s.name }), 'ok');
           await this.refreshOverview();
         } catch (error) {
-          this.toast(error?.message || t('dashboard.the_power_action_could_not_be'), 'danger');
+          this.failed('dashboard.the_power_action_could_not_be', 'danger', s.uuid, error?.message);
         } finally {
           this.overviewPowerBusy = null;
         }

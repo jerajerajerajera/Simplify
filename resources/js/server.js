@@ -270,7 +270,7 @@
           this.installReady = false;
           this.toast(t('dashboard.eula_accepted_start_sent'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
@@ -379,7 +379,7 @@
           this.take(await wire.reinstall());
           this.toast(t('dashboard.installation_started'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
@@ -425,7 +425,7 @@
           bar.querySelector('.ps-console-window').addEventListener('click', () => {
             const url = new URL(location.href);
             url.searchParams.set('simplify_console', '1');
-            if (!window.open(url, 'simplify-console-' + this.server.uuid, 'popup,width=960,height=640')) this.toast(t('dashboard.the_browser_blocked_the_new_window'), 'warn');
+            if (!window.open(url, 'simplify-console-' + this.server.uuid, 'popup,width=960,height=640')) this.toast(t('dashboard.the_browser_blocked_the_new_window'), 'warn'); // explain: none (the browser's own setting, nothing on the panel)
           });
         }
         this.consoleActions(bar);
@@ -535,7 +535,7 @@
           this.server = { ...this.server, status: { start: 'starting', stop: 'stopping', restart: 'stopping', kill: 'offline' }[action] };
           setTimeout(() => this.refresh(), 1500);
         } catch {
-          this.toast(t('dashboard.the_power_action_could_not_be'), 'danger');
+          this.failed('dashboard.the_power_action_could_not_be', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
@@ -590,7 +590,7 @@
           document.title = this.server.name + ' - Simplify';
           this.toast(t('dashboard.server_renamed'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
           if (this.naming) this.$nextTick(() => this.$refs.nameInput?.focus());
@@ -610,7 +610,7 @@
           await wire.deleteServer(name);
           this.toast(t('dashboard.server_deleted'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
           this.busy = false;
         }
       },
@@ -650,7 +650,7 @@
           this.placeDraft = this.savedPlace();
           this.toast(t('dashboard.server_background_saved'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
@@ -664,7 +664,7 @@
           this.take(await wire.saveLogo(remove));
           this.toast(t('dashboard.server_logo_saved'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
@@ -686,7 +686,7 @@
           this.placeDraft = this.savedPlace();
           this.toast(t('dashboard.server_background_saved'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
@@ -708,7 +708,7 @@
           if (file) this.bannerChoices = await wire.banners();
           this.toast(file || remove ? t('dashboard.server_background_saved') : t('dashboard.server_color_saved'), 'ok');
         } catch {
-          this.toast(t('dashboard.the_action_could_not_be_completed'), 'danger');
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
         } finally {
           this.busy = false;
         }
