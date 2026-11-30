@@ -4,6 +4,7 @@
 // `php artisan p:plugin:install simplify`: php plugins/simplify/tests/panel/smoke.php
 use App\Enums\ContainerStatus;
 use App\Filament\Admin\Pages\Health;
+use App\Filament\Admin\Pages\ListLogs;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
 use App\Models\Plugin;
@@ -13,12 +14,14 @@ use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
 use App\Services\Helpers\HubCredentials;
+use Boquizo\FilamentLogViewer\Pages\ListLogs as LogViewerPage;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithAuthentication;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithSession;
@@ -665,12 +668,38 @@ step('an add-on sets the standard layout of Customize for the signed-in user (Ad
         throw new RuntimeException('the overview does not carry the add-on\'s standard layout: '.json_encode($defaults));
     }
 });
+step('Panel logs: a level column\'s title says its level in words, and "Sort by" can name it', function () use ($admin) {
+    if (! class_exists(ListLogs::class) || ! class_exists(LogViewerPage::class)) {
+        return;
+    }
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $test = Livewire\Livewire::actingAs($admin)->test(ListLogs::class);
+    $columns = $test->instance()->getTable()->getColumns();
+    $titles = [];
+    foreach (['all' => 'Total', 'error' => 'Error', 'warning' => 'Warning'] as $name => $word) {
+        if (! isset($columns[$name])) {
+            continue;
+        }
+        $label = $columns[$name]->getLabel();
+        $titles[$name] = trim(strip_tags($label instanceof Htmlable ? $label->toHtml() : (string) $label));
+    }
+    if (count($titles) < 2 || ! str_contains($titles['error'] ?? '', 'Error') || ! str_contains(implode(' ', $titles), 'Total')) {
+        throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns)]));
+    }
+});
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
     $initial = Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial();
     $pages = collect($initial['admin_tree'])->flatMap(fn (array $section) => array_column($section['pages'], 'key'));
     if (! $pages->contains('health') || ! is_string($initial['admin_url']) || ! str_contains((string) $initial['legacy_url'], 'simplify_legacy=1')) {
         throw new RuntimeException('the Admin page is missing parts: '.json_encode([$pages, $initial['admin_url'], $initial['legacy_url']]));
+    }
+    // A user who is not an admin has no legacy panel: for them it only opened the profile in Pelican's look (K-B120).
+    $user = User::query()->where('email', 'smoke-legacy-user@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['username' => 'smoke-legacy-user', 'email' => 'smoke-legacy-user@example.com']));
+    $theirs = Livewire\Livewire::actingAs($user)->test(Overview::class)->instance()->initial();
+    if ($theirs['legacy_url'] !== null || $theirs['admin_url'] !== null) {
+        throw new RuntimeException('a user who is not an admin is offered the legacy panel: '.json_encode([$theirs['legacy_url'], $theirs['admin_url']]));
     }
     $client = new class(app())
     {

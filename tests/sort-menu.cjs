@@ -20,7 +20,7 @@ if (!chrome) { console.error('FAIL no Chrome or Chromium found for tests/sort-me
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', 'resources', file), 'utf8').replace(/<\/(script|style)/gi, '<\\/$1');
 const page = `<!doctype html><html class="ps-frame"><head><meta charset="utf-8"></head><body>
 <div class="fi-ta-ctn"><div class="fi-ta-header-toolbar"><div><button>+</button></div><div><div class="fi-ta-search-field"><input></div></div></div>
-<table class="fi-ta-table"><thead><tr><th aria-sort="none"><button class="fi-ta-header-cell-sort-btn" id="name">Name</button></th><th>Egg</th><th aria-sort="descending"><button class="fi-ta-header-cell-sort-btn" id="user">Username</button></th></tr></thead><tbody></tbody></table></div>
+<table class="fi-ta-table"><thead><tr><th aria-sort="none"><button class="fi-ta-header-cell-sort-btn" id="name">Name</button></th><th>Egg</th><th aria-sort="descending"><button class="fi-ta-header-cell-sort-btn" id="user">Username</button></th><th aria-sort="none"><button class="fi-ta-header-cell-sort-btn"><svg></svg></button></th><th aria-sort="none"><button class="fi-ta-header-cell-sort-btn"><svg title="Errors"></svg></button></th></tr></thead><tbody></tbody></table></div>
 <pre id="out"></pre>
 <script>${read('js/sort.js')}</script>
 <script>
@@ -32,7 +32,8 @@ const page = `<!doctype html><html class="ps-frame"><head><meta charset="utf-8">
     const select = await until(() => document.querySelector('.fi-ta-header-toolbar .s-sort-select'));
     ok('the toolbar has a Sort by menu', !!select, {});
     const options = [...select.options].map((o) => o.textContent);
-    ok('it lists the sortable columns only', JSON.stringify(options) === JSON.stringify(['Sort by', 'Name', 'Username']), options);
+    ok('it lists the sortable columns only, by name; a title of only an icon uses its name or stays out', JSON.stringify(options) === JSON.stringify(['Sort by', 'Name', 'Username', 'Errors']), options);
+    ok('no choice in the menu is empty', options.every((o) => o.trim()), options);
     ok('the sorted column is chosen', select.value === '1', select.value);
     const dir = document.querySelector('.s-sort-dir');
     ok('a direction button says descending', dir && dir.getAttribute('aria-label') === 'Descending', dir?.outerHTML);

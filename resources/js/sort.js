@@ -11,7 +11,14 @@
   const columns = (table) => [...table.querySelectorAll(':scope .fi-ta-table > thead th')]
     .map((th) => ({ th, button: th.querySelector('.fi-ta-header-cell-sort-btn') }))
     .filter(({ button }) => button)
-    .map(({ th, button }) => ({ button, label: button.textContent.trim(), dir: ['ascending', 'descending'].includes(th.getAttribute('aria-sort')) ? th.getAttribute('aria-sort') : null }));
+    .map(({ th, button }) => ({ button, label: name(th, button), dir: ['ascending', 'descending'].includes(th.getAttribute('aria-sort')) ? th.getAttribute('aria-sort') : null }))
+    // A column whose title is only an icon without a name (Pelican's Panel logs) stays out: an empty choice said nothing (K-B122).
+    .filter(({ label }) => label);
+  // The column's title as words: its text, else the name an icon or the title cell carries.
+  const name = (th, button) => {
+    const named = [button, th, button.querySelector('[aria-label], [title]')].find((el) => el && (el.getAttribute('aria-label') || el.getAttribute('title'))?.trim());
+    return button.textContent.trim() || (named ? (named.getAttribute('aria-label') || named.getAttribute('title')).trim() : '');
+  };
   const state = (table) => JSON.stringify(columns(table).map((c) => [c.label, c.dir]));
   // The menu, built in `doc` (this page, or host mode's page around the frame).
   const control = (table, doc = document) => {
