@@ -1364,7 +1364,8 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-admin-crumb .ps-admin-crumb-sep { width: 14px; height: 14px; color: var(--ps-muted); stroke-width: 2; }
 /* The page name opens the other pages of its group (Simplify settings, Pelican settings) in the menu's order. */
 .ps-admin-crumb-switch { position: relative; }
-.ps-admin-crumb .ps-admin-crumb-pick { margin-inline-start: 2px; background: var(--ps-raised); color: var(--ps-ink); font-weight: 700; font-size: 16px; }
+/* A filled chip: room on both sides of its name, also on a phone, where the plain crumbs keep 2px (K-B121). */
+.ps-admin-crumb .ps-admin-crumb-pick { margin-inline-start: 2px; padding-inline: var(--ps-space-2); background: var(--ps-raised); color: var(--ps-ink); font-weight: 700; font-size: 16px; }
 .ps-admin-crumb .ps-admin-crumb-pick > svg { width: 15px; height: 15px; color: var(--ps-muted); stroke-width: 2; }
 .ps-admin-crumb .ps-admin-crumb-pick[aria-expanded="true"] > svg { rotate: 180deg; }
 .ps-admin-crumb-menu { top: calc(100% + 6px); inset-inline-start: 0; padding: 6px; }

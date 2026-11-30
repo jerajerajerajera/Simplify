@@ -301,11 +301,15 @@ async function run(viewport) {
       const current = menu?.querySelector('a[aria-current="page"]')?.textContent.trim() ?? null;
       const tabs = [...document.querySelectorAll('.fi-main .fi-sc-tabs > .fi-tabs')].some(shown);
       const r = menu?.getBoundingClientRect();
-      return { open: shown(menu), items, tree, current, pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, row: !!document.querySelector('.s-settings-nav'), tabs, inView: !!r && r.top >= 0 && r.bottom <= innerHeight + 1 };
+      // The name keeps room on both sides inside its filled chip (K-B121: on a phone it touched the left edge).
+      const chip = document.querySelector('.ps-admin-crumb-pick'), name = chip?.querySelector('span'), cr = chip?.getBoundingClientRect(), nr = name?.getBoundingClientRect(), ar = chip?.querySelector('svg')?.getBoundingClientRect();
+      const room = cr && nr && ar ? { left: Math.round(nr.left - cr.left), right: Math.round(cr.right - ar.right) } : null;
+      return { room, open: shown(menu), items, tree, current, pick: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, row: !!document.querySelector('.s-settings-nav'), tabs, inView: !!r && r.top >= 0 && r.bottom <= innerHeight + 1 };
     }).catch(() => null);
     await shot(`${name}-switcher`);
     say(`${name}: the page name in the breadcrumb opens its group's pages, in the Admin menu's order`, !!sw && sw.open && sw.inView && sw.items.length > 1 && JSON.stringify(sw.items) === JSON.stringify(sw.tree) && sw.current === sw.pick, sw);
     say(`${name}: no row of tabs over the page`, !!sw && !sw.row && !sw.tabs, sw);
+    say(`${name}: the page name has room on both sides of its button`, !!sw?.room && sw.room.left >= 6 && sw.room.right >= 6 && Math.abs(sw.room.left - sw.room.right) <= 2, sw?.room);
     if (name === 'settings' && sw && sw.items.length > 1) {
       // Another page of the group from the list: the page and the name in the breadcrumb follow.
       const other = page.locator('.ps-admin-crumb-menu a.ps-menu-item:not([aria-current="page"]) >> visible=true').first();
