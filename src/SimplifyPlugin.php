@@ -92,7 +92,7 @@ final class SimplifyPlugin implements Plugin
         }
         if ($panel->getId() === 'admin') {
             $panel->pages([Settings::class, Setup::class, SetupDone::class]);
-            LogColumns::register();
+            $panel->renderHook(PanelsRenderHook::PAGE_START, fn (array $scopes = []) => LogColumns::pageStart($scopes));
             $panel->renderHook(TablesRenderHook::TOOLBAR_REORDER_TRIGGER_AFTER, fn () => CategoryFilter::render(), CategoryFilter::PAGE);
             // Asks the plugins' update feeds at the same time before Pelican asks them one by one (K-B110).
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => PluginFeeds::warm(), CategoryFilter::PAGE);

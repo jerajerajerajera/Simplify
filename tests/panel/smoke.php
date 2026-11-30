@@ -74,7 +74,6 @@ use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\Uptime;
 use Simplify\Core\Filament\Admin\CategoryFilter;
-use Simplify\Core\Filament\Admin\LogColumns;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
@@ -105,7 +104,6 @@ use Simplify\Core\Subdomains\Subdomains;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
-use Simplify\Core\Support\Legacy;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\Support\Preferences;
 use Simplify\Core\Support\SafeCache;
@@ -671,7 +669,6 @@ step('Panel logs: a level column\'s title says its level in words, and "Sort by"
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     $test = Livewire\Livewire::actingAs($admin)->test(ListLogs::class);
     $columns = $test->instance()->getTable()->getColumns();
-    $why = ['listening' => LogColumns::listening(), 'on' => function_exists('Livewire\\on'), 'legacy' => Legacy::on(), 'html' => str_contains($test->html(), 's-log-level-title'), 'class' => get_class($test->instance()), 'seen' => LogColumns::$seen];
     $titles = [];
     foreach (['all' => 'Total', 'error' => 'Error', 'warning' => 'Warning'] as $name => $word) {
         if (! isset($columns[$name])) {
@@ -681,9 +678,7 @@ step('Panel logs: a level column\'s title says its level in words, and "Sort by"
         $titles[$name] = trim(strip_tags($label instanceof Htmlable ? $label->toHtml() : (string) $label));
     }
     if (count($titles) < 2 || ! str_contains($titles['error'] ?? '', 'Error') || ! str_contains(implode(' ', $titles), 'Total')) {
-        LogColumns::name($columns);
-        $why['direct'] = (string) (($l = $columns['error']?->getLabel()) instanceof Htmlable ? $l->toHtml() : $l);
-        throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns), $why]));
+        throw new RuntimeException('a level column of Panel logs has no title in words: '.json_encode([$titles, array_keys($columns)]));
     }
 });
 step('the Admin page: an admin page has Simplify\'s header and the Admin menu, the legacy panel has neither', function () use ($admin) {

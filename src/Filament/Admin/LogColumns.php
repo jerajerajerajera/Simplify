@@ -8,9 +8,8 @@ use Boquizo\FilamentLogViewer\Pages\ListLogs;
 use Filament\Tables\Columns\Column;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
+use Livewire\Livewire;
 use Simplify\Core\Support\Legacy;
-
-use function Livewire\on;
 
 /**
  * Admin › Panel logs: the columns per log level have only an icon as their title (the log viewer's LevelColumn). Inside
@@ -21,35 +20,29 @@ final class LogColumns
 {
     private const LEVELS = ['all', 'emergency', 'alert', 'critical', 'error', 'warning', 'notice', 'info', 'debug'];
 
-    private static bool $listening = false;
-
-    /** @var array<string, int> */
-    public static array $seen = [];
-
-    public static function register(): void
+    /**
+     * At the top of a page, before its table is drawn (PanelsRenderHook::PAGE_START): on Panel logs, the level columns
+     * get their name in words. The table and its columns are built by then, their titles not yet drawn. A render hook
+     * rather than a Livewire event: the hook draws inside the page itself, so it works the same in every Livewire.
+     *
+     * @param  array<int, string>  $scopes
+     */
+    public static function pageStart(array $scopes = []): string
     {
-        if (self::$listening || ! class_exists(ListLogs::class) || ! function_exists('Livewire\on')) {
-            return;
+        if (! class_exists(ListLogs::class) || Legacy::on()) {
+            return '';
         }
-        self::$listening = true;
-        // Only once Laravel has booted: Livewire makes its event bus one shared object while it boots, and a listener
-        // added before that goes to a bus nobody fires (a panel's plugins register before then). booted() runs the
-        // callback at once if the app has already booted.
-        app()->booted(function (): void {
-            // Before the page draws its table: the table and its columns are built by then, their titles not yet drawn.
-            on('render', function (mixed $component): void {
-                self::$seen[is_object($component) ? $component::class : gettype($component)] = (self::$seen[is_object($component) ? $component::class : gettype($component)] ?? 0) + 1;
-                if ($component instanceof ListLogs && ! Legacy::on()) {
-                    self::name($component->getTable()->getColumns());
+        foreach ($scopes as $scope) {
+            if (is_string($scope) && is_a($scope, ListLogs::class, true)) {
+                $page = Livewire::current();
+                if ($page instanceof ListLogs) {
+                    self::name($page->getTable()->getColumns());
                 }
-            });
-        });
-    }
+                break;
+            }
+        }
 
-    /** Whether the listener is in place (for the smoke test's message). */
-    public static function listening(): bool
-    {
-        return self::$listening;
+        return '';
     }
 
     /** @param  array<string, Column>  $columns */
