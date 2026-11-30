@@ -94,7 +94,7 @@ final class Overview extends Page
         if ($links === []) {
             return [];
         }
-        $support = PanelSettings::get('support_url');
+        $support = PanelSettings::supportUrl();
 
         return [
             ...array_map(fn (Button $link) => $link->toArray(), $links),

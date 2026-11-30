@@ -127,7 +127,10 @@ Alerts for incidents that are not planned:
 
 ## Add-ons
 
-See [ADDONS.md](ADDONS.md) for how an add-on plugs into Simplify.
+Anyone can build an add-on: it is a normal Pelican plugin that also shows up inside Simplify when Simplify is
+installed. [ADDONS.md](ADDONS.md) has a quick start, the public API and what stays the same within 2.x;
+[`examples/hello-addon`](examples/hello-addon) is a small add-on to copy. Any plugin can also put Explain's button after
+its own error messages (ADDONS.md, "Errors").
 
 ## What it sends where
 

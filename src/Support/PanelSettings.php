@@ -123,6 +123,14 @@ final class PanelSettings
         return (bool) self::get('friends_mode');
     }
 
+    /** The panel's support address (https: or mailto:), or null when none is set. Public for add-ons (ADDONS.md). */
+    public static function supportUrl(): ?string
+    {
+        $url = self::get('support_url');
+
+        return is_string($url) && $url !== '' ? $url : null;
+    }
+
     /** @param array<string, mixed> $values only known keys are saved; throws a ValidationException for bad values */
     public static function save(array $values): void
     {

@@ -1,7 +1,36 @@
 # Building an add-on for Simplify
 
 An add-on is a normal Pelican plugin that works on its own. When Simplify is installed too, it can show up inside
-Simplify: on the dashboard, in Simplify's add-on list and on the server page. There is no hard dependency.
+Simplify: on the dashboard, in Simplify settings › Add-ons, in the menus and on the server page. There is no hard
+dependency. Anyone can build one: Simplify's own add-ons use exactly what this page describes.
+
+## Quick start
+
+[`examples/hello-addon`](examples/hello-addon) is a complete add-on in a few small files. Copy it to
+`plugins/hello-addon` of a panel and run `php artisan p:plugin:install hello-addon`. It has:
+
+1. a normal Pelican plugin (`plugin.json` and a Filament plugin class) that needs nothing from Simplify;
+2. a service provider that tags its add-on class: `$this->app->tag([HelloAddon::class], 'simplify.addons');`
+3. `HelloAddon extends Simplify\Core\Addons\Addon` with `id()`, `name()`, `description()` and `icon()`;
+4. a settings form (`settingsForm()`) that Simplify shows in Simplify settings › Add-ons and saves with its Save;
+5. a button in the overview's toolbar (`dashboardActions()`) and a badge on every server tile (`tileBadges()`);
+6. Explain's button after its own error message, only when Explain is installed (see "Errors").
+
+Then rename it and add what you need from the sections below.
+
+## Versions and guarantees
+
+- **Only what this page names is the public API**: the `Addon` methods, the classes, methods and constants in
+  "Helpers", the tags, events and render hooks, the attributes and CSS classes and tokens named here. Everything else
+  in `Simplify\Core` (other classes, views, routes, CSS classes, the database) is internal and can change in any
+  release without notice. Do not build on it.
+- **`Addon::API`** is the contract version, a whole number that goes up by one whenever something is added to this
+  page (see "Rules" for the list). Each part says since which version it is there.
+- **Within Simplify 2.x nothing public is removed or changed** in a way that breaks an add-on. Something that has to
+  go is first marked "Deprecated" on this page for at least one release, and only goes in a new major version.
+- **Is Simplify there?** `class_exists(\Simplify\Core\Addons\Addon::class)`. For something newer than your oldest
+  supported Simplify, check the version (`Addon::API >= 8`) or the method (`method_exists(...)`), as each part says.
+- `tests/public-api.php` in Simplify's CI fails when a name on this page disappears from the code.
 
 ## 1. Tag your add-on class
 
@@ -99,9 +128,8 @@ public function saveSetup(array $state): void
 ## Rules
 
 - New methods are only ever added with a default, so an add-on keeps working when Simplify updates. A test in Simplify's CI fails when a method without a default is added.
-- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`). It goes up by one whenever a method is added or removed.
+- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`). It goes up by one whenever something is added to or removed from this page.
 - A newer add-on on an older Simplify just works: Simplify never calls the methods it does not know yet. Check `defined(Addon::class.'::API') ? Addon::API : 1` only when your add-on wants to show something different on an older core.
-- `\Simplify\Core\Health\HostHealth::cached()` is stable for add-ons: it returns the last shared host-health snapshot, or `[]` when none is kept, without running the checks (since 1.5.6).
 - If your add-on throws, Simplify reports the error and leaves your add-on out. It never breaks a Simplify page.
 - Install other plugins only from the Pelican Hub, and list every outside service you call in your README.
 
@@ -153,24 +181,48 @@ Use the number below as `$navigationSort` for your add-on's main admin page (its
 
 Pages on a server (such as Subdomain or Website) stay in the server's own menu.
 
-Announcements, embed and subdomains are core features of Simplify since 1.2. Plugins that used Simplify Subdomains
-can call `Simplify\Core\Subdomains\Subdomains` with the same methods; its `ready()` is false until a root admin has
-set subdomains up. `gameAddress($server)` gives where players join: the working subdomain, otherwise the shared
-game address with the port (`play.example.com:25566`) when the port is in the forwarded range, otherwise null.
+## Helpers
 
-`Simplify\Core\Server\Looks` sets a server's colour and banner, for example right after a server is made:
+Classes of the core that add-ons may call. They check no permissions unless they say so: the caller does that.
+Check `class_exists` (and `method_exists` for a method newer than your oldest supported Simplify) before you call one.
+
+**`Simplify\Core\Subdomains\Subdomains`** (since 1.2; plugins that used the old Simplify Subdomains call it with the
+same methods):
+
+| Method | Gives |
+| --- | --- |
+| `ready(): bool` | false until a root admin has set subdomains up |
+| `domain(): string` | the domain subdomains are made in, such as `example.com` |
+| `check(string $name, ?string $uuid = null): ?string` | null when the name may be used (by that server), otherwise the reason |
+| `suggest(string $serverName, ?string $uuid = null): string` | a free name from a server name, or `''` |
+| `allocationFor(int $nodeId): ?int` | the first free allocation on a node whose port is forwarded |
+| `address(Server $server): ?string` | the join address while the server's subdomain works |
+| `gameAddress(Server $server): ?string` | where players join: the working subdomain, otherwise the shared game address with the port (`play.example.com:25566`) when the port is in the forwarded range, otherwise null |
+| `state(Server $server): array{name, status, message}` | what the server page shows about its subdomain |
+| `request(Server $server, string $name): void` | saves the name and connects it; an empty name removes it; throws a `ValidationException` (under `name`) for a name that may not be used |
+
+**`Simplify\Core\Server\Looks`** sets a server's colour and banner, for example right after a server is made:
 `Looks::for($server)` gives `color` and `banner`; `Looks::save($server, $color, $banner)` sets both, where `$banner`
 is `false` to keep the current one, `null` for none, or a file the add-on stored on the local disk as
 `Looks::DIRECTORY.'/<name>.(png|jpg|jpeg|webp)'` (name `[A-Za-z0-9_-]`, at most 80). Uploads no server shows any more are
 deleted by Simplify. `Looks::COLORS` lists the colours a server's ⋯ menu offers (hex => name, in that order);
 it is newer than `Looks::save()`, so check `defined(Looks::class.'::COLORS')` first.
 
-`Simplify\Core\Support\PanelSettings::friendsMode()` is true when the panel runs in friends mode (everyone signed in
-sees every server's card), false otherwise. It is newer than 2.0.0-beta.1, so check
-`method_exists(PanelSettings::class, 'friendsMode')` first and treat a missing method as off.
+**`Simplify\Core\Support\PanelSettings`**:
 
-`Simplify\Core\Embed\Services\EmbedServers::visible($server)` and `setVisible($server, $on)` read and set a server's
-"Show on the website" choice (the same as its Website page). They check no permissions: the caller does that.
+- `friendsMode(): bool` is true when the panel runs in friends mode (everyone signed in sees every server's card).
+  Newer than 2.0.0-beta.1: check `method_exists` first and treat a missing method as off.
+- `supportUrl(): ?string` is the panel's support link (an `https://` or `mailto:` address), or null when none is set
+  (since 2.0, API 14; check `method_exists` first).
+
+**`Simplify\Core\Embed\Services\EmbedServers`**: `visible($server)` and `setVisible($server, $on)` read and set a
+server's "Show on the website" choice (the same as its Website page).
+
+**`Simplify\Core\Health\HostHealth::cached()`** returns the last shared host-health snapshot, or `[]` when none is
+kept, without running the checks (since 1.5.6).
+
+**`Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)`** links to an add-on's section of Simplify
+settings › Add-ons, opened (since 2.0, API 8).
 
 ## Page head
 
@@ -252,22 +304,71 @@ Discard or Cancel first.
   you close a sheet that holds a form); `window.SimplifyUnsaved.dirty()` tells whether there are any.
 - On an older Simplify the attributes do nothing, so the form still works as before.
 
-## Errors
+## Errors: an Explain button after your own error messages
 
-Wherever Simplify or an add-on shows that something failed, an add-on such as Explain can put a small button right
-after the message. The full contract is in Explain's README, ["Explain your plugin's errors"](https://github.com/jerajerajerajera/Simplify-Explain#explain-your-plugins-errors).
-Put this spot in your view while the error is shown:
+Any plugin can put Explain's button right after its own error messages. When Explain is installed and set up for the
+user, the button opens Explain with the log you give; without Explain (or without Simplify) nothing renders, nothing
+is called and nothing breaks. Your plugin needs neither of them. [`examples/hello-addon`](examples/hello-addon) does
+all three steps below for a failed save. Explain's README, ["Explain your plugin's errors"](https://github.com/jerajerajerajera/Simplify-Explain#explain-your-plugins-errors),
+has the details for errors drawn in the browser.
+
+**1. Give each error an id**: `<plugin-id>:<kind>:<ref>`, 2 to 5 parts of only `A-Z a-z 0-9 _ . -`, at most 128
+characters. For example `my-plugin:backup:42` or `simplify:health:queue`.
+
+**2. Put the spot after the error** in your view, while the error is shown:
 
 ```blade
 {{ \Filament\Support\Facades\FilamentView::renderHook('simplify::problem.actions', scopes: ['simplify-problem', 'simplify-problem:'.$problemId]) }}
 ```
 
-- `$problemId` is `<plugin-id>:<kind>:<ref>`: 2 to 5 parts of only `A-Z a-z 0-9 _ . -`, at most 128 characters. For
-  example `simplify-eggupdates:test:42` or `simplify:health:queue`.
-- Without an add-on that registers the hook nothing renders, and no add-on needs Simplify or Explain for it.
-- Which log belongs to the error comes from a source class tagged `simplify.problems` in your service provider, with
-  `canExplainProblem(string $id, User $user): bool` and `explainProblem(string $id, User $user): ?array`. Check the
-  user in both, and never give panel or Wings log lines to someone who is not a root admin.
+A Filament notification strips that HTML: add Explain's button as an action instead. It is `null` when Explain is
+missing or the user may not use it.
+
+```php
+use Simplify\Explain\Problems\Problems as Explain;
+
+$explain = class_exists(Explain::class) ? Explain::notificationAction($problemId) : null;
+Notification::make()->danger()->title($message)->actions(array_filter([$explain]))->send();
+```
+
+**3. Give the log** from a class tagged in your service provider's `register()`. It has two public methods and no
+interface, so it loads without Explain:
+
+```php
+$this->app->tag([MyPluginProblems::class], 'simplify.problems');
+```
+
+```php
+final class MyPluginProblems
+{
+    /** On every render of the spot, so keep it cheap: is this id yours, and may this user see the error? */
+    public function canExplainProblem(string $id, User $user): bool
+    {
+        return str_starts_with($id, 'my-plugin:backup:') && $user->isRootAdmin();
+    }
+
+    /** @return array{title: string, context: string, lines: list<string>}|null only after a click */
+    public function explainProblem(string $id, User $user): ?array
+    {
+        if (! $this->canExplainProblem($id, $user)) {
+            return null;
+        }
+
+        return [
+            'title' => 'Backup failed',                                  // the window's heading
+            'context' => 'A backup of a game server failed to upload.',  // one or two English sentences for the AI
+            'lines' => MyBackup::find((int) substr($id, 17))->logLines(), // the log, oldest first, at most 100 lines
+        ];
+    }
+}
+```
+
+- Read the lines on the panel, never from the browser, and check the user in both methods. Never give panel or Wings
+  log lines to someone who is not a root admin.
+- Explain adds its own checks (a saved key, who may use it, limits per person and per panel) and removes addresses,
+  e-mail addresses, tokens and passwords before anything is sent.
+- The hook name `simplify::problem.actions`, the tag `simplify.problems`, the two methods and
+  `Problems::notificationAction()` are public API of Simplify and Explain under the same guarantees as above.
 
 Simplify puts the spot on each Health check that is Failed, Crashed or a Warning, with the id
 `simplify:health:<check>` (the check's name in lower case without spaces, for example `simplify:health:queue`).
@@ -306,6 +407,18 @@ if (Event::hasListeners('simplify.push')) {
 Simplify listens only while push is turned on. The listener returns how many devices it sent to. People choose per
 account whether they get these messages; a `url` outside the panel is dropped.
 
+### `simplify.embed.server`: details in the public server list
+
+Simplify's public server list (Embed: the website list, the status page) asks this event for each server it
+publishes. A listener gets the `Server` and whether it runs, and returns an array with any of `game`, `software`,
+`version`, `players`, `max_players`, `motd`, `address`, `icon`, `download` and `modpack` (`name`, `version`, `url`,
+`icon`, `download`). What the owner fills in on the server's Website page comes first. Everything you return is
+public: never give ids, owners, nodes or private addresses.
+
+```php
+Event::listen('simplify.embed.server', fn (Server $server, bool $running) => ['version' => '1.21.1']);
+```
+
 ### `simplify:create`: open Create server in Simplify's popup
 
 This one is a browser event on `window`, for a button on an Admin page: `$dispatch('simplify:create')` in Alpine, or
@@ -321,3 +434,16 @@ Copy `tests/panel/smoke.php` and the `panel-smoke` job from `.github/workflows/c
 - Laravel's handler prints an error outside a step and exits with 0. Set your own `set_exception_handler` that exits
   with 1, end with the line `All steps passed`, and let CI check that line.
 - Do not name a helper `expect()`: Pest in Pelican's vendor folder already has one.
+
+## Not part of the API
+
+So that your add-on keeps working, do not build on these; they change without notice:
+
+- other classes in `Simplify\Core` (for example the admin menu's tree, the overview's listing, the setup's catalog);
+- Simplify's views and partials other than `simplify::partials.page-head`, its routes and its database tables;
+- `PanelSettings::get()` and its keys: use the named methods under "Helpers";
+- CSS classes other than `s-fit`, `ps-card-background`, `ps-card-logo` and `ps-card-title`. Style with the `--ps-*`
+  tokens from Simplify's `tokens.css`, always with a fallback (`var(--ps-radius-btn, 8px)`), so your add-on also
+  looks right without Simplify.
+
+Missing a hook? Open an issue in the Simplify repository with what your add-on needs to do.
