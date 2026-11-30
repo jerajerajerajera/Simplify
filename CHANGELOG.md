@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 2.0.0-rc.1
+
+- First release candidate of 2.0.0.
 - The setup's list of add-ons has a card for Themes, next to the five others: what it does, and a link to its page on the Pelican Hub.
 - Admin: checkboxes in lists and forms have one look from Simplify's colours: an edge you can see, the accent with a check mark when on, and a focus ring. Panel logs names each level next to its icon (Total, Error, Warning and so on), also in "Sort by". The breadcrumb starts at the group, without "All servers", and on a computer the group's name is plain text without a hover.
 - Fixed: on Admin › Panel logs the "Sort by" menu had empty choices, because those columns have only an icon as their title. A column is now listed by its name, and a column without a name is left out.
