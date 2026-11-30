@@ -30,6 +30,7 @@ use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
 use Simplify\Core\Http\Middleware\FramePolicy;
+use Simplify\Core\Http\Middleware\MaintenanceGate;
 use Simplify\Core\Http\Middleware\LegacyChoice;
 use Simplify\Core\Http\Middleware\LockedServerPages;
 use Simplify\Core\Http\Middleware\StartPage;
@@ -38,6 +39,7 @@ use Simplify\Core\Server\ServerMenu;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Support\Brand;
+use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\PanelSettings;
 
 final class SimplifyPlugin implements Plugin
@@ -54,6 +56,9 @@ final class SimplifyPlugin implements Plugin
         $panel->renderHook('panels::head.end', fn () => view('simplify::head'));
         Brand::apply($panel);
         $panel->middleware([FramePolicy::class]);
+        // Maintenance mode (Settings › General): also on Livewire's requests, so a page that was open cannot keep working.
+        $panel->middleware([MaintenanceGate::class], isPersistent: true);
+        $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => Maintenance::bar());
 
         if ($panel->getId() === 'app') {
             $panel->pages([Overview::class, Connections::class]);

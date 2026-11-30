@@ -7,6 +7,7 @@
 - Fixed: after the setup, Settings › Appearance still let you upload a logo, but its size and what the top bar shows (logo, name or both) were only in the setup. With a logo they are on the settings page again.
 - Fixed: the server page answered 500 while a server was installing, on a panel whose cache is Redis (usual on a panel that came from Pterodactyl). Redis gives the cached usual installation time back as text; Simplify now reads it as a number, and a broken cached value simply shows no usual time.
 - The notification about a plugin update says only where to update it (Admin → Plugins), without "Pelican installs it".
+- Maintenance mode (Settings › General): closes the panel while you work on it. Everyone else sees a maintenance page with your message; root admins and roles with the new permission "Bypass maintenance" (People › Roles) use the panel as normal, with a bar that reminds them it is on. Optionally an expected end, with a countdown on the page and "Turn off automatically", which opens the panel again at that time and tells the root admins. Only the panel's pages close: signing in, Wings, the API and the status page keep working. `php artisan down` is separate and works as before.
 
 ## 2.0.0-rc.1
 

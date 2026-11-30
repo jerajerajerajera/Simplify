@@ -53,6 +53,13 @@ final class PanelSettings
         'app_badge' => [null, ['nullable', 'string', 'regex:#^'.Brand::DIRECTORY.'/'.Brand::FILE_PATTERN.'$#']],
         'app_favicon' => [null, ['nullable', 'string', 'regex:#^'.Brand::DIRECTORY.'/'.Brand::FILE_PATTERN.'$#']],
         'logo_height' => [32, ['required', 'integer', 'min:16', 'max:64']],
+        // Maintenance mode (Settings › General, Maintenance): the panel's pages show a maintenance page to everyone
+        // who cannot pass (Maintenance::canPass). The end is a time in the panel's time zone, "Y-m-d H:i:s".
+        'maintenance' => [false, ['required', 'boolean']],
+        'maintenance_message' => [null, ['nullable', 'string', 'max:500']],
+        'maintenance_until' => [null, ['nullable', 'date']],
+        'maintenance_countdown' => [true, ['required', 'boolean']],
+        'maintenance_auto_off' => [false, ['required', 'boolean']],
     ];
 
     /** @return array<string, mixed> */
@@ -142,7 +149,7 @@ final class PanelSettings
      */
     public static function saveForm(array $state): void
     {
-        foreach (['accent', 'brand_name', 'support_url'] as $text) {
+        foreach (['accent', 'brand_name', 'support_url', 'maintenance_message', 'maintenance_until'] as $text) {
             if (array_key_exists($text, $state)) {
                 $state[$text] = trim((string) $state[$text]) ?: null;
             }
