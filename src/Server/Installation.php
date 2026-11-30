@@ -40,14 +40,27 @@ final class Installation
             return null;
         }
 
-        return SafeCache::remember('simplify.install-typical.'.$server->egg_id, 600, function () use ($server): ?int {
+        // Checked again after the cache: Redis (the usual cache on a panel that came from Pterodactyl) gives a number
+        // back as a string, and a cache can hold anything an older version wrote there.
+        return self::seconds(SafeCache::remember('simplify.install-typical.'.$server->egg_id, 600, function () use ($server): ?int {
             $times = Server::query()->where('egg_id', $server->egg_id)->whereNull('status')->whereNotNull('installed_at')
                 ->latest('installed_at')->limit(15)->get(['created_at', 'installed_at'])
                 ->map(fn (Server $other) => $other->installed_at->getTimestamp() - $other->created_at->getTimestamp())
-                // Longer gaps are reinstalls months later, not an installation time.
-                ->filter(fn (int $seconds) => $seconds >= 5 && $seconds <= 7200)->sort()->values();
+                ->filter(fn (int $seconds) => self::seconds($seconds) !== null)->sort()->values();
 
             return $times->count() >= 2 ? (int) $times[intdiv($times->count(), 2)] : null;
-        });
+        }));
+    }
+
+    /** An installation time from the database or the cache as whole seconds, or null when it cannot be one. */
+    private static function seconds(mixed $value): ?int
+    {
+        if (! is_int($value) && ! (is_string($value) && ctype_digit($value))) {
+            return null;
+        }
+        $seconds = (int) $value;
+
+        // Longer gaps are reinstalls months later, not an installation time.
+        return $seconds >= 5 && $seconds <= 7200 ? $seconds : null;
     }
 }
