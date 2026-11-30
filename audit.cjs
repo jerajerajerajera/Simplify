@@ -278,8 +278,9 @@ const adminPage = async (overview) => {
   }
   // Computers (Jeroen 3-11): the Admin page belongs to the overview instead of feeling like a separate site. The same
   // header (Healthy, Create server), the menu and the page together as wide as it, both without a card and without a
-  // Servers tab; the breadcrumb (All servers › …) is the title, the page's buttons sit on its row, and every crumb and
-  // button is itself under its middle. The shield and All servers lead back to the overview, whose header is as wide.
+  // Servers tab; the breadcrumb (group › page, Jeroen 30-11: no "All servers") is the title, the page's buttons sit on its
+  // row, and every crumb that can be clicked and every button is itself under its middle (the group's name is plain text
+  // on a computer). The brand leads back to the overview, whose header is as wide.
   if (!phone()) {
     const desk = await page.evaluate(() => {
       const shown = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden';
@@ -289,7 +290,7 @@ const adminPage = async (overview) => {
       const t = top.getBoundingClientRect(), s = side.getBoundingClientRect(), c = card.getBoundingClientRect(), r = shown(crumb) ? crumb.getBoundingClientRect() : null;
       const hit = (e) => { const b = e.getBoundingClientRect(), at = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!at && (at === e || e.contains(at)); };
       const actions = [...document.querySelectorAll('.fi-main .fi-header .fi-header-actions-ctn :is(button, a)')].filter(shown);
-      const parts = crumb ? [...crumb.querySelectorAll('a, button')].filter(shown) : [];
+      const parts = crumb ? [...crumb.querySelectorAll('a, button')].filter(shown).filter((e) => getComputedStyle(e).pointerEvents !== 'none') : [];
       return { top: [Math.round(t.left), Math.round(t.right)], menu: Math.round(s.left), page: Math.round(c.right), crumb: r ? crumb.innerText.replace(/\s+/g, ' ').trim() : null,
         health: shown(top.querySelector('.ps-health-pill')), create: [...top.querySelectorAll('.ps-create-button')].some(shown), tabs: !!document.querySelector('.ps-admin-side .ps-host-tabs'),
         menuBox: box(side), pageBox: box(card), heading: [...document.querySelectorAll('.fi-main .fi-header-heading')].some(shown),
@@ -297,8 +298,8 @@ const adminPage = async (overview) => {
         blocked: [...parts, ...actions].filter((e) => !hit(e)).map((e) => e.innerText.trim().slice(0, 30)), shield: top.querySelector('.ps-nav-admin')?.getAttribute('aria-current') };
     }).catch(() => null);
     say('admin-desktop', !!desk && Math.abs(desk.top[0] - desk.menu) <= 2 && Math.abs(desk.top[1] - desk.page) <= 2 && desk.health && desk.create && !desk.tabs && !desk.menuBox && !desk.pageBox
-      && !!desk.crumb && /^All servers/.test(desk.crumb) && !desk.heading && desk.onRow && !desk.blocked.length && desk.shield === 'page', desk);
-    await page.locator('.ps-admin-crumb a.ps-admin-crumb-home').first().click().catch(() => {}); await page.waitForLoadState('domcontentloaded').catch(() => {}); await settle(page, 1200);
+      && !!desk.crumb && !/^All servers/.test(desk.crumb) && !desk.heading && desk.onRow && !desk.blocked.length && desk.shield === 'page', desk);
+    await page.locator('.ps-admin-top .ps-top a:has(> .ps-brand)').first().click().catch(() => {}); await page.waitForLoadState('domcontentloaded').catch(() => {}); await settle(page, 1200);
     const back = await page.evaluate(() => { const t = document.querySelector('.ps-top')?.getBoundingClientRect(); return { path: location.pathname, shell: document.documentElement.classList.contains('ps-shell'), top: t ? [Math.round(t.left), Math.round(t.right)] : null }; }).catch(() => null);
     say('admin-desktop-back', !!back && !!desk && !back.shell && !!back.top && Math.abs(back.top[0] - desk.top[0]) <= 2 && Math.abs(back.top[1] - desk.top[1]) <= 2, { back, admin: desk?.top });
     if (!(await shieldTo(overview))) return say('admin-page', false, { note: 'no shield link on the overview' });
