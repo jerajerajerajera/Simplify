@@ -7,32 +7,123 @@ up inside Simplify when both are installed.
 Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 [PelicanSimplify](https://github.com/jerajerajerajera/PelicanSimplify).
 
-## What it does
+## Highlights
 
-- An overview of all your servers as cards, compact rows or a list, with live numbers, players, filters, a section
-  per node and your own groups. Start, stop and restart from each card. A server without a picture of its own shows an
-  icon for its kind of server. Customize › Show on each card chooses what a card shows, such as the game badge.
-- A server page that fits the window: a header card with status, address and power, number cards, a short menu and
-  the live console. While a server installs, a card shows the steps and how long it usually takes; after that, First
-  start asks for the Minecraft EULA when it is still open. The menu changes only the page next to it. A suspended
-  server tells its owner that the hosting company paused it.
-- Create server opens in a Simplify popup from every entry point, with Server Maker when it is installed.
-- The Admin page for every admin: the admin pages (or the servers per node) in a menu on the left, Pelican's page next
-  to it, node health at the bottom. On a phone the menu is a sheet from the bottom bar. The legacy panel in the account
-  menu shows Pelican's own pages.
-- Announcements at the top of every page, in the bell, as app notifications and in game chats. Pin one to everyone's
-  notifications.
-- Your servers on your own website, with a script, an iframe or a status page: uptime of the last 30 days, the order
-  you drag, a logo per egg, and a status page on an address of its own.
-- A subdomain for every server under your own domain, made in Cloudflare and removed with the server.
-- Your own name, logo (and how big it shows), colours and app icon. Install the panel as an app with notifications per device; every
-  notification option sits in the bell's window.
-- On a phone one frame with a bar at the bottom and menus that open as a sheet from the bottom. Pull down on the
-  overview to reload.
-- Nothing saves by itself: a changed page says Changes made, with Discard and Save.
-- A setup that checks the panel, asks who it is for and sets up the installed add-ons in one go.
-- Add-ons open inside Simplify, also from the account menu.
+- One overview of all your servers, live, on a computer and on a phone.
+- A server page that fits the window, with a console that keeps running while you click around.
+- Pelican's admin pages inside Simplify, with Health as the start page and one calm style for every list.
+- Announcements in a bar, the bell, app notifications, game chat and email: right away, on a schedule, or when a
+  server starts, stops or crashes.
+- A public status page with uptime, incidents and alerts, and your servers on your own website.
+- A subdomain for every server, made in Cloudflare.
+- Install the panel as an app, with notifications on each device.
 - 32 languages.
+
+## All features
+
+### Overview
+
+- Your servers as cards, compact rows or a list. Customize sets the columns, the card width, full width and what each
+  card shows (such as the game badge); Reset layout puts it back.
+- Live status, CPU and RAM and players online on each server. Start, stop and restart from the card.
+- A section per node, your own server groups with a colour and an order, and sorting by name, date, port or an order
+  you drag.
+- Filters per egg, owner, node and group, and search.
+- Each server shows its own picture, Pelican's server icon, its egg's icon or an icon for its kind of server.
+- A background per server that you drag and zoom into place, a colour per server, and an optional logo that a theme can
+  show on the card.
+- Host health for root admins: CPU, RAM and storage per node, with bars that turn yellow and red at limits you choose,
+  in the top bar, at the bottom or as cards.
+- Friends mode: everyone sees every server, marked when it is not theirs.
+- Light, dark or OLED black. Grey placeholders while a page loads, never a white screen.
+
+### Server page
+
+- A header card with status, the address (the subdomain when there is one) to copy, and the power buttons. While a
+  server stops or starts, the main button is Force stop.
+- Edit the name in the header card; set the colour, background and logo with the pencil. Force stop and Delete server
+  sit in the ⋯ menu.
+- Number cards for CPU, RAM, disk and network with the last minute as bars, and the players online.
+- A short menu: the everyday pages on top, Backups, automatic backups and Schedules as one item with tabs, and Pelican's
+  rarely used pages under Advanced. A click loads only the page next to the menu.
+- Files shows its path above the page, each step a link back up. An SFTP link to open the files in your SFTP program.
+- While a server installs, a card shows the steps and how long it usually takes, with Notify me when ready and Try
+  again. First start asks for the Minecraft EULA once, when it is still open.
+- A suspended server tells its owner that the hosting company paused it.
+- Server pages use the whole window with Full width or Pelican's Display width set to Full or Screen.
+
+### Console
+
+- The live console next to the menu, with quick commands, a bigger console and the console in a window of its own.
+- Pelican's Copy and Download sit in the console's title row with Simplify's tools.
+- With Simplify Explain: Explain this error on the console and on every error message.
+
+### Admin
+
+- The Admin page for every admin: the menu on the left in a fixed order (Health, Servers, Nodes, People & roles,
+  Integrations, Simplify settings, Pelican settings, then Simplify add-ons and Pelican plugins), or your servers per
+  node. Health is the start page.
+- Every Pelican list in one row style, with column titles; long text ends in "…" and shows whole when you point at it.
+  Filter, group, sort and search above each list; on a phone the rows wrap.
+- A click in the menu answers at once; slow pages such as Servers and Nodes show first and fill in after.
+- Create server opens in a Simplify popup from every entry point, with Server Maker when it is installed.
+- Settings pages switch from the page name in the breadcrumb, for Simplify's and for Pelican's settings.
+- A setup that checks the panel (https, PHP extensions, writable folders, cache, queue, upload limits), asks who the
+  panel is for and sets up the installed add-ons in one go.
+- Maintenance mode: everyone else sees a page with your message and an optional expected end with a countdown; root
+  admins and roles with "Bypass maintenance" keep working, with a bar that reminds them.
+- Update notices for Pelican, Wings and plugins for root admins, and a notice with the fix when compiled views or the
+  cache belong to another user.
+- The legacy panel in the account menu shows Pelican's own pages.
+
+### Announcements
+
+- One form with four questions: What, When, Where and Who, with examples to start from and a sentence in plain words
+  that says what will happen.
+- When: right away, at a set time, on days of the week at one or more times, or when a server starts, stops or crashes
+  (every time, once per day or only the next time), with optional hours and an end date.
+- Where: a bar at the top of every page for a time you choose, the bell, app notifications, game chat of chosen servers,
+  and email through the panel's own mail settings (with a link to stop them).
+- Who: everyone, admins only, or the people with access to the server.
+- Pin one to everyone's notifications. A schedule action Announcement sends one from a server's Schedules, also when the
+  server comes online.
+
+### Website and status page
+
+- Your servers on your own website with a script, an iframe or a status page: name, game, status, players and the join
+  address with a copy button.
+- Per server: a description, an image, a client download, a second address and its place in a list you drag. A logo per
+  egg.
+- A status page at `/status` or on an address of its own, which Simplify sets up in Cloudflare.
+- Uptime of the last 30 days, one bar per day, and how long a server has been online.
+- Incidents that open and close by themselves, planned maintenance, and coming restarts and stops from Schedules.
+- Alerts for incidents: a Discord webhook, an RSS feed and the bell. Pin a server so its outage shows on top.
+- Make the page your own: title, logo, intro, theme, accent colour and, for experts, your own CSS (cleaned on save).
+- Shown in the visitor's language when Simplify has it.
+
+### Subdomains
+
+- An address for every server under your own domain, made in Cloudflare (with SRV records where the game needs them)
+  and removed with the server. Test the token, set a port range, and pick or change a server's subdomain.
+- With a subdomain, Simplify shows only the subdomain as the server's address.
+
+### Look, app and notifications
+
+- Your own panel name, logo (with its size, and logo, name or both in the top bar), accent colour, app icon and browser
+  tab icon. Theme plugins colour Simplify too.
+- Install the panel as an app on a phone or computer. App notifications per device, by kind, with a test.
+- The bell: newest on top, pinned items, mark read or unread, archived, and every notification option in its window.
+- On a phone: one bar at the bottom (Servers, New, Admin), menus and sheets that slide up and follow your thumb, and
+  pull down on the overview to reload.
+
+### Everywhere
+
+- Nothing saves by itself: a change shows Changes made with Discard and Save, and leaving asks first.
+- The Connections page in the account menu, for the outside accounts that add-ons use (such as Steam and CurseForge).
+- Add-ons open inside Simplify and follow its look; their settings are under Simplify settings › Add-ons.
+- 32 languages, including right-to-left.
+- Uninstalling keeps your settings, announcements, subdomains and website details.
+- For developers: a public add-on API (see [ADDONS.md](ADDONS.md)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-egg-icons-dark-desktop.png">
