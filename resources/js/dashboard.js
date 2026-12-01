@@ -482,6 +482,8 @@
 
       /** The holidays on today (seasons.js), for this panel, whether or not they are turned off. Worked out once a day. */
       seasonsToday() {
+        // Nothing seasonal before seasons.css is there (loadSeasons, K-B126).
+        if (!this.seasonsLoaded) return [];
         const today = new Date(), stamp = today.toDateString() + this.seasonsLoaded;
         if (seasonCache?.stamp !== stamp) {
           const born = this.boot.panel_born ? new Date(this.boot.panel_born * 1000) : null;
@@ -497,7 +499,14 @@
         if (!files || typeof document === 'undefined') return;
         const today = new Date(), dutch = /^nl\b/i.test(document.documentElement.lang || '');
         const ready = () => {
-          if (!document.getElementById('ps-seasons-css')) document.head.append(Object.assign(document.createElement('link'), { id: 'ps-seasons-css', rel: 'stylesheet', href: files.css }));
+          // The seasonal parts show only once seasons.css is there: without it the snow and the holiday icon are
+          // plain SVGs of 300 by 150 pixels in the page, which pushed the whole overview down for a moment (K-B126).
+          const sheet = document.getElementById('ps-seasons-css');
+          if (!sheet || !sheet.sheet) {
+            if (!sheet) document.head.append(Object.assign(document.createElement('link'), { id: 'ps-seasons-css', rel: 'stylesheet', href: files.css, onload: ready, onerror: () => {} }));
+            else sheet.addEventListener('load', ready, { once: true });
+            return;
+          }
           try {
             const known = JSON.parse(localStorage.getItem('simplify.seasonDays') || 'null');
             if (known?.year !== today.getFullYear() || known.dutch !== dutch) localStorage.setItem('simplify.seasonDays', JSON.stringify({ year: today.getFullYear(), dutch, days: window.SimplifySeasons.days(today.getFullYear(), dutch) }));

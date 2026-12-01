@@ -1667,8 +1667,8 @@ body:has(.ps-install:not([style*="none"], [x-cloak])) .fi-main .fi-page .fi-call
   .ps .ps-dropdown.ps-t-in { transition: translate var(--ps-sheet-in) var(--ps-ease), box-shadow var(--ps-sheet-in) ease; }
   .ps .ps-dropdown.ps-t-out { transition: translate var(--ps-sheet-out) var(--ps-ease-out), box-shadow var(--ps-sheet-out) ease; }
   .ps .ps-dropdown.ps-t-from { opacity: 1; translate: 0 100%; box-shadow: 0 0 0 100vmax transparent, var(--ps-shadow-modal); }
-  /* Notifications nearly fill the screen. */
-  .ps .ps-notify-menu { height: 92dvh; max-height: 92dvh !important; }
+  /* Notifications are as tall as what they hold, up to nearly the whole screen, and scroll inside from there (K-B125). */
+  .ps .ps-notify-menu { height: auto; max-height: 92dvh !important; }
   /* The account: one row per action, named after its tip, and the panel's build line at the end. */
   .ps .ps-account-menu { visibility: hidden; opacity: 0; translate: 0 100%; transition: translate var(--ps-sheet-out) var(--ps-ease-out), opacity var(--ps-sheet-out), visibility var(--ps-sheet-out); }
   .ps .ps-account.account-open .ps-account-menu { visibility: visible; opacity: 1; translate: none; transition: translate var(--ps-sheet-in) var(--ps-ease), opacity var(--ps-fast), visibility 0s; }
