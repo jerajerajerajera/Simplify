@@ -11,6 +11,7 @@
 - Fixed: after the setup, Settings › Appearance still let you upload a logo, but its size and what the top bar shows (logo, name or both) were only in the setup. With a logo they are on the settings page again.
 - The notification about a plugin update says only where to update it (Admin → Plugins), without "Pelican installs it".
 - Maintenance mode (Settings › General): closes the panel while you work on it. Everyone else sees a maintenance page with your message; root admins and roles with the new permission "Bypass maintenance" (People › Roles) use the panel as normal, with a bar that reminds them it is on. Optionally an expected end, with a countdown on the page and "Turn off automatically", which opens the panel again at that time and tells the root admins. Only the panel's pages close: signing in, Wings, the API and the status page keep working. `php artisan down` is separate and works as before.
+- Fixed: on a phone the notifications sheet always filled nearly the whole screen, also with one notification. It is now as tall as what it holds, up to nearly the whole screen, and scrolls inside from there.
 
 ## 2.0.0-rc.2
 
