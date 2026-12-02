@@ -226,12 +226,12 @@ final class SettingsFields
                 // A heading, not a box of its own: no box in a box (P-8).
                 View::make('simplify::partials.look-heading')->viewData(['label' => __($m.'own_text')]),
                 View::make('simplify::partials.mail-help')->viewData(['text' => __($m.'own_text_help')]),
-                ...array_values(array_map(
+                ...array_map(
                     fn (string $kind, string $label) => Textarea::make('mail_extra.'.$kind)->label($label)->maxLength(PanelSettings::MAIL_LINE)
                         ->rows(1)->autosize()->live(onBlur: true),
                     array_keys(MailLook::kinds()),
                     MailLook::kinds(),
-                )),
+                ),
                 Actions::make([
                     Action::make('simplifyMailTest')->label(__($m.'test'))->icon('tabler-send')->color('gray')
                         ->action(fn ($livewire) => self::sendTestMail((array) ($livewire->data ?? []))),
@@ -252,7 +252,7 @@ final class SettingsFields
     {
         try {
             return (string) MailLook::with(self::draft($draft), fn () => (new MailMessage)
-                ->greeting(trans('mail.greeting', ['name' => user()?->username ?? 'admin']))
+                ->greeting(trans('mail.greeting', ['name' => user()->username ?? 'admin']))
                 ->line(trans('mail.added_to_server.body'))
                 ->line(trans('mail.added_to_server.server_name', ['name' => 'Survival']))
                 ->action(trans('mail.added_to_server.action'), url('/'))
