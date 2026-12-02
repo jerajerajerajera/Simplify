@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Every email of the panel now looks the same: Pelican's own emails (account created, added to or removed from a server, server installed, backup completed, test email), the sign-in emails (reset password, the sign-in code), the add-ons' emails such as Hosting's tickets and Simplify's announcements all have Simplify's card with the panel's name and app icon, a button in the panel's colour and one footer. They used the name from `.env` and Laravel's own look before. New tab Settings › Emails: the name in emails, the picture (app icon, logo or none), the button colour (the panel accent, the theme for everyone when Simplify Themes is installed, or your own), the footer and a line of your own above each kind of email, with an example email beside the fields and "Send test email". Pelican's own sentences stay Pelican's.
+- The sign-in page, Forgot password and the two-step code page are a card in Simplify's shape with the app icon on top. Pelican's form (passkey, other sign-in providers, captcha) stays as it is.
+- For developers: `Addon::mailAccent()` gives the colour of the panel's emails while "Default theme" is picked under Settings › Emails (add-on API 15).
+
 - Simplify's own error messages (a power action, renaming or deleting a server, saving its background or logo, the notifications, your groups, a server error, a failed push test, a stopped scheduler) get Explain's button when Simplify Explain is installed, like the red messages of every add-on. Without Explain nothing changes.
 - For developers: `docs/koppelingen.md` lists every connection between Simplify and its add-ons and who has to follow a change; a check fails when a new connection has no row or an error message cannot get Explain's button. ADDONS.md describes `Problems::remember()` for errors without a log of their own.
 

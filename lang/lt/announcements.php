@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Atidaryti skydelį',
-        'footer' => 'Gaunate tai, nes turite paskyrą :panel.',
         'stop' => 'Nebesiųsti pranešimų laiškų',
         'turn_on' => 'Vėl įjungti',
         'page_title' => 'Pranešimų laiškai',

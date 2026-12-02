@@ -1,6 +1,6 @@
 {{-- An announcement as plain text, for mail apps without HTML: nothing here is HTML, so nothing is escaped. --}}
 @php($t = 'simplify::announcements.mail.')
-{!! $panel !!}
+{!! $look['name'] !!}
 
 {!! $title !!}
 
@@ -10,5 +10,5 @@
 @endif
 {!! $label !!}: {!! $button !!}
 
-{!! __($t.'footer', ['panel' => $host]) !!}
+{!! $look['footer'] !!}
 {!! __($t.'stop') !!}: {!! $stop !!}

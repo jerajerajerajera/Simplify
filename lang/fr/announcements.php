@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Ouvrir le panel',
-        'footer' => 'Vous recevez ceci car vous avez un compte sur :panel.',
         'stop' => 'Ne plus recevoir les e-mails d\'annonces',
         'turn_on' => 'Les réactiver',
         'page_title' => 'E-mails d\'annonces',

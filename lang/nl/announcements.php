@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Paneel openen',
-        'footer' => 'Je krijgt dit omdat je een account hebt op :panel.',
         'stop' => 'Geen aankondigingsmails meer',
         'turn_on' => 'Weer aanzetten',
         'page_title' => 'Aankondigingsmails',

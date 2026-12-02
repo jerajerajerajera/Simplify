@@ -29,6 +29,7 @@ php tests/announcements-start.php
 php tests/announcements-weekly.php
 php tests/announcements-form.php
 php tests/announcements-email.php
+php tests/mail-look.php
 php tests/embed.php
 php tests/picture.php
 php tests/upload-limit.php

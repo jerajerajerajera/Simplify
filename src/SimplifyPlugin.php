@@ -41,6 +41,7 @@ use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\PanelSettings;
+use Simplify\Core\WebApp\WebApp;
 
 final class SimplifyPlugin implements Plugin
 {
@@ -59,6 +60,9 @@ final class SimplifyPlugin implements Plugin
         // Maintenance mode (Settings › General): also on Livewire's requests, so a page that was open cannot keep working.
         $panel->middleware([MaintenanceGate::class], isPersistent: true);
         $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => Maintenance::bar());
+        // Sign in and the other pages without a menu (forgot password, the two-step code): the app icon on top of the
+        // card, over the panel's name. Not with a logo, which already is the picture there (simplify.css, "Sign in").
+        $panel->renderHook(PanelsRenderHook::SIMPLE_PAGE_START, fn () => self::authIcon());
 
         if ($panel->getId() === 'app') {
             $panel->pages([Overview::class, Connections::class]);
@@ -191,5 +195,15 @@ final class SimplifyPlugin implements Plugin
         // Only on this server's pages: after Livewire moved on to another page the listener leaves the title alone.
         return "<script>(() => { const title = () => location.pathname.startsWith({$path}) && (document.title = {$title}); title(); "
             ."document.addEventListener('livewire:navigated', title); })();</script>";
+    }
+
+    /** The app icon on top of the sign-in card while the panel shows its name there (no logo). */
+    public static function authIcon(): string
+    {
+        if (auth()->check() || Brand::show(PanelSettings::all()) !== 'text') {
+            return '';
+        }
+
+        return sprintf('<img class="s-auth-icon" src="%s" alt="" width="56" height="56">', e(WebApp::icon(192)[0]));
     }
 }

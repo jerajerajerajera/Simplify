@@ -60,7 +60,17 @@ final class PanelSettings
         'maintenance_until' => [null, ['nullable', 'date']],
         'maintenance_countdown' => [true, ['required', 'boolean']],
         'maintenance_auto_off' => [false, ['required', 'boolean']],
+        // Settings › Emails (MailLook): the look of every email of the panel. The own lines are by kind of email.
+        'mail_name' => [null, ['nullable', 'string', 'max:40']],
+        'mail_picture' => ['icon', ['required', 'in:icon,logo,none']],
+        'mail_colour' => ['accent', ['required', 'in:accent,theme,own']],
+        'mail_colour_own' => [null, ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/']],
+        'mail_footer' => [null, ['nullable', 'string', 'max:300']],
+        'mail_extra' => [[], ['array']],
     ];
+
+    /** The longest own line of an email (Settings › Emails). */
+    public const MAIL_LINE = 300;
 
     /** @return array<string, mixed> */
     public static function all(): array
@@ -93,6 +103,7 @@ final class PanelSettings
             $value = $values[$key] ?? $default;
             $settings[$key] = Validator::make(['value' => $value], ['value' => $rules])->passes() ? $value : $default;
         }
+        $settings['mail_extra'] = self::mailLines($settings['mail_extra']);
         // A red limit at or below the yellow one makes no sense: both go back to their defaults.
         if ($settings['load_critical'] <= $settings['load_warning']) {
             $settings['load_warning'] = self::FIELDS['load_warning'][0];
@@ -100,6 +111,24 @@ final class PanelSettings
         }
 
         return $settings;
+    }
+
+    /**
+     * The own lines of the emails, without empty or broken ones: a key of lowercase letters, a text of at most
+     * MAIL_LINE characters.
+     *
+     * @return array<string, string>
+     */
+    public static function mailLines(mixed $lines): array
+    {
+        $clean = [];
+        foreach (is_array($lines) ? $lines : [] as $kind => $text) {
+            if (is_string($kind) && preg_match('/^[a-z_]{1,40}$/', $kind) === 1 && is_string($text) && ($text = trim($text)) !== '' && mb_strlen($text) <= self::MAIL_LINE) {
+                $clean[$kind] = $text;
+            }
+        }
+
+        return $clean;
     }
 
     /** Anything saved at all: a panel taken over from PelicanSimplify, or set up before, has settings without setup_done. */
@@ -141,7 +170,13 @@ final class PanelSettings
             $rules['load_critical'] = [...self::FIELDS['load_critical'][1], 'gt:load_warning'];
             $rules['load_warning'] ??= self::FIELDS['load_warning'][1];
         }
+        if (array_key_exists('mail_extra', $values)) {
+            $rules['mail_extra.*'] = ['nullable', 'string', 'max:'.self::MAIL_LINE];
+        }
         Validator::make($values, $rules)->validate();
+        if (array_key_exists('mail_extra', $values)) {
+            $values['mail_extra'] = self::mailLines($values['mail_extra']);
+        }
         foreach ($values as $key => $value) {
             Setting::query()->updateOrCreate(['key' => $key], ['value' => $value]);
         }
@@ -157,13 +192,15 @@ final class PanelSettings
      */
     public static function saveForm(array $state): void
     {
-        foreach (['accent', 'brand_name', 'support_url', 'maintenance_message', 'maintenance_until'] as $text) {
+        foreach (['accent', 'brand_name', 'support_url', 'maintenance_message', 'maintenance_until', 'mail_name', 'mail_colour_own', 'mail_footer'] as $text) {
             if (array_key_exists($text, $state)) {
                 $state[$text] = trim((string) $state[$text]) ?: null;
             }
         }
-        if (isset($state['accent'])) {
-            $state['accent'] = strtolower($state['accent']);
+        foreach (['accent', 'mail_colour_own'] as $colour) {
+            if (isset($state[$colour])) {
+                $state[$colour] = strtolower($state[$colour]);
+            }
         }
         $previous = [];
         foreach (['brand_logo', 'app_icon', 'app_badge', 'app_favicon'] as $file) {

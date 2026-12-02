@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Open the panel',
-        'footer' => 'You get this because you have an account on :panel.',
         'stop' => 'Stop announcement emails',
         'turn_on' => 'Turn them back on',
         'page_title' => 'Announcement emails',

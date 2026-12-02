@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Simplify\Core\Filament\Admin;
 
+use App\Notifications\MailTested;
+use Filament\Actions\Action;
+use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
@@ -12,13 +15,19 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ViewField;
+use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\View;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Notification as Notifications;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Simplify\Core\Announcements\Services\Email;
+use Simplify\Core\Mail\MailLook;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\Maintenance;
@@ -183,6 +192,118 @@ final class SettingsFields
                 ]),
             ])->extraAttributes(['class' => 's-preview-row']),
         ]);
+    }
+
+    /**
+     * Settings › Emails: how every email of the panel looks (MailLook), beside an example that follows the fields. A
+     * line of one's own per kind of email sits under "Own text per email"; Pelican's own sentences stay Pelican's.
+     */
+    public static function emails(): Section
+    {
+        $m = 'simplify::mail.';
+        $colours = MailLook::themeAccent() !== null || PanelSettings::get('mail_colour') === 'theme' ? 'accent,theme,own' : 'accent,own';
+        $chips = function (string $name, string $label, string $values, string $labels) use ($m): ViewField {
+            $options = [];
+            foreach (explode(',', $values) as $value) {
+                $options[$value] = __($m.$labels.'.'.$value);
+            }
+
+            return ViewField::make($name)->view('simplify::fields.chips')->label(__($m.$label))
+                ->rules(['required', 'in:'.$values])->viewData(['options' => $options, 'live' => true]);
+        };
+
+        return Section::make(__($m.'heading'))->description(__($m.'help'))->columns(['lg' => 2])->extraAttributes(['class' => 's-mail-settings'])->schema([
+            Group::make([
+                TextInput::make('mail_name')->label(__($m.'name'))->helperText(__($m.'name_help'))->maxLength(40)
+                    ->placeholder(fn () => WebApp::name())->live(onBlur: true),
+                $chips('mail_picture', 'picture', 'icon,logo,none', 'pictures')->helperText(__($m.'picture_help')),
+                $chips('mail_colour', 'colour', $colours, 'colours'),
+                ColorPicker::make('mail_colour_own')->label(__($m.'colour_own'))->regex('/^#[0-9a-fA-F]{6}$/')->live(onBlur: true)
+                    ->visible(fn (Get $get) => $get('mail_colour') === 'own'),
+                Textarea::make('mail_footer')->label(__($m.'footer_label'))->helperText(__($m.'footer_help'))->maxLength(300)->rows(2)->autosize()
+                    ->placeholder(fn () => __($m.'footer', ['panel' => WebApp::name(), 'host' => (string) parse_url(url('/'), PHP_URL_HOST)]))
+                    ->live(onBlur: true),
+                // A heading, not a box of its own: no box in a box (P-8).
+                View::make('simplify::partials.look-heading')->viewData(['label' => __($m.'own_text')]),
+                View::make('simplify::partials.mail-help')->viewData(['text' => __($m.'own_text_help')]),
+                ...array_map(
+                    fn (string $kind, string $label) => Textarea::make('mail_extra.'.$kind)->label($label)->maxLength(PanelSettings::MAIL_LINE)
+                        ->rows(1)->autosize()->live(onBlur: true),
+                    array_keys(MailLook::kinds()),
+                    MailLook::kinds(),
+                ),
+                Actions::make([
+                    Action::make('simplifyMailTest')->label(__($m.'test'))->icon('tabler-send')->color('gray')
+                        ->action(fn ($livewire) => self::sendTestMail((array) ($livewire->data ?? []))),
+                ]),
+                View::make('simplify::partials.mail-help')->viewData(['text' => __($m.'test_help')]),
+            ]),
+            View::make('simplify::partials.mail-preview')->viewData(fn (Get $get) => [
+                'html' => self::mailPreview([
+                    'mail_name' => $get('mail_name'), 'mail_picture' => $get('mail_picture'), 'mail_colour' => $get('mail_colour'),
+                    'mail_colour_own' => $get('mail_colour_own'), 'mail_footer' => $get('mail_footer'), 'mail_extra' => (array) $get('mail_extra'),
+                ]),
+            ]),
+        ]);
+    }
+
+    /** The example email beside the fields: Pelican's "Added to a server" with what the fields say now, not saved yet. */
+    public static function mailPreview(array $draft): string
+    {
+        try {
+            return (string) MailLook::with(self::draft($draft), fn () => (new MailMessage)
+                ->greeting(trans('mail.greeting', ['name' => user()->username ?? 'admin']))
+                ->line(trans('mail.added_to_server.body'))
+                ->line(trans('mail.added_to_server.server_name', ['name' => 'Survival']))
+                ->action(trans('mail.added_to_server.action'), url('/'))
+                ->render(), 'added_to_server');
+        } catch (Throwable $error) {
+            report($error);
+
+            return '';
+        }
+    }
+
+    /** Pelican's test email to the admin who asks, with what the page says now (also before Save). */
+    public static function sendTestMail(array $state): void
+    {
+        $user = user();
+        if ($user === null || ! $user->isRootAdmin()) {
+            return;
+        }
+        if (! Email::available()) {
+            Notification::make()->title(__('simplify::mail.test_no_mail'))->danger()->send();
+
+            return;
+        }
+        try {
+            MailLook::with(self::draft($state), fn () => Notifications::sendNow($user, new MailTested($user)));
+            Notification::make()->title(__('simplify::mail.test_sent', ['email' => $user->email]))->success()->send();
+        } catch (Throwable $error) {
+            report($error);
+            Notification::make()->title(__('simplify::mail.test_failed'))->body($error->getMessage())->danger()->send();
+        }
+    }
+
+    /**
+     * The email settings from a form's state, as PanelSettings would save them.
+     *
+     * @param  array<string, mixed>  $state
+     * @return array<string, mixed>
+     */
+    private static function draft(array $state): array
+    {
+        $draft = array_intersect_key($state, array_flip(MailLook::SETTINGS));
+        foreach (['mail_name', 'mail_colour_own', 'mail_footer'] as $text) {
+            if (array_key_exists($text, $draft)) {
+                $draft[$text] = trim((string) $draft[$text]) ?: null;
+            }
+        }
+        if (isset($draft['mail_colour_own'])) {
+            $draft['mail_colour_own'] = strtolower($draft['mail_colour_own']);
+        }
+
+        return $draft;
     }
 
     /** The banners people uploaded for their servers, to remove one that should not be there. Settings page only. */

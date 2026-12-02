@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Apri il pannello',
-        'footer' => 'Ricevi questa email perché hai un account su :panel.',
         'stop' => 'Non ricevere più email degli annunci',
         'turn_on' => 'Riattivale',
         'page_title' => 'Email degli annunci',

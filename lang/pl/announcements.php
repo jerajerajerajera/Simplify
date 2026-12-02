@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Otwórz panel',
-        'footer' => 'Otrzymujesz to, bo masz konto na :panel.',
         'stop' => 'Nie wysyłaj e-maili z ogłoszeniami',
         'turn_on' => 'Włącz je ponownie',
         'page_title' => 'E-maile z ogłoszeniami',

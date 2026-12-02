@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Paneli aç',
-        'footer' => 'Bunu :panel üzerinde bir hesabınız olduğu için alıyorsunuz.',
         'stop' => 'Duyuru e-postalarını durdur',
         'turn_on' => 'Yeniden aç',
         'page_title' => 'Duyuru e-postaları',

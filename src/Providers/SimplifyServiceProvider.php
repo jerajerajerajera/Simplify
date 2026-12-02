@@ -33,6 +33,7 @@ use Simplify\Core\Http\Controllers\BannerController;
 use Simplify\Core\Http\Controllers\BrandController;
 use Simplify\Core\Http\Controllers\WebAppController;
 use Simplify\Core\Http\Middleware\StatusHost;
+use Simplify\Core\Mail\MailLook;
 use Simplify\Core\Problems\InstallProblems;
 use Simplify\Core\Problems\StatusProblems;
 use Simplify\Core\Push\PelicanNotices;
@@ -61,6 +62,8 @@ final class SimplifyServiceProvider extends ServiceProvider
         ));
         // The log behind Simplify's own errors, for an add-on such as Explain (ADDONS.md, Errors).
         $this->app->tag([InstallProblems::class, StatusProblems::class], 'simplify.problems');
+        // Every email of the panel in Simplify's look (Settings › Emails), before anything renders one.
+        MailLook::register($this->app);
     }
 
     public function boot(): void
@@ -69,6 +72,8 @@ final class SimplifyServiceProvider extends ServiceProvider
         FreshViews::boot(Assets::version());
         // The first request after an update can still run old classes: a missing component gets one fresh try (K-B63).
         StaleCode::register($this->app);
+        // Which email is being sent, for its own line (Settings › Emails).
+        MailLook::boot();
 
         // Admin › Plugins shows at once; the table follows once the update feeds are asked together (K-B110).
         Table::configureUsing(fn (Table $table) => PluginFeeds::table($table));

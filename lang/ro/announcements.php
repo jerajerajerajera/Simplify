@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Deschide panoul',
-        'footer' => 'Primești asta pentru că ai un cont pe :panel.',
         'stop' => 'Oprește e-mailurile cu anunțuri',
         'turn_on' => 'Pornește-le din nou',
         'page_title' => 'E-mailuri cu anunțuri',

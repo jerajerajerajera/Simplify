@@ -27,10 +27,10 @@ abstract class Addon
      * The contract version: 1 in Simplify 1.0, 2 since 1.1 (serverInfo, serverLinks, customerLinks, hostModeDefault),
      * 3 since 1.3 (setupFields, setupState, saveSetup), 4 since 1.5.5 (accountPages), 5 since 1.5.6 (startUrl), 6 since
      * 2.0 (connections), 7 since 2.0 (serverSections gone), 8 since 2.0 (settingsForm), 9 since 2.0 (serverTabs,
-     * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults), 13 since 2.0 (the theme tokens per part in tokens.css, ADDONS.md), 14 since 2.0 (PanelSettings::supportUrl). Raised
+     * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults), 13 since 2.0 (the theme tokens per part in tokens.css, ADDONS.md), 14 since 2.0 (PanelSettings::supportUrl), 15 since 2.0 (mailAccent). Raised
      * whenever a method is added or removed, or something add-ons build on.
      */
-    public const API = 14;
+    public const API = 15;
 
     /** The add-on's plugin id, for example "simplify-servermaker". */
     abstract public function id(): string;
@@ -261,5 +261,15 @@ abstract class Addon
     public function overviewDefaults(?User $user): array
     {
         return [];
+    }
+
+    /**
+     * The colour of the buttons and links in the panel's emails when the admin picks "Default theme" under Settings ›
+     * Emails, as #rrggbb: for example the accent of the theme everyone sees. Null leaves it to the panel's accent.
+     * With several add-ons a later one wins.
+     */
+    public function mailAccent(): ?string
+    {
+        return null;
     }
 }

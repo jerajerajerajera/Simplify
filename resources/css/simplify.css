@@ -2838,3 +2838,25 @@ html.ps-frame .s-done {
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):disabled { opacity: .5; cursor: not-allowed; }
 /* Admin › Panel logs: a level's column title is its icon and its name (LogColumns). */
 .s-log-level-title { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* Sign in, forgot password and the two-step code (Filament's pages without a menu): the card in Simplify's shape, with
+   the app icon on top while the panel shows its name (SimplifyPlugin::authIcon). Shape and spacing only: the form stays
+   Pelican's, colours, font and background stay Filament's or a theme's. Not on Simplify's own pages (.ps). */
+body:not(:has(.ps)) .fi-simple-main:not(.fi-width-screen) {
+  width: calc(100% - 32px);
+  margin-inline: 16px;
+  padding: 32px 28px;
+  border-radius: var(--ps-radius-card);
+  box-shadow: var(--ps-shadow), 0 0 0 1px var(--ps-line);
+}
+body:not(:has(.ps)) .fi-simple-main.fi-width-lg { max-width: 26rem; }
+body:not(:has(.ps)) .fi-simple-main .fi-simple-page-content { row-gap: 20px; }
+body:not(:has(.ps)) .fi-simple-main .fi-simple-header .fi-logo { margin-bottom: 6px; }
+body:not(:has(.ps)) .fi-simple-main .fi-simple-header-heading { font-size: 1.125rem; font-weight: 600; color: var(--ps-muted); }
+body:not(:has(.ps)) .fi-simple-main .fi-btn { min-height: var(--ps-h); border-radius: var(--ps-radius-btn); }
+body:not(:has(.ps)) .fi-simple-main .fi-input-wrp { border-radius: var(--ps-radius-field); }
+.s-auth-icon { display: block; width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 14px; }
+/* Settings › Emails: the example email beside the fields, as tall as an email; it stays in view while the fields scroll. */
+.s-mail-preview { position: sticky; top: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.s-mail-preview-label { margin: 0; font-size: 13px; font-weight: 500; color: var(--ps-muted); }
+.s-mail-preview-frame { width: 100%; height: 460px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: #f4f4f5; }
+.s-mail-help { margin: -8px 0 0; font-size: 13px; color: var(--ps-muted); }

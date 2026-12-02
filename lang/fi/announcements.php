@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Avaa paneeli',
-        'footer' => 'Saat tämän, koska sinulla on tili palvelussa :panel.',
         'stop' => 'Lopeta tiedotesähköpostit',
         'turn_on' => 'Ota ne taas käyttöön',
         'page_title' => 'Tiedotesähköpostit',
