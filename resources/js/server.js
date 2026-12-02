@@ -4,6 +4,56 @@
   const t = (key, params) => window.Simplify.t(key, params);
   const SERIES = 30;
 
+  /* A finger scrolls the console's output (K-B128). xterm 6 scrolls only with a mouse wheel or its own bar, so on a phone
+     the output stood still under a swipe. A swipe moves the output by whole rows and runs out after letting go, like
+     any list on a phone; at the top or the bottom of the output the swipe goes on to the page. */
+  const touchScroll = (terminal, element) => {
+    if (!element || element.dataset.psTouch) return;
+    element.dataset.psTouch = '1';
+    let y = null, rest = 0, speed = 0, at = 0, glide = 0;
+    const row = () => element.querySelector('.xterm-rows > div')?.offsetHeight || 17;
+    // Rows to move for a finger that moved this far down (positive: back in the output). Whole rows only; the rest waits.
+    const move = (distance) => {
+      rest += distance;
+      const rows = Math.trunc(rest / row());
+      if (!rows) return true;
+      const buffer = terminal.buffer?.active;
+      const top = buffer ? buffer.viewportY : 0, bottom = buffer ? buffer.baseY : 0;
+      const room = rows > 0 ? top : bottom - top;
+      if (room <= 0) { rest = 0; return false; }
+      const step = rows > 0 ? Math.min(rows, room) : -Math.min(-rows, room);
+      terminal.scrollLines(-step);
+      rest -= step * row();
+      return true;
+    };
+    element.addEventListener('touchstart', (event) => {
+      cancelAnimationFrame(glide);
+      y = event.touches.length === 1 ? event.touches[0].clientY : null;
+      rest = 0; speed = 0; at = event.timeStamp;
+    }, { passive: true, capture: true });
+    element.addEventListener('touchmove', (event) => {
+      if (y === null || event.touches.length !== 1) return;
+      const now = event.touches[0].clientY, distance = now - y;
+      y = now;
+      speed = distance / Math.max(event.timeStamp - at, 1);
+      at = event.timeStamp;
+      if (move(distance) && event.cancelable) event.preventDefault();
+    }, { passive: false, capture: true });
+    element.addEventListener('touchend', () => {
+      y = null;
+      if (Math.abs(speed) < 0.2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let last = performance.now();
+      const run = (time) => {
+        const passed = time - last;
+        last = time;
+        speed *= Math.pow(0.95, passed / 16);
+        if (Math.abs(speed) < 0.05 || !move(speed * passed)) return;
+        glide = requestAnimationFrame(run);
+      };
+      glide = requestAnimationFrame(run);
+    }, { passive: true, capture: true });
+    element.addEventListener('touchcancel', () => { y = null; }, { passive: true, capture: true });
+  };
   /* Pelican's console paints its output on a half see-through background of its own, which the card shows as a lighter
      box inside the box. Its terminal is made with a clear background instead, so the card's colour runs underneath. */
   const clearTerminal = (xterm) => {
@@ -11,6 +61,11 @@
     class Terminal extends xterm.Terminal {
       constructor(options = {}) {
         super({ ...options, allowTransparency: true, theme: { ...options.theme, background: 'rgba(0, 0, 0, 0)' } });
+      }
+
+      open(parent) {
+        super.open(parent);
+        try { touchScroll(this, this.element || parent); } catch {}
       }
     }
     Terminal.simplifyClear = true;
