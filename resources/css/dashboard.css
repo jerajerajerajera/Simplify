@@ -1169,7 +1169,10 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   /* Tab bar. The panel menu opens above it, so it is reachable from anywhere on the page. */
   .ps:not(.server-active, .host-mode) .ps-mobile-menu { display: none !important; }
   .ps:not(.server-active, .host-mode) .ps-nav-items { position: fixed; top: auto; inset-inline-end: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 120px); }
-  .ps-tabbar { position: fixed; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; z-index: var(--ps-z-dropdown); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px 8px env(safe-area-inset-bottom); border-top: 1px solid var(--ps-line); background: color-mix(in srgb, var(--ps-surface) 92%, transparent); backdrop-filter: blur(12px); }
+  .ps-tabbar { position: fixed; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; z-index: var(--ps-z-dropdown); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px 8px env(safe-area-inset-bottom); border-top: 1px solid var(--ps-line); background: color-mix(in srgb, var(--ps-surface) 92%, transparent); backdrop-filter: blur(12px); transition: padding-bottom .25s var(--ps-ease); }
+  /* The room under the tabs for the phone's home bar (the safe area) changes when the browser's bar slides away or
+     back while scrolling; the bar grows and shrinks with it instead of jumping to its new height at once (K-B127). */
+  @media (prefers-reduced-motion: reduce) { .ps-tabbar { transition: none; } }
   .ps-tab-create { position: relative; display: grid; }
   .ps-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 60px; padding: 4px; border: 0; background: none; color: var(--ps-muted); font: 500 11px/1.2 var(--ps-font); }
   .ps-tab.is-active { color: var(--ps-ink); font-weight: 650; }
