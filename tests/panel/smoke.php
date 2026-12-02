@@ -13,10 +13,12 @@ use App\Models\Schedule;
 use App\Models\Server;
 use App\Models\Task;
 use App\Models\User;
+use App\Notifications\MailTested;
 use App\Services\Helpers\HubCredentials;
 use Boquizo\FilamentLogViewer\Pages\ListLogs as LogViewerPage;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
+use Filament\Auth\Notifications\ResetPassword;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Contracts\Console\Kernel;
@@ -83,6 +85,7 @@ use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
 use Simplify\Core\Health\HostHealth;
+use Simplify\Core\Mail\MailLook;
 use Simplify\Core\Models\Setting;
 use Simplify\Core\Overview\AdminMenu;
 use Simplify\Core\Overview\AdminTree;
@@ -101,7 +104,6 @@ use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Subdomains\Models\Subdomain;
 use Simplify\Core\Subdomains\Services\Settings as SubdomainSettings;
 use Simplify\Core\Subdomains\Subdomains;
-use Simplify\Core\Mail\MailLook;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
@@ -471,8 +473,9 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     if (! str_contains($html, 's-settings-tabs') || str_contains($html, 's-settings-nav') || ($menu['settings:appearance']['group'] ?? null) !== 'panel' || ($menu['settings:pelican-mail']['group'] ?? null) !== 'pelican') {
         throw new RuntimeException('the settings menu is incomplete: '.json_encode($menu->pluck('group', 'key')));
     }
-    // The header's create popup has a frame of its own; nothing else on the page may be one.
-    if (preg_match('/<iframe(?![^>]*ps-create-frame)/', $html) || str_contains((string) ($menu['settings:pelican-mail']['url'] ?? ''), 'simplify_embed')) {
+    // The header's create popup has a frame of its own, and so has the example email of Settings › Emails (a srcdoc
+    // without scripts, never a page); nothing else on the page may be one.
+    if (preg_match('/<iframe(?![^>]*(?:ps-create-frame|s-mail-preview-frame))/', $html) || str_contains((string) ($menu['settings:pelican-mail']['url'] ?? ''), 'simplify_embed')) {
         throw new RuntimeException('Pelican\'s settings are still in a frame');
     }
     // The breadcrumb's switcher lists the group of the Admin menu: Simplify settings holds its tabs, Website and
@@ -3066,7 +3069,7 @@ step('emails: Pelican\'s, the sign-in and Simplify\'s emails share one look with
         config(['mail.default' => 'array']);
         $sent = fn () => app('mailer')->getSymfonyTransport()->messages()->last()->getOriginalMessage();
         // Pelican's own email: the panel's name from Simplify, its colour, no "Regards, <app name>".
-        $player->notifyNow(new App\Notifications\MailTested($player));
+        $player->notifyNow(new MailTested($player));
         $html = (string) $sent()->getHtmlBody();
         $text = (string) $sent()->getTextBody();
         foreach (['Smoke Mail Panel' => 'the panel name', 'simplify-mail-body' => 'the Simplify layout', 'Sent by Smoke Mail Panel' => 'the footer'] as $want => $what) {
@@ -3078,7 +3081,7 @@ step('emails: Pelican\'s, the sign-in and Simplify\'s emails share one look with
             throw new RuntimeException("Pelican's test email still has Laravel's closing or its text part lacks the name");
         }
         // Filament's reset email: the button in the accent, and the admin's own line as typed, never as a link or HTML.
-        $reset = new Filament\Auth\Notifications\ResetPassword('smoke-token');
+        $reset = new ResetPassword('smoke-token');
         $reset->url = url('/smoke-reset');
         $player->notifyNow($reset);
         $html = (string) $sent()->getHtmlBody();
@@ -3092,13 +3095,13 @@ step('emails: Pelican\'s, the sign-in and Simplify\'s emails share one look with
             throw new RuntimeException('the own line is missing from the text part');
         }
         // The own line is for its kind only: Pelican's test email has none.
-        $player->notifyNow(new App\Notifications\MailTested($player));
+        $player->notifyNow(new MailTested($player));
         if (str_contains((string) $sent()->getHtmlBody(), 'evil.example')) {
             throw new RuntimeException('the own line of the reset email showed in another email');
         }
         // An own colour, picture "None", an own name and footer; a light colour gets dark text.
         PanelSettings::save(['mail_colour' => 'own', 'mail_colour_own' => '#f4a6b8', 'mail_picture' => 'none', 'mail_name' => 'Own Mail Name', 'mail_footer' => 'Smoke own footer']);
-        $player->notifyNow(new App\Notifications\MailTested($player));
+        $player->notifyNow(new MailTested($player));
         $html = (string) $sent()->getHtmlBody();
         if (! str_contains($html, 'Own Mail Name') || ! str_contains($html, 'Smoke own footer') || str_contains($html, 'app-icon')) {
             throw new RuntimeException('the own name, footer or "no picture" did not reach the email');
