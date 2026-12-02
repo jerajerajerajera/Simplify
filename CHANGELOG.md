@@ -17,6 +17,7 @@
 - Maintenance mode (Settings › General): closes the panel while you work on it. Everyone else sees a maintenance page with your message; root admins and roles with the new permission "Bypass maintenance" (People › Roles) use the panel as normal, with a bar that reminds them it is on. Optionally an expected end, with a countdown on the page and "Turn off automatically", which opens the panel again at that time and tells the root admins. Only the panel's pages close: signing in, Wings, the API and the status page keep working. `php artisan down` is separate and works as before.
 - Fixed: on a phone the notifications sheet always filled nearly the whole screen, also with one notification. It is now as tall as what it holds, up to nearly the whole screen, and scrolls inside from there.
 - Fixed: on a holiday (such as the snow in December) the overview jumped down for a moment while it loaded, because the snow and the holiday icon showed before their styling. They now wait for it.
+- Fixed: on a phone you could not scroll back in a server's console with your finger. A swipe now scrolls the output, and keeps going a little after you let go.
 - Fixed: on a phone the bottom bar (Servers, New, Admin) jumped to another height when the browser's own bar slid away or came back while scrolling. It now grows and shrinks smoothly with it.
 
 ## 2.0.0-rc.2
