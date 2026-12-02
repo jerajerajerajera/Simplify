@@ -49,6 +49,13 @@ const menuKeeps = async (menu, links) => {
 
 async function login() {
   await goto('/login');
+  // Sign in in Simplify's shape (simplify.css, "Sign in"): a rounded card with the app icon on top, Pelican's own form.
+  await shot('login');
+  const card = await page.evaluate(() => {
+    const main = document.querySelector('.fi-simple-main');
+    return main ? { radius: parseFloat(getComputedStyle(main).borderTopLeftRadius), icon: !!document.querySelector('.s-auth-icon'), form: !!document.querySelector('#form\\.login') } : null;
+  }).catch(() => null);
+  say('the sign-in page is a Simplify card with the app icon over Pelican\'s form', !!card && card.radius > 0 && card.icon && card.form, card);
   await page.fill('#form\\.login', EMAIL); await page.fill('#form\\.password', PASSWORD);
   await page.click('button[type="submit"]');
   await page.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 30000 }).catch(() => {});
@@ -444,6 +451,12 @@ async function run(viewport) {
   const saved = hasSave && !!(await page.getByText(SAVED).first().waitFor({ state: 'visible', timeout: 8000 }).then(() => true).catch(() => false));
   say('Settings saves from the title bar', saved, { hasSave });
   say('Settings does not scroll', (await scrolls()) <= 1, { scroll: await scrolls() });
+
+  // Settings › Emails: the fields beside an example email that follows them.
+  await goto('/admin/simplify?tab=emails');
+  await page.waitForSelector('.s-mail-preview-frame', { timeout: 15000 }).catch(() => {});
+  await shot('settings-emails');
+  say('Settings › Emails shows an example email', await visible('.s-mail-preview-frame'));
 
   if (phone) say('phone shows the bottom bar', await visible('.ps-tabbar'));
   await context.close();

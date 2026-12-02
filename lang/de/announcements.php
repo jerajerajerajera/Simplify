@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Panel öffnen',
-        'footer' => 'Du erhältst dies, weil du ein Konto auf :panel hast.',
         'stop' => 'Ankündigungs-E-Mails abbestellen',
         'turn_on' => 'Wieder einschalten',
         'page_title' => 'Ankündigungs-E-Mails',

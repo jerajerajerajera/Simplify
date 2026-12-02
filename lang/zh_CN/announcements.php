@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => '打开面板',
-        'footer' => '你收到这封邮件，是因为你在 :panel 有账户。',
         'stop' => '停止公告邮件',
         'turn_on' => '重新开启',
         'page_title' => '公告邮件',

@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Mở bảng điều khiển',
-        'footer' => 'Bạn nhận được thư này vì bạn có tài khoản trên :panel.',
         'stop' => 'Ngừng email thông báo',
         'turn_on' => 'Bật lại',
         'page_title' => 'Email thông báo',

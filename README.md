@@ -72,6 +72,9 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
   panel is for and sets up the installed add-ons in one go.
 - Maintenance mode: everyone else sees a page with your message and an optional expected end with a countdown; root
   admins and roles with "Bypass maintenance" keep working, with a bar that reminds them.
+- Every email of the panel in one look (Pelican's, the sign-in emails, the add-ons' and announcements): the panel's
+  name and app icon, a button in its colour and one footer. Settings › Emails sets the name, picture, colour, footer
+  and a line of your own per kind of email, with an example email and a test email. The sign-in page is a Simplify card.
 - Update notices for Pelican, Wings and plugins for root admins, and a notice with the fix when compiled views or the
   cache belong to another user.
 - The legacy panel in the account menu shows Pelican's own pages.

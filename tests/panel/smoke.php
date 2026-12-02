@@ -101,6 +101,7 @@ use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Subdomains\Models\Subdomain;
 use Simplify\Core\Subdomains\Services\Settings as SubdomainSettings;
 use Simplify\Core\Subdomains\Subdomains;
+use Simplify\Core\Mail\MailLook;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\FreshViews;
@@ -3050,6 +3051,86 @@ step('maintenance mode closes the panel pages for everyone but root admins and "
         $helper->syncRoles([]);
         $role->delete();
         DB::table('users')->where('id', $helper->id)->delete();
+    }
+});
+step('emails: Pelican\'s, the sign-in and Simplify\'s emails share one look with the panel\'s name, colour and own line (Settings › Emails)', function () use ($admin) {
+    $keys = ['brand_name', 'accent', ...MailLook::SETTINGS];
+    $before = array_intersect_key(PanelSettings::all(), array_flip($keys));
+    $player = User::where('email', 'smoke-player@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['email' => 'smoke-player@example.com']));
+    try {
+        PanelSettings::save([
+            'brand_name' => 'Smoke Mail Panel', 'accent' => '#336699', 'mail_name' => null, 'mail_picture' => 'icon', 'mail_colour' => 'accent',
+            'mail_colour_own' => null, 'mail_footer' => null, 'mail_extra' => ['reset_password' => 'Ask [us](https://evil.example) on <b>Discord</b>'],
+        ]);
+        config(['mail.default' => 'array']);
+        $sent = fn () => app('mailer')->getSymfonyTransport()->messages()->last()->getOriginalMessage();
+        // Pelican's own email: the panel's name from Simplify, its colour, no "Regards, <app name>".
+        $player->notifyNow(new App\Notifications\MailTested($player));
+        $html = (string) $sent()->getHtmlBody();
+        $text = (string) $sent()->getTextBody();
+        foreach (['Smoke Mail Panel' => 'the panel name', 'simplify-mail-body' => 'the Simplify layout', 'Sent by Smoke Mail Panel' => 'the footer'] as $want => $what) {
+            if (! str_contains($html, $want)) {
+                throw new RuntimeException("Pelican's test email misses $what: ".substr(strip_tags($html), 0, 300));
+            }
+        }
+        if (str_contains($html, 'Regards') || str_contains($html, 'All rights reserved') || ! str_contains($text, 'Smoke Mail Panel')) {
+            throw new RuntimeException("Pelican's test email still has Laravel's closing or its text part lacks the name");
+        }
+        // Filament's reset email: the button in the accent, and the admin's own line as typed, never as a link or HTML.
+        $reset = new Filament\Auth\Notifications\ResetPassword('smoke-token');
+        $reset->url = url('/smoke-reset');
+        $player->notifyNow($reset);
+        $html = (string) $sent()->getHtmlBody();
+        if (! preg_match('/background:\s*#336699/i', $html) || ! str_contains($html, '/smoke-reset')) {
+            throw new RuntimeException('the reset email has no button in the panel accent');
+        }
+        if (! str_contains(html_entity_decode(strip_tags($html)), 'Ask [us](https://evil.example) on <b>Discord</b>') || str_contains($html, 'href="https://evil.example"') || str_contains($html, '<b>Discord</b>')) {
+            throw new RuntimeException('the own line of the reset email is missing or became a link or HTML');
+        }
+        if (! str_contains(html_entity_decode((string) $sent()->getTextBody()), 'Ask [us](https://evil.example)')) {
+            throw new RuntimeException('the own line is missing from the text part');
+        }
+        // The own line is for its kind only: Pelican's test email has none.
+        $player->notifyNow(new App\Notifications\MailTested($player));
+        if (str_contains((string) $sent()->getHtmlBody(), 'evil.example')) {
+            throw new RuntimeException('the own line of the reset email showed in another email');
+        }
+        // An own colour, picture "None", an own name and footer; a light colour gets dark text.
+        PanelSettings::save(['mail_colour' => 'own', 'mail_colour_own' => '#f4a6b8', 'mail_picture' => 'none', 'mail_name' => 'Own Mail Name', 'mail_footer' => 'Smoke own footer']);
+        $player->notifyNow(new App\Notifications\MailTested($player));
+        $html = (string) $sent()->getHtmlBody();
+        if (! str_contains($html, 'Own Mail Name') || ! str_contains($html, 'Smoke own footer') || str_contains($html, 'app-icon')) {
+            throw new RuntimeException('the own name, footer or "no picture" did not reach the email');
+        }
+        if (MailLook::onAccent('#f4a6b8') !== '#111118' || MailLook::onAccent('#336699') !== '#ffffff') {
+            throw new RuntimeException('the text on the button does not follow the colour');
+        }
+        // The announcement email: the same top and bottom.
+        $announcement = Announcement::create(['title' => 'Smoke same look', 'body' => 'Body', 'in_bell' => false, 'push' => false, 'email' => false]);
+        $html = (new AnnouncementMail($announcement, $player))->render();
+        $announcement->delete();
+        if (! str_contains($html, 'Own Mail Name') || ! str_contains($html, 'Smoke own footer') || ! str_contains($html, '#f4a6b8')) {
+            throw new RuntimeException('the announcement email does not share the look of the other emails');
+        }
+        // The settings page: the Emails tab with its example, which follows a field before Save, and Save keeps it.
+        $page = Livewire\Livewire::actingAs($admin)->test(Settings::class)->set('data.mail_name', 'Preview Mail Name');
+        if (! str_contains($page->html(), 'Preview Mail Name') || ! str_contains($page->html(), 's-mail-preview-frame')) {
+            throw new RuntimeException('Settings › Emails has no example that follows the fields');
+        }
+        noErrors($page->set('data.mail_extra.added_to_server', 'Smoke own line')->call('save'));
+        if (PanelSettings::get('mail_name') !== 'Preview Mail Name' || (PanelSettings::get('mail_extra')['added_to_server'] ?? null) !== 'Smoke own line') {
+            throw new RuntimeException('Settings › Emails did not save: '.json_encode(array_intersect_key(PanelSettings::all(), array_flip(MailLook::SETTINGS))));
+        }
+        $bad = Livewire\Livewire::actingAs($admin)->test(Settings::class)->set('data.mail_extra.added_to_server', str_repeat('x', 301))->call('save');
+        if ($bad->errors()->isEmpty()) {
+            throw new RuntimeException('an own line longer than 300 characters was saved');
+        }
+        if (! in_array('settings:emails', collect(Settings::menu())->pluck('key')->all(), true)) {
+            throw new RuntimeException('Emails is not a leaf of the Admin menu');
+        }
+    } finally {
+        PanelSettings::save($before);
     }
 });
 if ($failed || $passed === 0) {

@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Panel megnyitása',
-        'footer' => 'Ezt azért kapod, mert fiókod van itt: :panel.',
         'stop' => 'Közlemény-e-mailek leállítása',
         'turn_on' => 'Újra bekapcsolás',
         'page_title' => 'Közlemény-e-mailek',

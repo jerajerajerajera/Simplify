@@ -11,9 +11,12 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Mail\Mailables\Headers;
 use Simplify\Core\Announcements\Models\Announcement;
 use Simplify\Core\Announcements\Services\Email;
-use Simplify\Core\WebApp\WebApp;
+use Simplify\Core\Mail\MailLook;
 
-/** One announcement as an email: the panel's name, the title, the message and its button, and a link to stop them. */
+/**
+ * One announcement as an email: the title, the message and its button, and a link to stop them, between the top and
+ * bottom every email of the panel has (MailLook).
+ */
 final class AnnouncementMail extends Mailable
 {
     public function __construct(public Announcement $announcement, public User $user) {}
@@ -37,13 +40,11 @@ final class AnnouncementMail extends Mailable
         $url = (string) $this->announcement->button_url;
 
         return new Content(view: 'simplify::announcements.mail', text: 'simplify::announcements.mail-text', with: [
-            'panel' => WebApp::name(),
-            'icon' => WebApp::icon(192)[0],
+            'look' => MailLook::current(),
             'title' => $this->announcement->title,
             'body' => (string) $this->announcement->body,
             'button' => $url === '' ? url('/') : (str_starts_with($url, '/') ? url($url) : $url),
             'label' => $url !== '' && trim((string) $this->announcement->button_label) !== '' ? (string) $this->announcement->button_label : __('simplify::announcements.mail.open'),
-            'host' => (string) parse_url(url('/'), PHP_URL_HOST),
             'stop' => Email::unsubscribeUrl($this->user),
         ]);
     }

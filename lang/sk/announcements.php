@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Otvoriť panel',
-        'footer' => 'Dostávate to, pretože máte účet na :panel.',
         'stop' => 'Neposielať e-maily s oznámeniami',
         'turn_on' => 'Znova zapnúť',
         'page_title' => 'E-maily s oznámeniami',

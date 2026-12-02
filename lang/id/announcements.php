@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Buka panel',
-        'footer' => 'Anda menerima ini karena Anda memiliki akun di :panel.',
         'stop' => 'Hentikan email pengumuman',
         'turn_on' => 'Nyalakan lagi',
         'page_title' => 'Email pengumuman',

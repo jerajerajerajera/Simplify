@@ -34,7 +34,7 @@ final class Settings extends Page implements HasForms
     use InteractsWithForms;
 
     /** The tabs of this page, in the order of the form (form()). */
-    public const TABS = ['appearance', 'general', 'app', 'addons'];
+    public const TABS = ['appearance', 'general', 'app', 'emails', 'addons'];
 
     protected static ?string $slug = 'simplify';
 
@@ -126,6 +126,9 @@ final class Settings extends Page implements HasForms
                 Tab::make(__('simplify::settings.appearance.app'))->key('app')->icon('tabler-device-mobile')->schema([
                     SettingsFields::app(),
                 ]),
+                Tab::make(__('simplify::mail.tab'))->key('emails')->icon('tabler-mail')->schema([
+                    SettingsFields::emails(),
+                ]),
                 Tab::make(__('simplify::settings.addons.heading'))->key('addons')->icon('tabler-puzzle')->schema([
                     View::make('simplify::partials.addon-list'),
                 ]),
@@ -145,6 +148,7 @@ final class Settings extends Page implements HasForms
             $tab('general', 'panel', __('simplify::settings.general.tab'), 'settings'),
             $tab('appearance', 'panel', __('simplify::settings.appearance.tab'), 'palette'),
             $tab('app', 'panel', __('simplify::settings.appearance.app'), 'image'),
+            $tab('emails', 'panel', __('simplify::mail.tab'), 'mail'),
             $tab('addons', 'addons', __('simplify::settings.addons.heading'), 'puzzle'),
         ];
         // An add-on whose settings are a form in the add-on list has no leaf of its own: Simplify add-ons holds pages.

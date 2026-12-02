@@ -216,7 +216,6 @@ return [
     ],
     'mail' => [
         'open' => 'Öppna panelen',
-        'footer' => 'Du får detta eftersom du har ett konto på :panel.',
         'stop' => 'Sluta få mejl om meddelanden',
         'turn_on' => 'Slå på dem igen',
         'page_title' => 'Mejl om meddelanden',
