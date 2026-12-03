@@ -3,6 +3,7 @@
     <p class="se-muted">{{ __('simplify::embed.code.pick_first') }}</p>
 @else
     @php($snippet = \Simplify\Core\Embed\Services\Snippet::make(url('/'), $show))
+    @php($pageLink = \Simplify\Core\Embed\Services\Snippet::pageLink($show))
     <div class="se-code" x-data="{
         copied: null,
         async take(key, text) {
@@ -19,7 +20,9 @@
             setTimeout(() => this.copied = null, 1800);
         },
     }">
-        @foreach (['script', 'iframe', 'page'] as $key)
+        {{-- The page link goes to the status page's own address while /status on the panel is off, and is left out without one. --}}
+        @php($snippet['page'] = $pageLink ?? '')
+        @foreach ($pageLink === null ? ['script', 'iframe'] : ['script', 'iframe', 'page'] as $key)
             <div class="se-block">
                 <div class="se-head">
                     <strong>{{ __('simplify::embed.code.'.$key) }}</strong>
@@ -43,7 +46,7 @@
         <div class="se-block" x-data="{ shown: false }" x-intersect.once="shown = true">
             <strong>{{ __('simplify::embed.code.preview') }}</strong>
             <iframe
-                x-bind:src="shown ? {{ \Illuminate\Support\Js::from(str_replace('page=1', 'page=0', $snippet['page'])) }} : null"
+                x-bind:src="shown ? {{ \Illuminate\Support\Js::from(str_replace('page=1', 'page=0', \Simplify\Core\Embed\Services\Snippet::make(url('/'), $show)['page'])) }} : null"
                 title="{{ __('simplify::embed.code.preview') }}"
                 class="se-preview"
                 x-on:load="const fit = () => { try { const doc = $el.contentDocument, host = doc.getElementById('simplify-servers'); $el.style.width = ''; const right = Math.max(0, ...[...(host?.shadowRoot ?? host)?.querySelectorAll('.card') ?? []].map((card) => card.getBoundingClientRect().right)); if (right) $el.style.width = Math.ceil(right + 2) + 'px'; $el.style.height = Math.min(420, Math.max(80, doc.body.scrollHeight)) + 'px' } catch {} }; fit(); try { new ResizeObserver(fit).observe($el.contentDocument.body) } catch {}"

@@ -52,4 +52,27 @@ final class Snippet
             'page' => $origin.'/simplify/embed?'.http_build_query([...$query, 'page' => 1], '', '&', PHP_QUERY_RFC3986),
         ];
     }
+
+    /**
+     * The link to the list as a page of its own for Settings › Website › Code: on the panel's address, or, while
+     * /status on the panel is off, on the status page's own address (where the root is that page). Null with neither.
+     *
+     * @param  array<string, mixed>  $show
+     */
+    public static function pageLink(array $show = []): ?string
+    {
+        $options = EmbedOptions::all();
+        if ($options['panel_status']) {
+            return self::make(url('/'), $show)['page'];
+        }
+        if ($options['status_host'] === '') {
+            return null;
+        }
+        $page = self::make('https://'.$options['status_host'], $show)['page'];
+        $query = (string) parse_url($page, PHP_URL_QUERY);
+        parse_str($query, $parts);
+        unset($parts['page']);
+
+        return 'https://'.$options['status_host'].'/'.($parts === [] ? '' : '?'.http_build_query($parts, '', '&', PHP_QUERY_RFC3986));
+    }
 }

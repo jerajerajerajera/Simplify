@@ -2756,6 +2756,82 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         EmbedServers::replace([]);
     }
 });
+step('embed: Settings › Website can turn off /status on the panel and let only root admins put servers on the website (VoiceCrack93 3-12)', function () use ($admin, $server) {
+    $guest = new class(app())
+    {
+        use MakesHttpRequests;
+
+        public function __construct(public $app) {}
+    };
+    $customer = User::query()->where('email', 'smoke-customer@example.com')->first()
+        ?? User::withoutEvents(fn () => User::factory()->create(['username' => 'smoke-customer', 'email' => 'smoke-customer@example.com']));
+    $owner = $server->owner_id;
+    $before = EmbedOptions::all();
+    try {
+        // Both on by default: nothing changes for a panel that never touched them.
+        if (! $before['owners'] || ! $before['panel_status']) {
+            throw new RuntimeException('a new switch is off by default: '.json_encode(['owners' => $before['owners'], 'panel_status' => $before['panel_status']]));
+        }
+        $server->forceFill(['owner_id' => $customer->id])->saveQuietly();
+        $server->refresh();
+        auth()->setUser($customer);
+        if (! EmbedServers::canManage($server)) {
+            throw new RuntimeException('the owner cannot choose while owners may');
+        }
+        expectOk(visit($customer, EmbedWebsite::getUrl(panel: 'server', tenant: $server)), 'Website page for the owner');
+        EmbedOptions::save([...$before, 'feed' => true, 'status_host' => 'status.smoke.test']);
+        StatusAddress::forget();
+        expectOk($guest->get('/status/feed.xml'), 'the feed on the panel while /status is on');
+
+        $page = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->set('data.options.owners', false)->set('data.options.panel_status', false);
+        noErrors($page->call('save'));
+        $saved = EmbedOptions::all();
+        if ($saved['owners'] || $saved['panel_status']) {
+            throw new RuntimeException('the switches were not saved off');
+        }
+        StatusAddress::forget();
+        // Only root admins choose: the owner no longer has the page, a root admin still has it.
+        auth()->setUser($customer);
+        if (EmbedServers::canManage($server)) {
+            throw new RuntimeException('the owner can still choose while only root admins may');
+        }
+        $code = visit($customer, EmbedWebsite::getUrl(panel: 'server', tenant: $server))->getStatusCode();
+        if ($code !== 403 && $code !== 404) {
+            throw new RuntimeException("the owner still opens the Website page: HTTP $code");
+        }
+        auth()->setUser($admin);
+        if (! EmbedServers::canManage($server)) {
+            throw new RuntimeException('a root admin cannot choose any more');
+        }
+        // /status on the panel is gone, with its feed and the long address; the address of its own keeps the page.
+        foreach (['/status', '/status/feed.xml', '/simplify/embed?page=1'] as $path) {
+            $code = $guest->get($path)->getStatusCode();
+            if ($code !== 404) {
+                throw new RuntimeException("$path on the panel answers HTTP $code while it is off");
+            }
+        }
+        expectOk($guest->get('/simplify/embed'), 'the list for other websites while /status is off');
+        expectOk($guest->get('/simplify/embed/servers.json'), 'servers.json while /status is off');
+        $own = $guest->get('http://status.smoke.test/');
+        expectOk($own, 'the status address while /status on the panel is off');
+        if ($own->headers->get(StatusAddress::HEADER) !== '1') {
+            throw new RuntimeException('the status address does not show the page while /status on the panel is off');
+        }
+        expectOk($guest->get('http://status.smoke.test/feed.xml'), 'the feed on the status address');
+        if (StatusAddress::pageUrl() !== 'https://status.smoke.test/') {
+            throw new RuntimeException('links still go to /status on the panel: '.StatusAddress::pageUrl());
+        }
+        $settings = visit($admin, EmbedSettings::getUrl(panel: 'admin'))->getContent();
+        if (str_contains($settings, e(url('/status'))) || str_contains($settings, e(url('/simplify/embed?page=1')))) {
+            throw new RuntimeException('Settings › Website still offers /status on the panel');
+        }
+    } finally {
+        EmbedOptions::save($before);
+        StatusAddress::forget();
+        $server->forceFill(['owner_id' => $owner])->saveQuietly();
+        auth()->setUser($admin);
+    }
+});
 step('embed: the status page speaks the visitor\'s language and shows the coming restart from Schedules', function () use ($admin, $server) {
     $guest = new class(app())
     {

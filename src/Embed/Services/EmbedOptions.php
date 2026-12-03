@@ -62,6 +62,10 @@ final class EmbedOptions
         'feed' => true,
         // Root admins get the incidents in the bell and as an app notification.
         'bell' => true,
+        // A server's owner can put it on the website under Website on their server; off: only root admins choose.
+        'owners' => true,
+        // The status page at /status (and its feed) on the panel's own address; off: only on an address of its own.
+        'panel_status' => true,
     ];
 
     public const PAGE_TITLE = 80;
@@ -71,9 +75,9 @@ final class EmbedOptions
     public const PINNED = 100;
 
     /** Options only the panel needs; they never reach the public list. */
-    public const PRIVATE = ['logos', 'status_host', 'pinned', 'planned_stops', 'bell', 'page_language'];
+    public const PRIVATE = ['logos', 'status_host', 'pinned', 'planned_stops', 'bell', 'page_language', 'owners', 'panel_status'];
 
-    /** @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, page_language: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool} */
+    /** @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, page_language: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool, owners: bool, panel_status: bool} */
     public static function all(): array
     {
         $saved = [];
@@ -99,7 +103,7 @@ final class EmbedOptions
      * Only known options with valid values, anything else falls back to its default.
      *
      * @param  array<string, mixed>  $input
-     * @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, page_language: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool}
+     * @return array{style: string, corners: string, accent: string, players: bool, modpack: bool, join: bool, uptime: bool, online_first: bool, status_host: string, logos: array<int, string>, page_title: string, page_logo: string, page_logo_file: string, page_intro: string, page_style: string, page_accent: string, page_css: string, page_language: string, pinned: list<int>, incident_after: int, banner_after: int, planned_stops: bool, incidents: bool, upcoming: bool, feed: bool, bell: bool, owners: bool, panel_status: bool}
      */
     public static function normalize(array $input): array
     {
@@ -113,7 +117,7 @@ final class EmbedOptions
         if (is_string($input['accent'] ?? null) && preg_match('/^#[0-9a-fA-F]{6}$/', $input['accent'])) {
             $out['accent'] = strtolower($input['accent']);
         }
-        foreach (['players', 'modpack', 'join', 'uptime', 'online_first', 'planned_stops', 'incidents', 'upcoming', 'feed', 'bell'] as $key) {
+        foreach (['players', 'modpack', 'join', 'uptime', 'online_first', 'planned_stops', 'incidents', 'upcoming', 'feed', 'bell', 'owners', 'panel_status'] as $key) {
             if (array_key_exists($key, $input)) {
                 $out[$key] = (bool) $input[$key];
             }
