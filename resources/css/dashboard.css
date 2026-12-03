@@ -1117,6 +1117,9 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   .ps .ps-overview > .ps-health-panel { margin: 22px 0 0; box-shadow: none; }
   /* At the bottom: after the servers, at the end of the page. In the top bar: a dropdown over the filter row. */
   .ps .ps-overview > .ps-health-panel.is-popover { margin: 0; box-shadow: 0 16px 40px rgb(0 0 0 / .28); }
+  /* Taller than the screen with every node open: it scrolls itself, above the bottom bar. The page under it scrolled
+     instead, so the details only went as far as the page was long and the popup trailed behind the finger (K-B129). */
+  .ps .ps-overview > .ps-health-panel.is-popover { max-height: calc(100dvh - var(--ps-pop-top, 72px) - 76px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
   .ps .ps-host-health { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; }
   .ps .ps-host-health > .ps-host-metric, .ps .ps-host-state small:not(.ps-health-phone-summary), .ps .ps-host-server-badge, .ps .ps-host-state .ps-host-heading h3 { display: none; }
   .ps .ps-host-state { flex: 1; }
