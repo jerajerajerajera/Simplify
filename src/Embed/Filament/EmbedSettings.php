@@ -106,6 +106,7 @@ final class EmbedSettings extends FormPage
                     ->viewData(fn () => ['servers' => self::choices(), 'pinned' => 'data.options.pinned']),
                 Hidden::make('options.pinned'),
                 Toggle::make('options.online_first')->label($t('online_first'))->helperText($t('online_first_help')),
+                Toggle::make('options.owners')->label($t('owners'))->helperText(__('simplify::embed.settings.owners_help', ['page' => __('simplify::embed.server.title')])),
             ]),
             Section::make($t('look'))->description($t('look_help'))->columns(2)->schema([
                 Select::make('options.style')->label($t('style'))->selectablePlaceholder(false)->required()->options([
@@ -134,6 +135,7 @@ final class EmbedSettings extends FormPage
                 ->columns(['default' => 2, 'sm' => 3, 'lg' => 4])
                 ->schema(fn () => array_map(fn (array $egg) => self::logoField($egg), self::eggs())),
             Section::make($t('status'))->description($t('status_help'))->schema([
+                Toggle::make('options.panel_status')->label($t('panel_status'))->helperText($t('panel_status_help')),
                 View::make('simplify::embed.status-intro')->viewData(fn () => self::statusData($this->statusChecked)),
                 TextInput::make('options.status_host')->label($t('status_host'))
                     ->placeholder('status.example.com')
@@ -337,7 +339,8 @@ final class EmbedSettings extends FormPage
             'cloudflare' => self::safely(fn () => StatusAddress::cloudflare(), false),
             'domain' => (string) self::safely(fn () => SubdomainSettings::domain(), ''),
             'subdomains' => self::safely(fn () => AutomaticSubdomains::getUrl(panel: 'admin'), ''),
-            'always' => url('/status'),
+            // Empty while /status on the panel is off: then only the address of its own shows the page.
+            'always' => EmbedOptions::all()['panel_status'] ? url('/status') : '',
             'waiting' => $waiting,
             'state' => $state,
             'message' => $state === null ? '' : StatusAddress::message($state, $host),

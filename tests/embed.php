@@ -46,6 +46,10 @@ same('logo outside the folder', [], EmbedOptions::normalize(['logos' => [1 => '.
 same('logo for a bad egg id', [], EmbedOptions::normalize(['logos' => ['x' => 'simplify/embed/logos/a.png', 0 => 'simplify/embed/logos/b.png']])['logos']);
 same('bad style', 'auto', EmbedOptions::normalize(['style' => 'neon'])['style']);
 same('bad accent', '', EmbedOptions::normalize(['accent' => 'red;background:url(x)'])['accent']);
+// Owners choosing and /status on the panel: on by default, off when saved off, never sent to the public list.
+same('owners and /status on by default', [true, true], [EmbedOptions::DEFAULTS['owners'], EmbedOptions::DEFAULTS['panel_status']]);
+same('owners and /status saved off', [false, false], array_values(array_intersect_key(EmbedOptions::normalize(['owners' => 0, 'panel_status' => '']), ['owners' => 1, 'panel_status' => 1])));
+same('owners and /status stay private', [true, true], [in_array('owners', EmbedOptions::PRIVATE, true), in_array('panel_status', EmbedOptions::PRIVATE, true)]);
 
 // Public addresses only.
 foreach (['play.example.com:25565', '203.0.113.9:25565', '8.8.8.8:27015', '[2001:4860::1]:25565'] as $address) {

@@ -18,6 +18,7 @@ use Simplify\Core\Embed\Services\Snippet;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
 use Simplify\Core\Embed\Services\VisitorLanguage;
+use Simplify\Core\Http\Middleware\StatusHost;
 use Simplify\Core\SimplifyPlugin;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\PanelSettings;
@@ -84,6 +85,14 @@ final class EmbedController
         return response((string) file_get_contents($path), 200, $headers);
     }
 
+    /** /status/feed.xml on the panel's own address: not found while /status on the panel is off. */
+    public function panelFeed(): Response
+    {
+        abort_unless(EmbedOptions::all()['panel_status'], 404);
+
+        return $this->feed();
+    }
+
     /** The incidents as an RSS feed, next to the status page; 404 while the feed is off. */
     public function feed(): Response
     {
@@ -96,9 +105,13 @@ final class EmbedController
         ]);
     }
 
-    /** /status on the panel's own address: the list as a page of its own, always on, the same as frame?page=1. */
+    /**
+     * /status on the panel's own address: the list as a page of its own, the same as frame?page=1. Not found while
+     * Settings › Website turned it off (the page on an address of its own keeps working).
+     */
     public function status(Request $request): Response
     {
+        abort_unless(EmbedOptions::all()['panel_status'], 404);
         $request->query->set('page', '1');
 
         return $this->frame($request);
@@ -113,6 +126,8 @@ final class EmbedController
     {
         self::speak($request);
         $page = $request->query('page') === '1';
+        // The page of its own on the panel's address goes with /status (Settings › Website); its own address keeps it.
+        abort_if($page && ! $request->attributes->get(StatusHost::ATTRIBUTE) && ! EmbedOptions::all()['panel_status'], 404);
         $options = $page ? EmbedOptions::all() : null;
         $rules = ['server' => Snippet::ID, 'game' => Snippet::GAME, 'servers' => Snippet::IDS];
         $data = [];

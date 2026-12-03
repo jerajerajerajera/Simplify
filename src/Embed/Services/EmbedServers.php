@@ -54,11 +54,17 @@ final class EmbedServers
         SafeCache::forget(ServerList::CACHE);
     }
 
-    /** True for the server's owner and for root admins. */
+    /** True for root admins, and for the server's owner unless Settings › Website lets only root admins choose. */
     public static function canManage(Server $server): bool
     {
         $user = user();
+        if ($user === null) {
+            return false;
+        }
+        if ($user->isRootAdmin()) {
+            return true;
+        }
 
-        return $user !== null && ($user->isRootAdmin() || (int) $server->owner_id === (int) $user->id);
+        return (int) $server->owner_id === (int) $user->id && EmbedOptions::all()['owners'];
     }
 }

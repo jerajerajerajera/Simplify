@@ -58,7 +58,8 @@ final class StatusAddress
 
     /**
      * The status page's address for links in alerts and the feed: its own address once it works (as the last check
-     * saw it), else /status on the panel. $path is a file next to it, such as feed.xml.
+     * saw it), else /status on the panel. While /status on the panel is off: the own address, else the panel.
+     * $path is a file next to it, such as feed.xml.
      */
     public static function pageUrl(string $path = ''): string
     {
@@ -67,8 +68,12 @@ final class StatusAddress
         if (is_array($saved) && ($saved['state'] ?? null) === 'live') {
             return 'https://'.$host.'/'.$path;
         }
+        if (EmbedOptions::all()['panel_status']) {
+            return url('/status'.($path === '' ? '' : '/'.$path));
+        }
 
-        return url('/status'.($path === '' ? '' : '/'.$path));
+        // /status on the panel is off: the own address even before its check, else the panel itself.
+        return $host !== '' ? 'https://'.$host.'/'.$path : url('/');
     }
 
     /** The panel's own host, which the record points to. */

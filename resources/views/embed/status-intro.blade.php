@@ -29,6 +29,7 @@
             </p>
         </div>
     </div>
+    @if ($always !== '')
     <div class="se-always">
         <strong>{{ __($t.'always') }}</strong>
         <div class="se-always-row">
@@ -40,6 +41,7 @@
         </div>
         <p class="se-muted">{{ __($t.'always_help') }}</p>
     </div>
+    @endif
 </div>
 <style>
     .se-status-intro { display: grid; gap: 14px; }

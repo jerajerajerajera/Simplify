@@ -17,6 +17,9 @@ use Throwable;
  */
 final class StatusHost
 {
+    /** Set on a request this address answers, so the page shows here even while /status on the panel is off. */
+    public const ATTRIBUTE = 'simplify.status_host';
+
     public function handle(Request $request, Closure $next): mixed
     {
         try {
@@ -32,6 +35,7 @@ final class StatusHost
         // HEAD as GET, without the body (K-B100): link checkers and uptime monitors ask that way.
         if ($path === '' && in_array($request->getMethod(), ['GET', 'HEAD'], true)) {
             $request->query->set('page', '1');
+            $request->attributes->set(self::ATTRIBUTE, true);
 
             return app(EmbedController::class)->frame($request);
         }
