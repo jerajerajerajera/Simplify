@@ -45,6 +45,7 @@ php tests/changelog.php
 php tests/decisions.php
 bash tests/secrets.sh
 node tests/seasons.cjs
+node tests/seasons-load.cjs
 node tests/player-count.cjs
 node tests/notify-sheet-height.cjs
 node tests/tabbar-safe-area.cjs
