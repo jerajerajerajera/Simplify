@@ -1022,6 +1022,26 @@ html.ps-shell-menu:not(.ps-frame) .fi-main .fi-header-heading {
     padding-top: 0 !important;
     row-gap: 12px !important;
   }
+
+  /* The maintenance bar (Filament's page start, before the header) comes under the header that moved up into the
+     breadcrumb's row, not under that row and the Save button (K-B130). */
+  html.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar) > .fi-page-header-main-ctn {
+    display: contents;
+  }
+
+  html.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar) .fi-header {
+    order: -2;
+  }
+
+  html.ps-shell-menu:not(.ps-frame) .fi-main .fi-page > .ps-maintenance-bar {
+    order: -1;
+    margin-bottom: 0 !important;
+  }
 }
 
 @media (max-width: 600px) {

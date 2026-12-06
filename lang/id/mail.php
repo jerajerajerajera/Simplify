@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Email uji sedang dikirim ke :email.',
     'test_failed' => 'Email uji tidak dapat dikirim.',
     'test_no_mail' => 'Atur dulu email panel (Pelican › Mail).',
+    'test_logged' => 'Email belum diatur, jadi email uji ditulis ke log panel (storage/logs).',
 ];

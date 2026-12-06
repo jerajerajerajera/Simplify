@@ -13,7 +13,7 @@
 </head>
 @include('simplify::mail.parts.open', ['look' => $look])
 <div class="simplify-mail-body">
-{!! Illuminate\Mail\Markdown::parse($slot) !!}
+{!! Illuminate\Mail\Markdown::parse(\Simplify\Core\Mail\MailLook::unmark((string) $slot)) !!}
 </div>
 {!! $subcopy ?? '' !!}
 @include('simplify::mail.parts.close', ['look' => $look])

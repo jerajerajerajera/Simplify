@@ -41,4 +41,5 @@ return [
     'test_sent' => '测试邮件正发往 :email。',
     'test_failed' => '测试邮件发送失败。',
     'test_no_mail' => '请先设置面板的邮件（Pelican › Mail）。',
+    'test_logged' => '邮件尚未设置，因此测试邮件已写入面板日志 (storage/logs)。',
 ];

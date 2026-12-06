@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Ένα δοκιμαστικό email πηγαίνει στο :email.',
     'test_failed' => 'Το δοκιμαστικό email δεν στάλθηκε.',
     'test_no_mail' => 'Ρύθμισε πρώτα το email του πίνακα (Pelican › Mail).',
+    'test_logged' => 'Το email δεν έχει ρυθμιστεί ακόμα, οπότε το δοκιμαστικό email γράφτηκε στο αρχείο καταγραφής του πίνακα (storage/logs).',
 ];

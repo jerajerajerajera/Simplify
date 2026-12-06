@@ -41,4 +41,5 @@ return [
     'test_sent' => '테스트 이메일을 :email(으)로 보내는 중입니다.',
     'test_failed' => '테스트 이메일을 보내지 못했습니다.',
     'test_no_mail' => '먼저 패널 메일을 설정하세요 (Pelican › Mail).',
+    'test_logged' => '메일이 아직 설정되지 않아 테스트 이메일이 패널 로그에 기록되었습니다 (storage/logs).',
 ];

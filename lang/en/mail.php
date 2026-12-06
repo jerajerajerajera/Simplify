@@ -41,4 +41,5 @@ return [
     'test_sent' => 'A test email is on its way to :email.',
     'test_failed' => 'The test email could not be sent.',
     'test_no_mail' => 'Set up the panel\'s mail first (Pelican › Mail).',
+    'test_logged' => 'Mail is not set up yet, so the test email was written to the panel\'s log (storage/logs).',
 ];

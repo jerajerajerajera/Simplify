@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Ett testmejl är på väg till :email.',
     'test_failed' => 'Testmejlet kunde inte skickas.',
     'test_no_mail' => 'Ställ först in panelens e-post (Pelican › Mail).',
+    'test_logged' => 'E-post är inte inställd ännu, så testmejlet skrevs till panelens logg (storage/logs).',
 ];

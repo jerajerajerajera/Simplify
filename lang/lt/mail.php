@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Bandomasis laiškas keliauja į :email.',
     'test_failed' => 'Bandomojo laiško išsiųsti nepavyko.',
     'test_no_mail' => 'Pirmiausia nustatyk skydelio paštą (Pelican › Mail).',
+    'test_logged' => 'Paštas dar nesukonfigūruotas, todėl bandomasis laiškas įrašytas į skydelio žurnalą (storage/logs).',
 ];

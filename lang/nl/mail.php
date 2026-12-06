@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Er is een testmail onderweg naar :email.',
     'test_failed' => 'De testmail kon niet worden verstuurd.',
     'test_no_mail' => 'Stel eerst de mail van het paneel in (Pelican › Mail).',
+    'test_logged' => 'De mail is nog niet ingesteld, dus de testmail staat in het log van het paneel (storage/logs).',
 ];
