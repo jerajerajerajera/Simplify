@@ -19,8 +19,8 @@ function check(bool $ok, string $what): void
 
 $none = fn (string $id): bool => false;
 $feeds = [
-    'simplify' => 'https://hub.pelican.dev/plugins/simplify/update.json',
-    'simplify-toolkit' => 'https://hub.pelican.dev/plugins/simplify-toolkit/update.json',
+    'simplify' => 'https://pelican.dev/plugins/simplify/update.json',
+    'simplify-toolkit' => 'https://pelican.dev/plugins/simplify-toolkit/update.json',
     'local' => '',
     'odd' => 'file:///etc/passwd',
     'other' => 'http://example.com/update.json',
@@ -36,7 +36,7 @@ check(array_keys(PluginFeeds::unknown($feeds, fn (string $id): bool => $id !== '
 check(PluginFeeds::unknown($feeds, fn (string $id): bool => true) === [], 'all known: the table comes with the page');
 check(PluginFeeds::unknown(['local' => '', 'odd' => 'file:///x'], $none) === [], 'plugins without an http(s) feed never wait');
 
-$entry = ['*' => ['version' => '2.0.0', 'download_url' => 'https://hub.pelican.dev/x.zip']];
+$entry = ['*' => ['version' => '2.0.0', 'download_url' => 'https://pelican.dev/x.zip']];
 check(PluginFeeds::data($entry, 'simplify') === $entry, 'a feed of one plugin is stored whole');
 check(PluginFeeds::data(['simplify' => $entry, 'other' => []], 'simplify') === $entry, 'a feed of several plugins: only this plugin\'s part');
 check(PluginFeeds::data(null, 'simplify') === null, 'no JSON is not stored');

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 - Settings › Website has two new switches, both on by default. "Server owners choose too": off, only root admins put servers on the website, and owners no longer see Website embed on their server. "Status page at /status on the panel": off, /status on the panel's address is not found any more; a status page on an address of its own keeps working, and links in alerts go there.
 - Every email of the panel now looks the same: Pelican's own emails (account created, added to or removed from a server, server installed, backup completed, test email), the sign-in emails (reset password, the sign-in code), the add-ons' emails such as Hosting's tickets and Simplify's announcements all have Simplify's card with the panel's name and app icon, a button in the panel's colour and one footer. They used the name from `.env` and Laravel's own look before. New tab Settings › Emails: the name in emails, the picture (app icon, logo or none), the button colour (the panel accent, the theme for everyone when Simplify Themes is installed, or your own), the footer and a line of your own above each kind of email, with an example email beside the fields and "Send test email". Pelican's own sentences stay Pelican's.
 - The sign-in page, Forgot password and the two-step code page are a card in Simplify's shape with the app icon on top. Pelican's form (passkey, other sign-in providers, captcha) stays as it is.

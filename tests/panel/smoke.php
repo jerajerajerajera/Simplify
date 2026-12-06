@@ -423,11 +423,11 @@ step('a panel with settings opens them, a new panel opens the setup, and finishi
     $url = Setup::getUrl(panel: 'admin');
     $page = visit($admin, $url);
     expectOk($page, $url);
-    if (! str_contains($page->getContent(), 'hub.pelican.dev/plugins/simplify-servermaker') || ! str_contains($page->getContent(), 's-addon-card')) {
+    if (! str_contains($page->getContent(), 'pelican.dev/plugins/simplify-servermaker') || ! str_contains($page->getContent(), 's-addon-card')) {
         throw new RuntimeException('the setup does not recommend the add-ons');
     }
     // Themes is one of the add-ons made for Simplify: its card names it, says what it does and links to its Hub page.
-    foreach (['hub.pelican.dev/plugins/simplify-themes', '</small>Themes</span>', 'Make your own look for the panel: colours, background, fonts and shapes, with a live preview.'] as $part) {
+    foreach (['pelican.dev/plugins/simplify-themes', '</small>Themes</span>', 'Make your own look for the panel: colours, background, fonts and shapes, with a live preview.'] as $part) {
         if (! str_contains($page->getContent(), $part)) {
             throw new RuntimeException('the setup does not recommend Themes: no '.$part);
         }
@@ -570,7 +570,7 @@ step('every panel page loads the stylesheet', function () use ($admin) {
 });
 step('the settings have no Browse Hub: no tab, nothing in the row or the Admin menu, and the Hub is never read', function () use ($admin) {
     $asked = [];
-    Http::fake(['hub.pelican.dev/*' => function ($request) use (&$asked) {
+    Http::fake(['pelican.dev/*' => function ($request) use (&$asked) {
         $asked[] = $request->url();
 
         return Http::response(['last_page' => 1, 'data' => []]);
@@ -784,16 +784,16 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
             ? Http::response(['smoke-feed-b' => ['*' => ['version' => '9.0.0', 'download_url' => 'https://example.com/b.zip']], 'smoke-x' => []])
             : Http::response(['*' => ['version' => '9.0.0', 'download_url' => 'https://example.com/a.zip']]);
     }]);
-    config(['panel.plugin.hub_url' => 'https://hub.pelican.dev', 'panel.plugin.hub_api_key' => 'smoke-hub-key']);
+    config(['panel.plugin.hub_url' => 'https://pelican.dev', 'panel.plugin.hub_api_key' => 'smoke-hub-key']);
     foreach (['smoke-feed-a', 'smoke-feed-b'] as $id) {
         cache()->forget(PluginFeeds::key($id));
     }
-    PluginFeeds::fetch(['smoke-feed-a' => 'https://hub.pelican.dev/plugins/smoke-feed-a/update.json', 'smoke-feed-b' => 'https://example.com/several/update.json']);
+    PluginFeeds::fetch(['smoke-feed-a' => 'https://pelican.dev/plugins/smoke-feed-a/update.json', 'smoke-feed-b' => 'https://example.com/several/update.json']);
     $keys = collect($sent)->mapWithKeys(fn (array $row) => [parse_url($row['url'], PHP_URL_HOST) => $row['key']])->all();
     if (count($sent) !== 2) {
         throw new RuntimeException('expected one request per feed, got '.json_encode(array_column($sent, 'url')));
     }
-    if (class_exists(HubCredentials::class) && ($keys['hub.pelican.dev'] ?? null) !== 'smoke-hub-key') {
+    if (class_exists(HubCredentials::class) && ($keys['pelican.dev'] ?? null) !== 'smoke-hub-key') {
         throw new RuntimeException('the Hub feed was asked without the Hub key, as Pelican would send it');
     }
     if (($keys['example.com'] ?? null) !== null) {
