@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Eine Test-E-Mail ist unterwegs an :email.',
     'test_failed' => 'Die Test-E-Mail konnte nicht gesendet werden.',
     'test_no_mail' => 'Richte zuerst die E-Mail des Panels ein (Pelican › Mail).',
+    'test_logged' => 'Mail ist noch nicht eingerichtet, daher wurde die Test-E-Mail ins Log des Panels geschrieben (storage/logs).',
 ];

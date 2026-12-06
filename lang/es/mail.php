@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Un correo de prueba va de camino a :email.',
     'test_failed' => 'No se pudo enviar el correo de prueba.',
     'test_no_mail' => 'Configura primero el correo del panel (Pelican › Mail).',
+    'test_logged' => 'El correo aún no está configurado, así que el correo de prueba se escribió en el registro del panel (storage/logs).',
 ];

@@ -41,4 +41,5 @@ return [
     'test_sent' => 'テストメールを :email に送信中です。',
     'test_failed' => 'テストメールを送れませんでした。',
     'test_no_mail' => '先にパネルのメールを設定してください（Pelican › Mail）。',
+    'test_logged' => 'メールがまだ設定されていないため、テストメールはパネルのログに書き込まれました (storage/logs)。',
 ];

@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Zkušební e-mail je na cestě na :email.',
     'test_failed' => 'Zkušební e-mail se nepodařilo odeslat.',
     'test_no_mail' => 'Nejprve nastavte poštu panelu (Pelican › Mail).',
+    'test_logged' => 'E-mail ještě není nastaven, proto byl testovací e-mail zapsán do logu panelu (storage/logs).',
 ];

@@ -12,6 +12,7 @@ use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\Event;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
+use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\WebApp\WebApp;
@@ -219,6 +220,81 @@ final class MailLook
 
         // Where white and near-black have the same contrast against the colour.
         return $luminance > 0.179 ? '#111118' : '#ffffff';
+    }
+
+    /**
+     * An email's Markdown without Livewire's markers. Rendered while a Livewire page renders (the example on Settings ›
+     * Emails), every @if and @foreach of the template leaves "<!--[if BLOCK]><![endif]-->" at the start of a line, so
+     * Markdown read "# Hello" behind it as HTML and the whole email as one paragraph (K-B131).
+     */
+    public static function unmark(string $markdown): string
+    {
+        return (string) preg_replace('/<!--\[if (?:END)?BLOCK\]><!\[endif\]-->/', '', $markdown);
+    }
+
+    /**
+     * The email's picture written into its HTML as a data: address, for the example on the settings page: its frame has
+     * no origin of its own, so a picture from the panel's address can stay empty there (K-B131). Real emails keep the
+     * address.
+     */
+    public static function inlinePictures(string $html): string
+    {
+        $look = self::current();
+        $swap = [];
+        foreach (['icon' => self::iconData(), 'logo' => self::logoData()] as $key => $data) {
+            if ($data !== null && is_string($look[$key]) && $look[$key] !== '') {
+                $swap['src="'.e($look[$key]).'"'] = 'src="'.$data.'"';
+                $swap['src="'.$look[$key].'"'] = 'src="'.$data.'"';
+            }
+        }
+
+        return $swap === [] ? $html : strtr($html, $swap);
+    }
+
+    /** The picture "Icon" as a data: address: the admin's own app icon, else Simplify's. */
+    private static function iconData(): ?string
+    {
+        try {
+            $own = Brand::logoFile(PanelSettings::get('app_icon'));
+            if ($own !== null) {
+                $png = function_exists('imagecreatefromstring') ? WebApp::ownIconPng(192) : null;
+
+                return $png !== null ? self::data($png, 'image/png') : self::fileData(Brand::path($own));
+            }
+
+            return self::fileData(Assets::path('app-icon-192.png'));
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /** The picture "Logo" (Settings › Look) as a data: address. */
+    private static function logoData(): ?string
+    {
+        try {
+            $own = Brand::logoFile(PanelSettings::get('brand_logo'));
+
+            return $own === null ? null : self::fileData(Brand::path($own));
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    private static function fileData(?string $path): ?string
+    {
+        if ($path === null || ! is_file($path) || filesize($path) > 2_000_000) {
+            return null;
+        }
+        $type = match (strtolower(pathinfo($path, PATHINFO_EXTENSION))) {
+            'png' => 'image/png', 'jpg', 'jpeg' => 'image/jpeg', 'webp' => 'image/webp', default => null,
+        };
+
+        return $type === null ? null : self::data((string) file_get_contents($path), $type);
+    }
+
+    private static function data(string $bytes, string $type): ?string
+    {
+        return $bytes === '' ? null : 'data:'.$type.';base64,'.base64_encode($bytes);
     }
 
     /**

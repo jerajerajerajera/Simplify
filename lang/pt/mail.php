@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Um e-mail de teste vai a caminho de :email.',
     'test_failed' => 'Não foi possível enviar o e-mail de teste.',
     'test_no_mail' => 'Configure primeiro o e-mail do painel (Pelican › Mail).',
+    'test_logged' => 'O email ainda não está configurado, por isso o email de teste foi escrito no registo do painel (storage/logs).',
 ];

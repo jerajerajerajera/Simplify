@@ -3197,6 +3197,15 @@ step('emails: Pelican\'s, the sign-in and Simplify\'s emails share one look with
         if (! str_contains($page->html(), 'Preview Mail Name') || ! str_contains($page->html(), 's-mail-preview-frame')) {
             throw new RuntimeException('Settings › Emails has no example that follows the fields');
         }
+        // K-B131: the example is drawn while Livewire renders the page; its greeting is still a heading, not "# Hello",
+        // and its picture is in the example itself (its frame has no origin of its own).
+        $example = $page->set('data.mail_picture', 'icon')->html();
+        if (! str_contains($example, '&lt;h1') || preg_match('/#\s*Hello/', html_entity_decode($example))) {
+            throw new RuntimeException('the example email shows its Markdown as text: '.substr(strip_tags(html_entity_decode($example)), 0, 200));
+        }
+        if (! str_contains($example, 'src=&quot;data:image/png;base64,')) {
+            throw new RuntimeException('the example email loads its picture from the panel instead of carrying it');
+        }
         noErrors($page->set('data.mail_extra.added_to_server', 'Smoke own line')->call('save'));
         if (PanelSettings::get('mail_name') !== 'Preview Mail Name' || (PanelSettings::get('mail_extra')['added_to_server'] ?? null) !== 'Smoke own line') {
             throw new RuntimeException('Settings › Emails did not save: '.json_encode(array_intersect_key(PanelSettings::all(), array_flip(MailLook::SETTINGS))));

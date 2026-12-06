@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Un e-mail de test e pe drum spre :email.',
     'test_failed' => 'E-mailul de test nu a putut fi trimis.',
     'test_no_mail' => 'Configurează mai întâi e-mailul panoului (Pelican › Mail).',
+    'test_logged' => 'E-mailul nu este încă configurat, așa că e-mailul de test a fost scris în jurnalul panoului (storage/logs).',
 ];

@@ -92,8 +92,10 @@ final class Listing
             return null;
         }
 
-        // Pelican's link names the account itself, so it is used as it is.
-        return ['username' => $user->username.'.'.$server->uuid_short, 'url' => $server->getSftpUrl($user->username)];
+        // Pelican's link names the account itself, so it is used as it is; without a host it gets the node's (K-B133).
+        $url = SftpUrl::complete((string) $server->getSftpUrl($user->username), (string) ($server->node->fqdn ?? ''));
+
+        return ['username' => $user->username.'.'.$server->uuid_short, 'url' => $url];
     }
 
     /**

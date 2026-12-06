@@ -41,4 +41,5 @@ return [
     'test_sent' => 'Bir test e-postası :email adresine gidiyor.',
     'test_failed' => 'Test e-postası gönderilemedi.',
     'test_no_mail' => 'Önce panelin e-postasını ayarla (Pelican › Mail).',
+    'test_logged' => 'E-posta henüz ayarlanmadı, bu yüzden test e-postası panelin günlüğüne yazıldı (storage/logs).',
 ];

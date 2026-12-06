@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Fixed: on a computer the maintenance bar sat half under the page's title row on Simplify's settings pages. It now comes under the page's buttons.
+- Fixed: the example email under Settings › Emails showed "# Hello admin!" as plain text and a broken picture. It now looks like the real email.
+- "Send test email" also works when the panel's mail driver is `log`: the email is written to the panel's log, and the message says so.
+- Fixed: the SFTP link in a server's ⋯ menu had no address on some nodes. It now uses the node's address.
+
 ## 2.0.0-rc.3
 
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.

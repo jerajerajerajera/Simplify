@@ -32,6 +32,13 @@ $check(! preg_match('/[\[\]()<>!]/', $line), 'Markdown and HTML characters are w
 $check(html_entity_decode($line) === 'Ask [us](https://evil.example) on <b>Discord</b> ![x](https://evil.example/x.png)', 'the line reads as typed: '.html_entity_decode($line));
 $check(MailLook::literal("  één   regel\r\n") === 'één   regel', 'letters stay letters: '.MailLook::literal("  één   regel\r\n"));
 
+// K-B131: rendered while a Livewire page renders, the template's @if and @foreach leave markers at the start of lines;
+// Markdown then read "# Hello" as HTML. They are gone before Markdown reads the email, and nothing else changes.
+$marked = "<!--[if BLOCK]><![endif]--># Hello admin!\n\n<!--[if ENDBLOCK]><![endif]-->\n<!--[if BLOCK]><![endif]-->You were added.\n\nServer Name: Survival\n<!--[if ENDBLOCK]><![endif]-->";
+$clean = MailLook::unmark($marked);
+$check(str_starts_with($clean, "# Hello admin!\n") && ! str_contains($clean, '<!--'), 'Livewire\'s markers leave the Markdown: '.json_encode($clean));
+$check(MailLook::unmark("# Hi\n<!-- own comment -->\n") === "# Hi\n<!-- own comment -->\n", 'other comments stay');
+
 // Only lines by a known-looking key, as text of at most 300 characters, and never empty.
 $clean = PanelSettings::mailLines([
     'added_to_server' => '  Welcome!  ', 'tickets' => '', 'reset_password' => str_repeat('x', 301),

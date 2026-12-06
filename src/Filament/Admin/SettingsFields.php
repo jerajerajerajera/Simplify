@@ -251,12 +251,13 @@ final class SettingsFields
     public static function mailPreview(array $draft): string
     {
         try {
-            return (string) MailLook::with(self::draft($draft), fn () => (new MailMessage)
+            // The picture goes into the example itself: its frame has no origin of its own (K-B131).
+            return MailLook::with(self::draft($draft), fn () => MailLook::inlinePictures((string) (new MailMessage)
                 ->greeting(trans('mail.greeting', ['name' => user()->username ?? 'admin']))
                 ->line(trans('mail.added_to_server.body'))
                 ->line(trans('mail.added_to_server.server_name', ['name' => 'Survival']))
                 ->action(trans('mail.added_to_server.action'), url('/'))
-                ->render(), 'added_to_server');
+                ->render()), 'added_to_server');
         } catch (Throwable $error) {
             report($error);
 
@@ -271,14 +272,17 @@ final class SettingsFields
         if ($user === null || ! $user->isRootAdmin()) {
             return;
         }
-        if (! Email::available()) {
+        // With Laravel's "log" mail driver the test email goes to the panel's log: a way to try the look before the mail
+        // server is set up, so it is sent and the message says where it went (K-B132).
+        $logged = Email::logsOnly((string) config('mail.default'));
+        if (! $logged && ! Email::available()) {
             Notification::make()->title(__('simplify::mail.test_no_mail'))->danger()->send();
 
             return;
         }
         try {
             MailLook::with(self::draft($state), fn () => Notifications::sendNow($user, new MailTested($user)));
-            Notification::make()->title(__('simplify::mail.test_sent', ['email' => $user->email]))->success()->send();
+            Notification::make()->title($logged ? __('simplify::mail.test_logged') : __('simplify::mail.test_sent', ['email' => $user->email]))->success()->send();
         } catch (Throwable $error) {
             report($error);
             Notification::make()->title(__('simplify::mail.test_failed'))->body($error->getMessage())->danger()->send();

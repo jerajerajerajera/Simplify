@@ -47,6 +47,12 @@ final class Email
         return ! in_array(strtolower(trim($mailer)), self::NOWHERE, true) && filter_var(trim($from), FILTER_VALIDATE_EMAIL) !== false;
     }
 
+    /** Whether the mail driver writes emails to the panel's log instead of sending them (Laravel's "log"). */
+    public static function logsOnly(string $mailer): bool
+    {
+        return strtolower(trim($mailer)) === 'log';
+    }
+
     /** Pelican's own mail settings, where an admin sets up the mail server. */
     public static function settingsUrl(): ?string
     {
