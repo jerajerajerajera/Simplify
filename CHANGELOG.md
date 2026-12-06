@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.3
+
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 - Settings › Website has two new switches, both on by default. "Server owners choose too": off, only root admins put servers on the website, and owners no longer see Website embed on their server. "Status page at /status on the panel": off, /status on the panel's address is not found any more; a status page on an address of its own keeps working, and links in alerts go there.
 - Every email of the panel now looks the same: Pelican's own emails (account created, added to or removed from a server, server installed, backup completed, test email), the sign-in emails (reset password, the sign-in code), the add-ons' emails such as Hosting's tickets and Simplify's announcements all have Simplify's card with the panel's name and app icon, a button in the panel's colour and one footer. They used the name from `.env` and Laravel's own look before. New tab Settings › Emails: the name in emails, the picture (app icon, logo or none), the button colour (the panel accent, the theme for everyone when Simplify Themes is installed, or your own), the footer and a line of your own above each kind of email, with an example email beside the fields and "Send test email". Pelican's own sentences stay Pelican's.
@@ -22,6 +24,8 @@
 - Fixed: on a phone the Health popup with its nodes open trailed behind your finger while scrolling, and you could only scroll as far as the page under it was long. It now scrolls by itself and ends above the bottom bar.
 - Fixed: on a phone you could not scroll back in a server's console with your finger. A swipe now scrolls the output, and keeps going a little after you let go.
 - Fixed: on a phone the bottom bar (Servers, New, Admin) jumped to another height when the browser's own bar slid away or came back while scrolling. It now grows and shrinks smoothly with it.
+- Thanks to VoiceCrack93 for the iPhone videos that showed these phone issues.
+- Thanks to Markus for the suggestions on rc.1.
 
 ## 2.0.0-rc.2
 
