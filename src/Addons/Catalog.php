@@ -11,7 +11,7 @@ namespace Simplify\Core\Addons;
  */
 final class Catalog
 {
-    public const HUB = 'https://hub.pelican.dev/plugins/';
+    public const HUB = 'https://pelican.dev/plugins/';
 
     /** id => [icon, colour of its card]; the Hub page of each is HUB.id */
     public const ADDONS = [

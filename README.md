@@ -139,7 +139,7 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 
 ## Install
 
-Install Simplify from the [Pelican Hub](https://hub.pelican.dev). Updates come from the Hub only.
+Install Simplify from the [Pelican Hub](https://pelican.dev). Updates come from the Hub only.
 
 A server card background may be up to 10 MB. Under each upload Simplify says how big a picture may be on your panel;
 when nginx or PHP allows less, root admins read there where to raise it, and the setup's system check has a line for
