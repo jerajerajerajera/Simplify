@@ -11,7 +11,10 @@
 
         @if ($settings)
             <x-slot name="controls">
-                <x-filament::button tag="a" :href="$settings" color="warning" size="sm">{{ __($t.'bar_link') }}</x-filament::button>
+                <form method="POST" action="{{ $settings }}">
+                    @csrf
+                    <x-filament::button type="submit" color="warning" size="sm">{{ __($t.'bar_link') }}</x-filament::button>
+                </form>
             </x-slot>
         @endif
     </x-filament::callout>

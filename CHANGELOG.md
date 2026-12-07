@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed: after a server finished installing, its menu kept the installation layout without Files and Backups until you loaded the page again. It now changes by itself.
+- "Turn off" in the maintenance bar now turns maintenance off at once, instead of only opening Settings › General.
+- Fixed: on a phone the panel name could be cut to one letter next to "Attention needed" in December, when the holiday icons stand beside it. The Health button then shows only its heart.
+- Fixed: the setup wizard's subtitle stood beside the breadcrumb on a computer. It now goes under it.
 - Fixed: on a computer the maintenance bar sat half under the page's title row on Simplify's settings pages. It now comes under the page's buttons.
 - Fixed: the example email under Settings › Emails showed "# Hello admin!" as plain text and a broken picture. It now looks like the real email.
 - "Send test email" also works when the panel's mail driver is `log`: the email is written to the panel's log, and the message says so.

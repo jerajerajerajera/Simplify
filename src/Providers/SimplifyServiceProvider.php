@@ -31,6 +31,7 @@ use Simplify\Core\Http\Controllers\AnnouncementEmailsController;
 use Simplify\Core\Http\Controllers\AssetController;
 use Simplify\Core\Http\Controllers\BannerController;
 use Simplify\Core\Http\Controllers\BrandController;
+use Simplify\Core\Http\Controllers\MaintenanceController;
 use Simplify\Core\Http\Controllers\WebAppController;
 use Simplify\Core\Http\Middleware\StatusHost;
 use Simplify\Core\Mail\MailLook;
@@ -91,6 +92,8 @@ final class SimplifyServiceProvider extends ServiceProvider
         Route::get('/simplify/brand/{file}', BrandController::class)
             ->where('file', Brand::FILE_PATTERN)
             ->name('simplify.brand');
+        Route::middleware(['web', 'auth'])->post('/simplify/maintenance/off', MaintenanceController::class)
+            ->name('simplify.maintenance.off');
         Route::middleware(['web', 'auth'])->get('/simplify/banners/{file}', BannerController::class)
             ->where('file', Looks::FILE_PATTERN)
             ->name('simplify.banner');

@@ -30,7 +30,7 @@ const filament = `*{box-sizing:border-box}body{margin:0}
 .fi-header-actions-ctn{display:flex;flex-shrink:0;align-items:center;gap:12px;align-self:flex-end;max-width:100%}
 .fi-header.fi-header-has-subheading .fi-header-actions-ctn{align-self:center}
 .fi-ac{display:flex;flex:1;gap:12px;justify-content:flex-end}.fi-btn{height:36px;padding:0 12px}`;
-const page = (subheading, bar = false) => `<!doctype html><html class="ps-shell ps-shell-menu"><head><meta charset="utf-8">
+const page = (subheading, bar = false, buttons = true) => `<!doctype html><html class="ps-shell ps-shell-menu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${filament}</style>
 <link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/dashboard.css"><link rel="stylesheet" href="file://${css}/simplify.css">
@@ -45,7 +45,7 @@ const page = (subheading, bar = false) => `<!doctype html><html class="ps-shell 
     <main class="fi-main"><div class="fi-page">${bar ? '<div class="ps-maintenance-bar mb-3" style="height:58px">The panel is in maintenance</div>' : ''}<div class="fi-page-header-main-ctn">
       <header class="fi-header ${subheading ? 'fi-header-has-subheading' : ''}">
         <div><h1 class="fi-header-heading">General</h1>${subheading ? '<p class="fi-header-subheading">Version 2.0.0-beta.3 · Changes apply to everyone on this panel after saving.</p>' : ''}</div>
-        <div class="fi-header-actions-ctn"><div class="fi-ac"><button class="fi-btn">Run setup again</button><button class="fi-btn">Save</button></div></div>
+        ${buttons ? '<div class="fi-header-actions-ctn"><div class="fi-ac"><button class="fi-btn">Run setup again</button><button class="fi-btn">Save</button></div></div>' : ''}
       </header>
       <div class="fi-page-main"><div style="height:1600px">Page</div></div>
     </div></div></main>
@@ -69,12 +69,12 @@ let failures = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(detail)}`); if (!ok) failures++; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'simplify-crumb-'));
 for (const [stand, size] of [['d1440', '1440,900'], ['laag1366', '1366,650']]) {
-  for (const [subheading, bar] of [[false, false], [true, false], [true, true]]) {
-    const file = path.join(dir, `${stand}-${subheading}-${bar}.html`);
-    fs.writeFileSync(file, page(subheading, bar));
+  for (const [subheading, bar, buttons = true] of [[false, false], [true, false], [true, true], [true, false, false]]) {
+    const file = path.join(dir, `${stand}-${subheading}-${bar}-${buttons}.html`);
+    fs.writeFileSync(file, page(subheading, bar, buttons));
     const dom = execFileSync(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-background-networking', '--hide-scrollbars', `--window-size=${size}`, '--virtual-time-budget=3000', '--dump-dom', 'file://' + file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 60000 });
     const r = JSON.parse((dom.match(/<pre id="out"[^>]*>([^<]*)<\/pre>/) || [])[1]?.replace(/&quot;/g, '"') || 'null');
-    const name = `${stand}, ${subheading ? 'with' : 'without'} a subheading${bar ? ' and the maintenance bar' : ''}:`;
+    const name = `${stand}, ${subheading ? 'with' : 'without'} a subheading${bar ? ' and the maintenance bar' : ''}${buttons ? '' : ' and no buttons (the setup wizard)'}:`;
     if (!r) { check(`${name} measured`, false, null); continue; }
     check(`${name} the buttons sit in the middle of the breadcrumb's row`, r.buttons.every((b) => Math.abs(b.middle - r.crumb.middle) <= 2), r);
     check(`${name} the buttons keep room under the header`, r.buttons.every((b) => b.top >= r.top.bottom + 8), r);

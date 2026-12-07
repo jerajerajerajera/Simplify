@@ -3120,6 +3120,31 @@ step('maintenance mode closes the panel pages for everyone but root admins and "
         if (! str_contains((string) $page->getContent(), 'data-simplify-maintenance')) {
             throw new RuntimeException('a root admin got no maintenance bar');
         }
+        // "Turn off" in the bar turns maintenance off at once, for root admins only (rc.5 test lab: it only linked to
+        // Settings › General, where it did nothing).
+        $off = route('simplify.maintenance.off');
+        if (! str_contains((string) $page->getContent(), 'action="'.$off.'"')) {
+            throw new RuntimeException('the maintenance bar has no Turn off that turns it off');
+        }
+        $post = function (User $user) use ($off): TestResponse {
+            $client = new class(app())
+            {
+                use InteractsWithAuthentication, InteractsWithSession, MakesHttpRequests;
+
+                public function __construct(public $app) {}
+            };
+            app('session')->flush();
+            app('auth')->forgetGuards();
+
+            return $client->actingAs($user)->withSession(['_token' => 'smoke-token'])->post($off, ['_token' => 'smoke-token']);
+        };
+        if ($post($helper->fresh())->getStatusCode() !== 403 || ! PanelSettings::get('maintenance')) {
+            throw new RuntimeException('someone who is no root admin could turn maintenance off');
+        }
+        if (! $post($admin)->isRedirect() || PanelSettings::get('maintenance')) {
+            throw new RuntimeException('Turn off in the maintenance bar did not turn maintenance off');
+        }
+        PanelSettings::save(['maintenance' => true]);
         // At the expected end with "Turn off automatically" the panel opens again and root admins are told.
         $admin->notifications()->where('data->title', __('simplify::maintenance.ended'))->delete();
         PanelSettings::save(['maintenance_until' => now()->subMinute()->format('Y-m-d H:i:s'), 'maintenance_auto_off' => true]);
