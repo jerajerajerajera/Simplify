@@ -287,6 +287,7 @@
         if (this.server?.setup === 'installing' && !server.setup) {
           this.installReady = true;
           if (this.installNotify) this.notifyInstalled();
+          this.refreshMenu();
         }
         this.server = server;
         const u = server.usage || {};
@@ -419,6 +420,26 @@
           try { await Notification.requestPermission(); } catch {}
         }
         this.installNotify = !this.installNotify;
+      },
+      /**
+       * The server's menu as it is now: during an installation Pelican offers no Files or Backups, and the menu (kept
+       * while the page next to it changes) stayed that way after the installation until the page was loaded again
+       * (rc.5 test lab). The menu beside the page and the phone's Sections sheet are taken from the page as it is now.
+       */
+      async refreshMenu() {
+        try {
+          const menus = ['.ps-server-menu', '#ps-phone-more-menu'].map((selector) => [selector, document.querySelector(selector)]).filter(([, el]) => el);
+          if (!menus.length) return;
+          const response = await fetch(location.href, { credentials: 'same-origin', headers: { Accept: 'text/html' } });
+          if (!response.ok) return;
+          const fresh = new DOMParser().parseFromString(await response.text(), 'text/html');
+          for (const [selector, el] of menus) {
+            const next = fresh.querySelector(selector);
+            if (!next || !el.isConnected) continue;
+            if (window.Alpine?.morph) window.Alpine.morph(el, next.outerHTML);
+            else if (selector === '.ps-server-menu') el.replaceWith(document.importNode(next, true));
+          }
+        } catch {}
       },
       notifyInstalled() {
         const name = this.server?.name;

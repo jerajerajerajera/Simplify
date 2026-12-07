@@ -89,8 +89,7 @@ final class Maintenance
     }
 
     /**
-     * The bar over every page for whoever passes while maintenance is on, with "Turn off" (Settings › General) for
-     * root admins. Empty when maintenance is off.
+     * The bar over every page for whoever passes while maintenance is on, with "Turn off" for root admins. Empty when maintenance is off.
      */
     public static function bar(): string
     {
@@ -99,7 +98,8 @@ final class Maintenance
             if (! self::on() || ! self::canPass($user)) {
                 return '';
             }
-            $settings = $user?->isRootAdmin() ? Settings::getUrl(['tab' => 'general'], panel: 'admin') : null;
+            // Root admins turn it off right here, as with the switch under Settings › General.
+            $settings = $user?->isRootAdmin() ? route('simplify.maintenance.off') : null;
 
             return view('simplify::maintenance-bar', [
                 'until' => self::until(),

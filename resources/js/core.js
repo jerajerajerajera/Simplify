@@ -346,7 +346,12 @@
         const range = document.createRange();
         range.selectNodeContents(el);
         const ends = [...range.getClientRects()].filter((r) => r.width > 0).map((r) => r.right);
-        return ends.length ? Math.max(...ends) - el.getBoundingClientRect().left : el.offsetWidth;
+        // What stands after a shortened name (December's holiday icons) moved left with it: it needs the cut part too,
+        // or the name stayed cut to one letter beside a long word (rc.5 test lab).
+        const cut = [...el.querySelectorAll('.ps-panel-name')].reduce((sum, name) => sum + Math.max(0, name.scrollWidth - name.clientWidth), 0);
+        const after = [...el.querySelectorAll('.ps-identity > *')].filter((part) => part.offsetParent && part.getBoundingClientRect().width > 0).map((part) => part.getBoundingClientRect().right + cut);
+        const end = Math.max(...ends, ...after);
+        return Number.isFinite(end) ? end - el.getBoundingClientRect().left : el.offsetWidth;
       };
       const used = parts.reduce((sum, el) => sum + (el.matches('.ps-info-notes') ? 0 : el === heading ? text(el) : el.offsetWidth), 0)
         + gap * Math.max(0, parts.length - 1);
@@ -354,7 +359,13 @@
       const show = icon ? free >= word.offsetWidth + (beside || 48) - button.offsetWidth + 8 : free >= 0 && word.scrollWidth <= word.clientWidth + 1;
       if (show === icon) button.classList.toggle('ps-icon-only', !show);
     };
-    if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(top || button);
+    if (window.ResizeObserver) {
+      const resized = new ResizeObserver(() => fit());
+      resized.observe(top || button);
+      // What stands beside the name can grow after the page is drawn without the bar changing size: December's holiday
+      // icons show once their styling is there (K-B126), and the name was then cut to one letter (rc.5 test lab).
+      top?.querySelectorAll(':scope > .ps-heading .ps-identity > *').forEach((el) => resized.observe(el));
+    }
     if (window.MutationObserver) {
       new MutationObserver(() => fit()).observe(word, { childList: true, characterData: true, subtree: true });
       new MutationObserver(() => fit()).observe(button, { attributes: true, attributeFilter: ['style'] });

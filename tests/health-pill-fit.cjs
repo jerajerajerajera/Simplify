@@ -25,13 +25,13 @@ const core = fs.readFileSync(path.join(root, 'js', 'core.js'), 'utf8').replace(/
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // The top bar as dashboard/header.blade.php renders it on the overview, with the create button and the bell and account.
-const page = (brand, word) => `<!doctype html><html><head><meta charset="utf-8">
+const page = (brand, word, late = false) => `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/components.css"><link rel="stylesheet" href="file://${css}/dashboard.css">
+<link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/components.css"><link rel="stylesheet" href="file://${css}/dashboard.css"><link rel="stylesheet" href="file://${css}/seasons.css">
 <style>*,::before,::after{box-sizing:border-box}body{margin:0}</style>
 </head><body><div class="ps"><div class="ps-main">
 <header class="ps-top">
-  <div class="ps-heading"><div class="ps-identity"><a href="#"><h1 class="ps-brand"><span class="ps-panel-name">${esc(brand)}</span><span class="ps-title-pelican">× Pelican</span></h1></a></div></div>
+  <div class="ps-heading"><div class="ps-identity"><a href="#"><h1 class="ps-brand"><span class="ps-panel-name">${esc(brand)}</span><span class="ps-title-pelican">× Pelican</span></h1></a>${late ? '<span class="ps-season-badges" hidden><button type="button" class="ps-season-badge"><svg></svg></button><button type="button" class="ps-season-badge"><svg></svg></button></span>' : ''}</div></div>
   <nav class="ps-top-actions">
     <div class="ps-top-overview">
       <button type="button" class="ps-btn ps-health-pill healthy"><svg aria-hidden="true"></svg><span>${esc(word)}</span></button>
@@ -50,12 +50,15 @@ const page = (brand, word) => `<!doctype html><html><head><meta charset="utf-8">
 <script>
   const pill = document.querySelector('.ps-health-pill');
   window.Simplify.fitWord(pill);
+  // December's holiday icons beside the name show after the page is drawn (seasons.js, K-B126).
+  setTimeout(() => document.querySelector('.ps-season-badges')?.removeAttribute('hidden'), 150);
   addEventListener('load', () => setTimeout(() => {
     const word = pill.querySelector('span'), top = document.querySelector('.ps-top');
     const measure = () => ({
       word: word.getBoundingClientRect().width > 0 && getComputedStyle(word).visibility !== 'hidden', iconOnly: pill.classList.contains('ps-icon-only'),
       ink: getComputedStyle(word).color, ground: getComputedStyle(pill).backgroundColor,
       wordCut: word.scrollWidth > word.clientWidth + 1, pill: Math.round(pill.getBoundingClientRect().width),
+      nameCut: (() => { const n = document.querySelector('.ps-panel-name'); return n.scrollWidth > n.clientWidth + 1; })(),
       headingOverflow: (() => { const h = document.querySelector('.ps-heading'); return h.scrollWidth > h.clientWidth + 1; })(),
       topOverflow: top.scrollWidth > top.clientWidth + 1, width: innerWidth, pageScrollX: document.documentElement.scrollWidth - innerWidth,
     });
@@ -80,6 +83,7 @@ const cases = [
   ['phone 390, long word: the heart alone', '390,844', 'ICE PANEL', 'Teilweise nicht verfügbar', false],
   ['phone 390, long panel name: the heart alone', '390,844', 'Deckzwabbers Gameservers Nederland', 'Alles O.K.', false, false],
   ['phone 320, "Hohe Auslastung": the heart alone', '320,700', 'ICE PANEL', 'Hohe Auslastung', false],
+  ['phone 375, "Pelican", two holiday icons that come later, "Attention needed": the heart alone, the name in full (rc.5 test lab)', '375,812', 'Pelican', 'Attention needed', false, true, true],
   ['computer 1440, long word: the word shows', '1440,900', 'Deckzwabbers Gameservers', 'Teilweise nicht verfügbar', true],
 ];
 
@@ -131,13 +135,14 @@ const contrast = (a, b) => { const [x, y] = [luminance(channels(a)), luminance(c
 let failures = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(detail)}`); if (!ok) failures++; };
 (async () => {
-  for (const [name, size, brand, word, wordShows, shortShows = true] of cases) {
+  for (const [name, size, brand, word, wordShows, shortShows = true, late = false] of cases) {
     const [width, height] = size.split(',').map(Number);
-    const r = await run(page(brand, word), width, height);
+    const r = await run(page(brand, word, late), width, height);
     if (!r) { check(`${name} (measured)`, false, null); continue; }
     const fits = wordShows ? r.word && !r.iconOnly && !r.wordCut : !r.word && r.iconOnly;
     if (r.word) check(`${name}; the word reads on the button (4.5:1)`, contrast(r.ink, r.ground) >= 4.5, { ink: r.ink, ground: r.ground, ratio: contrast(r.ink, r.ground).toFixed(2) });
     check(`${name}; the button stays put (no word/heart loop)`, r.flipsAfter === 0, { flipsAfter: r.flipsAfter, settled: r.settled });
+    if (late) check(`${name}; the name is not cut`, !r.nameCut, r);
     check(name, r.width === width && fits && !r.topOverflow && !r.headingOverflow && r.pageScrollX <= 0, r);
     if (shortShows) check(`${name}; a short word afterwards shows`, r.short.word && !r.short.iconOnly && !r.short.topOverflow, r.short);
     else check(`${name}; a short word afterwards: still the heart, the name ends in "…" within its room`, r.short.iconOnly && !r.short.headingOverflow && !r.short.topOverflow, r.short);
