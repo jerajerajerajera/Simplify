@@ -19,6 +19,7 @@ use Boquizo\FilamentLogViewer\Pages\ListLogs as LogViewerPage;
 use Carbon\CarbonImmutable;
 use Filament\Actions\ActionGroup;
 use Filament\Auth\Notifications\ResetPassword;
+use Filament\Navigation\NavigationManager;
 use Filament\Notifications\Notification;
 use Filament\Support\Colors\Color;
 use Illuminate\Contracts\Console\Kernel;
@@ -165,7 +166,7 @@ function visit(User $user, string $url, array $headers = []): TestResponse
     // would keep the menu of the panel visited before.
     app('session')->flush();
     app('auth')->forgetGuards();
-    app()->forgetInstance(Filament\Navigation\NavigationManager::class);
+    app()->forgetInstance(NavigationManager::class);
 
     return $client->actingAs($user)->get($url, $headers);
 }
