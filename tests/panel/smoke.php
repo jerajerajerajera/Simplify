@@ -160,6 +160,13 @@ function visit(User $user, string $url, array $headers = []): TestResponse
         public function __construct(public $app) {}
     };
 
+    // Each visit as its own request, as on a real panel: Pelican rc.5 ties the session to the signed-in device
+    // (TrackUserSession), so a session left by another user's visit would sign this one out, and Filament's navigation
+    // would keep the menu of the panel visited before.
+    app('session')->flush();
+    app('auth')->forgetGuards();
+    app()->forgetInstance(Filament\Navigation\NavigationManager::class);
+
     return $client->actingAs($user)->get($url, $headers);
 }
 // Livewire's own assertions need PHPUnit's configuration, which a plain script does not have.
