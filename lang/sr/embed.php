@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adresa nije odgovorila: :error',
         'state_permission' => 'Cloudflare tokenu treba još jedna dozvola',
         'state_permission_help' => 'Dodajte :permission tokenu u Subdomains, pa ponovo pritisnite Sačuvaj.',
+        'state_permission_rules_help' => 'Cloudflare не може да провери сертификат за ову адресу, па Simplify поставља SSL „Full“ само за њу помоћу Configuration Rule. Токену у Subdomains треба дозвола :permission, одвојена од DNS и Zone Settings. Додајте је и поново притисните Сачувај, или сами поставите SSL на Full за ову адресу у Cloudflare-у.',
         'state_cloudflare' => 'Cloudflare je odbio',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Naslov stranice',

@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'In Cloudflare, create an API token with only Zone → DNS → Edit for this domain, paste it here and press Test: Simplify checks the token and finds the zone itself. The token is stored encrypted and never shown again.',
+        'token_rules' => 'Using a status page on an address of its own (Settings › Website)? Also give the token Zone → Config Rules → Edit.',
         'api_token' => 'API token',
         'token_saved' => 'A token is saved. Leave empty to keep it.',
         'token_paste' => 'Paste the token from Cloudflare',

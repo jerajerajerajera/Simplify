@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare에서 이 도메인에 대해 Zone → DNS → Edit 권한만 있는 API 토큰을 만들어 여기에 붙여 넣고 테스트를 누르세요. Simplify가 토큰을 확인하고 영역을 직접 찾습니다. 토큰은 암호화되어 저장되며 다시 표시되지 않습니다.',
+        'token_rules' => '자체 주소의 상태 페이지(Settings › Website)를 사용하나요? 토큰에 Zone → Config Rules → Edit 권한도 주세요.',
         'api_token' => 'API 토큰',
         'token_saved' => '저장된 토큰이 있습니다. 유지하려면 비워 두세요.',
         'token_paste' => 'Cloudflare의 토큰을 붙여 넣으세요',

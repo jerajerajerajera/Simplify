@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Адресът не отговори: :error',
         'state_permission' => 'Токенът на Cloudflare има нужда от още едно право',
         'state_permission_help' => 'Добавете :permission към токена в Subdomains и натиснете Запази отново.',
+        'state_permission_rules_help' => 'Cloudflare не може да провери сертификата за този адрес, затова Simplify задава SSL „Full“ само за този адрес с Configuration Rule. Токенът в Subdomains има нужда от :permission, отделно от DNS и Zone Settings. Добавете го и натиснете Запази отново или сами задайте SSL на Full за този адрес в Cloudflare.',
         'state_cloudflare' => 'Cloudflare отказа',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Заглавие на страницата',

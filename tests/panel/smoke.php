@@ -2600,6 +2600,14 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         if ($result['state'] !== 'permission' || $result['error'] !== StatusAddress::PERMISSION_RULES) {
             throw new RuntimeException('a missing permission was not reported: '.json_encode($result));
         }
+        // K-B140: the message says what the rule is for, that it is not DNS or Zone Settings, and the way without it.
+        $text = StatusAddress::message($result, 'live.example.com');
+        if (! str_contains($text, StatusAddress::PERMISSION_RULES) || ! str_contains($text, 'Zone Settings') || ! str_contains($text, 'Full')) {
+            throw new RuntimeException('the Config Rules permission message does not explain itself: '.$text);
+        }
+        if (str_contains(StatusAddress::message(['state' => 'permission', 'code' => 0, 'to' => '', 'error' => StatusAddress::PERMISSION_DNS]), 'Configuration Rule')) {
+            throw new RuntimeException('the DNS permission message talks about the SSL rule');
+        }
         $cf['deny'] = '';
         // Removed: nothing of Simplify is left.
         if (StatusAddress::apply('live.example.com', '', $cloudflare, $probe)['state'] !== 'none' || array_column($cf['records'], 'name') !== ['other.example.com']) {

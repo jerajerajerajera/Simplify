@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => '在 Cloudflare 中為此網域建立一個只具有 Zone → DNS → Edit 權限的 API 權杖，貼到這裡並點擊「測試」：Simplify 會檢查權杖並自動找到區域。權杖會加密儲存，且不會再次顯示。',
+        'token_rules' => '在獨立位址上使用狀態頁 (Settings › Website)？請同時為權杖授予 Zone → Config Rules → Edit。',
         'api_token' => 'API 權杖',
         'token_saved' => '已儲存一個權杖。留空即可保留。',
         'token_paste' => '貼上 Cloudflare 中的權杖',

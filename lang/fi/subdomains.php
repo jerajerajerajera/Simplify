@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Luo Cloudflaressa API-tunnus, jolla on vain Zone → DNS → Edit tälle verkkotunnukselle, liitä se tähän ja paina Testaa: Simplify tarkistaa tunnuksen ja löytää vyöhykkeen itse. Tunnus tallennetaan salattuna eikä sitä näytetä enää koskaan.',
+        'token_rules' => 'Käytätkö tilasivua omassa osoitteessaan (Settings › Website)? Anna tunnukselle myös Zone → Config Rules → Edit.',
         'api_token' => 'API-tunnus',
         'token_saved' => 'Tunnus on tallennettu. Jätä tyhjäksi säilyttääksesi sen.',
         'token_paste' => 'Liitä tunnus Cloudflaresta',

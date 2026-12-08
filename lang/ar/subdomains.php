@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'في Cloudflare، أنشئ رمز API بصلاحية Zone → DNS → Edit فقط لهذا النطاق، والصقه هنا واضغط اختبار: يتحقق Simplify من الرمز ويجد المنطقة بنفسه. يُخزَّن الرمز مشفرًا ولا يُعرض مرة أخرى أبدًا.',
+        'token_rules' => 'هل تستخدم صفحة حالة على عنوان خاص بها (Settings › Website)؟ امنح الرمز أيضًا Zone → Config Rules → Edit.',
         'api_token' => 'رمز API',
         'token_saved' => 'يوجد رمز محفوظ. اترك الحقل فارغًا للإبقاء عليه.',
         'token_paste' => 'الصق الرمز من Cloudflare',

@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'A cím nem válaszolt: :error',
         'state_permission' => 'A Cloudflare-tokennek még egy jogosultság kell',
         'state_permission_help' => 'Add hozzá a(z) :permission jogot a tokenhez a Subdomains alatt, majd nyomd meg újra a Mentést.',
+        'state_permission_rules_help' => 'A Cloudflare nem tudja ellenőrizni ennek a címnek a tanúsítványát, ezért a Simplify egy Configuration Rule segítségével csak erre a címre "Full" SSL-t állít be. Ehhez a Subdomains alatti tokennek :permission jogosultság kell, ami külön van a DNS-től és a Zone Settingstől. Add hozzá és nyomd meg újra a Mentést, vagy állítsd be magad a Cloudflare-ben a Full SSL-t erre a címre.',
         'state_cloudflare' => 'A Cloudflare elutasította',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Oldal címe',

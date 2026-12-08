@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adressen svarte ikke: :error',
         'state_permission' => 'Cloudflare-tokenet trenger én tillatelse til',
         'state_permission_help' => 'Legg :permission til tokenet under Subdomains, og trykk Lagre igjen.',
+        'state_permission_rules_help' => 'Cloudflare kan ikke sjekke sertifikatet for denne adressen, så Simplify setter SSL «Full» bare for denne adressen med en Configuration Rule. Tokenet under Subdomains trenger :permission, som er atskilt fra DNS og Zone Settings. Legg den til og trykk Lagre igjen, eller sett SSL til Full for denne adressen selv i Cloudflare.',
         'state_cloudflare' => 'Cloudflare avviste',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Sidetittel',

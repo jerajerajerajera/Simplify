@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adres yanıt vermedi: :error',
         'state_permission' => 'Cloudflare token\'ının bir izne daha ihtiyacı var',
         'state_permission_help' => 'Subdomains altında token\'a :permission ekleyin ve yeniden Kaydet\'e basın.',
+        'state_permission_rules_help' => 'Cloudflare bu adresin sertifikasını denetleyemiyor, bu yüzden Simplify bir Configuration Rule ile yalnızca bu adres için SSL "Full" ayarlar. Bunun için Subdomains altındaki belirtecin DNS ve Zone Settings\'ten ayrı olan :permission iznine ihtiyacı var. Ekleyip yeniden Kaydet\'e basın ya da Cloudflare\'de bu adres için SSL\'i kendiniz Full yapın.',
         'state_cloudflare' => 'Cloudflare reddetti',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Sayfa başlığı',

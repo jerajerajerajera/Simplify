@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Di Cloudflare, buat token API yang hanya punya Zone → DNS → Edit untuk domain ini, tempel di sini, lalu tekan Uji: Simplify memeriksa token dan menemukan zonanya sendiri. Token disimpan terenkripsi dan tidak pernah ditampilkan lagi.',
+        'token_rules' => 'Memakai halaman status di alamatnya sendiri (Settings › Website)? Beri token juga Zone → Config Rules → Edit.',
         'api_token' => 'Token API',
         'token_saved' => 'Ada token tersimpan. Biarkan kosong untuk mempertahankannya.',
         'token_paste' => 'Tempel token dari Cloudflare',

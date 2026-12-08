@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'No Cloudflare, crie um token de API apenas com Zone → DNS → Edit para este domínio, cole-o aqui e carregue em Testar: o Simplify verifica o token e encontra a zona sozinho. O token é guardado encriptado e nunca mais é mostrado.',
+        'token_rules' => 'Usa uma página de estado num endereço próprio (Settings › Website)? Dê também ao token Zone → Config Rules → Edit.',
         'api_token' => 'Token de API',
         'token_saved' => 'Há um token guardado. Deixe vazio para o manter.',
         'token_paste' => 'Cole o token do Cloudflare',

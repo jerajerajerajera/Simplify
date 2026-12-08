@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Địa chỉ không trả lời: :error',
         'state_permission' => 'Token Cloudflare cần thêm một quyền',
         'state_permission_help' => 'Thêm :permission vào token trong Subdomains rồi nhấn Lưu lại.',
+        'state_permission_rules_help' => 'Cloudflare không thể kiểm tra chứng chỉ của địa chỉ này, nên Simplify đặt SSL "Full" chỉ cho địa chỉ này bằng một Configuration Rule. Token trong Subdomains cần quyền :permission, tách biệt với DNS và Zone Settings. Thêm quyền đó rồi bấm Lưu lại, hoặc tự đặt SSL thành Full cho địa chỉ này trong Cloudflare.',
         'state_cloudflare' => 'Cloudflare từ chối',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Tiêu đề trang',

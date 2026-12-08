@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Die Adresse antwortete nicht: :error',
         'state_permission' => 'Das Cloudflare-Token braucht noch eine Berechtigung',
         'state_permission_help' => 'Füge dem Token unter Subdomains :permission hinzu und drück erneut Speichern.',
+        'state_permission_rules_help' => 'Cloudflare kann das Zertifikat für diese Adresse nicht prüfen, daher setzt Simplify mit einer Configuration Rule SSL "Full" nur für diese Adresse. Dafür braucht das Token unter Subdomains :permission, getrennt von DNS und Zone Settings. Füge es hinzu und drück erneut Speichern, oder setze SSL für diese Adresse selbst in Cloudflare auf Full.',
         'state_cloudflare' => 'Cloudflare hat abgelehnt',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Seitentitel',

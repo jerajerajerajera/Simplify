@@ -487,7 +487,11 @@ final class StatusAddress
      */
     public static function message(array $state, string $host = ''): string
     {
-        return __('simplify::embed.settings.state_'.$state['state'].'_help', [
+        // The SSL rule's permission gets its own words: why it is needed, that it is not DNS or Zone Settings, and the
+        // way without it (Londikk_ 7-12, K-B140).
+        $key = $state['state'] === 'permission' && $state['error'] === self::PERMISSION_RULES ? 'permission_rules' : $state['state'];
+
+        return __('simplify::embed.settings.state_'.$key.'_help', [
             'host' => $host,
             'url' => 'https://'.$host,
             'to' => $state['to'],

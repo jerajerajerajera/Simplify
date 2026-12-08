@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare でこのドメインに対して Zone → DNS → Edit だけを持つ API トークンを作成し、ここに貼り付けて「テスト」を押してください。Simplify がトークンを確認し、ゾーンを自動で見つけます。トークンは暗号化して保存され、二度と表示されません。',
+        'token_rules' => '独自アドレスのステータスページ (Settings › Website) を使う場合は、トークンに Zone → Config Rules → Edit も付けてください。',
         'api_token' => 'API トークン',
         'token_saved' => 'トークンが保存されています。そのままにするには空欄のままにしてください。',
         'token_paste' => 'Cloudflare のトークンを貼り付け',

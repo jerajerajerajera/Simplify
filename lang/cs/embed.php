@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adresa neodpověděla: :error',
         'state_permission' => 'Token Cloudflare potřebuje ještě jedno oprávnění',
         'state_permission_help' => 'Přidejte :permission k tokenu v Subdomains a znovu stiskněte Uložit.',
+        'state_permission_rules_help' => 'Cloudflare nemůže ověřit certifikát této adresy, proto Simplify nastaví SSL „Full“ jen pro tuto adresu pomocí Configuration Rule. Token v Subdomains potřebuje oprávnění :permission, oddělené od DNS a Zone Settings. Přidejte ho a znovu stiskněte Uložit, nebo si SSL pro tuto adresu nastavte na Full v Cloudflare sami.',
         'state_cloudflare' => 'Cloudflare odmítl',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Název stránky',

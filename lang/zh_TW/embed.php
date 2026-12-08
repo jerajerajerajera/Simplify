@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => '此網址沒有回應：:error',
         'state_permission' => 'Cloudflare 權杖還需要一項權限',
         'state_permission_help' => '在 Subdomains 為權杖加入 :permission，然後再按一次儲存。',
+        'state_permission_rules_help' => 'Cloudflare 無法檢查此位址的憑證，因此 Simplify 會用 Configuration Rule 僅為此位址設定 SSL "Full"。這需要 Subdomains 下的權杖具有 :permission 權限，它與 DNS 和 Zone Settings 是分開的。新增後再按一次儲存，或自行在 Cloudflare 將此位址的 SSL 設為 Full。',
         'state_cloudflare' => 'Cloudflare 拒絕了',
         'state_cloudflare_help' => ':error',
         'page_title' => '頁面標題',

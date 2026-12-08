@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adressen svarade inte: :error',
         'state_permission' => 'Cloudflare-token behöver en behörighet till',
         'state_permission_help' => 'Lägg till :permission i token under Subdomains och tryck Spara igen.',
+        'state_permission_rules_help' => 'Cloudflare kan inte kontrollera certifikatet för den här adressen, så Simplify ställer in SSL "Full" bara för den här adressen med en Configuration Rule. Token under Subdomains behöver :permission, som är skild från DNS och Zone Settings. Lägg till den och tryck Spara igen, eller ställ själv in SSL på Full för adressen i Cloudflare.',
         'state_cloudflare' => 'Cloudflare nekade',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Sidrubrik',

@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'În Cloudflare, creați un token API doar cu Zone → DNS → Edit pentru acest domeniu, lipiți-l aici și apăsați Testați: Simplify verifică tokenul și găsește singur zona. Tokenul este păstrat criptat și nu mai este afișat niciodată.',
+        'token_rules' => 'Folosești o pagină de stare pe o adresă proprie (Settings › Website)? Dă tokenului și Zone → Config Rules → Edit.',
         'api_token' => 'Token API',
         'token_saved' => 'Un token este salvat. Lăsați gol pentru a-l păstra.',
         'token_paste' => 'Lipiți tokenul din Cloudflare',

@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adres nie odpowiedział: :error',
         'state_permission' => 'Token Cloudflare potrzebuje jeszcze jednego uprawnienia',
         'state_permission_help' => 'Dodaj :permission do tokenu w Subdomains i ponownie naciśnij Zapisz.',
+        'state_permission_rules_help' => 'Cloudflare nie może sprawdzić certyfikatu tego adresu, więc Simplify ustawia SSL „Full” tylko dla tego adresu za pomocą Configuration Rule. Token w Subdomains potrzebuje uprawnienia :permission, osobnego od DNS i Zone Settings. Dodaj je i ponownie kliknij Zapisz albo sam ustaw SSL na Full dla tego adresu w Cloudflare.',
         'state_cloudflare' => 'Cloudflare odmówił',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Tytuł strony',

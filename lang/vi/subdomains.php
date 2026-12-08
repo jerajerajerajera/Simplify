@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Trong Cloudflare, tạo một API token chỉ có quyền Zone → DNS → Edit cho tên miền này, dán vào đây rồi nhấn Kiểm tra: Simplify kiểm tra token và tự tìm vùng. Token được lưu mã hóa và không bao giờ hiện lại.',
+        'token_rules' => 'Bạn dùng trang trạng thái trên địa chỉ riêng (Settings › Website)? Hãy cấp thêm cho token quyền Zone → Config Rules → Edit.',
         'api_token' => 'API token',
         'token_saved' => 'Đã lưu một token. Để trống để giữ nguyên.',
         'token_paste' => 'Dán token từ Cloudflare',

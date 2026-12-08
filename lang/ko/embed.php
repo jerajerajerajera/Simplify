@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => '주소가 응답하지 않았습니다: :error',
         'state_permission' => 'Cloudflare 토큰에 권한이 하나 더 필요합니다',
         'state_permission_help' => 'Subdomains에서 토큰에 :permission을(를) 추가하고 다시 저장을 누르세요.',
+        'state_permission_rules_help' => 'Cloudflare가 이 주소의 인증서를 확인할 수 없어 Simplify가 Configuration Rule로 이 주소에만 SSL "Full"을 설정합니다. 이를 위해 Subdomains의 토큰에 :permission 권한이 필요하며, 이는 DNS 및 Zone Settings와 별개입니다. 권한을 추가하고 다시 저장하거나, Cloudflare에서 이 주소의 SSL을 직접 Full로 설정하세요.',
         'state_cloudflare' => 'Cloudflare가 거부했습니다',
         'state_cloudflare_help' => ':error',
         'page_title' => '페이지 제목',

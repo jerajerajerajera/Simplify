@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Η διεύθυνση δεν απάντησε: :error',
         'state_permission' => 'Το token του Cloudflare χρειάζεται ένα ακόμα δικαίωμα',
         'state_permission_help' => 'Προσθέστε το :permission στο token στο Subdomains και πατήστε ξανά Αποθήκευση.',
+        'state_permission_rules_help' => 'Το Cloudflare δεν μπορεί να ελέγξει το πιστοποιητικό αυτής της διεύθυνσης, οπότε το Simplify ορίζει SSL "Full" μόνο για αυτή με ένα Configuration Rule. Το token στο Subdomains χρειάζεται :permission, ξεχωριστό από DNS και Zone Settings. Προσθέστε το και πατήστε ξανά Αποθήκευση, ή ορίστε μόνοι σας SSL Full για αυτή τη διεύθυνση στο Cloudflare.',
         'state_cloudflare' => 'Το Cloudflare αρνήθηκε',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Τίτλος σελίδας',

@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Osoite ei vastannut: :error',
         'state_permission' => 'Cloudflare-tunnus tarvitsee vielä yhden oikeuden',
         'state_permission_help' => 'Lisää :permission tunnukseen kohdassa Subdomains ja paina Tallenna uudelleen.',
+        'state_permission_rules_help' => 'Cloudflare ei voi tarkistaa tämän osoitteen varmennetta, joten Simplify asettaa SSL:n tilaan "Full" vain tälle osoitteelle Configuration Rulella. Subdomainsin tunnus tarvitsee oikeuden :permission, joka on erillinen DNS:stä ja Zone Settingsistä. Lisää se ja paina Tallenna uudelleen, tai aseta SSL itse tilaan Full tälle osoitteelle Cloudflaressa.',
         'state_cloudflare' => 'Cloudflare kieltäytyi',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Sivun otsikko',

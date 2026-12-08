@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'La dirección no respondió: :error',
         'state_permission' => 'El token de Cloudflare necesita un permiso más',
         'state_permission_help' => 'Añade :permission al token en Subdomains y pulsa Guardar de nuevo.',
+        'state_permission_rules_help' => 'Cloudflare no puede comprobar el certificado de esta dirección, así que Simplify pone SSL en "Full" solo para esta dirección con una Configuration Rule. El token en Subdomains necesita :permission, que es distinto de DNS y Zone Settings. Añádelo y pulsa Guardar de nuevo, o pon tú mismo SSL en Full para esta dirección en Cloudflare.',
         'state_cloudflare' => 'Cloudflare lo rechazó',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Título de la página',

@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Adresas neatsakė: :error',
         'state_permission' => 'Cloudflare raktui reikia dar vieno leidimo',
         'state_permission_help' => 'Pridėkite :permission raktui skiltyje Subdomains ir vėl paspauskite Išsaugoti.',
+        'state_permission_rules_help' => 'Cloudflare negali patikrinti šio adreso sertifikato, todėl Simplify su Configuration Rule nustato SSL „Full“ tik šiam adresui. Žetonui skiltyje Subdomains reikia teisės :permission, atskiros nuo DNS ir Zone Settings. Pridėkite ją ir dar kartą spauskite Išsaugoti, arba patys nustatykite SSL į Full šiam adresui Cloudflare.',
         'state_cloudflare' => 'Cloudflare atsisakė',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Puslapio pavadinimas',
