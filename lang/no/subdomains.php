@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Opprett i Cloudflare et API-token med bare Zone → DNS → Edit for dette domenet, lim det inn her og trykk Test: Simplify sjekker tokenet og finner sonen selv. Tokenet lagres kryptert og vises aldri igjen.',
+        'token_rules' => 'Bruker du en statusside på egen adresse (Settings › Website)? Gi da også tokenet Zone → Config Rules → Edit.',
         'api_token' => 'API-token',
         'token_saved' => 'Et token er lagret. La feltet stå tomt for å beholde det.',
         'token_paste' => 'Lim inn tokenet fra Cloudflare',

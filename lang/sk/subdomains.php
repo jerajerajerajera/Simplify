@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'V Cloudflare vytvorte API token len s oprávnením Zone → DNS → Edit pre túto doménu, vložte ho sem a kliknite na Otestovať: Simplify token overí a zónu nájde sám. Token sa ukladá šifrovane a už sa nikdy nezobrazí.',
+        'token_rules' => 'Používate stavovú stránku na vlastnej adrese (Settings › Website)? Dajte tokenu aj Zone → Config Rules → Edit.',
         'api_token' => 'API token',
         'token_saved' => 'Token je uložený. Nechajte prázdne, aby zostal.',
         'token_paste' => 'Vložte token z Cloudflare',

@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Alamat tidak menjawab: :error',
         'state_permission' => 'Token Cloudflare butuh satu izin lagi',
         'state_permission_help' => 'Tambahkan :permission ke token di Subdomains, lalu tekan Simpan lagi.',
+        'state_permission_rules_help' => 'Cloudflare tidak bisa memeriksa sertifikat untuk alamat ini, jadi Simplify mengatur SSL "Full" hanya untuk alamat ini dengan Configuration Rule. Token di Subdomains memerlukan :permission, yang terpisah dari DNS dan Zone Settings. Tambahkan lalu tekan Simpan lagi, atau atur sendiri SSL ke Full untuk alamat ini di Cloudflare.',
         'state_cloudflare' => 'Cloudflare menolak',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Judul halaman',

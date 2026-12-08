@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare sukurkite API raktą tik su Zone → DNS → Edit šiam domenui, įklijuokite jį čia ir spauskite Tikrinti: Simplify patikrins raktą ir pats suras zoną. Raktas saugomas užšifruotas ir daugiau niekada nerodomas.',
+        'token_rules' => 'Naudojate būsenos puslapį savo adresu (Settings › Website)? Suteikite žetonui ir Zone → Config Rules → Edit.',
         'api_token' => 'API raktas',
         'token_saved' => 'Raktas išsaugotas. Palikite tuščią, kad jis liktų.',
         'token_paste' => 'Įklijuokite raktą iš Cloudflare',

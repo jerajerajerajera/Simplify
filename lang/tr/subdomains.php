@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare\'de bu alan adı için yalnızca Zone → DNS → Edit yetkisi olan bir API anahtarı oluştur, buraya yapıştır ve Test et\'e bas: Simplify anahtarı denetler ve bölgeyi kendisi bulur. Anahtar şifreli saklanır ve bir daha gösterilmez.',
+        'token_rules' => 'Kendi adresinde bir durum sayfası mı kullanıyorsunuz (Settings › Website)? Belirtece Zone → Config Rules → Edit iznini de verin.',
         'api_token' => 'API anahtarı',
         'token_saved' => 'Kayıtlı bir anahtar var. Korumak için boş bırak.',
         'token_paste' => 'Cloudflare\'deki anahtarı yapıştır',

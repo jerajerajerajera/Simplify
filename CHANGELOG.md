@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The message about a missing Cloudflare permission for the status page's own address now says what the permission is for (SSL "Full" for that address only), that it is separate from DNS and Zone Settings, and that you can also set SSL to Full for the address yourself. Settings › Subdomains mentions the permission where you make the token.
 - Fixed: after a server finished installing, its menu kept the installation layout without Files and Backups until you loaded the page again. It now changes by itself.
 - "Turn off" in the maintenance bar now turns maintenance off at once, instead of only opening Settings › General.
 - Fixed: on a phone the panel name could be cut to one letter next to "Attention needed" in December, when the holiday icons stand beside it. The Health button then shows only its heart.

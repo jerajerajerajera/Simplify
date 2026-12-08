@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'L\'adresse n\'a pas répondu : :error',
         'state_permission' => 'Le jeton Cloudflare a besoin d\'une permission de plus',
         'state_permission_help' => 'Ajoutez :permission au jeton sous Subdomains, puis appuyez de nouveau sur Enregistrer.',
+        'state_permission_rules_help' => 'Cloudflare ne peut pas vérifier le certificat de cette adresse, donc Simplify règle SSL sur « Full » pour cette seule adresse avec une Configuration Rule. Le jeton sous Subdomains doit avoir :permission, distinct de DNS et Zone Settings. Ajoutez-le et cliquez de nouveau sur Enregistrer, ou réglez vous-même SSL sur Full pour cette adresse dans Cloudflare.',
         'state_cloudflare' => 'Cloudflare a refusé',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Titre de la page',

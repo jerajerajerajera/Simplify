@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'アドレスが応答しませんでした: :error',
         'state_permission' => 'Cloudflare トークンに権限があと 1 つ必要です',
         'state_permission_help' => 'Subdomains でトークンに :permission を追加し、もう一度保存を押してください。',
+        'state_permission_rules_help' => 'Cloudflare がこのアドレスの証明書を確認できないため、Simplify は Configuration Rule でこのアドレスだけ SSL を "Full" にします。そのためには Subdomains のトークンに :permission が必要です (DNS や Zone Settings とは別です)。追加してもう一度保存するか、Cloudflare でこのアドレスの SSL を自分で Full にしてください。',
         'state_cloudflare' => 'Cloudflare に拒否されました',
         'state_cloudflare_help' => ':error',
         'page_title' => 'ページのタイトル',

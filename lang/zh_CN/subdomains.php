@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => '在 Cloudflare 中为此域名创建一个只具有 Zone → DNS → Edit 权限的 API 令牌，粘贴到这里并点击“测试”：Simplify 会检查令牌并自动找到区域。令牌会加密保存，且不会再次显示。',
+        'token_rules' => '在独立地址上使用状态页 (Settings › Website)？请同时为令牌授予 Zone → Config Rules → Edit。',
         'api_token' => 'API 令牌',
         'token_saved' => '已保存一个令牌。留空即可保留。',
         'token_paste' => '粘贴 Cloudflare 中的令牌',

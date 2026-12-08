@@ -72,7 +72,8 @@ final class AutomaticSubdomains extends FormPage
                         ->helperText(__('simplify::subdomains.settings.ports_help')),
                 ]),
             Section::make(__('simplify::subdomains.settings.cloudflare_token'))
-                ->description(__('simplify::subdomains.form.token_help'))
+                // The status page's own address also needs Config Rules (K-B140): said where the token is made.
+                ->description(__('simplify::subdomains.form.token_help').' '.__('simplify::subdomains.form.token_rules'))
                 ->columns(2)
                 ->schema([
                     TextInput::make('token')
@@ -162,7 +163,7 @@ final class AutomaticSubdomains extends FormPage
         );
         $steps = [
             e(__('simplify::subdomains.setup.step_domain')),
-            e(__('simplify::subdomains.setup.step_token')).$link,
+            e(__('simplify::subdomains.setup.step_token')).$link.' '.e(__('simplify::subdomains.form.token_rules')),
             e(__('simplify::subdomains.setup.step_test', ['test' => __('simplify::subdomains.form.test')])),
             e(__('simplify::subdomains.setup.step_save', ['save' => __('simplify::settings.save'), 'menu' => __('simplify::subdomains.subdomain')])),
         ];

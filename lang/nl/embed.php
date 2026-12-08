@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Het adres antwoordde niet: :error',
         'state_permission' => 'Het Cloudflare-token heeft nog één recht nodig',
         'state_permission_help' => 'Voeg :permission toe aan het token onder Subdomains en druk opnieuw op Opslaan.',
+        'state_permission_rules_help' => 'Cloudflare kan het certificaat voor dit adres niet controleren, dus zet Simplify SSL "Full" voor alleen dit adres met een Configuration Rule. Daarvoor heeft het token onder Subdomains :permission nodig; dat staat los van DNS en Zone Settings. Voeg het toe en druk opnieuw op Opslaan, of zet in Cloudflare zelf SSL op Full voor dit adres.',
         'state_cloudflare' => 'Cloudflare weigerde',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Paginatitel',

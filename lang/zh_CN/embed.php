@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => '该地址没有响应：:error',
         'state_permission' => 'Cloudflare 令牌还需要一项权限',
         'state_permission_help' => '在 Subdomains 中为令牌添加 :permission，然后再按一次保存。',
+        'state_permission_rules_help' => 'Cloudflare 无法检查此地址的证书，因此 Simplify 会用 Configuration Rule 仅为此地址设置 SSL "Full"。这需要 Subdomains 下的令牌具有 :permission 权限，它与 DNS 和 Zone Settings 是分开的。添加后再次点击保存，或自行在 Cloudflare 中将此地址的 SSL 设为 Full。',
         'state_cloudflare' => 'Cloudflare 拒绝了',
         'state_cloudflare_help' => ':error',
         'page_title' => '页面标题',

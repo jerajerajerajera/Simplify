@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Hozz létre a Cloudflare-ben egy API-tokent, amely csak Zone → DNS → Edit joggal rendelkezik ehhez a domainhez, illeszd be ide, és nyomd meg a Teszt gombot: a Simplify ellenőrzi a tokent és maga megkeresi a zónát. A token titkosítva tárolódik, és soha többé nem jelenik meg.',
+        'token_rules' => 'Saját címen futó állapotoldalt használsz (Settings › Website)? Add meg a tokennek a Zone → Config Rules → Edit jogot is.',
         'api_token' => 'API-token',
         'token_saved' => 'Van mentett token. Hagyd üresen a megtartásához.',
         'token_paste' => 'Illeszd be a tokent a Cloudflare-ből',

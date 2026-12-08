@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'لم يُجب العنوان: :error',
         'state_permission' => 'يحتاج رمز Cloudflare إلى صلاحية إضافية',
         'state_permission_help' => 'أضف :permission إلى الرمز في Subdomains ثم اضغط حفظ مجددًا.',
+        'state_permission_rules_help' => 'لا يستطيع Cloudflare التحقق من شهادة هذا العنوان، لذلك يضبط Simplify ‏SSL على "Full" لهذا العنوان فقط عبر Configuration Rule. يحتاج الرمز في Subdomains إلى الصلاحية :permission، وهي منفصلة عن DNS وZone Settings. أضفها واضغط حفظ مرة أخرى، أو اضبط SSL على Full لهذا العنوان بنفسك في Cloudflare.',
         'state_cloudflare' => 'رفض Cloudflare',
         'state_cloudflare_help' => ':error',
         'page_title' => 'عنوان الصفحة',

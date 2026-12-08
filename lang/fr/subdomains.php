@@ -21,6 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Dans Cloudflare, créez un jeton API avec seulement Zone → DNS → Edit pour ce domaine, collez-le ici et cliquez sur Tester : Simplify vérifie le jeton et trouve la zone lui-même. Le jeton est stocké chiffré et n’est plus jamais affiché.',
+        'token_rules' => 'Vous utilisez une page de statut sur sa propre adresse (Settings › Website) ? Donnez aussi au jeton Zone → Config Rules → Edit.',
         'api_token' => 'Jeton API',
         'token_saved' => 'Un jeton est enregistré. Laissez vide pour le garder.',
         'token_paste' => 'Collez le jeton de Cloudflare',

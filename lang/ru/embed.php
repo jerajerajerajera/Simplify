@@ -95,6 +95,7 @@ return [
         'state_unreachable_help' => 'Адрес не ответил: :error',
         'state_permission' => 'Токену Cloudflare нужно ещё одно разрешение',
         'state_permission_help' => 'Добавьте :permission токену в Subdomains и снова нажмите «Сохранить».',
+        'state_permission_rules_help' => 'Cloudflare не может проверить сертификат для этого адреса, поэтому Simplify включает SSL «Full» только для него с помощью Configuration Rule. Токену в Subdomains нужно право :permission, отдельное от DNS и Zone Settings. Добавьте его и снова нажмите «Сохранить» или сами включите SSL Full для этого адреса в Cloudflare.',
         'state_cloudflare' => 'Cloudflare отказал',
         'state_cloudflare_help' => ':error',
         'page_title' => 'Заголовок страницы',
