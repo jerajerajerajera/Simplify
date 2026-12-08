@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Şimdi yenile',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Kullanılan: :amount',
+        'reserved_of' => 'Ayrılan :amount / :limit',
+        'reserved_no_limit' => 'Ayrılan :amount · sınır yok',
         'average_across_reporting_hosts' => 'Bildiren ana makinelerin ortalaması',
         'expand_a_node_to_view_its' => 'Sunucularını görmek için bir node\'u genişlet',
         'storage' => 'Depolama',

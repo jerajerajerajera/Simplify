@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Segarkan sekarang',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Terpakai :amount',
+        'reserved_of' => 'Dipesan :amount dari :limit',
+        'reserved_no_limit' => 'Dipesan :amount · tanpa batas',
         'average_across_reporting_hosts' => 'Rata-rata dari host yang melapor',
         'expand_a_node_to_view_its' => 'Buka node untuk melihat servernya',
         'storage' => 'Penyimpanan',

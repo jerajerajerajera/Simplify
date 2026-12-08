@@ -499,6 +499,10 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-meter.healthy > span { background: var(--ps-ok); }
 .ps-meter.warning > span { background: var(--ps-warn); }
 .ps-meter.critical > span { background: var(--ps-danger); }
+/* What a node's servers have reserved (NodeReserved): orange when nearly full, red over the limit. */
+.ps-host-metric > .ps-node-reserved { margin-top: 4px; overflow-wrap: anywhere; }
+.ps-host-metric > .ps-node-reserved.is-warning { color: var(--ps-warn); font-weight: 600; }
+.ps-host-metric > .ps-node-reserved.is-critical { color: var(--ps-danger); font-weight: 600; }
 .ps-health-drawer { --ps-health-details-height: clamp(100px, calc(100dvh - 420px), 320px); max-height: 0; overflow: hidden; border-end-start-radius: inherit; border-end-end-radius: inherit; opacity: 0; transition: max-height .3s ease, opacity var(--ps-slow); }
 .ps-health-panel.expanded .ps-health-drawer { max-height: var(--ps-health-details-height); opacity: 1; }
 .ps-health-drawer > div { display: flex; flex-direction: column; max-height: var(--ps-health-details-height); overflow: hidden; }

@@ -219,6 +219,10 @@
                                             <strong :class="{'ps-network-value': metric.key==='network'}" x-text="metric.key==='network' ? hostRate(node) : hostValue(metric.key, node)"></strong>
                                             <span class="ps-meter" :class="hostLoad(metric.key, node)" x-show="metric.key!=='network'"><span :style="{width: hostFill(metric.key, node)+'%'}"></span></span>
                                             <small x-show="metric.key==='network'" x-text="Simplify.fill(@js($u('used')), { amount: hostValue('network', node) })"></small>
+                                            {{-- What the node's servers have reserved against its limit: what decides whether a new server fits. --}}
+                                            <template x-if="metric.key!=='network' && hostReserved(metric.key, node)">
+                                                <small class="ps-node-reserved" :class="'is-'+hostReserved(metric.key, node).state" x-text="hostReserved(metric.key, node).limit == null ? Simplify.fill(@js($u('reserved_no_limit')), { amount: hostReserved(metric.key, node).amount }) : Simplify.fill(@js($u('reserved_of')), hostReserved(metric.key, node))"></small>
+                                            </template>
                                         </div>
                                     </template>
                                 </div>

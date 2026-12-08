@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Actualiser maintenant',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => ':amount utilisés',
+        'reserved_of' => 'Réservé :amount sur :limit',
+        'reserved_no_limit' => 'Réservé :amount · sans limite',
         'average_across_reporting_hosts' => 'Moyenne des hôtes qui remontent des données',
         'expand_a_node_to_view_its' => 'Dépliez un node pour voir ses serveurs',
         'storage' => 'Stockage',

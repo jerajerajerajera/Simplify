@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Оновити зараз',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Використано :amount',
+        'reserved_of' => 'Зарезервовано :amount з :limit',
+        'reserved_no_limit' => 'Зарезервовано :amount · без ліміту',
         'average_across_reporting_hosts' => 'Середнє за хостами з даними',
         'expand_a_node_to_view_its' => 'Розгорніть node, щоб побачити його сервери',
         'storage' => 'Диск',

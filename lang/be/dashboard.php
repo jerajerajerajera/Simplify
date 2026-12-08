@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Абнавіць зараз',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Выкарыстана :amount',
+        'reserved_of' => 'Зарэзервавана :amount з :limit',
+        'reserved_no_limit' => 'Зарэзервавана :amount · без ліміту',
         'average_across_reporting_hosts' => 'Сярэдняе па хостах з данымі',
         'expand_a_node_to_view_its' => 'Разгарніце node, каб убачыць яго серверы',
         'storage' => 'Дыск',

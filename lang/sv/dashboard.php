@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Uppdatera nu',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Använt :amount',
+        'reserved_of' => 'Reserverat :amount av :limit',
+        'reserved_no_limit' => 'Reserverat :amount · ingen gräns',
         'average_across_reporting_hosts' => 'Genomsnitt för rapporterande värdar',
         'expand_a_node_to_view_its' => 'Fäll ut en nod för att se dess servrar',
         'storage' => 'Lagring',

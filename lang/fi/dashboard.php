@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Päivitä nyt',
         'cpu_ram' => 'Suoritin :cpu · RAM :ram',
         'used' => 'Käytetty :amount',
+        'reserved_of' => 'Varattu :amount / :limit',
+        'reserved_no_limit' => 'Varattu :amount · ei rajaa',
         'average_across_reporting_hosts' => 'Raportoivien isäntien keskiarvo',
         'expand_a_node_to_view_its' => 'Laajenna solmu nähdäksesi sen palvelimet',
         'storage' => 'Tallennustila',

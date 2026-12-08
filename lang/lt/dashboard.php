@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Atnaujinti dabar',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Sunaudota :amount',
+        'reserved_of' => 'Rezervuota :amount iš :limit',
+        'reserved_no_limit' => 'Rezervuota :amount · be ribos',
         'average_across_reporting_hosts' => 'Hostų su duomenimis vidurkis',
         'expand_a_node_to_view_its' => 'Išskleiskite node, kad pamatytumėte jo serverius',
         'storage' => 'Saugykla',

@@ -1320,6 +1320,11 @@ step('host health loads for a root admin and names a node that does not answer',
     if (($health['hosts'] ?? 0) < 1 || $health['state'] !== 'unavailable' || ($health['nodes'][0]['problem'] ?? null) === null) {
         throw new RuntimeException('unexpected host health: '.json_encode($health));
     }
+    // Also when the node does not answer: what its servers have reserved comes from the database (NodeReserved).
+    $reserved = $health['nodes'][0]['reserved'] ?? null;
+    if (! is_array($reserved) || ! isset($reserved['memory']['reserved'], $reserved['cpu']['state']) || ! array_key_exists('limit', $reserved['disk'])) {
+        throw new RuntimeException('a node in Health has no reserved RAM, CPU and disk: '.json_encode($reserved));
+    }
 });
 step('the Health button knows when Pelican\'s health checks need attention', function () use ($admin) {
     // The page under the button counts the checks that failed, crashed or warn; the button gets that count's words.

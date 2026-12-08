@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Opdater nu',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Brugt :amount',
+        'reserved_of' => 'Reserveret :amount af :limit',
+        'reserved_no_limit' => 'Reserveret :amount · ingen grænse',
         'average_across_reporting_hosts' => 'Gennemsnit over rapporterende værter',
         'expand_a_node_to_view_its' => 'Fold en node ud for at se dens servere',
         'storage' => 'Lagerplads',

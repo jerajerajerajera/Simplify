@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Làm mới ngay',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Đã dùng :amount',
+        'reserved_of' => 'Đã đặt trước :amount / :limit',
+        'reserved_no_limit' => 'Đã đặt trước :amount · không giới hạn',
         'average_across_reporting_hosts' => 'Trung bình của các host có báo cáo',
         'expand_a_node_to_view_its' => 'Mở rộng một node để xem máy chủ của nó',
         'storage' => 'Lưu trữ',
