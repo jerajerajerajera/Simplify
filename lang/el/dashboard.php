@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Ανανέωση τώρα',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Χρησιμοποιήθηκαν :amount',
+        'reserved_of' => 'Δεσμευμένα :amount από :limit',
+        'reserved_no_limit' => 'Δεσμευμένα :amount · χωρίς όριο',
         'average_across_reporting_hosts' => 'Μέσος όρος των hosts που αναφέρουν',
         'expand_a_node_to_view_its' => 'Αναπτύξτε έναν κόμβο για να δείτε τους διακομιστές του',
         'storage' => 'Αποθηκευτικός χώρος',

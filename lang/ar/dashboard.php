@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'تحديث الآن',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'المستخدم :amount',
+        'reserved_of' => 'محجوز :amount من :limit',
+        'reserved_no_limit' => 'محجوز :amount · بلا حد',
         'average_across_reporting_hosts' => 'المتوسط عبر المضيفين المُبلِغين',
         'expand_a_node_to_view_its' => 'وسّع عقدة لعرض خوادمها',
         'storage' => 'التخزين',

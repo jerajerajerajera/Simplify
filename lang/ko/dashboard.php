@@ -128,6 +128,8 @@ return [
         'refresh_now' => '지금 새로고침',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => '사용량 :amount',
+        'reserved_of' => '예약됨 :amount / :limit',
+        'reserved_no_limit' => '예약됨 :amount · 제한 없음',
         'average_across_reporting_hosts' => '보고 중인 호스트 평균',
         'expand_a_node_to_view_its' => '노드를 펼치면 서버가 보입니다',
         'storage' => '저장 공간',

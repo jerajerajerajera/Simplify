@@ -29,6 +29,15 @@ const own = window.pelicanSimplify({}, { servers: [], features: { host_health: t
 check('the host\'s own limits (70%, 80%) colour the bars', [own.hostLoad('cpu'), own.hostLoad('memory'), own.hostLoad('disk')].join() === 'warning,healthy,critical', [own.hostLoad('cpu'), own.hostLoad('memory'), own.hostLoad('disk')]);
 check('a bar without a value has no colour', load('cpu', { hosts: 1, available: 0, cpu_percent: null }) === '', load('cpu', { cpu_percent: null }));
 
+// "Reserved x of y" under each bar of a node (NodeReserved): one unit for both, % for CPU, "no limit" without one.
+const GB = 1073741824;
+const reservedNode = { reserved: { memory: { reserved: 30.6 * GB, limit: 31.3 * GB, state: 'warning' }, cpu: { reserved: 400, limit: 400, state: 'warning' }, disk: { reserved: 512 * 1048576, limit: null, state: 'healthy' } } };
+const res = (kind) => (typeof app.hostReserved === 'function' ? app.hostReserved(kind, reservedNode) : 'missing');
+check('RAM reserved reads "30.6 of 31.3 GB", orange', JSON.stringify(res('memory')) === JSON.stringify({ amount: '30.6', limit: '31.3 GB', state: 'warning' }), res('memory'));
+check('CPU reserved reads "400% of 400%"', JSON.stringify(res('cpu')) === JSON.stringify({ amount: '400%', limit: '400%', state: 'warning' }), res('cpu'));
+check('disk without a limit keeps its unit and no limit', JSON.stringify(res('disk')) === JSON.stringify({ amount: '512 MB', limit: null, state: 'healthy' }), res('disk'));
+check('a node without reserved numbers shows no line', typeof app.hostReserved === 'function' && app.hostReserved('memory', {}) === null, null);
+
 let php = '';
 try { php = execFileSync('php', ['-r', `require '${root}/src/Health/HostHealth.php'; echo json_encode([\\Simplify\\Core\\Health\\HostHealth::LOAD_WARNING ?? null, \\Simplify\\Core\\Health\\HostHealth::LOAD_CRITICAL ?? null, \\Simplify\\Core\\Health\\HostHealth::loadState(84.9), \\Simplify\\Core\\Health\\HostHealth::loadState(85), \\Simplify\\Core\\Health\\HostHealth::loadState(95), \\Simplify\\Core\\Health\\HostHealth::loadState(75, [70, 80])]);`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (error) { php = String(error.stderr || error.message).split('\n')[0]; }
 check('PHP and JS use the same default limits (85, 95), and PHP takes the host\'s own', php.trim() === '[85,95,"healthy","warning","critical","warning"]', php.trim());

@@ -1306,6 +1306,20 @@
         if (kind === 'network') return (h?.network_rx_bytes ?? 0) + (h?.network_tx_bytes ?? 0) > 0 ? 100 : 0;
         return Math.min(100, Math.max(0, this.hostPercent(kind, h) || 0));
       },
+      /**
+       * What the servers on a node have reserved against its limit with overallocation (NodeReserved): the amount and
+       * the limit in one unit, or the limit null without one. Null when Health has no numbers for it.
+       */
+      hostReserved(kind, node) {
+        const r = node?.reserved?.[kind];
+        if (!r || typeof r.reserved !== 'number') return null;
+        if (kind === 'cpu') return { amount: Math.round(r.reserved) + '%', limit: r.limit == null ? null : Math.round(r.limit) + '%', state: r.state };
+        const gb = Math.max(r.reserved, r.limit || 0) >= 1073741824;
+        const unit = gb ? 1073741824 : 1048576;
+        const number = (v) => (gb ? (v / unit).toFixed(1) : String(Math.round(v / unit)));
+        const suffix = gb ? ' GB' : ' MB';
+        return { amount: number(r.reserved) + (r.limit == null ? suffix : ''), limit: r.limit == null ? null : number(r.limit) + suffix, state: r.state };
+      },
       hostValue(kind, h = this.boot.host_health) {
         if (kind === 'network') return h?.network_rx_bytes == null || h?.network_tx_bytes == null ? '—' : '↓ ' + this.trafficBytes(h.network_rx_bytes) + ' / ↑ ' + this.trafficBytes(h.network_tx_bytes);
         const n = this.hostPercent(kind, h);

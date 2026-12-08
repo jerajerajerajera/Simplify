@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Health: under the CPU, RAM and disk bars of each node it now says what the servers on that node have reserved against the node's limit, overallocation included, such as "Reserved 30.6 of 31.3 GB". That decides whether a new server still fits. It turns orange from 90% and red past the limit; a node without a limit says "no limit".
 - The message about a missing Cloudflare permission for the status page's own address now says what the permission is for (SSL "Full" for that address only), that it is separate from DNS and Zone Settings, and that you can also set SSL to Full for the address yourself. Settings › Subdomains mentions the permission where you make the token.
 - Fixed: after a server finished installing, its menu kept the installation layout without Files and Backups until you loaded the page again. It now changes by itself.
 - "Turn off" in the maintenance bar now turns maintenance off at once, instead of only opening Settings › General.

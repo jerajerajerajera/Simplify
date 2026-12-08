@@ -128,6 +128,8 @@ return [
         'refresh_now' => '立即刷新',
         'cpu_ram' => 'CPU :cpu · 内存 :ram',
         'used' => '已用 :amount',
+        'reserved_of' => '已预留 :amount / :limit',
+        'reserved_no_limit' => '已预留 :amount · 无限制',
         'average_across_reporting_hosts' => '所有报告主机的平均值',
         'expand_a_node_to_view_its' => '展开节点以查看其服务器',
         'storage' => '存储',

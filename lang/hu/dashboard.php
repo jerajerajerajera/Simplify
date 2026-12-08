@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Frissítés most',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Felhasználva: :amount',
+        'reserved_of' => 'Lefoglalva :amount / :limit',
+        'reserved_no_limit' => 'Lefoglalva :amount · nincs korlát',
         'average_across_reporting_hosts' => 'A jelentő gazdagépek átlaga',
         'expand_a_node_to_view_its' => 'Bonts ki egy csomópontot a szerverei megtekintéséhez',
         'storage' => 'Tárhely',

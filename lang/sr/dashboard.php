@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Освежи сада',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Искоришћено :amount',
+        'reserved_of' => 'Резервисано :amount од :limit',
+        'reserved_no_limit' => 'Резервисано :amount · без ограничења',
         'average_across_reporting_hosts' => 'Просек домаћина који пријављују',
         'expand_a_node_to_view_its' => 'Проширите чвор да видите његове сервере',
         'storage' => 'Простор',

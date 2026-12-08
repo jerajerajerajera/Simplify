@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Reîmprospătați acum',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Folosit :amount',
+        'reserved_of' => 'Rezervat :amount din :limit',
+        'reserved_no_limit' => 'Rezervat :amount · fără limită',
         'average_across_reporting_hosts' => 'Media gazdelor care raportează',
         'expand_a_node_to_view_its' => 'Extindeți un nod pentru a-i vedea serverele',
         'storage' => 'Stocare',

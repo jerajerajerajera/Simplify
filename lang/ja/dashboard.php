@@ -128,6 +128,8 @@ return [
         'refresh_now' => '今すぐ更新',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => '使用量 :amount',
+        'reserved_of' => '予約済み :amount / :limit',
+        'reserved_no_limit' => '予約済み :amount · 上限なし',
         'average_across_reporting_hosts' => '報告中のホストの平均',
         'expand_a_node_to_view_its' => 'ノードを展開するとサーバーが表示されます',
         'storage' => 'ストレージ',

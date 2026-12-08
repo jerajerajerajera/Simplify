@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Обновить сейчас',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Использовано :amount',
+        'reserved_of' => 'Зарезервировано :amount из :limit',
+        'reserved_no_limit' => 'Зарезервировано :amount · без лимита',
         'average_across_reporting_hosts' => 'Среднее по хостам с данными',
         'expand_a_node_to_view_its' => 'Разверните node, чтобы увидеть его серверы',
         'storage' => 'Диск',

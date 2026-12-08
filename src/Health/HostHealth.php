@@ -133,6 +133,24 @@ final class HostHealth
         return self::snapshot();
     }
 
+    /**
+     * What the node's servers have reserved against its limit (NodeReserved); null when the database cannot say.
+     *
+     * @return array<string, array{reserved: float, limit: ?float, state: string}>|null
+     */
+    private static function reserved(Node $node): ?array
+    {
+        try {
+            $sums = $node->servers()->toBase()->selectRaw('COALESCE(SUM(memory), 0) AS memory, COALESCE(SUM(cpu), 0) AS cpu, COALESCE(SUM(disk), 0) AS disk')->first();
+
+            return NodeReserved::of($node->only(['memory', 'memory_overallocate', 'cpu', 'cpu_overallocate', 'disk', 'disk_overallocate']), (array) $sums);
+        } catch (Throwable $error) {
+            report($error);
+
+            return null;
+        }
+    }
+
     /** @return array<string, mixed> */
     private static function collect(): array
     {
@@ -155,7 +173,7 @@ final class HostHealth
             $health = self::summarize([$sample]);
             $health['metric_states']['network'] = $network === null ? 'unavailable' : 'healthy';
             // Names and numbers only, never addresses or daemon credentials.
-            $nodes[] = ['id' => $node->id, 'name' => (string) $node->name, ...$health, ...self::network($network), 'problem' => $problem];
+            $nodes[] = ['id' => $node->id, 'name' => (string) $node->name, ...$health, ...self::network($network), 'problem' => $problem, 'reserved' => self::reserved($node)];
         }
         $result = self::summarize($samples);
         $failing = array_values(array_filter($nodes, fn (array $node) => $node['problem'] !== null));

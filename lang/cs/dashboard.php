@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Obnovit nyní',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => 'Využito :amount',
+        'reserved_of' => 'Rezervováno :amount z :limit',
+        'reserved_no_limit' => 'Rezervováno :amount · bez limitu',
         'average_across_reporting_hosts' => 'Průměr hostitelů s údaji',
         'expand_a_node_to_view_its' => 'Rozbalte node a zobrazte jeho servery',
         'storage' => 'Úložiště',

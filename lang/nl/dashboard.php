@@ -128,6 +128,8 @@ return [
         'refresh_now' => 'Nu verversen',
         'cpu_ram' => 'CPU :cpu · RAM :ram',
         'used' => ':amount gebruikt',
+        'reserved_of' => 'Gereserveerd :amount van :limit',
+        'reserved_no_limit' => 'Gereserveerd :amount · geen limiet',
         'average_across_reporting_hosts' => 'Gemiddelde van de hosts die zich melden',
         'expand_a_node_to_view_its' => 'Klap een node open om de servers te zien',
         'storage' => 'Opslag',
