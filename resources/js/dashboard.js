@@ -781,6 +781,11 @@
         if (s?.players == null || !Number.isFinite(count) || count < 0) return '—';
         return Math.floor(count) + ' / ' + (s?.max_players != null && Number.isFinite(max) && max >= 0 ? Math.floor(max) : 0);
       },
+      /** The player count for the list on a phone: only a real count, never "—" or an offline server's empty one. */
+      listPlayers(s) {
+        const count = this.playerCount(s);
+        return count && count !== '—' ? count : '';
+      },
       openHostHealth() {
         if (this.server || !this.boot.features?.host_health) return;
         this.healthExpanded = !this.healthExpanded;
