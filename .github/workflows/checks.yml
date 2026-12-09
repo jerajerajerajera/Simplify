@@ -76,6 +76,8 @@ jobs:
             php: '8.4'
           - pelican: '1.0.0-rc.5'
             php: '8.4'
+          - pelican: '1.0.0'
+            php: '8.4'
     name: panel-smoke (Pelican ${{ matrix.pelican }})
     steps:
       - uses: actions/checkout@v7
@@ -277,7 +279,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pelican: ['1.0.0-rc.2', '1.0.0-rc.4', '1.0.0-rc.5']
+        pelican: ['1.0.0-rc.2', '1.0.0-rc.4', '1.0.0-rc.5', '1.0.0']
     # The rc.2 job keeps its name and artifact, so nothing that reads them changes.
     name: browser${{ matrix.pelican != '1.0.0-rc.2' && format(' (Pelican {0})', matrix.pelican) || '' }}
     env:
