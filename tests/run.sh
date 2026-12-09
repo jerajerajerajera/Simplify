@@ -73,6 +73,7 @@ node tests/health-pill-fit.cjs
 node tests/brand-fit.cjs
 node tests/console-redraw.cjs
 node tests/card-title-font.cjs
+node tests/phone-list-players.cjs
 node tests/labeled-from.cjs
 node tests/beta-footer.cjs
 node tests/standalone-viewport.cjs

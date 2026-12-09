@@ -101,7 +101,7 @@
                                     {{-- Add-on badges: on cards the first (such as the version) joins game and status in the corner and the rest (such as the address) get the full width under the name; the list shows them all under the name. --}}
                                     <div class="ps-card-extras" x-show="(s.badges || []).length > (overviewView==='grid' ? 1 : 0)"><template x-for="badge in (s.badges || []).slice(overviewView==='grid' ? 1 : 0)" :key="badge"><span class="ps-badge" x-text="badge"></span></template></div>
                                 </div>
-                                <div class="ps-card-usage" x-show="overviewMetrics().length" :class="{'single-metric': overviewMetrics().length===1}">
+                                <div class="ps-card-usage" x-show="overviewMetrics().length || (overviewView==='list' && listPlayers(s))" :class="{'single-metric': overviewMetrics().length===1}">
                                     <template x-for="metric in overviewMetrics()" :key="metric.key">
                                         <div class="ps-card-mini-metric">
                                             <span class="ps-card-usage-label">
@@ -115,6 +115,8 @@
                                             </svg>
                                         </div>
                                     </template>
+                                    {{-- The list on a phone hides its footer, so the player count joins CPU and RAM there (Khion 8-12). --}}
+                                    <span class="ps-card-players" x-show="overviewView==='list' && listPlayers(s)" data-tip="{{ $u('players_online') }}"><svg aria-hidden="true"><use href="#ps-players"/></svg><strong x-text="listPlayers(s)"></strong></span>
                                 </div>
                                 <div class="ps-card-badges ps-identity-badges">
                                     <span class="ps-badge is-strong ps-list-game" x-show="overviewPreferences.showGame"><svg aria-hidden="true"><use :href="s.game==='minecraft' ? '#ps-cube' : '#ps-gamepad'"/></svg><span x-text="s.game_label"></span></span>

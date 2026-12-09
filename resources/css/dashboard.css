@@ -456,6 +456,8 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-host-state { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ps-host-state > div { display: grid; align-content: center; gap: 2px; min-width: 0; }
 .ps-host-metric { min-width: 0; }
+/* The player count in the usage row is only for the list on a phone. */
+.ps-card-players { display: none; }
 .ps-host-heading { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: var(--ps-muted); font-size: 12px; }
 .ps-host-state .ps-host-heading { margin: 0; }
 .ps-host-heading h3 { color: var(--ps-ink); font-size: 12px; font-weight: 650; line-height: 1.25; }
@@ -1161,6 +1163,10 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   .ps .ps-server-grid.is-list .ps-card-usage-label { gap: 6px; font-size: 12px; }
   .ps .ps-server-grid.is-list .ps-card-usage-label svg { width: 14px; height: 14px; }
   .ps .ps-server-grid.is-list .ps-card-footer { display: none; }
+  /* The player count instead (Khion 8-12): next to CPU and RAM, or on a line of its own when they leave no room. */
+  .ps .ps-server-grid.is-list .ps-card-usage { flex-wrap: wrap; row-gap: 4px; }
+  .ps .ps-server-grid.is-list .ps-card-players { display: inline-flex; align-items: center; gap: 6px; color: var(--ps-ink); font-size: 12px; white-space: nowrap; }
+  .ps .ps-server-grid.is-list .ps-card-players svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; color: var(--ps-muted); }
   .ps .ps-server-grid.is-list .has-power:is(:hover, :focus-within, .confirming-power, .power-shown) :is(.ps-card-background, .ps-offline-artwork) { transform: none; }
 
   /* Power: only the main action (start when offline, otherwise stop), 48 px, always visible. */
