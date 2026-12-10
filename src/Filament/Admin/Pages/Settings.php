@@ -111,7 +111,7 @@ final class Settings extends Page implements HasForms
         return $schema->statePath('data')->components([
             Tabs::make()->persistTabInQueryString()->columnSpanFull()->extraAttributes(['class' => 's-settings-tabs'])->tabs([
                 Tab::make(__('simplify::settings.appearance.tab'))->key('appearance')->icon('tabler-palette')->schema([
-                    SettingsFields::look(full: false),
+                    SettingsFields::look(),
                 ]),
                 Tab::make(__('simplify::settings.general.tab'))->key('general')->icon('tabler-adjustments')->schema([
                     // On top, so "Turn off" on the maintenance bar lands on the switch (VoiceCrack93's request, Jeroen 30-11).

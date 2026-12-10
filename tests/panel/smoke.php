@@ -1280,6 +1280,23 @@ step('with a logo, the settings page shows its size and what the top bar shows, 
         Storage::disk('local')->delete($logo);
     }
 });
+step('the panel name\'s style can be changed on the settings page, not only in the setup (K-B141)', function () use ($admin) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $before = PanelSettings::get('brand_effect');
+    try {
+        $page = Livewire\Livewire::actingAs($admin)->test(Settings::class);
+        if (! str_contains($page->html(), 'class="s-style"')) {
+            throw new RuntimeException('Settings › Appearance has no style for the panel name: after the setup it can no longer be changed');
+        }
+        $effect = $before === 'glow' ? 'shadow' : 'glow';
+        noErrors($page->set('data.brand_effect', $effect)->call('save'));
+        if (PanelSettings::get('brand_effect') !== $effect) {
+            throw new RuntimeException('the name\'s style from the settings page was not saved: '.json_encode(PanelSettings::get('brand_effect')));
+        }
+    } finally {
+        PanelSettings::save(['brand_effect' => $before]);
+    }
+});
 step('the accent colour and refresh rate reach the panel', function () use ($admin) {
     $url = Overview::getUrl(panel: 'app');
     $response = visit($admin, $url);

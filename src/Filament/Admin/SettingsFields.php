@@ -123,10 +123,10 @@ final class SettingsFields
      * The Look: the accent colour, then the name and logo, then the name's style, with one preview beside them that
      * stays in view while they scroll. Without a logo the top bar shows the name, so "what shows" only asks with one.
      *
-     * @param  bool  $full  the setup's whole Look; the settings page keeps colour, name and logo (V53), with the
-     *                      logo's size and what shows (K-B123). The name's style keeps its saved value there.
+     * The setup and Settings › Appearance show the same Look: colour, name and logo (V53), with the logo's size and
+     * what shows (K-B123) and the name's style (K-B141), so nothing set in the setup is out of reach afterwards.
      */
-    public static function look(bool $full = true): Section
+    public static function look(): Section
     {
         $hasLogo = fn (Get $get) => self::previewUrl($get('brand_logo')) !== null;
 
@@ -159,7 +159,7 @@ final class SettingsFields
                 ViewField::make('brand_font')->view('simplify::fields.brand-style')->label(__(self::T.'appearance.text_style'))
                     ->rules(['required', 'in:'.implode(',', array_keys(Brand::FONTS))])
                     ->viewData(['fallback' => (string) config('app.name')])
-                    ->visible(fn (Get $get) => $full && (! $hasLogo($get) || $get('brand_show') !== 'logo')),
+                    ->visible(fn (Get $get) => ! $hasLogo($get) || $get('brand_show') !== 'logo'),
                 // The name's style itself, set by the field above.
                 Hidden::make('brand_weight')->rules(['required', 'integer', 'in:400,500,600,700,800,900']),
                 Hidden::make('brand_colour')->rules(['required', 'in:solid,accent,gradient']),
