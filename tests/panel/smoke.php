@@ -507,9 +507,9 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     if (! preg_match('~class="s-action-row s-settings-setup">\s*<p[^>]*>[^<]+</p>\s*<a class="s-btn"[^>]*>.*?<span>'.preg_quote(e(__('simplify::setup.again')), '~').'</span>~s', $html)) {
         throw new RuntimeException('Run setup again is not a labelled button with its explanation');
     }
-    // Appearance keeps colour, name and logo; the name's style designer is the setup's only.
-    if (str_contains($html, 'class="s-presets"') || ! str_contains($html, 'brand_name')) {
-        throw new RuntimeException('Appearance on the settings page is not the short one');
+    // Appearance keeps colour, name and logo (V53), with the name's style: what the setup sets stays in reach (K-B141).
+    if (! str_contains($html, 'class="s-presets"') || ! str_contains($html, 'brand_name')) {
+        throw new RuntimeException('Appearance on the settings page lacks the name or its style');
     }
     // A settings page of its own (Website) has no row of tabs either; its page name in the breadcrumb switches.
     $embed = EmbedSettings::getUrl(panel: 'admin');
@@ -1278,6 +1278,23 @@ step('with a logo, the settings page shows its size and what the top bar shows, 
     } finally {
         PanelSettings::save(['brand_logo' => $before[0], 'logo_height' => $before[1]]);
         Storage::disk('local')->delete($logo);
+    }
+});
+step('the panel name\'s style can be changed on the settings page, not only in the setup (K-B141)', function () use ($admin) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $before = PanelSettings::get('brand_effect');
+    try {
+        $page = Livewire\Livewire::actingAs($admin)->test(Settings::class);
+        if (! str_contains($page->html(), 'class="s-style"')) {
+            throw new RuntimeException('Settings › Appearance has no style for the panel name: after the setup it can no longer be changed');
+        }
+        $effect = $before === 'glow' ? 'shadow' : 'glow';
+        noErrors($page->set('data.brand_effect', $effect)->call('save'));
+        if (PanelSettings::get('brand_effect') !== $effect) {
+            throw new RuntimeException('the name\'s style from the settings page was not saved: '.json_encode(PanelSettings::get('brand_effect')));
+        }
+    } finally {
+        PanelSettings::save(['brand_effect' => $before]);
     }
 });
 step('the accent colour and refresh rate reach the panel', function () use ($admin) {
