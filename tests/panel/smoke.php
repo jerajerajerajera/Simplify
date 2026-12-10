@@ -507,9 +507,9 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     if (! preg_match('~class="s-action-row s-settings-setup">\s*<p[^>]*>[^<]+</p>\s*<a class="s-btn"[^>]*>.*?<span>'.preg_quote(e(__('simplify::setup.again')), '~').'</span>~s', $html)) {
         throw new RuntimeException('Run setup again is not a labelled button with its explanation');
     }
-    // Appearance keeps colour, name and logo; the name's style designer is the setup's only.
-    if (str_contains($html, 'class="s-presets"') || ! str_contains($html, 'brand_name')) {
-        throw new RuntimeException('Appearance on the settings page is not the short one');
+    // Appearance keeps colour, name and logo (V53), with the name's style: what the setup sets stays in reach (K-B141).
+    if (! str_contains($html, 'class="s-presets"') || ! str_contains($html, 'brand_name')) {
+        throw new RuntimeException('Appearance on the settings page lacks the name or its style');
     }
     // A settings page of its own (Website) has no row of tabs either; its page name in the breadcrumb switches.
     $embed = EmbedSettings::getUrl(panel: 'admin');
