@@ -20,6 +20,9 @@
     $icon = fn ($result) => $icons[preg_replace('/\s+/', '', mb_strtolower((string) $result->label))] ?? 'tabler-heartbeat';
     $text = fn ($result) => trim((string) ($result->notificationMessage ?: $result->shortSummary));
     $fix = \Simplify\Core\Health\HealthFix::class;
+    // What Simplify needs from this server, the same list as the setup's first step (V68): all good folds up to one line.
+    $system = \Simplify\Core\Support\SystemCheck::all();
+    $missing = array_values(array_filter($system, fn (array $check) => ! $check['ok']));
 @endphp
 <x-filament-panels::page>
     <div class="s-card s-health">
@@ -70,5 +73,38 @@
                 </div>
             @endif
         @endif
+
+        <details class="s-health-system" @if ($missing) open @endif>
+            <summary class="s-health-sum">
+                <x-filament::icon icon="tabler-chevron-right" class="s-health-chevron" />
+                <span>{{ __('simplify::setup.checks.title') }}</span>
+                <span class="s-health-sep" aria-hidden="true"></span>
+                <span @class(['s-health-dot', 'is-bad' => $missing])></span>
+                <span>{{ __($missing ? 'simplify::setup.checks.attention' : 'simplify::setup.checks.ready_all') }}</span>
+                <span class="s-health-when">{{ __('simplify::setup.checks.passed', ['passed' => count($system) - count($missing), 'total' => count($system)]) }}</span>
+            </summary>
+            <div class="s-health-system-body">
+                @if ($missing)
+                    <div class="s-health-list">
+                        @foreach ($missing as $check)
+                            <div class="s-health-row is-warn">
+                                <span class="s-health-icon"><x-filament::icon icon="tabler-alert-triangle" /></span>
+                                <span class="s-health-text"><b>{{ $check['text'] }}</b>@if ($check['fix'] !== '')<small>{{ $check['fix'] }}</small>@endif @isset($check['code'])<code class="s-code">{{ $check['code'] }}</code>@endisset</span>
+                                <span class="s-badge s-health-pill">{{ __('simplify::setup.checks.missing') }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+                <div class="s-health-grid">
+                    @foreach ($system as $check)
+                        @continue(! $check['ok'])
+                        <div class="s-health-row is-ok">
+                            <span class="s-health-icon"><x-filament::icon icon="tabler-circle-check" /></span>
+                            <span class="s-health-text"><b title="{{ $check['text'] }}">{{ $check['text'] }}</b></span>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </details>
     </div>
 </x-filament-panels::page>

@@ -164,5 +164,6 @@ return [
         'heading' => '애드온',
         'none' => '설치된 애드온이 없습니다. Server Maker 같은 애드온은 Pelican Hub의 별도 플러그인입니다.',
         'open' => '설정',
+        'available' => '사용 가능',
     ],
 ];

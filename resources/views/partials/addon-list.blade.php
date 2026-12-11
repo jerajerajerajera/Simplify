@@ -29,4 +29,25 @@
     @empty
         <p class="s-muted">{{ __('simplify::settings.addons.none') }}</p>
     @endforelse
+    {{-- Simplify's add-ons not installed yet, as in the setup's first step, so that list is not only in the setup (V68). --}}
+    @php($catalog = \Simplify\Core\Addons\Catalog::all(app(\Simplify\Core\Addons\AddonRegistry::class)))
+    @php($available = array_filter($catalog, fn (array $addon) => ! $addon['installed']))
+    @if ($available)
+        <div class="s-addons-available">
+            <div class="s-addons-available-head">
+                <span>{{ __('simplify::settings.addons.available') }}</span>
+                <span class="s-muted">{{ __('simplify::setup.addons_count', ['installed' => count($catalog) - count($available), 'total' => count($catalog)]) }}</span>
+            </div>
+            @foreach ($available as $addon)
+                <div class="s-row s-addon-offer" style="--s-tone: {{ $addon['tone'] }}" wire:key="available-{{ $addon['id'] }}">
+                    <span class="s-addon-offer-icon"><x-filament::icon :icon="$addon['icon']" /></span>
+                    <div class="s-row-text">
+                        <span class="s-addon-name">{{ $addon['name'] }}</span>
+                        <span class="s-row-fix s-muted">{{ $addon['description'] }}</span>
+                    </div>
+                    <a class="s-btn" href="{{ $addon['url'] }}" target="_blank" rel="noopener">{{ __('simplify::setup.hub') }} <x-filament::icon icon="tabler-external-link" /></a>
+                </div>
+            @endforeach
+        </div>
+    @endif
 </div>

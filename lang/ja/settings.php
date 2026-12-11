@@ -164,5 +164,6 @@ return [
         'heading' => 'アドオン',
         'none' => 'アドオンはインストールされていません。Server Maker などのアドオンは Pelican Hub の別プラグインです。',
         'open' => '設定',
+        'available' => '利用可能',
     ],
 ];

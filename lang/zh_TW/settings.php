@@ -164,5 +164,6 @@ return [
         'heading' => '附加元件',
         'none' => '尚未安裝附加元件。Server Maker 等附加元件是 Pelican Hub 上的獨立外掛。',
         'open' => '設定',
+        'available' => '可用',
     ],
 ];

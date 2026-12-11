@@ -164,5 +164,6 @@ return [
         'heading' => 'Ek özellikler',
         'none' => 'Kurulu ek özellik yok. Server Maker gibi ek özellikler Pelican Hub\'daki ayrı eklentilerdir.',
         'open' => 'Ayarlar',
+        'available' => 'Mevcut',
     ],
 ];

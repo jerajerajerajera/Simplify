@@ -164,5 +164,6 @@ return [
         'heading' => 'الملحقات',
         'none' => 'لا توجد ملحقات مثبّتة. الملحقات مثل Server Maker إضافات مستقلة على Pelican Hub.',
         'open' => 'الإعدادات',
+        'available' => 'متاح',
     ],
 ];

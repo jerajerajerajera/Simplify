@@ -164,5 +164,6 @@ return [
         'heading' => 'Add-on',
         'none' => 'Nessun add-on installato. Gli add-on come Server Maker sono plugin separati sul Pelican Hub.',
         'open' => 'Impostazioni',
+        'available' => 'Disponibili',
     ],
 ];

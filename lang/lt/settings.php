@@ -164,5 +164,6 @@ return [
         'heading' => 'Priedai',
         'none' => 'Priedų neįdiegta. Priedai, pvz., Server Maker, yra atskiri įskiepiai Pelican Hub.',
         'open' => 'Nustatymai',
+        'available' => 'Galimi',
     ],
 ];

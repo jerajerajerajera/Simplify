@@ -227,6 +227,17 @@ html, body { overscroll-behavior-y: none; }
   margin-top: 2px;
 }
 
+/* Settings › Add-ons › Available (V68): Simplify's add-ons not installed yet, as rows with a link to the Hub. */
+.s-addons-available { border-top: 1px solid var(--s-line); margin-top: var(--s-space-3); padding-top: var(--s-space-4); }
+.s-addons-available-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-space-2); color: var(--s-muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.s-addons-available-head .s-muted { font-size: var(--s-text-sm); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.s-addons-available-head + .s-row { border-top: 0; }
+.s-addon-offer-icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: color-mix(in oklab, var(--s-tone) 18%, transparent); color: var(--s-tone); }
+.s-addon-offer-icon svg { width: 18px; height: 18px; }
+.s-addon-offer .s-btn { flex: none; }
+.s-addon-offer .s-btn svg { width: 14px; height: 14px; }
+@media (max-width: 640px) { .s-addon-offer { flex-wrap: wrap; } .s-addon-offer .s-btn { margin-inline-start: 44px; } }
+
 /* Settings › Add-ons: a section per add-on that opens; what it does first, its settings under it. */
 .s-addon + .s-addon {
   border-top: 1px solid var(--s-line);
@@ -1580,6 +1591,13 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-row.is-bad .s-health-pill { color: var(--s-danger); }
 .s-health-row.is-warn .s-health-pill { color: var(--s-warn); }
 .s-health-empty { margin: 0; color: var(--s-muted); }
+/* Health › System diagnostics (V68): the setup's checks, folded to one line while all pass, open when one is missing. */
+.s-health-system { display: grid; gap: var(--s-space-3); padding-top: var(--s-space-3); border-top: 1px solid var(--s-line); }
+.s-health-system > summary { cursor: pointer; list-style: none; }
+.s-health-system > summary::-webkit-details-marker { display: none; }
+.s-health-chevron { width: 16px; height: 16px; color: var(--s-muted); transition: transform .15s; }
+.s-health-system[open] .s-health-chevron { transform: rotate(90deg); }
+.s-health-system-body { display: grid; gap: var(--s-space-2); }
 @media (max-width: 640px) { .s-health-row:is(.is-bad, .is-warn) { flex-wrap: wrap; } .s-health-row:is(.is-bad, .is-warn) .s-health-text { flex-basis: calc(100% - 44px); } .s-health-fix { margin-inline-start: 44px; } .s-health-text + .s-health-actions { margin-inline-start: 44px; } }
 
 /* Settings → Appearance: a small picture of where each uploaded image ends up. */

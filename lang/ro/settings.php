@@ -164,5 +164,6 @@ return [
         'heading' => 'Extensii',
         'none' => 'Nicio extensie instalată. Extensii precum Server Maker sunt pluginuri separate pe Pelican Hub.',
         'open' => 'Setări',
+        'available' => 'Disponibile',
     ],
 ];
