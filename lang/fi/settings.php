@@ -164,5 +164,6 @@ return [
         'heading' => 'Lisätoiminnot',
         'none' => 'Lisätoimintoja ei ole asennettu. Lisätoiminnot, kuten Server Maker, ovat erillisiä lisäosia Pelican Hubissa.',
         'open' => 'Asetukset',
+        'available' => 'Saatavilla',
     ],
 ];

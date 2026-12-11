@@ -164,5 +164,6 @@ return [
         'heading' => 'Tiện ích bổ sung',
         'none' => 'Chưa cài tiện ích bổ sung nào. Các tiện ích bổ sung như Server Maker là plugin riêng trên Pelican Hub.',
         'open' => 'Cài đặt',
+        'available' => 'Có sẵn',
     ],
 ];

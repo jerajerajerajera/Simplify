@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Everything the setup asks can now also be changed afterwards without going through the setup again: the start page is on Settings › General, the system diagnostics are on Health (folded to one line while all pass), and Settings › Add-ons lists the Simplify add-ons you do not have yet, with their Hub page.
 - Fixed: the panel name's style (font, colour, effects such as glow) could only be set in the setup. Settings › Appearance has it again, next to the name and logo.
 - Overview: the list layout on a phone now shows the player count beside CPU and RAM, as compact and cards already did. An offline server or one without a count shows nothing there.
 - Health: under the CPU, RAM and disk bars of each node it now says what the servers on that node have reserved against the node's limit, overallocation included, such as "Reserved 30.6 of 31.3 GB". That decides whether a new server still fits. It turns orange from 90% and red past the limit; a node without a limit says "no limit".

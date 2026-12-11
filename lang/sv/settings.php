@@ -164,5 +164,6 @@ return [
         'heading' => 'Tillägg',
         'none' => 'Inga tillägg installerade. Tillägg som Server Maker är separata plugins på Pelican Hub.',
         'open' => 'Inställningar',
+        'available' => 'Tillgängliga',
     ],
 ];

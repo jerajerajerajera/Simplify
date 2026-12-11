@@ -164,5 +164,6 @@ return [
         'heading' => 'Doplňky',
         'none' => 'Nejsou nainstalované žádné doplňky. Doplňky jako Server Maker jsou samostatné pluginy na Pelican Hub.',
         'open' => 'Nastavení',
+        'available' => 'K dispozici',
     ],
 ];

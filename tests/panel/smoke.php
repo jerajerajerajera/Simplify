@@ -50,6 +50,7 @@ use Livewire\Features\SupportTesting\Testable;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
 use Simplify\Core\Addons\Button;
+use Simplify\Core\Addons\Catalog;
 use Simplify\Core\Announcements\Filament\AnnouncementResource;
 use Simplify\Core\Announcements\Filament\ManageAnnouncements;
 use Simplify\Core\Announcements\Livewire\AnnouncementBars;
@@ -1295,6 +1296,37 @@ step('the panel name\'s style can be changed on the settings page, not only in t
         }
     } finally {
         PanelSettings::save(['brand_effect' => $before]);
+    }
+});
+step('what the setup sets can be changed afterwards: start page on General, checks on Health, add-ons to get (V68)', function () use ($admin) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $before = PanelSettings::get('start_page');
+    try {
+        $page = Livewire\Livewire::actingAs($admin)->test(Settings::class);
+        $html = $page->html();
+        if (! str_contains($html, 'data.start_page')) {
+            throw new RuntimeException('Settings › General has no start page: it can only be chosen in the setup');
+        }
+        $other = $before === 'pelican' ? 'overview' : 'pelican';
+        noErrors($page->set('data.start_page', $other)->call('save'));
+        if (PanelSettings::get('start_page') !== $other) {
+            throw new RuntimeException('the start page from the settings page was not saved: '.json_encode(PanelSettings::get('start_page')));
+        }
+        // Add-ons not installed are offered with their Hub page, as in the setup's first step.
+        $missing = array_filter(Catalog::all(app(AddonRegistry::class)), fn (array $addon) => ! $addon['installed']);
+        foreach ($missing as $addon) {
+            if (! str_contains($html, 's-addons-available') || ! str_contains($html, e($addon['url']))) {
+                throw new RuntimeException("Settings › Add-ons does not offer {$addon['name']}, which is not installed");
+            }
+        }
+    } finally {
+        PanelSettings::save(['start_page' => $before]);
+    }
+    $url = Health::getUrl(panel: 'admin');
+    $response = visit($admin, $url);
+    expectOk($response, $url);
+    if (! str_contains($response->getContent(), 's-health-system') || ! str_contains($response->getContent(), e(__('simplify::setup.checks.title')))) {
+        throw new RuntimeException('Health has no system diagnostics: they are only in the setup');
     }
 });
 step('the accent colour and refresh rate reach the panel', function () use ($admin) {

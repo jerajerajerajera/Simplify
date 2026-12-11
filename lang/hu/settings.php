@@ -164,5 +164,6 @@ return [
         'heading' => 'Kiegészítők',
         'none' => 'Nincs telepített kiegészítő. A kiegészítők, például a Server Maker, külön bővítmények a Pelican Hubon.',
         'open' => 'Beállítások',
+        'available' => 'Elérhető',
     ],
 ];

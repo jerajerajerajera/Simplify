@@ -164,5 +164,6 @@ return [
         'heading' => '附加组件',
         'none' => '未安装附加组件。Server Maker 等附加组件是 Pelican Hub 上的独立插件。',
         'open' => '设置',
+        'available' => '可用',
     ],
 ];
