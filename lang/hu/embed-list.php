@@ -8,6 +8,7 @@ return [
     'installing' => 'Települ',
     'offline' => 'Offline',
     'players' => ':count/:max játékos',
+    'players_count' => ':count játékos',
     'copy' => 'Másolás',
     'copied' => 'Másolva',
     'selected' => 'Kijelölve',

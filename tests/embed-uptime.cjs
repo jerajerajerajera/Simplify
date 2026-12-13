@@ -28,10 +28,11 @@ function page(attributes) {
   const now = Math.floor(Date.now() / 1000);
   const days = Array(30).fill(100); days[0] = null; days[1] = null; days[28] = 95; days[29] = 80;
   const data = { name: 'Test', options: {}, servers: [
-    { id: 'a', name: 'Survival', game: 'Minecraft', state: 'online', icon: ${JSON.stringify(logo)}, logo: true,
+    { id: 'a', name: 'Survival', game: 'Factorio', state: 'online', players: 3, max_players: 0, icon: ${JSON.stringify(logo)}, logo: true,
       uptime: { since: now - (3 * 86400 + 4 * 3600 + 60), percent: 99.4, days } },
     { id: 'b', name: 'Proxy', game: 'Minecraft', state: 'offline', icon: null, logo: false,
       uptime: { since: now - (2 * 3600 + 15 * 60 + 5), percent: 96.1, days: Array(30).fill(100) } },
+    { id: 'c', name: 'Creative', game: 'Minecraft', state: 'online', players: 5, max_players: 20, icon: null, logo: false },
   ] };
   window.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(data) });
 </script>
@@ -42,6 +43,7 @@ function page(attributes) {
   const root = document.getElementById('simplify-servers').shadowRoot;
   const cards = [...root.querySelectorAll('.card')].map((card) => ({
     logo: !!card.querySelector('img.icon.logo'),
+    detail: card.querySelector('.sub')?.textContent ?? null,
     head: card.querySelector('.uptime-head span')?.textContent ?? null,
     percent: card.querySelector('.uptime-head b')?.textContent ?? null,
     bars: [...card.querySelectorAll('.days i')].map((bar) => bar.className),
@@ -71,8 +73,13 @@ const failures = [];
 const check = (name, ok, detail) => { if (ok) console.log('PASS ' + name); else failures.push(name + (detail === undefined ? '' : ' (' + JSON.stringify(detail) + ')')); };
 
 const cards = run(page(''));
-check('two cards drawn', Array.isArray(cards) && cards.length === 2, cards);
-if (Array.isArray(cards) && cards.length === 2) {
+check('three cards drawn', Array.isArray(cards) && cards.length === 3, cards);
+if (Array.isArray(cards) && cards.length === 3) {
+  // Without a maximum (Factorio's MAX_SLOTS 0 means no limit) only the count, as on the server card (K-B145).
+  check('a maximum of 0 shows only the count', cards[0].detail === 'Factorio · 3 players', cards[0].detail);
+  check('a real maximum keeps count and maximum', cards[2].detail === 'Minecraft · 5/20 players', cards[2].detail);
+}
+if (Array.isArray(cards) && cards.length === 3) {
   const [a, b] = cards;
   check('a software logo keeps its shape', a.logo === true && b.logo === false, [a.logo, b.logo]);
   check('online for days and hours', a.head === 'Online for 3 d 4 h', a.head);
@@ -87,7 +94,7 @@ if (Array.isArray(cards) && cards.length === 2) {
   check('a day says its share', /80%$/.test(a.tip || ''), a.tip);
 }
 const off = run(page('data-uptime="off"'));
-check('data-uptime="off" leaves the uptime out', Array.isArray(off) && off.length === 2 && off.every((card) => card.bars.length === 0 && card.head === null), off);
+check('data-uptime="off" leaves the uptime out', Array.isArray(off) && off.length === 3 && off.every((card) => card.bars.length === 0 && card.head === null), off);
 
 if (failures.length) { console.error('FAIL embed uptime:\n  ' + failures.join('\n  ')); process.exit(1); }
 console.log('PASS embed uptime');

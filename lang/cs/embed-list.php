@@ -8,6 +8,7 @@ return [
     'installing' => 'Instaluje se',
     'offline' => 'Offline',
     'players' => ':count/:max hráčů',
+    'players_count' => ':count hráčů',
     'copy' => 'Kopírovat',
     'copied' => 'Zkopírováno',
     'selected' => 'Označeno',

@@ -8,6 +8,7 @@ return [
     'installing' => 'Đang cài đặt',
     'offline' => 'Ngoại tuyến',
     'players' => ':count/:max người chơi',
+    'players_count' => ':count người chơi',
     'copy' => 'Sao chép',
     'copied' => 'Đã sao chép',
     'selected' => 'Đã chọn',

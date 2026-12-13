@@ -8,6 +8,7 @@ return [
     'installing' => 'Installing',
     'offline' => 'Offline',
     'players' => ':count/:max players',
+    'players_count' => ':count players',
     'copy' => 'Copy',
     'copied' => 'Copied',
     'selected' => 'Selected',

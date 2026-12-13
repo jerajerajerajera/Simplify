@@ -8,6 +8,7 @@ return [
     'installing' => 'インストール中',
     'offline' => 'オフライン',
     'players' => ':count/:max 人',
+    'players_count' => ':count 人',
     'copy' => 'コピー',
     'copied' => 'コピーしました',
     'selected' => '選択しました',

@@ -8,6 +8,7 @@ return [
     'installing' => 'Installerar',
     'offline' => 'Offline',
     'players' => ':count/:max spelare',
+    'players_count' => ':count spelare',
     'copy' => 'Kopiera',
     'copied' => 'Kopierat',
     'selected' => 'Markerat',

@@ -8,6 +8,7 @@ return [
     'installing' => 'Устанавливается',
     'offline' => 'Не в сети',
     'players' => 'Игроков: :count/:max',
+    'players_count' => 'Игроков: :count',
     'copy' => 'Копировать',
     'copied' => 'Скопировано',
     'selected' => 'Выделено',
