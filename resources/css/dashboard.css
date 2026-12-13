@@ -1371,7 +1371,9 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-admin-side .ps-host-backdrop, .ps-admin-side .ps-host-health-bar { display: none; }
 .ps-admin-crumb { position: relative; z-index: 12; display: flex; align-items: center; gap: 2px; align-self: start; min-width: 0; max-width: 60%; height: 52px; color: var(--ps-ink); font: 700 16px/1.25 var(--ps-font); }
 .ps-admin-crumb :is(a, button) { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; min-width: 0; min-height: 34px; padding: 0 6px; border: 0; border-radius: var(--ps-radius-sm); background: none; color: var(--ps-muted); font: 500 15px/1.2 var(--ps-font); text-decoration: none; cursor: pointer; }
-.ps-admin-crumb > .ps-admin-crumb-group { margin-inline-start: -6px; }
+/* The group's icon lines up with the page under it. The breadcrumb itself moves, not the group: a negative margin on the
+   group made the breadcrumb (as wide as its parts) 6px narrower than its name, so a group alone was cut ("Hea…", K-B143). */
+.ps-admin-crumb:has(> .ps-admin-crumb-group:first-child) { margin-inline-start: -6px; }
 /* On a computer the group's name is plain text (Jeroen 30-11): its branch is already open in the menu beside it, so a
    click there did nothing to see. On a phone it is the way back to the menu and keeps its hover. */
 @media (min-width: 601px) {
