@@ -8,6 +8,7 @@ return [
     'installing' => 'Kuruluyor',
     'offline' => 'Çevrimdışı',
     'players' => ':count/:max oyuncu',
+    'players_count' => ':count oyuncu',
     'copy' => 'Kopyala',
     'copied' => 'Kopyalandı',
     'selected' => 'Seçildi',

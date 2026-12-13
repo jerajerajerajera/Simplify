@@ -8,6 +8,7 @@ return [
     'installing' => 'Инсталира се',
     'offline' => 'Ван мреже',
     'players' => ':count/:max играча',
+    'players_count' => ':count играча',
     'copy' => 'Копирај',
     'copied' => 'Копирано',
     'selected' => 'Изабрано',

@@ -8,6 +8,7 @@ return [
     'installing' => 'Memasang',
     'offline' => 'Offline',
     'players' => ':count/:max pemain',
+    'players_count' => ':count pemain',
     'copy' => 'Salin',
     'copied' => 'Tersalin',
     'selected' => 'Terpilih',
