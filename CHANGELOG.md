@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.4
+
 - Everything the setup asks can now also be changed afterwards without going through the setup again: the start page is on Settings › General, the system diagnostics are on Health (folded to one line while all pass), and Settings › Add-ons lists the Simplify add-ons you do not have yet, with their Hub page.
 - Fixed: the panel name's style (font, colour, effects such as glow) could only be set in the setup. Settings › Appearance has it again, next to the name and logo.
 - Overview: the list layout on a phone now shows the player count beside CPU and RAM, as compact and cards already did. An offline server or one without a count shows nothing there.
@@ -15,6 +17,8 @@
 - Fixed: the example email under Settings › Emails showed "# Hello admin!" as plain text and a broken picture. It now looks like the real email.
 - "Send test email" also works when the panel's mail driver is `log`: the email is written to the panel's log, and the message says so.
 - Fixed: the SFTP link in a server's ⋯ menu had no address on some nodes. It now uses the node's address.
+- Thanks to Khion for the reports behind the phone list's player count, the panel name's style and the settings after the setup.
+- Thanks to Londikk_ for the report on the Cloudflare permission message.
 
 ## 2.0.0-rc.3
 
