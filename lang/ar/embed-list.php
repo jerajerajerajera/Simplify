@@ -8,6 +8,7 @@ return [
     'installing' => 'قيد التثبيت',
     'offline' => 'غير متصل',
     'players' => ':count/:max لاعب',
+    'players_count' => ':count لاعب',
     'copy' => 'نسخ',
     'copied' => 'تم النسخ',
     'selected' => 'تم التحديد',

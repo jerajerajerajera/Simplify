@@ -84,7 +84,7 @@
   };
   // English until the list arrives with the panel's own texts.
   let t = { online: 'Online', starting: 'Starting', stopping: 'Stopping', installing: 'Installing', offline: 'Offline',
-    players: ':count/:max players', copy: 'Copy', copied: 'Copied', selected: 'Selected', view: 'View ↗',
+    players: ':count/:max players', players_count: ':count players', copy: 'Copy', copied: 'Copied', selected: 'Selected', view: 'View ↗',
     empty: 'No servers to show right now.', copy_address: 'Copy the address of :name',
     online_for: 'Online for :time', offline_for: 'Offline for :time', uptime: ':percent uptime', last_days: 'Last :days days',
     days_ago: ':days days ago', today: 'Today', day_tip: ':date · :percent', day_none: ':date · no data',
@@ -132,7 +132,11 @@
   const card = (server, show, down) => {
     const initials = server.name.split(/\s+/).map((word) => word[0] || '').join('').slice(0, 2).toUpperCase();
     const icon = server.icon ? el('img', { class: server.logo ? 'icon logo' : 'icon', part: 'icon', src: server.icon, alt: '', loading: 'lazy' }) : el('span', { class: 'icon', part: 'icon', text: initials, 'aria-hidden': 'true' });
-    const players = show.players && server.players !== null && server.state === 'online' ? t.players.replace(':count', server.players).replace(':max', server.max_players ?? '?') : '';
+    // Without a maximum (none, or 0 as Factorio's MAX_SLOTS means "no limit") only the count, as on the server card (K-B145).
+    const max = Number(server.max_players);
+    const players = show.players && server.players !== null && server.state === 'online'
+      ? (server.max_players != null && Number.isFinite(max) && max >= 1 ? t.players.replace(':count', server.players).replace(':max', max) : (t.players_count || ':count players').replace(':count', server.players))
+      : '';
     const detail = [server.game, server.modpack ? '' : (server.version || server.software || ''), players].filter(Boolean).join(' · ');
     const nodes = [el('div', { class: 'top' }, icon,
       el('div', { class: 'title' }, el('span', { class: 'name', part: 'name', title: server.name }, document.createTextNode(server.name), server.pinned ? el('span', { class: 'pin', text: `· ${t.pinned}` }) : null),

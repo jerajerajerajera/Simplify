@@ -8,6 +8,7 @@ return [
     'installing' => 'Diegiamas',
     'offline' => 'Atsijungęs',
     'players' => ':count/:max žaidėjų',
+    'players_count' => ':count žaidėjų',
     'copy' => 'Kopijuoti',
     'copied' => 'Nukopijuota',
     'selected' => 'Pažymėta',

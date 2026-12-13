@@ -8,6 +8,7 @@ return [
     'installing' => '설치 중',
     'offline' => '오프라인',
     'players' => ':count/:max명',
+    'players_count' => ':count명',
     'copy' => '복사',
     'copied' => '복사됨',
     'selected' => '선택됨',

@@ -8,6 +8,7 @@ return [
     'installing' => 'Εγκατάσταση',
     'offline' => 'Εκτός σύνδεσης',
     'players' => ':count/:max παίκτες',
+    'players_count' => ':count παίκτες',
     'copy' => 'Αντιγραφή',
     'copied' => 'Αντιγράφηκε',
     'selected' => 'Επιλέχθηκε',

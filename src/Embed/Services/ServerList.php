@@ -340,7 +340,7 @@ final class ServerList
     private static function texts(): array
     {
         $texts = [];
-        foreach (['online', 'starting', 'stopping', 'installing', 'offline', 'players', 'copy', 'copied', 'selected', 'view', 'empty', 'copy_address',
+        foreach (['online', 'starting', 'stopping', 'installing', 'offline', 'players', 'players_count', 'copy', 'copied', 'selected', 'view', 'empty', 'copy_address',
             'online_for', 'offline_for', 'uptime', 'last_days', 'days_ago', 'today', 'day_tip', 'day_none', 'unit_d', 'unit_h', 'unit_m',
             'pinned', 'alert_down', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned', 'upcoming', 'restart', 'stop',
             'feed_title', 'feed_help'] as $key) {

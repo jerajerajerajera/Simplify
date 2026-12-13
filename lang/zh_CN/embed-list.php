@@ -8,6 +8,7 @@ return [
     'installing' => '安装中',
     'offline' => '离线',
     'players' => ':count/:max 名玩家',
+    'players_count' => ':count 名玩家',
     'copy' => '复制',
     'copied' => '已复制',
     'selected' => '已选中',

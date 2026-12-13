@@ -8,6 +8,7 @@ return [
     'installing' => 'Se instalează',
     'offline' => 'Offline',
     'players' => ':count/:max jucători',
+    'players_count' => ':count jucători',
     'copy' => 'Copiază',
     'copied' => 'Copiat',
     'selected' => 'Selectat',

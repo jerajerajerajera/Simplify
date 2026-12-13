@@ -8,6 +8,7 @@ return [
     'installing' => 'Asentuu',
     'offline' => 'Offline',
     'players' => ':count/:max pelaajaa',
+    'players_count' => ':count pelaajaa',
     'copy' => 'Kopioi',
     'copied' => 'Kopioitu',
     'selected' => 'Valittu',
