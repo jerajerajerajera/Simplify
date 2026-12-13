@@ -181,9 +181,9 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
     await wait(50);
     await type(name, 'Lobby 4');
     ok('after a menu click swapped the page, a change shows the bar again (K-B75)', bar() === 'changes', { bar: bar(), dirty: window.SimplifyUnsaved.dirty() });
-    // K-B149: a page that is done with its changes (Server Maker after Create) leaves without a question.
+    // K-B150: a page that is done with its changes (Server Maker after Create) leaves without a question.
     window.SimplifyUnsaved.done?.();
-    ok('after done() nothing is unsaved and the bar is gone (K-B149)', typeof window.SimplifyUnsaved.done === 'function' && !window.SimplifyUnsaved.dirty() && bar() === null, { done: typeof window.SimplifyUnsaved.done, dirty: window.SimplifyUnsaved.dirty(), bar: bar() });
+    ok('after done() nothing is unsaved and the bar is gone (K-B150)', typeof window.SimplifyUnsaved.done === 'function' && !window.SimplifyUnsaved.dirty() && bar() === null, { done: typeof window.SimplifyUnsaved.done, dirty: window.SimplifyUnsaved.dirty(), bar: bar() });
     document.getElementById('out').textContent = results.join('\\n') + '\\nDONE';
   })().catch((error) => (document.getElementById('out').textContent = 'FAIL ' + error.stack + '\\nDONE'));
 </script>`;

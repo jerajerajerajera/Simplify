@@ -446,7 +446,7 @@
         return true;
       },
       /** Closing Create server (×, a click beside it, Escape): a page in the frame with changes nobody saved (Server
-          Maker's answers) asks Save or Discard first, as leaving any page does (P-38, K-B149). */
+          Maker's answers) asks Save or Discard first, as leaving any page does (P-38, K-B150). */
       closeCreate() {
         let unsaved = null;
         try { unsaved = this.$root?.querySelector('.ps-create-frame')?.contentWindow?.SimplifyUnsaved || null; } catch { unsaved = null; }
@@ -787,7 +787,8 @@
         if (s?.status === 'offline') return '';
         const count = Number(s?.players), max = Number(s?.max_players);
         if (s?.players == null || !Number.isFinite(count) || count < 0) return '—';
-        return Math.floor(count) + ' / ' + (s?.max_players != null && Number.isFinite(max) && max >= 0 ? Math.floor(max) : 0);
+        // Without a maximum (missing, or 0 as Factorio's MAX_SLOTS means "no limit") only the count: "3 / 0" read as full (K-B145).
+        return Math.floor(count) + (s?.max_players != null && Number.isFinite(max) && max >= 1 ? ' / ' + Math.floor(max) : '');
       },
       /** The player count for the list on a phone: only a real count, never "—" or an offline server's empty one. */
       listPlayers(s) {
@@ -965,7 +966,7 @@
         return this.filterSections().some((section) => this.filterValue(section.key) !== 'all');
       },
       /** The phone's one button names what is chosen ("Minecraft · Beelink"), or Filter: "All servers" there next to
-          "All eggs" on a computer gave one filter two names (stable check, K-B146). */
+          "All eggs" on a computer gave one filter two names (stable check, K-B147). */
       filterLabel() {
         const chosen = this.filterSections().map((section) => section.options.find((o) => o.value !== 'all' && o.value === this.filterValue(section.key))?.label).filter(Boolean);
         return chosen.length ? chosen.join(' · ') : this.filterText.filter;

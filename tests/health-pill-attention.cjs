@@ -45,9 +45,9 @@ check('the Health card on the overview shows the same', card.includes('healthPil
 const panel = overview.slice(overview.indexOf('id="ps-health-panel"'), overview.indexOf('ps-health-phone-summary'));
 check('the details under the button name the count, as a link to the Health page', /<a [^>]*class="ps-health-attention"[^>]*:href="healthUrl\(\)"[^>]*x-show="boot\.health_attention"[^>]*x-text="boot\.health_attention"/.test(panel), panel.match(/ps-health-[a-z-]+/g));
 const status = panel.slice(panel.indexOf('ps-health-status'), panel.indexOf('</strong>', panel.indexOf('ps-health-status')));
-check('the details under the button use the same word (K-B145)', status.includes('healthPill().state') && status.includes('healthPill().label') && !status.includes('boot.host_health?.label'), status);
+check('the details under the button use the same word (K-B146)', status.includes('healthPill().state') && status.includes('healthPill().label') && !status.includes('boot.host_health?.label'), status);
 const side = fs.readFileSync(path.join(__dirname, '../resources/views/pages/admin-side.blade.php'), 'utf8');
 const bar = side.slice(side.indexOf('ps-host-health-state'), side.indexOf('</strong>', side.indexOf('ps-host-health-state')));
-check('the Admin menu\'s health bar uses the same word (K-B145)', bar.includes('$healthWord[') && !bar.includes("$health['label']"), bar);
+check('the Admin menu\'s health bar uses the same word (K-B146)', bar.includes('$healthWord[') && !bar.includes("$health['label']"), bar);
 if (failed) { console.log(`${failed} failed`); process.exit(1); }
 console.log('PASS the Health button says Attention needed while a health check is not ok');

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: a server card showed "3 / 0" players when the game gives no maximum or 0 (Factorio with MAX_SLOTS 0 means no limit). It now shows only the count.
 - Admin menu: Plugins, Panel logs and Activity are in a group of their own, System, instead of under Pelican settings.
 - Health: the button, the details under it and the health bar in the Admin menu use one word. While Pelican's health checks need attention, all three say "Attention needed".
 - Overview: on a phone the filter button says "Filter" while nothing is chosen, instead of "All servers" (on a computer each filter names its own choice, such as "All eggs").

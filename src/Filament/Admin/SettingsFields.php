@@ -135,7 +135,7 @@ final class SettingsFields
                 self::heading('appearance.colours'),
                 ViewField::make('accent')->view('simplify::fields.accent')->label(__(self::T.'appearance.accent'))
                     // With a theme for everyone (Themes), that theme sets the colours: say so, instead of a colour that seems
-                    // to do nothing (stable check, K-B147).
+                    // to do nothing (stable check, K-B148).
                     ->helperText(fn () => __(self::T.(MailLook::themeAccent() !== null ? 'appearance.accent_theme' : 'appearance.accent_help')))->rules(['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'])
                     ->viewData(['pastels' => self::PASTELS]),
                 Toggle::make('server_colours')->label(__(self::T.'appearance.server_colours'))

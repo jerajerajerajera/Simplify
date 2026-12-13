@@ -56,7 +56,7 @@ final class AdminTree
             array_splice($plan, (int) $at, 1, [
                 ['key' => 'panel', 'label' => $label('settings'), 'icon' => 'gear', 'color' => '#94a3b8', 'keys' => [], 'tabs' => $tabs('panel'), 'last' => $list],
                 ['key' => 'pelican', 'label' => $label('pelican_settings'), 'icon' => 'settings', 'color' => '#5b9cf0', 'keys' => [], 'tabs' => $tabs('pelican')],
-                // Plugins, Panel logs and Activity are no settings: a group of their own (stable check, K-B148).
+                // Plugins, Panel logs and Activity are no settings: a group of their own (stable check, K-B149).
                 ['key' => 'system', 'label' => $label('system'), 'icon' => 'tool', 'color' => '#94a3b8', 'keys' => ['pluginresource', 'listlogs', 'activityresource'], 'tabs' => []],
                 ['key' => 'addons', 'label' => $label('addons'), 'icon' => 'plugins', 'color' => '#b48cf2', 'keys' => [], 'tabs' => array_values(array_filter($tabs('addons'), fn (array $tab) => $tab['key'] !== 'settings:addons')), 'apart' => true],
             ]);

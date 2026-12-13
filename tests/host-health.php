@@ -48,7 +48,7 @@ check($maintenance['state'] === 'warning' && $maintenance['label_key'] === 'main
 
 check(HostHealth::httpProblem(403) === ['refused', ['status' => 403]] && HostHealth::httpProblem(502)[0] === 'unreachable' && HostHealth::httpProblem(404)[0] === 'http', 'HTTP errors get a plain reason');
 
-// One word per state (K-B145): the Admin menu's health bar says what the Health button says.
+// One word per state (K-B146): the Admin menu's health bar says what the Health button says.
 check(HostHealth::word(['state' => 'healthy', 'label' => 'Healthy'], '2 need attention') === ['state' => 'warning', 'label' => 'Attention needed'], 'hosts fine and a check not: Attention needed');
 check(HostHealth::word(['state' => 'healthy', 'label' => 'Healthy'], null) === ['state' => 'healthy', 'label' => 'Healthy'], 'everything fine: Healthy');
 check(HostHealth::word(['state' => 'critical', 'label' => 'Critical load'], '1 needs attention')['label'] === 'Critical load', 'a busy host keeps its own word');

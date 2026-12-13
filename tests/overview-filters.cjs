@@ -42,7 +42,7 @@ if (typeof beelink.setFilter === 'function' && keys[0] === 'egg') {
   beelink.filterMenu = 'all';
   check('the phone Filter holds every filter', beelink.filterMenuSections().length === beelink.filterSections().length);
   beelink.setFilter('egg', 'all');
-  // K-B146: the phone's button said All servers where the computer's said All eggs, for the same filter.
+  // K-B147: the phone's button said All servers where the computer's said All eggs, for the same filter.
   check('with nothing chosen the phone button says Filter, not a second "All …" name', beelink.filterLabel() === 'Filter', beelink.filterLabel());
 }
 
