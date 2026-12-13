@@ -50,6 +50,7 @@ return [
         'colours' => 'Colori',
         'accent' => 'Colore principale',
         'accent_help' => 'Pulsanti, link ed evidenziazioni in tutto il pannello. Scegli un colore o premi + per il tuo.',
+        'accent_theme' => 'Ora un tema di Themes imposta i colori per tutti. Cambiali in Themes.',
         'brand' => 'Nome e logo del pannello',
         'brand_name' => 'Nome del pannello',
         'brand_name_help' => 'In alto a sinistra e nella scheda del browser. Vuoto usa il nome del pannello.',

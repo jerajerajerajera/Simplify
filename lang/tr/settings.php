@@ -50,6 +50,7 @@ return [
         'colours' => 'Renkler',
         'accent' => 'Vurgu rengi',
         'accent_help' => 'Panelin her yerindeki düğmeler, bağlantılar ve vurgular. Bir renk seç ya da kendi rengin için + düğmesine bas.',
+        'accent_theme' => 'Şu anda Themes\'ten bir tema herkes için renkleri belirliyor. Renkleri Themes altında değiştirin.',
         'brand' => 'Panel adı ve logosu',
         'brand_name' => 'Panel adı',
         'brand_name_help' => 'Sol üst köşede ve tarayıcı sekmesinde gösterilir. Boş bırakılırsa panelin kendi adı kullanılır.',

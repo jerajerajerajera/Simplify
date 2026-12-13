@@ -12,7 +12,7 @@ dependency. Anyone can build one: Simplify's own add-ons use exactly what this p
 1. a normal Pelican plugin (`plugin.json` and a Filament plugin class) that needs nothing from Simplify;
 2. a service provider that tags its add-on class: `$this->app->tag([HelloAddon::class], 'simplify.addons');`
 3. `HelloAddon extends Simplify\Core\Addons\Addon` with `id()`, `name()`, `description()` and `icon()`;
-4. a settings form (`settingsForm()`) that Simplify shows in Simplify settings › Add-ons and saves with its Save;
+4. a settings form (`settingsForm()`) that Simplify shows as your leaf under Simplify add-ons and saves with its Save;
 5. a button in the overview's toolbar (`dashboardActions()`) and a badge on every server tile (`tileBadges()`);
 6. Explain's button after its own error message, only when Explain is installed (see "Errors").
 
@@ -79,7 +79,7 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `icon(): string` | `'tabler-puzzle'` | add-on list (a Tabler icon name) |
 | `dashboardActions(): list<Button>` | `[]` | buttons in the dashboard toolbar |
 | `settingsUrl(): ?string` | `null` | "Settings" button in the add-on list, and a leaf under Simplify add-ons in the Admin menu, while `settingsForm()` gives no form |
-| `settingsForm(): ?class-string<Livewire\Component>` | `null` | your settings in your section of Simplify settings › Add-ons, under your `description()`. See "Settings" below (since 2.0, API 8) |
+| `settingsForm(): ?class-string<Livewire\Component>` | `null` | your settings on your leaf under Simplify add-ons, under your `description()`. See "Settings" below (since 2.0, API 8) |
 | `hiddenServerPrefixes(): list<string>` | `[]` | servers whose external id starts with one of these are left out of every Simplify list and count |
 | `tileBadges(Server $server): list<string>` | `[]` | short texts on a server tile, such as its address |
 | `serverInfo(Server $server): array` | `[]` | players, max_players, motd, version and icon of a running game, on the server's card and page (since 1.1, API 2) |
@@ -136,18 +136,18 @@ public function saveSetup(array $state): void
 
 ## Settings
 
-Simplify settings › Add-ons has a section for every installed add-on, closed until it is opened: first your
-`description()`, then your settings. Give your settings as a Livewire component in `settingsForm()` and the core shows
-it there; while it does, your add-on has no leaf of its own in the Admin menu, and **Simplify add-ons** holds only
-add-ons with a page of their own. With the core (`Addon::API >= 8`), hide your settings page from the menu and take
-the settings button off your other pages; without the core they stay where they are.
+Every add-on with settings is a leaf of its own under **Simplify add-ons** in the Admin menu, and Simplify settings ›
+Add-ons lists every installed add-on with its `description()` and a button to that leaf (stable check 13-12). Give
+your settings as a Livewire component in `settingsForm()` and the core shows it on that leaf, under your
+`description()`; without a form the leaf opens your `settingsUrl()`. With the core (`Addon::API >= 8`), hide your
+settings page from the menu and take the settings button off your other pages; without the core they stay where they
+are.
 
 - The component checks its user (root admin) and saves on its own. Its root element carries
   `data-simplify-unsaved` and `data-simplify-save="save"` ("Unsaved changes" below), so Save in the page's title bar
-  saves it with the rest. Do not put a `<form>` in it: the section already sits inside Simplify's own form.
+  saves it with the rest. Do not put a `<form>` in it: it sits inside Simplify's own form.
 - Use the same component on your own settings page, so both stay the same.
-- `Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)` links to your section, opened (check
-  `method_exists` first).
+- `Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)` links to your settings (check `method_exists` first).
 
 ```php
 public function settingsForm(): ?string { return ExplainSettingsForm::class; }
@@ -222,8 +222,8 @@ server's "Show on the website" choice (the same as its Website page).
 **`Simplify\Core\Health\HostHealth::cached()`** returns the last shared host-health snapshot, or `[]` when none is
 kept, without running the checks (since 1.5.6).
 
-**`Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)`** links to an add-on's section of Simplify
-settings › Add-ons, opened (since 2.0, API 8).
+**`Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)`** links to an add-on's settings: its leaf under
+Simplify add-ons (since 2.0, API 8).
 
 ## Page head
 
@@ -303,6 +303,9 @@ Discard or Cancel first.
 - Discard reloads the page. Say that it was saved in your own way (a Filament notification); the bar only goes away.
 - From a script: `window.SimplifyUnsaved.guard(go)` asks first when there are changes and then runs `go` (use it when
   you close a sheet that holds a form); `window.SimplifyUnsaved.dirty()` tells whether there are any.
+  `window.SimplifyUnsaved.done()` (since 2.0.0) tells it the page is finished with its changes and leaves, such as
+  Server Maker right after Create: nothing is asked any more. Check that it exists first.
+- A page in Simplify's Create server popup is asked the same: closing the popup with changes asks Save or Discard.
 - On an older Simplify the attributes do nothing, so the form still works as before.
 
 ## Errors: an Explain button after your own error messages

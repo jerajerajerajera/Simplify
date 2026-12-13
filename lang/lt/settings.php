@@ -50,6 +50,7 @@ return [
         'colours' => 'Spalvos',
         'accent' => 'Akcento spalva',
         'accent_help' => 'Mygtukai, nuorodos ir paryškinimai visame skydelyje. Pasirinkite spalvą arba spauskite +, kad naudotumėte savo.',
+        'accent_theme' => 'Dabar spalvas visiems nustato Themes tema. Pakeiskite jas skiltyje Themes.',
         'brand' => 'Skydelio pavadinimas ir logotipas',
         'brand_name' => 'Skydelio pavadinimas',
         'brand_name_help' => 'Rodomas viršutiniame kairiajame kampe ir naršyklės skirtuke. Tuščias naudoja skydelio pavadinimą.',

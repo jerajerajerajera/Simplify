@@ -68,6 +68,7 @@ return [
     'check_again' => '다시 확인',
     'recommended' => '추천',
     'set_up_later' => '마지막 단계에서 설정',
+    'set_up_on_page' => '나중에 전용 페이지에서 설정하세요',
     'free_on_hub' => 'Pelican Hub에서 설치',
     'addon_pages' => '애드온마다 자체 설정 페이지가 있습니다',
     'addon_pages_help' => '설정 마법사가 묻지 않는 모든 항목을 위한 페이지입니다. 나중에 Simplify 설정의 애드온에서도 찾을 수 있습니다.',

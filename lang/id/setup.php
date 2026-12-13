@@ -68,6 +68,7 @@ return [
     'check_again' => 'Periksa lagi',
     'recommended' => 'Disarankan',
     'set_up_later' => 'Diatur di langkah terakhir',
+    'set_up_on_page' => 'Atur nanti di halamannya sendiri',
     'free_on_hub' => 'Pasang dari Pelican Hub',
     'addon_pages' => 'Setiap add-on punya halaman pengaturannya sendiri',
     'addon_pages_help' => 'Untuk semua hal yang tidak ditanyakan penyiapan. Nanti kamu juga bisa menemukannya di pengaturan Simplify, di bagian Add-on.',

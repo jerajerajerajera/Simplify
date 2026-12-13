@@ -202,7 +202,9 @@
     forms.clear();
     go();
   };
-  window.SimplifyUnsaved = { check, save, guard, dirty: () => unsavedForms().length > 0 };
+  /** The page is done with its changes and leaves (Server Maker after Create): nothing is asked any more. */
+  const done = () => { leaving = true; forms.clear(); if (bar) bar.hidden = true; };
+  window.SimplifyUnsaved = { check, save, guard, done, dirty: () => unsavedForms().length > 0 };
 
   const leavesPage = (link, event) => {
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;

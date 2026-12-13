@@ -98,6 +98,24 @@ final class HostHealth
         return $count > 0 ? trans_choice('simplify::dashboard.health.page.attention', $count, ['count' => $count]) : null;
     }
 
+    /**
+     * One word per state, the same on the Health button, its details and the Admin menu's health bar (stable check,
+     * 13-12): while the hosts are fine and one of Pelican's checks is not, all of them say "Attention needed". The
+     * dashboard's healthPill() does the same in the browser.
+     *
+     * @param  array<string, mixed>  $host  the snapshot (cached()), or [] for an admin without the hosts' numbers
+     * @return array{state: string, label: string}
+     */
+    public static function word(array $host, ?string $attention): array
+    {
+        $state = is_string($host['state'] ?? null) ? $host['state'] : '';
+        if ($attention !== null && ($state === '' || $state === 'healthy')) {
+            return ['state' => 'warning', 'label' => __('simplify::js.dashboard.attention_needed')];
+        }
+
+        return ['state' => $state !== '' ? $state : 'unavailable', 'label' => (string) ($host['label'] ?? '')];
+    }
+
     /** @return list<array{label: string, status: string, message: string}> */
     private static function readChecks(): array
     {

@@ -18,14 +18,14 @@
             </div>
             <div class="ps-overview-toolbar" x-init="scrollHint($el)">
                 {{-- Filters: on a desktop one dropdown per filter, Egg first and always there; on a phone one Filter that opens them all as a sheet. --}}
-                <div class="ps-overview-filters ps-filter" x-init="filterText = @js(collect(['filter_show', 'all_servers', 'my_servers', 'others', 'filter_egg', 'all_eggs', 'filter_node', 'all_nodes', 'filter_group', 'all_groups'])->mapWithKeys(fn ($key) => [$key => $u($key)]))" x-show="filterSections().length" x-on:click.outside="filterMenu=false" x-on:keydown.escape.stop="filterMenu=false">
+                <div class="ps-overview-filters ps-filter" x-init="filterText = @js(collect(['filter', 'filter_show', 'all_servers', 'my_servers', 'others', 'filter_egg', 'all_eggs', 'filter_node', 'all_nodes', 'filter_group', 'all_groups'])->mapWithKeys(fn ($key) => [$key => $u($key)]))" x-show="filterSections().length" x-on:click.outside="filterMenu=false" x-on:keydown.escape.stop="filterMenu=false">
                     <template x-for="section in filterSections()" :key="'chip-' + section.key">
                         <button type="button" class="ps-chip ps-filter-button ps-desktop-only" :class="{'is-on': filterValue(section.key) !== 'all'}" :data-filter="section.key" aria-controls="ps-filter-menu" :aria-expanded="filterMenu===section.key" aria-haspopup="menu" :aria-label="section.label + ': ' + filterChoice(section)" x-on:click="openFilter(section.key, $el)">
                             <svg aria-hidden="true"><use :href="'#ps-' + section.icon"/></svg><span x-text="filterChoice(section)"></span><svg class="ps-filter-chevron" aria-hidden="true"><use href="#ps-chevron"/></svg>
                         </button>
                     </template>
                     <button type="button" class="ps-chip ps-filter-button ps-phone-only" :class="{'is-on': filterActive()}" data-filter="all" aria-controls="ps-filter-menu" :aria-expanded="filterMenu==='all'" aria-haspopup="menu" x-on:click="openFilter('all', $el)">
-                        <svg aria-hidden="true"><use href="#ps-filter"/></svg><span x-text="filterLabel()">{{ $u('all_servers') }}</span><svg class="ps-filter-chevron" aria-hidden="true"><use href="#ps-chevron"/></svg>
+                        <svg aria-hidden="true"><use href="#ps-filter"/></svg><span x-text="filterLabel()">{{ $u('filter') }}</span><svg class="ps-filter-chevron" aria-hidden="true"><use href="#ps-chevron"/></svg>
                     </button>
                     <div id="ps-filter-menu" x-ref="filterMenu" class="ps-dropdown ps-filter-menu" x-show="filterMenu" x-cloak x-transition:enter="ps-t-in" x-transition:enter-start="ps-t-from" x-transition:leave="ps-t-out" x-transition:leave-end="ps-t-from" role="menu" aria-label="{{ $u('filter') }}">
                         <strong class="ps-dropdown-title" x-show="filterMenu==='all'">{{ $u('filter') }}</strong>
@@ -178,7 +178,7 @@
                 </span>
                 <div>
                     <div class="ps-host-heading"><h3>{{ $u('host_health') }}</h3><button type="button" class="ps-health-refresh" :class="{'is-busy': healthRefreshing}" :disabled="healthRefreshing" x-on:click.stop="refreshHostHealth()" x-on:keydown.stop aria-label="{{ $u('refresh_host_health') }}" data-tip="{{ $u('refresh_now') }}"><svg aria-hidden="true"><use href="#ps-restart"/></svg></button></div>
-                    <span class="ps-health-status" :class="boot.host_health?.state || 'unavailable'"><strong x-text="boot.host_health?.label || @js($u('unavailable'))"></strong><small x-text="Simplify.tc('dashboard.hosts_reporting', boot.host_health?.hosts ?? 0, { available: boot.host_health?.available ?? 0 })"></small></span>
+                    <span class="ps-health-status" :class="healthPill().state"><strong x-text="healthPill().label || @js($u('unavailable'))"></strong><small x-text="Simplify.tc('dashboard.hosts_reporting', boot.host_health?.hosts ?? 0, { available: boot.host_health?.available ?? 0 })"></small></span>
                     <small class="ps-health-problem" x-show="boot.host_health?.problem" x-text="boot.host_health?.problem"></small>
                     {{-- Pelican's health checks that are not ok, counted as on the Health page; the link opens that page. --}}
                     <a class="ps-health-attention" :href="healthUrl()" wire:navigate x-show="boot.health_attention" x-text="boot.health_attention" x-on:click.stop x-on:keydown.stop></a>

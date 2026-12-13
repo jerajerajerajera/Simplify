@@ -68,6 +68,7 @@ return [
     'check_again' => 'Újraellenőrzés',
     'recommended' => 'Ajánlott',
     'set_up_later' => 'Az utolsó lépésben állítható be',
+    'set_up_on_page' => 'Később a saját oldalán állíthatod be',
     'free_on_hub' => 'Telepítsd a Pelican Hubról',
     'addon_pages' => 'Minden bővítménynek saját beállítási oldala van',
     'addon_pages_help' => 'Mindenhez, amit a beállítás nem kérdez. Később is megtalálod őket a Simplify beállításaiban, a Bővítmények alatt.',

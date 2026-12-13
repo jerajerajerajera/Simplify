@@ -68,6 +68,7 @@ return [
     'check_again' => 'Tarkista uudelleen',
     'recommended' => 'Suositeltu',
     'set_up_later' => 'Asetetaan viimeisessä vaiheessa',
+    'set_up_on_page' => 'Määritä myöhemmin sen omalla sivulla',
     'free_on_hub' => 'Asenna Pelican Hubista',
     'addon_pages' => 'Jokaisella lisäosalla on oma asetussivunsa',
     'addon_pages_help' => 'Kaikkeen, mitä käyttöönotto ei kysy. Löydät ne myöhemmin myös Simplifyn asetuksista kohdasta Lisäosat.',

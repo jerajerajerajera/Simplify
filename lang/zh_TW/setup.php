@@ -68,6 +68,7 @@ return [
     'check_again' => '重新檢查',
     'recommended' => '推薦',
     'set_up_later' => '在最後一步設定',
+    'set_up_on_page' => '稍後在其自己的頁面中設定',
     'free_on_hub' => '從 Pelican Hub 安裝',
     'addon_pages' => '每個附加元件都有自己的設定頁面',
     'addon_pages_help' => '用於設定精靈未詢問的所有項目。之後也能在 Simplify 設定的「附加元件」中找到。',

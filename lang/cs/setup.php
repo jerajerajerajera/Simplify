@@ -68,6 +68,7 @@ return [
     'check_again' => 'Zkontrolovat znovu',
     'recommended' => 'Doporučeno',
     'set_up_later' => 'Nastaví se v posledním kroku',
+    'set_up_on_page' => 'Nastavíte později na jeho vlastní stránce',
     'free_on_hub' => 'Nainstaluj z Pelican Hubu',
     'addon_pages' => 'Každý doplněk má vlastní stránku s nastavením',
     'addon_pages_help' => 'Pro vše, na co se nastavení neptá. Najdete je i později v nastavení Simplify v části Doplňky.',

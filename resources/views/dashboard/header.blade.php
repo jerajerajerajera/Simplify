@@ -127,11 +127,11 @@
     </nav>
     {{-- Create server: Server Maker (or Pelican's own form) in a Simplify popup, on every page. --}}
     <template x-teleport="body">
-        <div class="ps-modal-layer ps-ui ps-create-popup" :class="{'dark': themeDark}" x-show="createFrame" x-cloak x-transition:enter="ps-t-in" x-transition:enter-start="ps-t-from" x-transition:leave="ps-t-out" x-transition:leave-end="ps-t-from" :data-open="!!createFrame" x-on:click.self="createFrame=null" x-on:keydown.escape.window="createFrame && (createFrame=null)" :style="accentStyle('overview')">
+        <div class="ps-modal-layer ps-ui ps-create-popup" :class="{'dark': themeDark}" x-show="createFrame" x-cloak x-transition:enter="ps-t-in" x-transition:enter-start="ps-t-from" x-transition:leave="ps-t-out" x-transition:leave-end="ps-t-from" :data-open="!!createFrame" x-on:click.self="closeCreate()" x-on:keydown.escape.window="createFrame && closeCreate()" :style="accentStyle('overview')">
             <section class="ps-modal" role="dialog" aria-modal="true" aria-labelledby="ps-create-popup-title">
                 <header class="ps-modal-head">
                     <h2 id="ps-create-popup-title" x-text="createFrame?.label"></h2>
-                    <button type="button" class="ps-btn is-icon is-subtle" x-on:click="createFrame=null" aria-label="{{ $u('close') }}" data-tip="{{ $u('close') }}"><svg aria-hidden="true"><use href="#ps-close"/></svg></button>
+                    <button type="button" class="ps-btn is-icon is-subtle" x-on:click="closeCreate()" aria-label="{{ $u('close') }}" data-tip="{{ $u('close') }}"><svg aria-hidden="true"><use href="#ps-close"/></svg></button>
                 </header>
                 <template x-if="createFrame">
                     <iframe class="ps-create-frame" data-ps-frame="native" :src="createFrame.url" :title="createFrame.label"></iframe>

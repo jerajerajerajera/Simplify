@@ -101,6 +101,7 @@ return [
             'settings' => 'Pengaturan Simplify',
             'addons' => 'Add-on Simplify',
             'pelican_settings' => 'Pengaturan Pelican',
+            'system' => 'Sistem',
         ],
         'other_plugins' => 'Plugin Pelican',
         'create_server' => 'Buat server',

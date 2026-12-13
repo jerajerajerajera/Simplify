@@ -50,6 +50,7 @@ return [
         'colours' => 'Farver',
         'accent' => 'Accentfarve',
         'accent_help' => 'Knapper, links og fremhævninger i hele panelet. Vælg en farve, eller tryk på + for din egen.',
+        'accent_theme' => 'Et tema fra Themes bestemmer farverne for alle nu. Skift dem under Themes.',
         'brand' => 'Panelnavn og logo',
         'brand_name' => 'Panelnavn',
         'brand_name_help' => 'Vist øverst til venstre og i browserfanen. Tom bruger panelets eget navn.',

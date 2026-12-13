@@ -101,6 +101,7 @@ return [
             'settings' => 'Impostazioni di Simplify',
             'addons' => 'Componenti aggiuntivi di Simplify',
             'pelican_settings' => 'Impostazioni di Pelican',
+            'system' => 'Sistema',
         ],
         'other_plugins' => 'Plugin di Pelican',
         'create_server' => 'Crea server',

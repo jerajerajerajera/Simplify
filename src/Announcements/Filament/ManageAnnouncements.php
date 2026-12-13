@@ -21,8 +21,10 @@ final class ManageAnnouncements extends ManageRecords
     {
         return [
             $this->commandsAction(),
+            // One announcement at a time: no "Create & create another" (stable check, 13-12).
             CreateAction::make()
                 ->icon('tabler-plus')
+                ->createAnother(false)
                 ->mutateDataUsing(fn (array $data): array => [...AnnouncementResource::store($data), 'created_by' => user()?->id])
                 ->after(fn () => AnnouncementResource::deliverNow()),
         ];

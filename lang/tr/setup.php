@@ -68,6 +68,7 @@ return [
     'check_again' => 'Yeniden kontrol et',
     'recommended' => 'Önerilen',
     'set_up_later' => 'Son adımda ayarlanır',
+    'set_up_on_page' => 'Daha sonra kendi sayfasında ayarlayın',
     'free_on_hub' => 'Pelican Hub\'dan kur',
     'addon_pages' => 'Her eklentinin kendi ayar sayfası var',
     'addon_pages_help' => 'Kurulumun sormadığı her şey için. Bunları daha sonra Simplify ayarlarında Eklentiler altında da bulursun.',

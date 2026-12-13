@@ -50,6 +50,7 @@ return [
         'colours' => 'Kolory',
         'accent' => 'Kolor akcentu',
         'accent_help' => 'Przyciski, linki i wyróżnienia w całym panelu. Wybierz kolor lub naciśnij +, aby użyć własnego.',
+        'accent_theme' => 'Kolory dla wszystkich ustala teraz motyw z Themes. Zmień je w Themes.',
         'brand' => 'Nazwa i logo panelu',
         'brand_name' => 'Nazwa panelu',
         'brand_name_help' => 'W lewym górnym rogu i na karcie przeglądarki. Puste używa nazwy panelu.',

@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify ayarları',
             'addons' => 'Simplify eklentileri',
             'pelican_settings' => 'Pelican ayarları',
+            'system' => 'Sistem',
         ],
         'other_plugins' => 'Pelican eklentileri',
         'create_server' => 'Sunucu oluştur',

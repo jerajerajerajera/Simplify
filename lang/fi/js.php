@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplifyn asetukset',
             'addons' => 'Simplifyn lisäosat',
             'pelican_settings' => 'Pelicanin asetukset',
+            'system' => 'Järjestelmä',
         ],
         'other_plugins' => 'Pelicanin lisäosat',
         'create_server' => 'Luo palvelin',

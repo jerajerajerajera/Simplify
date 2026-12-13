@@ -50,6 +50,7 @@ return [
         'colours' => '색상',
         'accent' => '강조 색상',
         'accent_help' => '패널 전체의 버튼, 링크, 강조 표시입니다. 색을 고르거나 +를 눌러 직접 정하세요.',
+        'accent_theme' => '지금은 Themes의 테마가 모두의 색을 정합니다. Themes에서 바꾸세요.',
         'brand' => '패널 이름 및 로고',
         'brand_name' => '패널 이름',
         'brand_name_help' => '왼쪽 위와 브라우저 탭에 표시됩니다. 비워 두면 패널 자체 이름을 사용합니다.',

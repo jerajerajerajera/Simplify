@@ -50,12 +50,14 @@ final class AdminTree
         if ($menu !== []) {
             $tabs = fn (string $group) => array_values(array_map(fn (array $tab) => [...$tab, 'settings' => true], array_filter($menu, fn (array $tab) => ($tab['group'] ?? null) === $group)));
             $at = array_search('panel', array_column($plan, 'key'), true);
-            // Simplify settings (with the add-on list last) and Pelican settings (with its plugin list) above, then apart
+            // Simplify settings (with the add-on list last), Pelican settings and System above, then apart
             // under the menu what does not come with Pelican: Simplify add-ons and Pelican plugins (Jeroen 3-11).
             $list = array_values(array_filter($tabs('addons'), fn (array $tab) => $tab['key'] === 'settings:addons'));
             array_splice($plan, (int) $at, 1, [
                 ['key' => 'panel', 'label' => $label('settings'), 'icon' => 'gear', 'color' => '#94a3b8', 'keys' => [], 'tabs' => $tabs('panel'), 'last' => $list],
-                ['key' => 'pelican', 'label' => $label('pelican_settings'), 'icon' => 'settings', 'color' => '#5b9cf0', 'keys' => ['pluginresource', 'listlogs', 'activityresource'], 'tabs' => $tabs('pelican')],
+                ['key' => 'pelican', 'label' => $label('pelican_settings'), 'icon' => 'settings', 'color' => '#5b9cf0', 'keys' => [], 'tabs' => $tabs('pelican')],
+                // Plugins, Panel logs and Activity are no settings: a group of their own (stable check, K-B149).
+                ['key' => 'system', 'label' => $label('system'), 'icon' => 'tool', 'color' => '#94a3b8', 'keys' => ['pluginresource', 'listlogs', 'activityresource'], 'tabs' => []],
                 ['key' => 'addons', 'label' => $label('addons'), 'icon' => 'plugins', 'color' => '#b48cf2', 'keys' => [], 'tabs' => array_values(array_filter($tabs('addons'), fn (array $tab) => $tab['key'] !== 'settings:addons')), 'apart' => true],
             ]);
             // Pelican plugins comes after the add-ons.

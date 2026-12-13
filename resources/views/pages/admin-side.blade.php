@@ -143,7 +143,7 @@
         @if ($healthUrl !== null)
             <div class="ps-host-health-bar" :class="{'is-current': here.startsWith('health/')}">
                 <a class="ps-host-health-open" href="{{ $healthUrl }}" wire:navigate>
-                    <span class="ps-host-health-state"><svg class="ps-health-heart {{ $health['state'] ?? 'unavailable' }}" aria-hidden="true"><use href="#ps-heart"/></svg><strong>{{ $health['label'] ?? $u('health') }}</strong>@if ($health !== [])<small>{{ $u('hosts_available', ['available' => $health['available'] ?? 0, 'count' => $health['hosts'] ?? 0]) }}</small>@endif</span>
+                    <span class="ps-host-health-state"><svg class="ps-health-heart {{ $healthWord['state'] }}" aria-hidden="true"><use href="#ps-heart"/></svg><strong>{{ $healthWord['label'] !== '' ? $healthWord['label'] : $u('health') }}</strong>@if ($health !== [])<small>{{ $u('hosts_available', ['available' => $health['available'] ?? 0, 'count' => $health['hosts'] ?? 0]) }}</small>@endif</span>
                     @if ($health !== [])
                         <span class="ps-host-health-meters">
                             @foreach (['cpu' => is_numeric($health['cpu_percent'] ?? null) ? (float) $health['cpu_percent'] : null, 'ram' => ($health['memory_total'] ?? 0) > 0 ? 100 * $health['memory_used'] / $health['memory_total'] : null] as $kind => $percent)

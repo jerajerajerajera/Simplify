@@ -68,6 +68,7 @@ return [
     'check_again' => 'Comprobar de nuevo',
     'recommended' => 'Recomendado',
     'set_up_later' => 'Se configura en el último paso',
+    'set_up_on_page' => 'Configúralo más tarde en su propia página',
     'free_on_hub' => 'Instálalo desde el Pelican Hub',
     'addon_pages' => 'Cada add-on tiene su propia página de ajustes',
     'addon_pages_help' => 'Para todo lo que la configuración no pregunta. También las encontrarás después en los ajustes de Simplify, en Add-ons.',

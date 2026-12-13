@@ -68,6 +68,7 @@ return [
     'check_again' => '重新检查',
     'recommended' => '推荐',
     'set_up_later' => '在最后一步设置',
+    'set_up_on_page' => '稍后在其自己的页面中设置',
     'free_on_hub' => '从 Pelican Hub 安装',
     'addon_pages' => '每个附加组件都有自己的设置页面',
     'addon_pages_help' => '用于设置向导未询问的所有内容。之后也可以在 Simplify 设置的“附加组件”中找到它们。',

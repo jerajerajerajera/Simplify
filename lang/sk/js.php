@@ -101,6 +101,7 @@ return [
             'settings' => 'Nastavenia Simplify',
             'addons' => 'Doplnky Simplify',
             'pelican_settings' => 'Nastavenia Pelicanu',
+            'system' => 'Systém',
         ],
         'other_plugins' => 'Pluginy Pelicanu',
         'create_server' => 'Vytvoriť server',

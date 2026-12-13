@@ -23,7 +23,7 @@ final class Catalog
         'simplify-themes' => ['tabler-palette', '#f28cb1'],
     ];
 
-    /** @return list<array{id: string, icon: string, tone: string, name: string, description: string, url: string, installed: bool}> */
+    /** @return list<array{id: string, icon: string, tone: string, name: string, description: string, url: string, installed: bool, asks: bool}> */
     public static function all(AddonRegistry $registry): array
     {
         $list = [];
@@ -38,10 +38,22 @@ final class Catalog
                 'description' => self::own(fn () => $addon?->description(), __($key.'.description')),
                 'url' => self::HUB.$id,
                 'installed' => $addon !== null,
+                // Only an add-on with questions of its own is set up in the setup's last step; the others are set up
+                // later on their own page (Themes said "Set up in the last step" above "None of your add-ons asks").
+                'asks' => $addon !== null && self::asks($addon),
             ];
         }
 
         return $list;
+    }
+
+    private static function asks(Addon $addon): bool
+    {
+        try {
+            return $addon->setupFields() !== [];
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     /**

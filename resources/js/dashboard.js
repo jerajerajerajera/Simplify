@@ -445,6 +445,14 @@
         this.createFrame = { url: this.frameUrl(choice.url), label: choice.label || t('dashboard.create_server') };
         return true;
       },
+      /** Closing Create server (×, a click beside it, Escape): a page in the frame with changes nobody saved (Server
+          Maker's answers) asks Save or Discard first, as leaving any page does (P-38, K-B150). */
+      closeCreate() {
+        let unsaved = null;
+        try { unsaved = this.$root?.querySelector('.ps-create-frame')?.contentWindow?.SimplifyUnsaved || null; } catch { unsaved = null; }
+        if (unsaved?.dirty?.() && typeof unsaved.guard === 'function') return unsaved.guard(() => { this.createFrame = null; });
+        this.createFrame = null;
+      },
       /** Old links to an admin or account page inside the overview (/simplify#admin:group/page, #account:key) open that
           page itself: the Admin page (V52) has it without a frame. */
       openAdminFromHash() {
@@ -957,10 +965,11 @@
       filterActive() {
         return this.filterSections().some((section) => this.filterValue(section.key) !== 'all');
       },
-      /** The button names what is chosen ("Minecraft · Beelink"), or All servers. */
+      /** The phone's one button names what is chosen ("Minecraft · Beelink"), or Filter: "All servers" there next to
+          "All eggs" on a computer gave one filter two names (stable check, K-B147). */
       filterLabel() {
         const chosen = this.filterSections().map((section) => section.options.find((o) => o.value !== 'all' && o.value === this.filterValue(section.key))?.label).filter(Boolean);
-        return chosen.length ? chosen.join(' · ') : this.filterText.all_servers;
+        return chosen.length ? chosen.join(' · ') : this.filterText.filter;
       },
       /** My servers / Others only means something when the overview holds both (administrators, or everyone in friends mode). */
       ownerFilterShown() {

@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify-beállítások',
             'addons' => 'Simplify-bővítmények',
             'pelican_settings' => 'Pelican-beállítások',
+            'system' => 'Rendszer',
         ],
         'other_plugins' => 'Pelican-bővítmények',
         'create_server' => 'Szerver létrehozása',

@@ -16,6 +16,7 @@ use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
@@ -26,8 +27,8 @@ use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\PanelSettings;
 
 /**
- * Simplify's settings for the whole panel, in a few categories. Every add-on has a section under Add-ons with its
- * explanation and its settings.
+ * Simplify's settings for the whole panel, in a few categories. Add-ons lists every add-on; each add-on's settings are
+ * a page of their own under Simplify add-ons in the Admin menu (?addon=<id>, stable check 13-12).
  */
 final class Settings extends Page implements HasForms
 {
@@ -47,6 +48,10 @@ final class Settings extends Page implements HasForms
     /** @var array<string, mixed> */
     public ?array $data = [];
 
+    /** The add-on whose settings this page shows (?addon=<id>), or null for Simplify's own settings and the add-on list. */
+    #[Locked]
+    public ?string $addon = null;
+
     public static function canAccess(): bool
     {
         return (bool) user()?->isRootAdmin();
@@ -65,12 +70,18 @@ final class Settings extends Page implements HasForms
 
     public function getTitle(): string|Htmlable
     {
-        return __('simplify::settings.title');
+        return $this->addonName() ?? __('simplify::settings.title');
     }
 
     public function getHeading(): string|Htmlable
     {
-        return self::logoHeading(__('simplify::settings.page_title'));
+        return self::logoHeading($this->addonName() ?? __('simplify::settings.page_title'));
+    }
+
+    /** The name of the add-on whose settings this page shows. */
+    private function addonName(): ?string
+    {
+        return $this->addon === null ? null : collect(self::addonRows())->firstWhere('id', $this->addon)['name'] ?? null;
     }
 
     /** A page title beside Simplify's logo, as on the settings page and the setup. */
@@ -91,6 +102,9 @@ final class Settings extends Page implements HasForms
 
             return;
         }
+        // One add-on's settings (a leaf under Simplify add-ons): only an installed add-on with a settings form.
+        $asked = request()->query('addon');
+        $this->addon = is_string($asked) && collect(self::addonRows())->contains(fn (array $row) => $row['id'] === $asked && $row['form']) ? $asked : null;
         $this->form->fill(PanelSettings::all());
     }
 
@@ -132,7 +146,7 @@ final class Settings extends Page implements HasForms
                     SettingsFields::emails(),
                 ]),
                 Tab::make(__('simplify::settings.addons.heading'))->key('addons')->icon('tabler-puzzle')->schema([
-                    View::make('simplify::partials.addon-list'),
+                    View::make('simplify::partials.addon-list')->viewData(['only' => $this->addon]),
                 ]),
             ]),
         ]);
@@ -153,10 +167,11 @@ final class Settings extends Page implements HasForms
             $tab('emails', 'panel', __('simplify::mail.tab'), 'mail'),
             $tab('addons', 'addons', __('simplify::settings.addons.heading'), 'puzzle'),
         ];
-        // An add-on whose settings are a form in the add-on list has no leaf of its own: Simplify add-ons holds pages.
+        // Every add-on with settings is a leaf of Simplify add-ons: its settings form on a page of its own, or its own
+        // page. Settings › Add-ons is only the list (stable check 13-12, K-B153).
         foreach (self::addonRows() as $addon) {
-            if ($addon['url'] && ! $addon['form']) {
-                $items[] = ['key' => 'addon:'.$addon['id'], 'group' => 'addons', 'label' => $addon['name'], 'icon' => 'plugins', 'url' => $addon['url']];
+            if ($url = self::addonLeafUrl($addon)) {
+                $items[] = ['key' => 'addon:'.$addon['id'], 'group' => 'addons', 'label' => $addon['name'], 'icon' => 'plugins', 'url' => $url];
             }
         }
         // The menu draws from Simplify's own icon sprite, not Filament's Tabler names. Pelican's tabs open Pelican's own
@@ -235,9 +250,19 @@ final class Settings extends Page implements HasForms
         });
     }
 
-    /** Simplify settings › Add-ons with one add-on's section open, for links to an add-on's settings. */
+    /** One add-on's settings, as their leaf under Simplify add-ons; for links to an add-on's settings. */
     public static function addonUrl(string $id): string
     {
         return self::getUrl(['tab' => 'addons', 'addon' => $id], panel: 'admin');
+    }
+
+    /**
+     * Where an add-on's leaf and its button in the add-on list go: its settings form, else its own page.
+     *
+     * @param  array{id: string, url: ?string, form: ?string}  $row
+     */
+    public static function addonLeafUrl(array $row): ?string
+    {
+        return $row['form'] ? self::addonUrl($row['id']) : $row['url'];
     }
 }
