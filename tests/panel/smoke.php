@@ -529,24 +529,32 @@ step('a tagged add-on shows on the settings page', function ($app) use ($admin) 
         throw new RuntimeException('the add-on is not listed');
     }
 });
-step('Settings › Add-ons: a section per add-on with what it does and its settings form; only pages in the menu', function ($app) use ($admin) {
+step('Simplify add-ons: every add-on with settings is a leaf; Settings › Add-ons is only the list (K-B153)', function ($app) use ($admin) {
     $app->tag([FormAddon::class, LinkAddon::class], AddonRegistry::TAG);
+    // The add-on's own leaf: its explanation first and its own form under it, under its name; not the other add-ons.
     $url = Settings::addonUrl('form-addon');
     $response = visit($admin, $url);
     expectOk($response, $url);
     $html = $response->getContent();
-    // The asked add-on's section is open, with its explanation first and its own form under it.
-    if (! preg_match('/<details class="s-addon"[^>]*open[^>]*>.*?Form add-on.*?What the form add-on does\..*?smoke-settings-form/s', $html)) {
-        throw new RuntimeException('the add-on\'s section does not show its explanation and settings form');
+    if (! preg_match('/class="s-addon-page".*?What the form add-on does\..*?smoke-settings-form/s', $html) || ! str_contains($html, 'Form add-on')) {
+        throw new RuntimeException('the add-on\'s page does not show its explanation and settings form');
     }
-    // An add-on without a form keeps its Settings link; one with a form has no leaf in the menu or the row of tabs.
-    if (! str_contains($html, '/link-addon-settings') || str_contains($html, '/form-addon-settings')) {
-        throw new RuntimeException('the settings links of the add-ons are wrong');
+    // (The Admin menu beside it names every add-on; the list's rows are what must be gone.)
+    if (str_contains($html, 's-addon-row')) {
+        throw new RuntimeException('the add-on\'s page still shows the add-on list');
+    }
+    // The list: a row per add-on with a button to its leaf, no settings forms in it.
+    $list = Settings::getUrl(['tab' => 'addons'], panel: 'admin');
+    $response = visit($admin, $list);
+    expectOk($response, $list);
+    $html = $response->getContent();
+    if (str_contains($html, 'smoke-settings-form') || ! preg_match('~class="s-row s-addon-row".*?Form add-on.*?<a class="s-btn" href="'.preg_quote(e($url), '~').'"~s', $html) || ! preg_match('~class="s-row s-addon-row".*?Link add-on.*?<a class="s-btn" href="[^"]*/link-addon-settings"~s', $html)) {
+        throw new RuntimeException('the add-on list still holds a settings form, or a button is missing');
     }
     auth()->setUser($admin);
-    $menu = collect(Settings::menu())->pluck('key');
-    if ($menu->contains('addon:form-addon') || ! $menu->contains('addon:link-addon')) {
-        throw new RuntimeException('an add-on with a settings form is still a leaf of its own: '.$menu->toJson());
+    $menu = collect(Settings::menu())->keyBy('key');
+    if (($menu['addon:form-addon']['url'] ?? null) !== $url || ($menu['addon:form-addon']['group'] ?? null) !== 'addons' || ! $menu->has('addon:link-addon')) {
+        throw new RuntimeException('an add-on with settings is not a leaf under Simplify add-ons: '.$menu->keys()->toJson());
     }
 });
 step('the stylesheet and logo are served with a long cache, styles and scripts gzipped', function () use ($admin) {
