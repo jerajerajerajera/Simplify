@@ -25,15 +25,15 @@ const css = path.join(root, 'css');
 const dashboard = fs.readFileSync(path.join(root, 'js', 'dashboard.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 
 // One list card as overview.blade.php draws it, with the CPU and RAM metrics and the player count.
-const metric = (name) => `<div class="ps-card-mini-metric"><span class="ps-card-usage-label"><span class="ps-card-metric-name"><svg aria-hidden="true"></svg><span>${name}</span></span><strong>12%</strong></span><svg class="ps-card-graph" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg></div>`;
+const metric = (name, value) => `<div class="ps-card-mini-metric"><span class="ps-card-usage-label"><span class="ps-card-metric-name"><svg aria-hidden="true"></svg><span>${name}</span></span><strong>${value}</strong></span><svg class="ps-card-graph" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg></div>`;
 const page = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/components.css"><link rel="stylesheet" href="file://${css}/dashboard.css">
 <style>*,::before,::after{box-sizing:border-box}body{margin:0}</style>
 </head><body><div class="ps"><div class="ps-server-grid is-list">
-<div class="ps-server-entry"><article class="ps-server-card"><button class="ps-server-open">
+<div class="ps-server-entry has-power"><article class="ps-server-card"><button class="ps-server-open">
 <div class="ps-card-head"><span class="ps-card-icons"><span class="ps-card-icon"></span></span></div>
 <div class="ps-card-title"><div class="ps-card-title-row"><h3>Deckzwabbers Survival</h3></div></div>
-<div class="ps-card-usage">${metric('CPU')}${metric('RAM')}<span class="ps-card-players"><svg aria-hidden="true"></svg><strong>12 / 20</strong></span></div>
+<div class="ps-card-usage">${metric('CPU', '100.0%')}${metric('RAM', '12.5 GB')}<span class="ps-card-players"><svg aria-hidden="true"></svg><strong>12 / 100</strong></span></div>
 </button></article></div>
 </div></div>
 <pre id="out" style="position:fixed;top:0;left:0;margin:0;width:0;height:0;overflow:hidden"></pre>
@@ -48,6 +48,11 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
       shown: getComputedStyle(players).display !== 'none' && box.width > 0,
       inside: box.left >= card.left - 0.5 && box.right <= card.right + 0.5 && box.top >= card.top - 0.5 && box.bottom <= card.bottom + 0.5,
       wide: document.documentElement.scrollWidth > innerWidth,
+      // One line with CPU and RAM: the list card keeps its height (K-B142, compare: 96 px, at most +10%).
+      oneLine: Math.abs(box.top - document.querySelector('.ps-card-mini-metric').getBoundingClientRect().top) < 4,
+      cardHeight: Math.round(card.height),
+      // Only the small charts give way: every number stays whole.
+      numbers: [...document.querySelectorAll('.ps-card-usage strong')].every((el) => { const r = el.getBoundingClientRect(), u = document.querySelector('.ps-card-usage').getBoundingClientRect(); return r.width > 0 && r.left >= u.left - 0.5 && r.right <= u.right + 0.5 && el.scrollWidth <= el.clientWidth + 1; }),
       online: typeof d.listPlayers === 'function' ? d.listPlayers({ status: 'running', players: 12, max_players: 20 }) : null,
       offline: typeof d.listPlayers === 'function' ? d.listPlayers({ status: 'offline', players: 0, max_players: 20 }) : null,
       unknown: typeof d.listPlayers === 'function' ? d.listPlayers({ status: 'running' }) : null,
@@ -102,6 +107,10 @@ const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${nam
   check('phone 390, list: the player count shows beside CPU and RAM', !!phone && phone.shown, phone);
   check('phone 390, list: the player count stays inside its card', !!phone && phone.inside, phone);
   check('phone 390, list: the page does not get wider', !!phone && !phone.wide, phone);
+  check('phone 390, list: the player count stays on the line of CPU and RAM, so the card keeps its height (K-B142)', !!phone && phone.oneLine, phone);
+  check('phone 390, list: CPU, RAM and the player count are whole, only the charts give way (K-B142)', !!phone && phone.numbers, phone);
+  const small = await run(page, 360, 800);
+  check('phone 360, list: the player count still shows on one line with CPU and RAM (K-B142)', !!small && small.shown && small.oneLine && small.numbers && small.inside && !small.wide, small);
   const desktop = await run(page, 1200, 800);
   check('desktop 1200, list: no second player count (the footer has it)', !!desktop && !desktop.shown, desktop);
   check('listPlayers: a running server gives "12 / 20"', !!phone && phone.online === '12 / 20', phone);
