@@ -2,9 +2,6 @@
 
 ## Unreleased
 
-## 2.0.0-rc.5
-
-- Fixed: a server card showed "3 / 0" players when the game gives no maximum or 0 (Factorio with MAX_SLOTS 0 means no limit). It now shows only the count, on the website's server list too.
 - Admin menu: Plugins, Panel logs and Activity are in a group of their own, System, instead of under Pelican settings.
 - Health: the button, the details under it and the health bar in the Admin menu use one word. While Pelican's health checks need attention, all three say "Attention needed".
 - Overview: on a phone the filter button says "Filter" while nothing is chosen, instead of "All servers" (on a computer each filter names its own choice, such as "All eggs").
@@ -13,6 +10,10 @@
 - Setup: an add-on that asks nothing in the last step no longer says "Set up in the last step".
 - Admin menu: every add-on with settings has its own line under Simplify add-ons, which opens its settings. Settings › Add-ons is now the list of add-ons, each with a button to its settings, and the add-ons you can still get.
 - Closing the Create server popup with unsaved answers in it (Server Maker) asks Save or Discard first. Add-ons can call `window.SimplifyUnsaved.done()` when a page is finished with its changes (see ADDONS.md).
+
+## 2.0.0-rc.5
+
+- Fixed: a server card showed "3 / 0" players when the game gives no maximum or 0 (Factorio with MAX_SLOTS 0 means no limit). It now shows only the count, on the website's server list too.
 - Fixed: on Admin › Health the page title in the breadcrumb was cut to "Hea…". It now shows whole.
 - Fixed: a checkbox in a popup or frame without the Simplify overview, such as Create server, had no edge while unticked. It now uses the panel's own grey and primary colour there.
 
