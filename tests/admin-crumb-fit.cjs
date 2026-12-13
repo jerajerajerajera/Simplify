@@ -1,5 +1,5 @@
 // The Admin page's breadcrumb on a computer (html.ps-shell-menu, dashboard.css and simplify.css) in a real browser,
-// without a panel: with room to spare no part of it is cut short ("All ser…" on Health, K-B47, Jeroen 4-11); only
+// without a panel: with room to spare no part of it is cut short ("All ser…" on Health, K-B47, Jeroen 4-11; "Hea…" when Health is the only part, K-B143); only
 // when the names do not fit does a part give way, and the breadcrumb then stays within its own room. Needs Chrome or
 // Chromium (GitHub's runners have Chrome).
 const { execFileSync } = require('node:child_process');
@@ -32,9 +32,10 @@ const filament = `*{box-sizing:border-box}body{margin:0}
 .fi-ac{display:flex;flex:1;gap:12px;justify-content:flex-end}.fi-btn{height:36px;padding:0 12px}`;
 
 const crumbs = {
-  health: '<button class="is-last"><svg></svg><span>Health</span></button>',
-  page: '<button><svg></svg><span>Servers</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>Database hosts</strong></span>',
-  long: '<button><svg></svg><span>' + 'Simplify add-ons and other plugins '.repeat(3) + '</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>' + 'A very long page name '.repeat(4) + '</strong></span>',
+  // As admin-side.blade.php draws it: the group is the last part, with its own class (pulled 6px to the start).
+  health: '<button class="ps-admin-crumb-group is-last"><svg></svg><span>Health</span></button>',
+  page: '<button class="ps-admin-crumb-group"><svg></svg><span>Servers</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>Database hosts</strong></span>',
+  long: '<button class="ps-admin-crumb-group"><svg></svg><span>' + 'Simplify add-ons and other plugins '.repeat(3) + '</span></button><span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep"></svg><strong>' + 'A very long page name '.repeat(4) + '</strong></span>',
 };
 const page = (crumb) => `<!doctype html><html class="ps-shell ps-shell-menu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,7 +66,7 @@ const page = (crumb) => `<!doctype html><html class="ps-shell ps-shell-menu"><he
 let failures = 0;
 const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(detail)}`); if (!ok) failures++; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'simplify-crumb-fit-'));
-for (const [stand, size] of [['d1920', '1920,1080'], ['d1440', '1440,900'], ['laag1100', '1100,700']]) {
+for (const [stand, size] of [['d1920', '1920,1080'], ['d1440', '1440,900'], ['laag1100', '1100,700'], ['tablet768', '768,1024']]) {
   for (const crumb of Object.keys(crumbs)) {
     const file = path.join(dir, `${stand}-${crumb}.html`);
     fs.writeFileSync(file, page(crumb));
