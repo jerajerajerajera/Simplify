@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: on Admin › Health the page title in the breadcrumb was cut to "Hea…". It now shows whole.
+- Fixed: a checkbox in a popup or frame without the Simplify overview, such as Create server, had no edge while unticked. It now uses the panel's own grey and primary colour there.
 - Everything the setup asks can now also be changed afterwards without going through the setup again: the start page is on Settings › General, the system diagnostics are on Health (folded to one line while all pass), and Settings › Add-ons lists the Simplify add-ons you do not have yet, with their Hub page.
 - Fixed: the panel name's style (font, colour, effects such as glow) could only be set in the setup. Settings › Appearance has it again, next to the name and logo.
 - Overview: the list layout on a phone now shows the player count beside CPU and RAM, as compact and cards already did. An offline server or one without a count shows nothing there.
