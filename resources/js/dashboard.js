@@ -779,7 +779,8 @@
         if (s?.status === 'offline') return '';
         const count = Number(s?.players), max = Number(s?.max_players);
         if (s?.players == null || !Number.isFinite(count) || count < 0) return '—';
-        return Math.floor(count) + ' / ' + (s?.max_players != null && Number.isFinite(max) && max >= 0 ? Math.floor(max) : 0);
+        // Without a maximum (missing, or 0 as Factorio's MAX_SLOTS means "no limit") only the count: "3 / 0" read as full (K-B145).
+        return Math.floor(count) + (s?.max_players != null && Number.isFinite(max) && max >= 1 ? ' / ' + Math.floor(max) : '');
       },
       /** The player count for the list on a phone: only a real count, never "—" or an offline server's empty one. */
       listPlayers(s) {

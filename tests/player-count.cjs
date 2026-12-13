@@ -18,6 +18,10 @@ const d = window.pelicanSimplify({}, { servers: [], user: 'jeroen' });
 check('an offline server has no player count', d.playerCount({ status: 'offline', players: 0, max_players: 0 }) === '', d.playerCount({ status: 'offline', players: 0, max_players: 0 }));
 check('a running server keeps its count', d.playerCount({ status: 'running', players: 3, max_players: 20 }) === '3 / 20', d.playerCount({ status: 'running', players: 3, max_players: 20 }));
 check('a running server with nobody on shows 0 of its maximum', d.playerCount({ status: 'running', players: 0, max_players: 20 }) === '0 / 20');
+// Without a maximum only the count, never "3 / 0" (K-B145, Factorio with MAX_SLOTS 0).
+check('a maximum of 0 shows only the count', d.playerCount({ status: 'running', players: 3, max_players: 0 }) === '3', d.playerCount({ status: 'running', players: 3, max_players: 0 }));
+check('no maximum shows only the count', d.playerCount({ status: 'running', players: 3 }) === '3', d.playerCount({ status: 'running', players: 3 }));
+check('a maximum that is no number shows only the count', d.playerCount({ status: 'running', players: 3, max_players: 'x' }) === '3', d.playerCount({ status: 'running', players: 3, max_players: 'x' }));
 check('an unknown count is a dash', d.playerCount({ status: 'running' }) === '—');
 
 // Every place that shows the count hides it when there is none, so no empty badge or gap is left.
