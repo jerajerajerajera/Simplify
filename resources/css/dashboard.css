@@ -1163,9 +1163,12 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   .ps .ps-server-grid.is-list .ps-card-usage-label { gap: 6px; font-size: 12px; }
   .ps .ps-server-grid.is-list .ps-card-usage-label svg { width: 14px; height: 14px; }
   .ps .ps-server-grid.is-list .ps-card-footer { display: none; }
-  /* The player count instead (Khion 8-12): next to CPU and RAM, or on a line of its own when they leave no room. */
-  .ps .ps-server-grid.is-list .ps-card-usage { flex-wrap: wrap; row-gap: 4px; }
-  .ps .ps-server-grid.is-list .ps-card-players { display: inline-flex; align-items: center; gap: 6px; color: var(--ps-ink); font-size: 12px; white-space: nowrap; }
+  /* The player count instead (Khion 8-12), on the line of CPU and RAM so the card keeps its height (K-B142): the small
+     charts give up their room first, the numbers never. */
+  .ps .ps-server-grid.is-list .ps-card-usage:has(.ps-card-players:not([style*="none"])) { flex-wrap: nowrap; gap: 10px; overflow: hidden; }
+  .ps .ps-server-grid.is-list .ps-card-usage:has(.ps-card-players:not([style*="none"])) .ps-card-mini-metric { flex: 0 1 auto; min-width: 0; }
+  .ps .ps-server-grid.is-list .ps-card-usage:has(.ps-card-players:not([style*="none"])) .ps-card-graph { flex: 0 1 30px; min-width: 0; }
+  .ps .ps-server-grid.is-list .ps-card-players { display: inline-flex; flex: none; align-items: center; gap: 6px; color: var(--ps-ink); font-size: 12px; white-space: nowrap; }
   .ps .ps-server-grid.is-list .ps-card-players svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; color: var(--ps-muted); }
   .ps .ps-server-grid.is-list .has-power:is(:hover, :focus-within, .confirming-power, .power-shown) :is(.ps-card-background, .ps-offline-artwork) { transform: none; }
 
