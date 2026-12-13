@@ -50,6 +50,7 @@ return [
         'colours' => 'Colours',
         'accent' => 'Accent colour',
         'accent_help' => 'Buttons, links and highlights in every part of the panel. Pick a colour, or press + for your own.',
+        'accent_theme' => 'A theme from Themes sets the colours for everyone now. Change them under Themes.',
         'brand' => 'Panel name and logo',
         'brand_name' => 'Panel name',
         'brand_name_help' => 'Shown in the top-left corner and the browser tab. Empty uses the panel\'s own name.',

@@ -50,6 +50,7 @@ return [
         'colours' => 'Cores',
         'accent' => 'Cor de destaque',
         'accent_help' => 'Botões, links e destaques em todo o painel. Escolha uma cor ou toque em + para usar a sua.',
+        'accent_theme' => 'Agora um tema do Themes define as cores para todos. Altere-as no Themes.',
         'brand' => 'Nome e logo do painel',
         'brand_name' => 'Nome do painel',
         'brand_name_help' => 'No canto superior esquerdo e na aba do navegador. Vazio usa o nome do próprio painel.',

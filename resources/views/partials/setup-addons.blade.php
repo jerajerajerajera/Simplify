@@ -23,7 +23,7 @@
                     <div class="s-addon-card-foot">
                         @if ($addon['installed'])
                             <span class="s-badge s-badge-ok"><x-filament::icon icon="tabler-check" /> {{ __('simplify::setup.installed') }}</span>
-                            <span class="s-muted">{{ __('simplify::setup.set_up_later') }}</span>
+                            <span class="s-muted">{{ __($addon['asks'] ? 'simplify::setup.set_up_later' : 'simplify::setup.set_up_on_page') }}</span>
                         @else
                             <span class="s-muted">{{ __('simplify::setup.free_on_hub') }}</span>
                             <a class="s-btn s-btn-primary" href="{{ $addon['url'] }}" target="_blank" rel="noopener">

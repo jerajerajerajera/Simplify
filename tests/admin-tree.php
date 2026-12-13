@@ -21,8 +21,9 @@ namespace {
 
     $data = json_decode((string) file_get_contents(__DIR__.'/admin-tree.json'), true);
     $shape = fn (array $tree) => json_encode(array_map(fn (array $s) => [$s['key'], array_map(fn (array $p) => $p['key'] ?? $p['label'], $s['pages'])], $tree));
+    // K-B148: Plugins, Panel logs and Activity are their own group System, not Pelican settings.
     $want = [
-        'settings' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource"]],["integrations",["apikeyresource"]],["panel",["general","announcementresource","embedsettings","settings:addons"]],["pelican",["mail","pluginresource","listlogs","activityresource"]],["addons",["maker","hosting","eggupdates"]],["health",["health"]],["extensions",["sitedirectory"]]]',
+        'settings' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource"]],["integrations",["apikeyresource"]],["panel",["general","announcementresource","embedsettings","settings:addons"]],["pelican",["mail"]],["system",["pluginresource","listlogs","activityresource"]],["addons",["maker","hosting","eggupdates"]],["health",["health"]],["extensions",["sitedirectory"]]]',
         'none' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource"]],["integrations",["apikeyresource"]],["panel",["settings","pluginresource","listlogs","activityresource"]],["extensions",["announcementresource","embedsettings","servermaker","eggupdates","hosting","sitedirectory"]],["health",["health"]]]',
     ];
     $failures = [];

@@ -101,6 +101,7 @@ return [
             'settings' => 'Cài đặt Simplify',
             'addons' => 'Tiện ích bổ sung Simplify',
             'pelican_settings' => 'Cài đặt Pelican',
+            'system' => 'Hệ thống',
         ],
         'other_plugins' => 'Plugin Pelican',
         'create_server' => 'Tạo máy chủ',

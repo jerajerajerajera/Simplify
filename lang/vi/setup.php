@@ -68,6 +68,7 @@ return [
     'check_again' => 'Kiểm tra lại',
     'recommended' => 'Khuyên dùng',
     'set_up_later' => 'Thiết lập ở bước cuối',
+    'set_up_on_page' => 'Thiết lập sau trên trang riêng của nó',
     'free_on_hub' => 'Cài từ Pelican Hub',
     'addon_pages' => 'Mỗi tiện ích bổ sung có trang cài đặt riêng',
     'addon_pages_help' => 'Cho mọi thứ mà phần thiết lập không hỏi. Sau này bạn cũng tìm thấy chúng trong cài đặt của Simplify, mục Tiện ích bổ sung.',

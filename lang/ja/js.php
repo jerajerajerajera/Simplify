@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify の設定',
             'addons' => 'Simplify のアドオン',
             'pelican_settings' => 'Pelican の設定',
+            'system' => 'システム',
         ],
         'other_plugins' => 'Pelican のプラグイン',
         'create_server' => 'サーバーを作成',

@@ -50,6 +50,7 @@ return [
         'colours' => 'Warna',
         'accent' => 'Warna aksen',
         'accent_help' => 'Tombol, tautan, dan sorotan di seluruh panel. Pilih warna, atau tekan + untuk warnamu sendiri.',
+        'accent_theme' => 'Tema dari Themes kini mengatur warna untuk semua orang. Ubah di Themes.',
         'brand' => 'Nama dan logo panel',
         'brand_name' => 'Nama panel',
         'brand_name_help' => 'Ditampilkan di pojok kiri atas dan tab browser. Kosong memakai nama panel sendiri.',

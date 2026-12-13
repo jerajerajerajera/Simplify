@@ -13,7 +13,7 @@ const check = (label, ok, detail) => {
 };
 const make = (servers) => {
   const d = window.pelicanSimplify({}, { servers, user: 'jeroen' });
-  d.filterText = { filter_egg: 'Egg', all_eggs: 'All eggs', filter_show: 'Show', all_servers: 'All servers', my_servers: 'My servers', others: 'Others', filter_node: 'Node', all_nodes: 'All nodes', filter_group: 'Group', all_groups: 'All groups' };
+  d.filterText = { filter: 'Filter', filter_egg: 'Egg', all_eggs: 'All eggs', filter_show: 'Show', all_servers: 'All servers', my_servers: 'My servers', others: 'Others', filter_node: 'Node', all_nodes: 'All nodes', filter_group: 'Group', all_groups: 'All groups' };
   d.overviewGroups = [];
   return d;
 };
@@ -41,6 +41,9 @@ if (typeof beelink.setFilter === 'function' && keys[0] === 'egg') {
   check('a desktop dropdown holds only its own filter', beelink.filterMenuSections().map((s) => s.key).join() === 'egg');
   beelink.filterMenu = 'all';
   check('the phone Filter holds every filter', beelink.filterMenuSections().length === beelink.filterSections().length);
+  beelink.setFilter('egg', 'all');
+  // K-B146: the phone's button said All servers where the computer's said All eggs, for the same filter.
+  check('with nothing chosen the phone button says Filter, not a second "All …" name', beelink.filterLabel() === 'Filter', beelink.filterLabel());
 }
 
 // Mixed panel: others' servers and a second node add Show and Node after Egg.

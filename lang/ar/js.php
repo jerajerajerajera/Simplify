@@ -101,6 +101,7 @@ return [
             'settings' => 'إعدادات Simplify',
             'addons' => 'إضافات Simplify',
             'pelican_settings' => 'إعدادات Pelican',
+            'system' => 'النظام',
         ],
         'other_plugins' => 'إضافات Pelican',
         'create_server' => 'إنشاء خادم',

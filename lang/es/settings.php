@@ -50,6 +50,7 @@ return [
         'colours' => 'Colores',
         'accent' => 'Color de acento',
         'accent_help' => 'Botones, enlaces y resaltados en todo el panel. Elige un color o pulsa + para usar el tuyo.',
+        'accent_theme' => 'Ahora un tema de Themes define los colores para todos. Cámbialos en Themes.',
         'brand' => 'Nombre y logo del panel',
         'brand_name' => 'Nombre del panel',
         'brand_name_help' => 'Arriba a la izquierda y en la pestaña del navegador. Vacío usa el nombre del panel.',

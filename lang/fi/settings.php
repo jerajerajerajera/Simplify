@@ -50,6 +50,7 @@ return [
         'colours' => 'Värit',
         'accent' => 'Korostusväri',
         'accent_help' => 'Painikkeet, linkit ja korostukset koko paneelissa. Valitse väri tai paina + valitaksesi oman.',
+        'accent_theme' => 'Themes-teema määrittää nyt värit kaikille. Muuta niitä Themesissä.',
         'brand' => 'Paneelin nimi ja logo',
         'brand_name' => 'Paneelin nimi',
         'brand_name_help' => 'Näytetään vasemmassa yläkulmassa ja selaimen välilehdellä. Tyhjä käyttää paneelin omaa nimeä.',

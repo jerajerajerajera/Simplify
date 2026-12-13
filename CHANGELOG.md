@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Admin menu: Plugins, Panel logs and Activity are in a group of their own, System, instead of under Pelican settings.
+- Health: the button, the details under it and the health bar in the Admin menu use one word. While Pelican's health checks need attention, all three say "Attention needed".
+- Overview: on a phone the filter button says "Filter" while nothing is chosen, instead of "All servers" (on a computer each filter names its own choice, such as "All eggs").
+- Settings › Appearance says when a theme from Themes sets the colours for everyone, under the accent colour.
+- Announcements: the "Create & create another" button is gone.
+- Setup: an add-on that asks nothing in the last step no longer says "Set up in the last step".
+- Closing the Create server popup with unsaved answers in it (Server Maker) asks Save or Discard first. Add-ons can call `window.SimplifyUnsaved.done()` when a page is finished with its changes (see ADDONS.md).
 - Fixed: on Admin › Health the page title in the breadcrumb was cut to "Hea…". It now shows whole.
 - Fixed: a checkbox in a popup or frame without the Simplify overview, such as Create server, had no edge while unticked. It now uses the panel's own grey and primary colour there.
 

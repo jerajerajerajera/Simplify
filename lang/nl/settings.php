@@ -50,6 +50,7 @@ return [
         'colours' => 'Kleuren',
         'accent' => 'Accentkleur',
         'accent_help' => 'Knoppen, links en accenten in het hele paneel. Kies een kleur, of druk op + voor je eigen kleur.',
+        'accent_theme' => 'Een thema uit Themes bepaalt nu de kleuren voor iedereen. Wijzig ze onder Themes.',
         'brand' => 'Paneelnaam en logo',
         'brand_name' => 'Paneelnaam',
         'brand_name_help' => 'Linksboven en in het browsertabblad. Leeg gebruikt de eigen naam van het paneel.',

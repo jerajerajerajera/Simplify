@@ -50,6 +50,7 @@ return [
         'colours' => 'Culori',
         'accent' => 'Culoare de accent',
         'accent_help' => 'Butoane, linkuri și evidențieri în tot panoul. Alege o culoare sau apasă + pentru a o folosi pe a ta.',
+        'accent_theme' => 'Acum o temă din Themes stabilește culorile pentru toți. Schimbă-le în Themes.',
         'brand' => 'Numele și logoul panoului',
         'brand_name' => 'Numele panoului',
         'brand_name_help' => 'Afișat în colțul din stânga sus și în fila browserului. Gol folosește numele propriu al panoului.',

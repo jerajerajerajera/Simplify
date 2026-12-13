@@ -101,6 +101,7 @@ return [
             'settings' => 'Ρυθμίσεις Simplify',
             'addons' => 'Πρόσθετα Simplify',
             'pelican_settings' => 'Ρυθμίσεις Pelican',
+            'system' => 'Σύστημα',
         ],
         'other_plugins' => 'Πρόσθετα Pelican',
         'create_server' => 'Δημιουργία διακομιστή',

@@ -68,6 +68,7 @@ return [
     'check_again' => 'もう一度確認',
     'recommended' => 'おすすめ',
     'set_up_later' => '最後のステップで設定',
+    'set_up_on_page' => 'あとで専用ページで設定します',
     'free_on_hub' => 'Pelican Hub からインストール',
     'addon_pages' => '各アドオンには専用の設定ページがあります',
     'addon_pages_help' => 'セットアップで聞かれない項目のためのページです。あとから Simplify の設定の「アドオン」でも見つかります。',

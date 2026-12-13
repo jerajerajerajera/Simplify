@@ -50,6 +50,7 @@ return [
         'colours' => 'Farger',
         'accent' => 'Aksentfarge',
         'accent_help' => 'Knapper, lenker og uthevinger i hele panelet. Velg en farge, eller trykk på + for din egen.',
+        'accent_theme' => 'Et tema fra Themes bestemmer fargene for alle nå. Endre dem under Themes.',
         'brand' => 'Panelnavn og logo',
         'brand_name' => 'Panelnavn',
         'brand_name_help' => 'Vises øverst til venstre og i nettleserfanen. Tomt bruker panelets eget navn.',

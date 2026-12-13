@@ -50,6 +50,7 @@ return [
         'colours' => 'Couleurs',
         'accent' => 'Couleur d\'accent',
         'accent_help' => 'Boutons, liens et éléments mis en avant dans tout le panneau. Choisissez une couleur, ou appuyez sur + pour la vôtre.',
+        'accent_theme' => 'Un thème de Themes définit maintenant les couleurs pour tout le monde. Modifiez-les dans Themes.',
         'brand' => 'Nom et logo du panneau',
         'brand_name' => 'Nom du panneau',
         'brand_name_help' => 'En haut à gauche et dans l\'onglet du navigateur. Vide utilise le nom du panneau.',

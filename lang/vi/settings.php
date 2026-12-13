@@ -50,6 +50,7 @@ return [
         'colours' => 'Màu sắc',
         'accent' => 'Màu nhấn',
         'accent_help' => 'Nút, liên kết và điểm nhấn trên toàn bảng điều khiển. Chọn một màu, hoặc nhấn + để dùng màu riêng.',
+        'accent_theme' => 'Hiện một chủ đề từ Themes đặt màu cho mọi người. Đổi màu trong Themes.',
         'brand' => 'Tên và logo panel',
         'brand_name' => 'Tên panel',
         'brand_name_help' => 'Hiển thị ở góc trên bên trái và trên thẻ trình duyệt. Để trống dùng tên riêng của panel.',

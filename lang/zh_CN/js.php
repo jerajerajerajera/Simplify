@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify 设置',
             'addons' => 'Simplify 附加组件',
             'pelican_settings' => 'Pelican 设置',
+            'system' => '系统',
         ],
         'other_plugins' => 'Pelican 插件',
         'create_server' => '创建服务器',

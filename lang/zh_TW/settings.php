@@ -50,6 +50,7 @@ return [
         'colours' => '顏色',
         'accent' => '強調色',
         'accent_help' => '面板各處的按鈕、連結與醒目標示。選一種顏色，或按 + 使用自己的顏色。',
+        'accent_theme' => '現在由 Themes 中的主題為所有人設定顏色。請在 Themes 中變更。',
         'brand' => '面板名稱和 Logo',
         'brand_name' => '面板名稱',
         'brand_name_help' => '顯示在左上角和瀏覽器分頁中。留空則使用面板自己的名稱。',

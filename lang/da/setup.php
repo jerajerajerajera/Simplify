@@ -68,6 +68,7 @@ return [
     'check_again' => 'Tjek igen',
     'recommended' => 'Anbefalet',
     'set_up_later' => 'Sættes op i sidste trin',
+    'set_up_on_page' => 'Indstil det senere på dets egen side',
     'free_on_hub' => 'Installer den fra Pelican Hub',
     'addon_pages' => 'Hver add-on har sin egen side med indstillinger',
     'addon_pages_help' => 'Til alt det, opsætningen ikke spørger om. Du finder dem også senere i Simplifys indstillinger under Add-ons.',

@@ -15,6 +15,10 @@ function check(bool $ok, string $what): void
         $failures[] = $what;
     }
 }
+function __(string $key): string
+{
+    return $key === 'simplify::js.dashboard.attention_needed' ? 'Attention needed' : $key;
+}
 function node(?array $stats, bool $maintenance = false): array
 {
     return ['maintenance' => $maintenance, 'stats' => $stats ?? []];
@@ -43,6 +47,12 @@ $maintenance = HostHealth::summarize([node($calm, maintenance: true)]);
 check($maintenance['state'] === 'warning' && $maintenance['label_key'] === 'maintenance', 'a node in maintenance says so');
 
 check(HostHealth::httpProblem(403) === ['refused', ['status' => 403]] && HostHealth::httpProblem(502)[0] === 'unreachable' && HostHealth::httpProblem(404)[0] === 'http', 'HTTP errors get a plain reason');
+
+// One word per state (K-B145): the Admin menu's health bar says what the Health button says.
+check(HostHealth::word(['state' => 'healthy', 'label' => 'Healthy'], '2 need attention') === ['state' => 'warning', 'label' => 'Attention needed'], 'hosts fine and a check not: Attention needed');
+check(HostHealth::word(['state' => 'healthy', 'label' => 'Healthy'], null) === ['state' => 'healthy', 'label' => 'Healthy'], 'everything fine: Healthy');
+check(HostHealth::word(['state' => 'critical', 'label' => 'Critical load'], '1 needs attention')['label'] === 'Critical load', 'a busy host keeps its own word');
+check(HostHealth::word([], '1 needs attention')['state'] === 'warning' && HostHealth::word([], null) === ['state' => 'unavailable', 'label' => ''], 'without numbers: Attention needed, or no word');
 
 if ($failures !== []) {
     echo 'FAIL host health: '.implode('; ', $failures)."\n";

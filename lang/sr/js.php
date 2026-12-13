@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify подешавања',
             'addons' => 'Simplify додаци',
             'pelican_settings' => 'Pelican подешавања',
+            'system' => 'Систем',
         ],
         'other_plugins' => 'Pelican додаци',
         'create_server' => 'Направи сервер',

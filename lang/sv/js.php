@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify-inställningar',
             'addons' => 'Simplify-tillägg',
             'pelican_settings' => 'Pelican-inställningar',
+            'system' => 'System',
         ],
         'other_plugins' => 'Pelican-plugins',
         'create_server' => 'Skapa server',

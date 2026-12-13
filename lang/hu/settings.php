@@ -50,6 +50,7 @@ return [
         'colours' => 'Színek',
         'accent' => 'Kiemelőszín',
         'accent_help' => 'Gombok, linkek és kiemelések a panel minden részén. Válassz egy színt, vagy nyomd meg a + gombot a sajátodhoz.',
+        'accent_theme' => 'Most egy Themes-téma adja meg mindenkinek a színeket. A Themes alatt módosíthatod őket.',
         'brand' => 'Panel neve és logója',
         'brand_name' => 'Panel neve',
         'brand_name_help' => 'A bal felső sarokban és a böngészőlapon látszik. Üresen a panel saját neve.',

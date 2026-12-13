@@ -68,6 +68,7 @@ return [
     'check_again' => 'Tikrinti dar kartą',
     'recommended' => 'Rekomenduojama',
     'set_up_later' => 'Nustatoma paskutiniame žingsnyje',
+    'set_up_on_page' => 'Nustatykite vėliau jo paties puslapyje',
     'free_on_hub' => 'Įdiek iš Pelican Hub',
     'addon_pages' => 'Kiekvienas priedas turi savo nustatymų puslapį',
     'addon_pages_help' => 'Viskam, ko sąranka neklausia. Vėliau juos rasite ir Simplify nustatymuose, skiltyje Priedai.',

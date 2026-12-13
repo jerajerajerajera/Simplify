@@ -101,6 +101,7 @@ return [
             'settings' => 'Simplify nustatymai',
             'addons' => 'Simplify priedai',
             'pelican_settings' => 'Pelican nustatymai',
+            'system' => 'Sistema',
         ],
         'other_plugins' => 'Pelican įskiepiai',
         'create_server' => 'Sukurti serverį',

@@ -50,6 +50,7 @@ return [
         'colours' => 'Barvy',
         'accent' => 'Barva zvýraznění',
         'accent_help' => 'Tlačítka, odkazy a zvýraznění v celém panelu. Vyberte barvu, nebo stiskněte + pro vlastní.',
+        'accent_theme' => 'Barvy teď pro všechny určuje motiv z Themes. Změníte je v Themes.',
         'brand' => 'Název a logo panelu',
         'brand_name' => 'Název panelu',
         'brand_name_help' => 'Vlevo nahoře a na kartě prohlížeče. Prázdné použije vlastní název panelu.',

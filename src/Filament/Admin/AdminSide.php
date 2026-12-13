@@ -31,7 +31,8 @@ final class AdminSide extends Component
             // Health is the Admin page's start page: first in the tree (Jeroen 3-11).
             'sections' => [...array_filter($sections, fn (array $section) => $section['key'] === 'health'), ...array_filter($sections, fn (array $section) => $section['key'] !== 'health')],
             'healthUrl' => self::page($sections, 'health'),
-            'health' => $user->isRootAdmin() ? HostHealth::cached() : [],
+            'health' => $health = $user->isRootAdmin() ? HostHealth::cached() : [],
+            'healthWord' => HostHealth::word($health, $user->isRootAdmin() ? HostHealth::attention() : null),
             'checks' => HostHealth::checks(),
             'overviewUrl' => Overview::getUrl(panel: 'app'),
             // New opens Create server in Simplify's popup (AdminTop listens for simplify:create).

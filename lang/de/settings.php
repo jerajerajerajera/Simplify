@@ -50,6 +50,7 @@ return [
         'colours' => 'Farben',
         'accent' => 'Akzentfarbe',
         'accent_help' => 'Buttons, Links und Hervorhebungen im ganzen Panel. Wähle eine Farbe oder drücke + für deine eigene.',
+        'accent_theme' => 'Ein Theme aus Themes bestimmt jetzt die Farben für alle. Ändere sie unter Themes.',
         'brand' => 'Panelname und Logo',
         'brand_name' => 'Panelname',
         'brand_name_help' => 'Oben links und im Browser-Tab. Leer nutzt den eigenen Namen des Panels.',

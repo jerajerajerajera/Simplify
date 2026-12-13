@@ -101,6 +101,7 @@ return [
             'settings' => 'Налаштування Simplify',
             'addons' => 'Доповнення Simplify',
             'pelican_settings' => 'Налаштування Pelican',
+            'system' => 'Система',
         ],
         'other_plugins' => 'Плагіни Pelican',
         'create_server' => 'Створити сервер',

@@ -9,6 +9,7 @@ php tests/koppelingen.php
 php tests/toast-problems.php
 php tests/overview.php
 php tests/admin-tree.php
+php tests/stable-menus.php
 php tests/legacy-css.php
 php tests/server-groups.php
 php tests/host-health.php
@@ -77,6 +78,7 @@ node tests/phone-list-players.cjs
 node tests/frame-checkbox.cjs
 node tests/labeled-from.cjs
 node tests/beta-footer.cjs
+node tests/create-popup-unsaved.cjs
 node tests/standalone-viewport.cjs
 node tests/phone-input-zoom.cjs
 node tests/overview-footer.cjs

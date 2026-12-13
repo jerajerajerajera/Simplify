@@ -50,6 +50,7 @@ return [
         'colours' => '颜色',
         'accent' => '强调色',
         'accent_help' => '面板各处的按钮、链接和高亮。选择一种颜色，或按 + 使用你自己的颜色。',
+        'accent_theme' => '现在由 Themes 中的主题为所有人设置颜色。请在 Themes 中更改。',
         'brand' => '面板名称和 Logo',
         'brand_name' => '面板名称',
         'brand_name_help' => '显示在左上角和浏览器标签页中。留空则使用面板自己的名称。',

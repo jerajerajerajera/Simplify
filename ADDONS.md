@@ -303,6 +303,9 @@ Discard or Cancel first.
 - Discard reloads the page. Say that it was saved in your own way (a Filament notification); the bar only goes away.
 - From a script: `window.SimplifyUnsaved.guard(go)` asks first when there are changes and then runs `go` (use it when
   you close a sheet that holds a form); `window.SimplifyUnsaved.dirty()` tells whether there are any.
+  `window.SimplifyUnsaved.done()` (since 2.0.0) tells it the page is finished with its changes and leaves, such as
+  Server Maker right after Create: nothing is asked any more. Check that it exists first.
+- A page in Simplify's Create server popup is asked the same: closing the popup with changes asks Save or Discard.
 - On an older Simplify the attributes do nothing, so the form still works as before.
 
 ## Errors: an Explain button after your own error messages
