@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.5
+
 - Fixed: a server card showed "3 / 0" players when the game gives no maximum or 0 (Factorio with MAX_SLOTS 0 means no limit). It now shows only the count, on the website's server list too.
 - Fixed: on Admin › Health the page title in the breadcrumb was cut to "Hea…". It now shows whole.
 - Fixed: a checkbox in a popup or frame without the Simplify overview, such as Create server, had no edge while unticked. It now uses the panel's own grey and primary colour there.
