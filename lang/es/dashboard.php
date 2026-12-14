@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node no informó|:count nodes no informaron',
         ],
         'page' => [
+            'nodes' => 'Nodos',
+            'node_back' => 'Los datos vuelven solos en cuanto el nodo responda de nuevo.',
             'attention' => ':count requiere atención|:count requieren atención',
             'ok' => ':count bien',
             'all_good' => 'Todo bien',

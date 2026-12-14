@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count solmu ei raportoinut|:count solmua ei raportoinut',
         ],
         'page' => [
+            'nodes' => 'Solmut',
+            'node_back' => 'Luvut palaavat itsestään, kun solmu vastaa taas.',
             'attention' => ':count vaatii huomiota|:count vaatii huomiota',
             'ok' => ':count kunnossa',
             'all_good' => 'Kaikki kunnossa',

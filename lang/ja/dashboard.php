@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count 台のノードが報告しませんでした',
         ],
         'page' => [
+            'nodes' => 'ノード',
+            'node_back' => 'ノードが再び応答すると、数値は自動的に戻ります。',
             'attention' => ':count 件の要対応',
             'ok' => ':count 件 正常',
             'all_good' => 'すべて正常',

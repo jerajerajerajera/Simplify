@@ -272,6 +272,8 @@ return [
             'nodes_silent' => '노드 :count개가 보고하지 않았습니다',
         ],
         'page' => [
+            'nodes' => '노드',
+            'node_back' => '노드가 다시 응답하면 수치가 자동으로 돌아옵니다.',
             'attention' => ':count개 확인 필요',
             'ok' => ':count개 정상',
             'all_good' => '모두 정상',

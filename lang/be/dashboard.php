@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node не даслаў даных|:count nodes не даслалі даных|:count nodes не даслалі даных',
         ],
         'page' => [
+            'nodes' => 'Вузлы',
+            'node_back' => 'Лічбы вернуцца самі, як толькі вузел зноў адкажа.',
             'attention' => ':count патрабуе ўвагі|:count патрабуюць увагі|:count патрабуюць увагі',
             'ok' => ':count у парадку',
             'all_good' => 'Усё ў парадку',

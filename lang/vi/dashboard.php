@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node không báo cáo',
         ],
         'page' => [
+            'nodes' => 'Node',
+            'node_back' => 'Các số liệu sẽ tự hiện lại khi node phản hồi trở lại.',
             'attention' => ':count cần chú ý',
             'ok' => ':count ổn',
             'all_good' => 'Mọi thứ đều ổn',

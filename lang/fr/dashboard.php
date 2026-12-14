@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node ne s’est pas manifesté|:count nodes ne se sont pas manifestés',
         ],
         'page' => [
+            'nodes' => 'Nœuds',
+            'node_back' => 'Les valeurs reviennent d’elles-mêmes dès que le nœud répond à nouveau.',
             'attention' => ':count demande votre attention|:count demandent votre attention',
             'ok' => ':count ok',
             'all_good' => 'Tout va bien',

@@ -7,6 +7,7 @@ use App\Filament\Admin\Pages\Health;
 use App\Filament\Admin\Pages\ListLogs;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
+use App\Models\Node;
 use App\Models\Plugin;
 use App\Models\Role;
 use App\Models\Schedule;
@@ -1381,6 +1382,18 @@ step('host health loads for a root admin and names a node that does not answer',
     $reserved = $health['nodes'][0]['reserved'] ?? null;
     if (! is_array($reserved) || ! isset($reserved['memory']['reserved'], $reserved['cpu']['state']) || ! array_key_exists('limit', $reserved['disk'])) {
         throw new RuntimeException('a node in Health has no reserved RAM, CPU and disk: '.json_encode($reserved));
+    }
+});
+step('admin › Health shows every node, and why one does not answer', function () use ($admin) {
+    $node = Node::query()->orderBy('name')->firstOrFail();
+    $url = Health::getUrl(panel: 'admin');
+    $response = visit($admin, $url);
+    expectOk($response, $url);
+    $html = $response->getContent();
+    foreach (['s-health-nodes', 's-health-node ', e($node->name), e(__('simplify::dashboard.health.page.node_back'))] as $needle) {
+        if (! str_contains($html, $needle)) {
+            throw new RuntimeException("Health has no row for node {$node->id}: {$needle} is missing");
+        }
     }
 });
 step('the Health button knows when Pelican\'s health checks need attention', function () use ($admin) {

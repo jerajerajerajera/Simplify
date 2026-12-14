@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count 个节点未报告',
         ],
         'page' => [
+            'nodes' => '节点',
+            'node_back' => '节点再次响应后，数值会自动恢复。',
             'attention' => ':count 项需要处理',
             'ok' => ':count 项正常',
             'all_good' => '一切正常',

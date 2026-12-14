@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node tidak melapor',
         ],
         'page' => [
+            'nodes' => 'Node',
+            'node_back' => 'Angka akan kembali sendiri setelah node merespons lagi.',
             'attention' => ':count perlu perhatian',
             'ok' => ':count oke',
             'all_good' => 'Semua baik',

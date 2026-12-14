@@ -272,6 +272,8 @@ return [
             'nodes_silent' => 'Bildirmeyen node: :count',
         ],
         'page' => [
+            'nodes' => 'Düğümler',
+            'node_back' => 'Düğüm yeniden yanıt verdiğinde değerler kendiliğinden geri gelir.',
             'attention' => ':count dikkat gerektiriyor|:count dikkat gerektiriyor',
             'ok' => ':count sorunsuz',
             'all_good' => 'Her şey yolunda',
