@@ -121,7 +121,7 @@ final class PluginBatch
     {
         $plugins = [];
         foreach ($records as $plugin) {
-            if ($plugin instanceof Plugin && self::updatable($plugin)) {
+            if (self::updatable($plugin)) {
                 $plugins[(string) $plugin->id] = $plugin;
             }
         }
