@@ -5,8 +5,8 @@
 use App\Enums\ContainerStatus;
 use App\Filament\Admin\Pages\Health;
 use App\Filament\Admin\Pages\ListLogs;
-use App\Jobs\Plugin\UpdatePlugin;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
+use App\Jobs\Plugin\UpdatePlugin;
 use App\Models\ActivityLog;
 use App\Models\Plugin;
 use App\Models\Role;
