@@ -26,32 +26,44 @@ const inMarkup = (entry) => entry.split('.').every((part) => word(part).test(mar
 
 const promised = new Set();
 const ids = new Set();
+const KINDS = ['colour', 'length', 'text-size', 'font', 'number', 'shadow', 'time', 'easing'];
+const PAGES = ['everywhere', 'overview', 'server', 'admin'];
+const className = (name) => /^(ps|s)-[a-z0-9-]+$/.test(name);
 for (const block of hooks.blocks) {
   check(`block ${block.id} has one id`, !ids.has(block.id));
   ids.add(block.id);
-  check(`block ${block.id} has a name, a screen and since`, !!block.name && !!block.screen && Number.isInteger(block.since), block);
-  check(`block ${block.id} is one of its own classes`, block.classes.includes(block.id), block.classes);
-  for (const name of block.classes) {
-    promised.add(name);
-    check(`class ${name} (${block.id}) is in Simplify's markup`, inMarkup(name));
-    check(`class ${name} has a prefix (ps-, s-) and a variant is is-/has-`, /^(ps|s)-[a-z0-9-]+(\.(is|has)-[a-z0-9-]+)?$/.test(name), name);
+  check(`block ${block.id} has a name, does, a page, since and an owner`, !!block.name && !!block.does && PAGES.includes(block.page) && Number.isInteger(block.since) && !!block.owner, block);
+  check(`block ${block.id} is its own class`, block.class === block.id && className(block.class), block.class);
+  for (const part of [{ class: block.class, does: block.does }, ...block.parts]) {
+    promised.add(part.class);
+    check(`class ${part.class} (${block.id}) says what it is`, !!part.does, part);
+    check(`class ${part.class} has a prefix (ps-, s-)`, className(part.class), part.class);
+    check(`class ${part.class} (${block.id}) is in Simplify's markup`, inMarkup(part.class));
   }
-  for (const variable of block.variables) {
-    promised.add(variable);
-    check(`variable ${variable} (${block.id}) is defined`, tokens.has(variable) || new RegExp(`${variable}\\s*:`).test(css), variable);
+  for (const state of block.states) {
+    promised.add(state.selector);
+    const [base, ...variants] = state.selector.replace(/^\./, '').split('.');
+    check(`state ${state.selector} (${block.id}) is a class with is-/has- variants and says what it is`, className(base) && variants.length > 0 && variants.every((v) => /^(is|has)-[a-z0-9-]+$/.test(v)) && !!state.does, state);
+    check(`state ${state.selector} (${block.id}) is in Simplify's markup`, inMarkup([base, ...variants].join('.')));
+  }
+  for (const variable of block.vars) {
+    promised.add(variable.name);
+    check(`variable ${variable.name} (${block.id}) says what it is and its kind`, !!variable.does && KINDS.includes(variable.kind), variable);
+    check(`variable ${variable.name} (${block.id}) is defined`, tokens.has(variable.name) || new RegExp(`${variable.name}\\s*:`).test(css), variable.name);
   }
 }
+const listed = hooks.tokens.map((token) => token.name);
 for (const token of hooks.tokens) {
-  promised.add(token);
-  check(`token ${token} is in tokens.css`, tokens.has(token), token);
+  promised.add(token.name);
+  check(`token ${token.name} is in tokens.css, says what it is and its kind`, tokens.has(token.name) && !!token.does && KINDS.includes(token.kind), token);
 }
-check('every token in tokens.css is in the list', [...tokens].every((t) => hooks.tokens.includes(t)), [...tokens].filter((t) => !hooks.tokens.includes(t)));
+check('every token in tokens.css is in the list', [...tokens].every((t) => listed.includes(t)), [...tokens].filter((t) => !listed.includes(t)));
 
 // A deprecated name stays in the code next to its new name until the version it goes, and the CHANGELOG says so.
 const changelog = read('CHANGELOG.md');
 for (const old of hooks.deprecated) {
   check(`deprecated ${old.name} names its new name, since and until`, !!old.name && !!old.use && !!old.since && !!old.until, old);
-  check(`deprecated ${old.name} still works`, old.name.startsWith('--') ? tokens.has(old.name) || css.includes(old.name + ':') : inMarkup(old.name), old.name);
+  check(`deprecated ${old.name} still works`, old.name.startsWith('--') ? tokens.has(old.name) || css.includes(old.name + ':') : inMarkup(old.name.replace(/^\./, '')), old.name);
   check(`deprecated ${old.name}: the new name ${old.use} is in the list`, promised.has(old.use), old.use);
   check(`deprecated ${old.name} is in the CHANGELOG`, changelog.includes(old.name), old.name);
 }

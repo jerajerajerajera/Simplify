@@ -1,451 +1,1112 @@
 {
-  "about": "Simplify's stable classes and tokens for themes and custom CSS (ADDONS.md, 'Stable classes and tokens'). A name here is never renamed or removed without a deprecation: the old name keeps working for at least one release next to the new one, and the CHANGELOG says so. tests/theme-hooks.cjs fails when a name here is missing from the code or from tests/theme-hooks.names.",
+  "about": "Simplify's stable classes and tokens for themes and custom CSS (ADDONS.md, 'Stable classes and tokens'). A name here is never renamed or removed without a deprecation: the old name keeps working for at least one release next to the new one, and the CHANGELOG says so. tests/theme-hooks.cjs fails when a name here is missing from the code or from tests/theme-hooks.names. name and does are English source text.",
   "tokens": [
-    "--ps-accent",
-    "--ps-backdrop",
-    "--ps-bg",
-    "--ps-btn-h",
-    "--ps-btn-h-sm",
-    "--ps-console-bg",
-    "--ps-console-card",
-    "--ps-console-ink",
-    "--ps-console-line",
-    "--ps-console-muted",
-    "--ps-console-raised",
-    "--ps-contrast-bg",
-    "--ps-contrast-ink",
-    "--ps-contrast-line",
-    "--ps-danger",
-    "--ps-ease",
-    "--ps-ease-out",
-    "--ps-fast",
-    "--ps-field",
-    "--ps-font",
-    "--ps-h",
-    "--ps-h-lg",
-    "--ps-h-sm",
-    "--ps-info",
-    "--ps-ink",
-    "--ps-line",
-    "--ps-line-strong",
-    "--ps-mono",
-    "--ps-muted",
-    "--ps-ok",
-    "--ps-on-accent",
-    "--ps-radius",
-    "--ps-radius-badge",
-    "--ps-radius-btn",
-    "--ps-radius-card",
-    "--ps-radius-field",
-    "--ps-radius-lg",
-    "--ps-radius-pill",
-    "--ps-radius-popup",
-    "--ps-radius-sm",
-    "--ps-radius-xl",
-    "--ps-raised",
-    "--ps-scroll-gap",
-    "--ps-shadow",
-    "--ps-shadow-lg",
-    "--ps-shadow-modal",
-    "--ps-shadow-sm",
-    "--ps-sheet-in",
-    "--ps-sheet-out",
-    "--ps-slow",
-    "--ps-space-1",
-    "--ps-space-2",
-    "--ps-space-3",
-    "--ps-space-4",
-    "--ps-space-5",
-    "--ps-space-6",
-    "--ps-surface",
-    "--ps-text",
-    "--ps-text-lg",
-    "--ps-text-md",
-    "--ps-text-scale",
-    "--ps-text-sm",
-    "--ps-text-xl",
-    "--ps-text-xs",
-    "--ps-warn",
-    "--ps-z-dropdown",
-    "--ps-z-modal",
-    "--ps-z-sticky",
-    "--ps-z-toast",
-    "--ps-z-tooltip"
+    {
+      "name": "--ps-accent",
+      "does": "Accent colour",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-backdrop",
+      "does": "Behind a popup",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-bg",
+      "does": "Page background",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-btn-h",
+      "does": "Height of buttons",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-btn-h-sm",
+      "does": "Height of small buttons",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-console-bg",
+      "does": "Console output background",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-console-card",
+      "does": "Console card",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-console-ink",
+      "does": "Console text",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-console-line",
+      "does": "Console lines",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-console-muted",
+      "does": "Console quiet text",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-console-raised",
+      "does": "Console raised parts",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-contrast-bg",
+      "does": "Tooltip and contrast background",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-contrast-ink",
+      "does": "Text on the contrast background",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-contrast-line",
+      "does": "Border of the contrast background",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-danger",
+      "does": "Danger (red)",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-ease",
+      "does": "Easing",
+      "kind": "easing"
+    },
+    {
+      "name": "--ps-ease-out",
+      "does": "Easing out",
+      "kind": "easing"
+    },
+    {
+      "name": "--ps-fast",
+      "does": "Short animation",
+      "kind": "time"
+    },
+    {
+      "name": "--ps-field",
+      "does": "Field background",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-font",
+      "does": "Font of all text",
+      "kind": "font"
+    },
+    {
+      "name": "--ps-h",
+      "does": "Height of fields",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-h-lg",
+      "does": "Height of large controls",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-h-sm",
+      "does": "Height of small controls",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-info",
+      "does": "Information (blue)",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-ink",
+      "does": "Text",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-line",
+      "does": "Lines and borders",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-line-strong",
+      "does": "Strong borders",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-mono",
+      "does": "Font of code and the console",
+      "kind": "font"
+    },
+    {
+      "name": "--ps-muted",
+      "does": "Quiet text",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-ok",
+      "does": "Good (green)",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-on-accent",
+      "does": "Text on the accent colour",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-radius",
+      "does": "Rounding",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-badge",
+      "does": "Rounding of badges and chips",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-btn",
+      "does": "Rounding of buttons",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-card",
+      "does": "Rounding of cards",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-field",
+      "does": "Rounding of fields",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-lg",
+      "does": "Large rounding",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-pill",
+      "does": "Fully round",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-popup",
+      "does": "Rounding of popups and menus",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-sm",
+      "does": "Small rounding",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-radius-xl",
+      "does": "Extra large rounding",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-raised",
+      "does": "Hover and raised surfaces",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-scroll-gap",
+      "does": "Room next to a scrollbar",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-shadow",
+      "does": "Shadow",
+      "kind": "shadow"
+    },
+    {
+      "name": "--ps-shadow-lg",
+      "does": "Large shadow",
+      "kind": "shadow"
+    },
+    {
+      "name": "--ps-shadow-modal",
+      "does": "Shadow of a popup",
+      "kind": "shadow"
+    },
+    {
+      "name": "--ps-shadow-sm",
+      "does": "Small shadow",
+      "kind": "shadow"
+    },
+    {
+      "name": "--ps-sheet-in",
+      "does": "Sheet opening",
+      "kind": "time"
+    },
+    {
+      "name": "--ps-sheet-out",
+      "does": "Sheet closing",
+      "kind": "time"
+    },
+    {
+      "name": "--ps-slow",
+      "does": "Longer animation",
+      "kind": "time"
+    },
+    {
+      "name": "--ps-space-1",
+      "does": "Spacing step 1",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-space-2",
+      "does": "Spacing step 2",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-space-3",
+      "does": "Spacing step 3",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-space-4",
+      "does": "Spacing step 4",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-space-5",
+      "does": "Spacing step 5",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-space-6",
+      "does": "Spacing step 6",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-surface",
+      "does": "Cards and panels",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-text",
+      "does": "Body text",
+      "kind": "text-size"
+    },
+    {
+      "name": "--ps-text-lg",
+      "does": "Large text",
+      "kind": "text-size"
+    },
+    {
+      "name": "--ps-text-md",
+      "does": "Medium text",
+      "kind": "text-size"
+    },
+    {
+      "name": "--ps-text-scale",
+      "does": "Makes all text larger or smaller (1 is normal)",
+      "kind": "number"
+    },
+    {
+      "name": "--ps-text-sm",
+      "does": "Small text",
+      "kind": "text-size"
+    },
+    {
+      "name": "--ps-text-xl",
+      "does": "Largest text",
+      "kind": "text-size"
+    },
+    {
+      "name": "--ps-text-xs",
+      "does": "Smallest text",
+      "kind": "text-size"
+    },
+    {
+      "name": "--ps-warn",
+      "does": "Warning (orange)",
+      "kind": "colour"
+    },
+    {
+      "name": "--ps-z-dropdown",
+      "does": "Stacking order of dropdowns",
+      "kind": "number"
+    },
+    {
+      "name": "--ps-z-modal",
+      "does": "Stacking order of modals",
+      "kind": "number"
+    },
+    {
+      "name": "--ps-z-sticky",
+      "does": "Stacking order of sticky bars",
+      "kind": "number"
+    },
+    {
+      "name": "--ps-z-toast",
+      "does": "Stacking order of toasts",
+      "kind": "number"
+    },
+    {
+      "name": "--ps-z-tooltip",
+      "does": "Stacking order of tooltips",
+      "kind": "number"
+    }
   ],
   "blocks": [
     {
       "id": "ps-btn",
       "name": "Button",
-      "screen": "everywhere",
-      "classes": [
-        "ps-btn",
-        "ps-btn.is-primary",
-        "ps-btn.is-sm",
-        "ps-btn.is-icon",
-        "ps-btn.is-subtle"
+      "page": "everywhere",
+      "class": "ps-btn",
+      "does": "Every Simplify button",
+      "parts": [],
+      "states": [
+        {
+          "selector": ".ps-btn.is-primary",
+          "does": "The main action"
+        },
+        {
+          "selector": ".ps-btn.is-sm",
+          "does": "A small button"
+        },
+        {
+          "selector": ".ps-btn.is-icon",
+          "does": "A button with only an icon"
+        },
+        {
+          "selector": ".ps-btn.is-subtle",
+          "does": "A quiet button"
+        }
       ],
-      "variables": [
-        "--ps-btn-h",
-        "--ps-btn-h-sm",
-        "--ps-radius-btn"
+      "vars": [
+        {
+          "name": "--ps-btn-h",
+          "does": "Height of buttons",
+          "kind": "length"
+        },
+        {
+          "name": "--ps-btn-h-sm",
+          "does": "Height of small buttons",
+          "kind": "length"
+        },
+        {
+          "name": "--ps-radius-btn",
+          "does": "Rounding of buttons",
+          "kind": "length"
+        }
       ],
-      "since": 15
+      "since": 15,
+      "owner": "simplify"
     },
     {
       "id": "ps-input",
       "name": "Text field",
-      "screen": "everywhere",
-      "classes": [
-        "ps-input",
-        "ps-field",
-        "ps-label",
-        "ps-help"
+      "page": "everywhere",
+      "class": "ps-input",
+      "does": "A text field",
+      "parts": [
+        {
+          "class": "ps-field",
+          "does": "A field with its label"
+        },
+        {
+          "class": "ps-label",
+          "does": "The label above a field"
+        },
+        {
+          "class": "ps-help",
+          "does": "Help text under a field"
+        }
       ],
-      "variables": [
-        "--ps-h",
-        "--ps-radius-field"
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-h",
+          "does": "Height of fields",
+          "kind": "length"
+        },
+        {
+          "name": "--ps-radius-field",
+          "does": "Rounding of fields",
+          "kind": "length"
+        },
+        {
+          "name": "--ps-field",
+          "does": "Field background",
+          "kind": "colour"
+        }
       ],
-      "since": 17
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-switch",
       "name": "Switch",
-      "screen": "everywhere",
-      "classes": [
-        "ps-switch"
-      ],
-      "variables": [],
-      "since": 17
+      "page": "everywhere",
+      "class": "ps-switch",
+      "does": "An on/off switch",
+      "parts": [],
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-check",
-      "name": "Check box with its label",
-      "screen": "everywhere",
-      "classes": [
-        "ps-check"
-      ],
-      "variables": [],
-      "since": 17
+      "name": "Check box",
+      "page": "everywhere",
+      "class": "ps-check",
+      "does": "A check box with its label",
+      "parts": [],
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-badge",
       "name": "Badge",
-      "screen": "everywhere",
-      "classes": [
-        "ps-badge",
-        "ps-status"
+      "page": "everywhere",
+      "class": "ps-badge",
+      "does": "A small label, such as a status",
+      "parts": [
+        {
+          "class": "ps-status",
+          "does": "The status badge of a server"
+        }
       ],
-      "variables": [
-        "--ps-radius-badge"
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-radius-badge",
+          "does": "Rounding of badges and chips",
+          "kind": "length"
+        }
       ],
-      "since": 15
+      "since": 15,
+      "owner": "simplify"
     },
     {
       "id": "ps-chip",
       "name": "Chip",
-      "screen": "everywhere",
-      "classes": [
-        "ps-chip"
+      "page": "everywhere",
+      "class": "ps-chip",
+      "does": "A small choice that can be on or off",
+      "parts": [],
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-radius-badge",
+          "does": "Rounding of badges and chips",
+          "kind": "length"
+        }
       ],
-      "variables": [
-        "--ps-radius-badge"
-      ],
-      "since": 17
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-card",
       "name": "Card",
-      "screen": "everywhere",
-      "classes": [
-        "ps-card"
+      "page": "everywhere",
+      "class": "ps-card",
+      "does": "A card on the overview or the server page",
+      "parts": [],
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-radius-card",
+          "does": "Rounding of cards",
+          "kind": "length"
+        },
+        {
+          "name": "--ps-surface",
+          "does": "Cards and panels",
+          "kind": "colour"
+        }
       ],
-      "variables": [
-        "--ps-radius-card"
-      ],
-      "since": 15
+      "since": 15,
+      "owner": "simplify"
     },
     {
       "id": "ps-dropdown",
       "name": "Dropdown menu",
-      "screen": "everywhere",
-      "classes": [
-        "ps-dropdown",
-        "ps-dropdown-title",
-        "ps-dropdown-actions",
-        "ps-menu-item",
-        "ps-menu-item.is-danger"
+      "page": "everywhere",
+      "class": "ps-dropdown",
+      "does": "A menu that opens under a button",
+      "parts": [
+        {
+          "class": "ps-dropdown-title",
+          "does": "The title of a menu"
+        },
+        {
+          "class": "ps-dropdown-actions",
+          "does": "The buttons at the bottom of a menu"
+        },
+        {
+          "class": "ps-menu-item",
+          "does": "One line in a menu"
+        }
       ],
-      "variables": [
-        "--ps-radius-popup"
+      "states": [
+        {
+          "selector": ".ps-menu-item.is-danger",
+          "does": "A line that deletes or stops something"
+        }
       ],
-      "since": 17
+      "vars": [
+        {
+          "name": "--ps-radius-popup",
+          "does": "Rounding of popups and menus",
+          "kind": "length"
+        }
+      ],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-modal",
       "name": "Popup",
-      "screen": "everywhere",
-      "classes": [
-        "ps-modal-layer",
-        "ps-modal",
-        "ps-modal-head",
-        "ps-modal-body"
+      "page": "everywhere",
+      "class": "ps-modal",
+      "does": "A popup window",
+      "parts": [
+        {
+          "class": "ps-modal-layer",
+          "does": "The dimmed layer behind it"
+        },
+        {
+          "class": "ps-modal-head",
+          "does": "Its title row"
+        },
+        {
+          "class": "ps-modal-body",
+          "does": "Its content"
+        }
       ],
-      "variables": [
-        "--ps-radius-popup"
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-radius-popup",
+          "does": "Rounding of popups and menus",
+          "kind": "length"
+        },
+        {
+          "name": "--ps-backdrop",
+          "does": "Behind a popup",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-shadow-modal",
+          "does": "Shadow of a popup",
+          "kind": "shadow"
+        }
       ],
-      "since": 17
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-toast",
       "name": "Toast",
-      "screen": "everywhere",
-      "classes": [
-        "ps-toasts",
-        "ps-toast"
+      "page": "everywhere",
+      "class": "ps-toast",
+      "does": "A short message in a corner",
+      "parts": [
+        {
+          "class": "ps-toasts",
+          "does": "Where the messages stack"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-empty",
       "name": "Empty state",
-      "screen": "everywhere",
-      "classes": [
-        "ps-empty"
-      ],
-      "variables": [],
-      "since": 17
+      "page": "everywhere",
+      "class": "ps-empty",
+      "does": "The text where a list has nothing yet",
+      "parts": [],
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-top",
       "name": "Top bar",
-      "screen": "frame",
-      "classes": [
-        "ps-top",
-        "ps-brand",
-        "ps-panel-name",
-        "ps-top-actions"
+      "page": "everywhere",
+      "class": "ps-top",
+      "does": "The bar at the top with the panel name, the bell and the account",
+      "parts": [
+        {
+          "class": "ps-brand",
+          "does": "The logo and panel name"
+        },
+        {
+          "class": "ps-panel-name",
+          "does": "The panel name"
+        },
+        {
+          "class": "ps-top-actions",
+          "does": "The buttons on the right"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-notify",
-      "name": "Bell and notifications",
-      "screen": "frame",
-      "classes": [
-        "ps-notify",
-        "ps-notify-menu",
-        "ps-notify-item",
-        "ps-notify-icon",
-        "ps-notify-title",
-        "ps-notify-text"
+      "name": "Bell",
+      "page": "everywhere",
+      "class": "ps-notify",
+      "does": "The bell with its notifications",
+      "parts": [
+        {
+          "class": "ps-notify-menu",
+          "does": "The list that opens"
+        },
+        {
+          "class": "ps-notify-item",
+          "does": "One notification"
+        },
+        {
+          "class": "ps-notify-icon",
+          "does": "The icon of a notification"
+        },
+        {
+          "class": "ps-notify-title",
+          "does": "The title of a notification"
+        },
+        {
+          "class": "ps-notify-text",
+          "does": "The text of a notification"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-account",
       "name": "Account menu",
-      "screen": "frame",
-      "classes": [
-        "ps-account",
-        "ps-account-button",
-        "ps-account-menu"
+      "page": "everywhere",
+      "class": "ps-account",
+      "does": "The account button and its menu",
+      "parts": [
+        {
+          "class": "ps-account-button",
+          "does": "The button with your picture"
+        },
+        {
+          "class": "ps-account-menu",
+          "does": "The menu that opens"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-side-menu",
-      "name": "Side menu (admin pages and a server's sections)",
-      "screen": "frame",
-      "classes": [
-        "ps-side-menu",
-        "ps-side-menu-group",
-        "ps-side-menu-link",
-        "ps-side-menu-icon",
-        "ps-side-menu-label"
+      "name": "Side menu",
+      "page": "everywhere",
+      "class": "ps-side-menu",
+      "does": "The menu beside an admin page and beside a server",
+      "parts": [
+        {
+          "class": "ps-side-menu-group",
+          "does": "A group heading in the admin menu"
+        },
+        {
+          "class": "ps-side-menu-link",
+          "does": "One link"
+        },
+        {
+          "class": "ps-side-menu-icon",
+          "does": "The icon of a group"
+        },
+        {
+          "class": "ps-side-menu-label",
+          "does": "The words of a link or group"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-tabbar",
-      "name": "Tab bar on a phone",
-      "screen": "frame",
-      "classes": [
-        "ps-tabbar",
-        "ps-tab"
+      "name": "Tab bar",
+      "page": "everywhere",
+      "class": "ps-tabbar",
+      "does": "The bar at the bottom on a phone",
+      "parts": [
+        {
+          "class": "ps-tab",
+          "does": "One tab"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-overview",
       "name": "Overview",
-      "screen": "overview",
-      "classes": [
-        "ps-overview",
-        "ps-heading",
-        "ps-server-grid"
+      "page": "overview",
+      "class": "ps-overview",
+      "does": "The overview with every server",
+      "parts": [
+        {
+          "class": "ps-heading",
+          "does": "The title row"
+        },
+        {
+          "class": "ps-server-grid",
+          "does": "The cards or the list of servers"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-filter",
       "name": "Filter",
-      "screen": "overview",
-      "classes": [
-        "ps-filter",
-        "ps-filter-button",
-        "ps-filter-menu"
+      "page": "overview",
+      "class": "ps-filter",
+      "does": "The filter above the servers",
+      "parts": [
+        {
+          "class": "ps-filter-button",
+          "does": "The filter button"
+        },
+        {
+          "class": "ps-filter-menu",
+          "does": "The menu that opens"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-server-card",
       "name": "Server card",
-      "screen": "overview",
-      "classes": [
-        "ps-server-card",
-        "ps-card-background",
-        "ps-card-logo",
-        "ps-card-title"
+      "page": "overview",
+      "class": "ps-server-card",
+      "does": "One server on the overview",
+      "parts": [
+        {
+          "class": "ps-card-background",
+          "does": "The picture behind the card"
+        },
+        {
+          "class": "ps-card-logo",
+          "does": "The server's own logo (hidden unless a theme shows it)"
+        },
+        {
+          "class": "ps-card-title",
+          "does": "The server name"
+        }
       ],
-      "variables": [],
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-radius-card",
+          "does": "Rounding of cards",
+          "kind": "length"
+        }
+      ],
       "since": 12,
-      "note": "The card's parts (ps-card-part-*) and data-status come with the card layout (API 16)."
+      "owner": "simplify",
+      "note": "The card's parts (ps-card-part-*) and data-status come with the card layout."
     },
     {
       "id": "ps-host-health",
       "name": "Host health",
-      "screen": "overview",
-      "classes": [
-        "ps-host-health",
-        "ps-health-card",
-        "ps-node-health"
+      "page": "overview",
+      "class": "ps-host-health",
+      "does": "Host health on the overview",
+      "parts": [
+        {
+          "class": "ps-health-card",
+          "does": "Host health as a card"
+        },
+        {
+          "class": "ps-node-health",
+          "does": "One node when opened"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-server-info",
       "name": "Server title card",
-      "screen": "server",
-      "classes": [
-        "ps-server-info",
-        "ps-game-title",
-        "ps-info-icon",
-        "ps-info-meta",
-        "ps-info-address",
-        "ps-info-power"
+      "page": "server",
+      "class": "ps-server-info",
+      "does": "The card at the top of a server page",
+      "parts": [
+        {
+          "class": "ps-game-title",
+          "does": "The server name"
+        },
+        {
+          "class": "ps-info-icon",
+          "does": "The icon"
+        },
+        {
+          "class": "ps-info-meta",
+          "does": "The lines under the name"
+        },
+        {
+          "class": "ps-info-address",
+          "does": "The address"
+        },
+        {
+          "class": "ps-info-power",
+          "does": "The start, restart and stop buttons"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-statusbar",
-      "name": "Status bar while scrolled",
-      "screen": "server",
-      "classes": [
-        "ps-statusbar",
-        "ps-statusbar-name"
+      "name": "Status bar",
+      "page": "server",
+      "class": "ps-statusbar",
+      "does": "The bar that shows while the title card is scrolled away",
+      "parts": [
+        {
+          "class": "ps-statusbar-name",
+          "does": "The server name in it"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-stat",
-      "name": "Number cards (players, CPU, RAM, storage, network)",
-      "screen": "server",
-      "classes": [
-        "ps-server-stats",
-        "ps-stat",
-        "ps-stat-label",
-        "ps-stat-icon",
-        "ps-stat-value",
-        "ps-stat-detail"
+      "name": "Number cards",
+      "page": "server",
+      "class": "ps-stat",
+      "does": "Players, CPU, RAM, storage and network on a server page",
+      "parts": [
+        {
+          "class": "ps-server-stats",
+          "does": "The row of number cards"
+        },
+        {
+          "class": "ps-stat-label",
+          "does": "The name of a number"
+        },
+        {
+          "class": "ps-stat-icon",
+          "does": "Its icon"
+        },
+        {
+          "class": "ps-stat-value",
+          "does": "The number"
+        },
+        {
+          "class": "ps-stat-detail",
+          "does": "The line under the number"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-install",
-      "name": "Installation steps",
-      "screen": "server",
-      "classes": [
-        "ps-install",
-        "ps-install-title",
-        "ps-install-elapsed",
-        "ps-install-typical",
-        "ps-install-steps",
-        "ps-install-step",
-        "ps-install-step-label",
-        "ps-install-step-detail"
+      "name": "Installation",
+      "page": "server",
+      "class": "ps-install",
+      "does": "The steps while a server installs",
+      "parts": [
+        {
+          "class": "ps-install-title",
+          "does": "The title"
+        },
+        {
+          "class": "ps-install-elapsed",
+          "does": "The time so far"
+        },
+        {
+          "class": "ps-install-typical",
+          "does": "The usual time"
+        },
+        {
+          "class": "ps-install-steps",
+          "does": "The list of steps"
+        },
+        {
+          "class": "ps-install-step",
+          "does": "One step"
+        },
+        {
+          "class": "ps-install-step-label",
+          "does": "The name of a step"
+        },
+        {
+          "class": "ps-install-step-detail",
+          "does": "The line under a step"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-console-title",
-      "name": "Console title row",
-      "screen": "server",
-      "classes": [
-        "ps-console-title",
-        "ps-console-dot",
-        "ps-console-state"
+      "name": "Console title",
+      "page": "server",
+      "class": "ps-console-title",
+      "does": "The title row above the console",
+      "parts": [
+        {
+          "class": "ps-console-dot",
+          "does": "The connection dot"
+        },
+        {
+          "class": "ps-console-state",
+          "does": "The connection words"
+        }
       ],
-      "variables": [
-        "--ps-console-bg",
-        "--ps-console-card",
-        "--ps-console-raised",
-        "--ps-console-line",
-        "--ps-console-ink",
-        "--ps-console-muted"
+      "states": [],
+      "vars": [
+        {
+          "name": "--ps-console-bg",
+          "does": "Console output background",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-console-card",
+          "does": "Console card",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-console-raised",
+          "does": "Console raised parts",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-console-line",
+          "does": "Console lines",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-console-ink",
+          "does": "Console text",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-console-muted",
+          "does": "Console quiet text",
+          "kind": "colour"
+        },
+        {
+          "name": "--ps-mono",
+          "does": "Font of code and the console",
+          "kind": "font"
+        }
       ],
-      "since": 17
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "ps-admin-crumb",
       "name": "Admin page title",
-      "screen": "admin",
-      "classes": [
-        "ps-admin-crumb"
-      ],
-      "variables": [],
-      "since": 17
+      "page": "admin",
+      "class": "ps-admin-crumb",
+      "does": "The title of an admin page",
+      "parts": [],
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "s-health",
       "name": "Health page",
-      "screen": "admin",
-      "classes": [
-        "s-health",
-        "s-health-nodes",
-        "s-health-node",
-        "s-health-metric",
-        "s-health-row"
+      "page": "admin",
+      "class": "s-health",
+      "does": "Admin › Health",
+      "parts": [
+        {
+          "class": "s-health-row",
+          "does": "One check"
+        },
+        {
+          "class": "s-health-nodes",
+          "does": "The nodes"
+        },
+        {
+          "class": "s-health-node",
+          "does": "One node"
+        },
+        {
+          "class": "s-health-metric",
+          "does": "One number of a node"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     },
     {
       "id": "s-card",
       "name": "Settings page",
-      "screen": "settings",
-      "classes": [
-        "s-card",
-        "s-btn",
-        "s-btn-primary",
-        "s-switch",
-        "s-badge",
-        "s-fit"
+      "page": "admin",
+      "class": "s-card",
+      "does": "The card of a Simplify settings page",
+      "parts": [
+        {
+          "class": "s-btn",
+          "does": "A button"
+        },
+        {
+          "class": "s-btn-primary",
+          "does": "The main button"
+        },
+        {
+          "class": "s-switch",
+          "does": "A switch"
+        },
+        {
+          "class": "s-badge",
+          "does": "A badge"
+        },
+        {
+          "class": "s-fit",
+          "does": "The part that scrolls inside the window"
+        }
       ],
-      "variables": [],
-      "since": 17
+      "states": [],
+      "vars": [],
+      "since": 17,
+      "owner": "simplify"
     }
   ],
   "deprecated": []

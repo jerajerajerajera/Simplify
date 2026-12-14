@@ -70,6 +70,11 @@
 --ps-z-sticky
 --ps-z-toast
 --ps-z-tooltip
+.ps-btn.is-icon
+.ps-btn.is-primary
+.ps-btn.is-sm
+.ps-btn.is-subtle
+.ps-menu-item.is-danger
 ps-account
 ps-account-button
 ps-account-menu
@@ -77,10 +82,6 @@ ps-admin-crumb
 ps-badge
 ps-brand
 ps-btn
-ps-btn.is-icon
-ps-btn.is-primary
-ps-btn.is-sm
-ps-btn.is-subtle
 ps-card
 ps-card-background
 ps-card-logo
@@ -118,7 +119,6 @@ ps-install-title
 ps-install-typical
 ps-label
 ps-menu-item
-ps-menu-item.is-danger
 ps-modal
 ps-modal-body
 ps-modal-head

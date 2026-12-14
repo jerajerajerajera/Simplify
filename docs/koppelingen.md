@@ -71,6 +71,7 @@ Een nieuwe methode: default + regel in ADDONS.md + `Addon::API` omhoog + een reg
 | KP-33 | addon | `statusPageBody` | simplify | simplify-themes | Themes |
 | KP-34 | addon | `overviewDefaults` | simplify | simplify-themes | Themes; elke nieuwe Customize-keuze hieronder |
 | KP-35 | addon | `mailAccent` | simplify | simplify-themes | Themes (kleur van de mails, Settings › Emails) |
+| KP-78 | addon | `themeHooks` | simplify | simplify-themes (leest), elke add-on met eigen klassen | Themes (lijst "Classes and variables" in Developer, stabiele klassen per add-on) |
 
 ## Customize-keuzes (overzicht › Customize; `OVERVIEW_DEFAULTS` in `dashboard.js`)
 

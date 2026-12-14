@@ -273,4 +273,16 @@ abstract class Addon
     {
         return null;
     }
+
+    /**
+     * Your add-on's own stable classes and variables for themes and custom CSS, in the shape of a block in Simplify's
+     * resources/theme-hooks.json (id, name, page, class, does, parts, states, vars, since). Themes lists them next to
+     * Simplify's own (ThemeHooks::all()); what you list here you keep, as Simplify does with its own.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function themeHooks(): array
+    {
+        return [];
+    }
 }

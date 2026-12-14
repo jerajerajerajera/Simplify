@@ -15,6 +15,7 @@ php tests/server-groups.php
 php tests/host-health.php
 php tests/node-reserved.php
 php tests/node-rows.php
+php tests/theme-hooks.php
 node tests/health-bar-colours.cjs
 php tests/health-hook.php
 php tests/fresh-views.php

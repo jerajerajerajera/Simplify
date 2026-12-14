@@ -98,6 +98,7 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `statusPageHead(): string`, `statusPageBody(): string` | `''` | HTML at the end of the head and of the body of the public status page (its own address, `/status` and the list as a page), never in the list inside another website. Styles may be inline; scripts only from the panel itself (the page's policy). While a head is given, the page follows the device for light and dark instead of its own fixed theme and accent, unless the address asks for one. The cards take `--simplify-embed-bg`, `-card`, `-ink`, `-muted`, `-line`, `-soft`, `-ok`, `-warn`, `-bad`, `-accent`, `-radius` and `-font` from the page around them (since 2.0, API 11) |
 | `overviewDefaults(?User $user): array` | `[]` | the standard layout of the overview's Customize, for example a theme's: `fullWidth` (bool), `columns` (`'auto'`, 2–6), `cardWidth` (`'narrow'`, `'normal'`, `'wide'`) and the other Customize choices by their key. Unknown keys and values are left out. What someone chose in Customize stays theirs, Reset layout goes back to this, and with several add-ons a later one wins per key (since 2.0, API 12) |
 | `mailAccent(): ?string` | `null` | the colour (`#rrggbb`) of the buttons and links in every email of the panel while the root admin picks "Default theme" under Settings › Emails, for example the accent of the theme everyone sees. The option shows only while an add-on gives a colour; with several add-ons a later one wins (since 2.0, API 15) |
+| `themeHooks(): array` | `[]` | your add-on's own stable classes and variables for themes and custom CSS, as blocks in the shape of `resources/theme-hooks.json` ("Stable classes and tokens"). Themes lists them next to Simplify's. What you list, you keep: rename or remove a name only with a deprecation, as Simplify does. Since API 17. |
 
 **For themes: the server card.** Each server in the overview's listing has `background_place` (`{x, y, zoom}` in %, or `null` for the middle) and `logo` (a URL, or `null`), both set by the server's owner on the server page (pencil › Server background). Simplify draws the background with that place as `object-position`, `transform-origin` and `scale` on `img.ps-card-background`, so a theme that moves the background with `transform` keeps it. The logo is an `img.ps-card-logo` inside `.ps-card-title`, hidden by `display: none`; a theme may show it in place of the name. Both since 2.0 (API 12); on an older core neither is there.
 
@@ -143,6 +144,13 @@ without notice**, so a theme keeps working after an update.
 - Everything not in the list is internal: the order of elements in a block, tags such as `strong` or `span`, and
   every other class can change in any release. Style a part by its class, never by its place (`> span`,
   `:first-child`) or by an inline style (`[style*=…]`).
+- **Shape.** `tokens`: every `--ps-*` token, each with `name`, `does` (what it changes) and `kind` (`colour`, `length`,
+  `text-size`, `font`, `number`, `shadow`, `time`, `easing`). `blocks`: each with `id` (its class), `name`, `page`
+  (`everywhere`, `overview`, `server`, `admin`), `class`, `does`, `parts` (`class`, `does`), `states` (`selector`,
+  `does`, such as `.ps-btn.is-primary`), `vars` (`name`, `does`, `kind`), `since` and `owner` (`simplify` or an
+  add-on's id). `deprecated`: `name`, `use` (the new name), `since`, `until`. `name` and `does` are English.
+- **Read it in PHP** with `Simplify\Core\Themes\ThemeHooks::all()` (since API 17): Simplify's list with every add-on's
+  blocks from `Addon::themeHooks()` added, each with its add-on's id as `owner`. Check `class_exists` first.
 - Classes are `ps-<block>` and `ps-<block>-<part>` (settings pages `s-…`); a variant is `is-…` next to the class
   (`ps-btn is-primary`); something from the data is a `data-…` attribute on the block. Prefer a variable over a
   class: what a theme changes often (colour, rounding, size, spacing) is a variable.
