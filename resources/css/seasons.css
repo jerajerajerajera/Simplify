@@ -5,12 +5,12 @@
 /* The panel name and its holiday icons stay on one line. */
 .ps-identity { display: flex; align-items: center; gap: .3em; min-width: 0; }
 .ps-identity > a { min-width: 0; }
-.ps-season-badges { display: inline-flex; flex: none; align-items: center; gap: 2px; font-size: 25px; }
+.ps-season-badges { display: inline-flex; flex: none; align-items: center; gap: 2px; font-size: calc(25px * var(--ps-text-scale, 1)); }
 .ps-season-badge { position: relative; display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; max-width: 34px; max-height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: help; }
 .ps-season-badge:hover, .ps-season-badge:focus-visible { background: color-mix(in srgb, currentColor 12%, transparent); }
 .ps-season-badge > svg { width: 72%; height: 72%; }
 .ps-season-badge > svg.ps-hw-lantern { width: 100%; height: 100%; max-width: none; max-height: none; }
-.ps-season-countdown { padding: 2px 8px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-pill); background: var(--ps-surface); color: var(--ps-muted); font: 600 12px/1.4 var(--ps-font); font-variant-numeric: tabular-nums; }
+.ps-season-countdown { padding: 2px 8px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-pill); background: var(--ps-surface); color: var(--ps-muted); font: 600 var(--ps-text-sm)/1.4 var(--ps-font); font-variant-numeric: tabular-nums; }
 
 /* Hanukkah: eight small dots under the menorah, one more lit each night. */
 .ps-season-nights { position: absolute; bottom: -3px; left: 50%; display: flex; gap: 1.5px; transform: translateX(-50%); pointer-events: none; }

@@ -229,7 +229,7 @@ html, body { overscroll-behavior-y: none; }
 
 /* Settings › Add-ons › Available (V68): Simplify's add-ons not installed yet, as rows with a link to the Hub. */
 .s-addons-available { border-top: 1px solid var(--s-line); margin-top: var(--s-space-3); padding-top: var(--s-space-4); }
-.s-addons-available-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-space-2); color: var(--s-muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.s-addons-available-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-space-2); color: var(--s-muted); font-size: var(--ps-text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .s-addons-available-head .s-muted { font-size: var(--s-text-sm); font-weight: 500; letter-spacing: 0; text-transform: none; }
 .s-addons-available-head + .s-row { border-top: 0; }
 .s-addon-offer-icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: color-mix(in oklab, var(--s-tone) 18%, transparent); color: var(--s-tone); }
@@ -274,7 +274,7 @@ html, body { overscroll-behavior-y: none; }
   border: 1px solid var(--s-line);
   border-radius: var(--s-radius-sm);
   display: block;
-  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: var(--ps-text-sm)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   margin-top: var(--s-space-2);
   overflow-x: auto;
   padding: 6px 8px;
@@ -541,14 +541,14 @@ html, body { overscroll-behavior-y: none; }
 
 .s-setup :is(.fi-sc-wizard-header-step-icon-ctn .fi-icon, .fi-sc-wizard-header-step-number) {
   color: inherit !important;
-  font-size: 11px;
+  font-size: var(--ps-text-xs);
   height: 14px;
   width: 14px;
 }
 
 .s-setup .fi-sc-wizard-header-step-label {
   color: var(--s-ink) !important;
-  font: 550 13px/1.25 inherit !important;
+  font: 550 calc(13px * var(--ps-text-scale, 1))/1.25 inherit !important;
   overflow-wrap: anywhere;
   white-space: normal;
 }
@@ -584,7 +584,7 @@ html, body { overscroll-behavior-y: none; }
   color: var(--s-muted);
   display: flex;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: calc(13px * var(--ps-text-scale, 1));
   gap: var(--s-space-2);
   justify-content: space-between;
   margin-bottom: var(--s-space-3);
@@ -634,7 +634,7 @@ html, body { overscroll-behavior-y: none; }
 }
 
 .s-addon-card-name {
-  font-size: 20px;
+  font-size: calc(20px * var(--ps-text-scale, 1));
   font-weight: 700;
   letter-spacing: -.3px;
   line-height: 1.15;
@@ -653,7 +653,7 @@ html, body { overscroll-behavior-y: none; }
   align-self: flex-start;
   background: rgb(255 255 255 / .1);
   border-radius: var(--s-radius-pill);
-  font-size: 11px;
+  font-size: var(--ps-text-xs);
   font-weight: 700;
   margin-inline-start: auto;
   padding: 2px 8px;
@@ -1378,7 +1378,7 @@ html.ps-shell-menu :is(.s-settings-tabs, .s-settings-tabs .fi-sc-tabs) > .fi-tab
 .s-settings-note {
   margin: var(--s-space-2) 0 0;
   color: var(--s-muted);
-  font-size: 12px;
+  font-size: var(--ps-text-sm);
   text-align: end;
 }
 
@@ -1523,13 +1523,13 @@ html .xterm .xterm-scrollable-element > .scrollbar.vertical > .slider { left: 2p
    checks that are fine as short rows. In host mode it sits straight on the page like Pelican's other pages. */
 .s-health { display: grid; gap: var(--s-space-3); }
 html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: var(--s-space-4) 22px; }
-.s-health-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--s-ink); font-size: 13px; font-weight: 600; }
+.s-health-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--s-ink); font-size: calc(13px * var(--ps-text-scale, 1)); font-weight: 600; }
 .s-health-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--s-ok); }
 .s-health-dot.is-bad { background: var(--s-danger); }
 .s-health-sep { width: 1px; height: 14px; margin-inline: 4px; background: var(--s-line); }
 .s-health-when { margin-inline-start: auto; color: var(--s-muted); font-size: var(--s-text-sm); font-weight: 500; }
 .s-health-when.is-stale { color: var(--s-danger); }
-.s-health-label { margin-top: var(--s-space-1); color: var(--s-muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.s-health-label { margin-top: var(--s-space-1); color: var(--s-muted); font-size: var(--ps-text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .s-health-list { display: grid; gap: var(--s-space-2); }
 .s-health-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--s-space-2); }
 .s-health-row { --s-tone: var(--s-ok); display: flex; align-items: center; gap: var(--s-space-3); min-width: 0; padding: 10px 12px; border: 1px solid var(--s-line); border-radius: var(--s-radius); background: var(--s-surface); }
@@ -1539,9 +1539,9 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: color-mix(in oklab, var(--s-tone) 16%, transparent); color: var(--s-tone); }
 .s-health-icon svg { width: 17px; height: 17px; }
 .s-health-text { display: grid; flex: 1; gap: 2px; min-width: 0; }
-.s-health-text b { overflow: hidden; color: var(--s-ink); font-size: 13.5px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.s-health-text b { overflow: hidden; color: var(--s-ink); font-size: calc(13.5px * var(--ps-text-scale, 1)); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .s-health-text small { color: var(--s-muted); font-size: var(--s-text-sm); overflow-wrap: anywhere; }
-.s-health-fix { flex: none; height: 32px; font-size: 13px; }
+.s-health-fix { flex: none; height: 32px; font-size: calc(13px * var(--ps-text-scale, 1)); }
 .s-health-pill { flex: none; }
 .s-health-actions { display: flex; flex: none; align-items: center; gap: var(--s-space-2); }
 .s-health-actions:not(:has(*)) { display: none; }
@@ -1557,13 +1557,13 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-node.is-warn { --s-tone: var(--s-warn); border-color: color-mix(in oklab, var(--s-warn) 40%, var(--s-line)); }
 .s-health-node.is-bad { --s-tone: var(--s-danger); border-color: color-mix(in oklab, var(--s-danger) 40%, var(--s-line)); }
 .s-health-node-name { display: grid; justify-items: start; gap: 3px; min-width: 0; }
-.s-health-node-name b { max-width: 100%; overflow: hidden; color: var(--s-ink); font-size: 13.5px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.s-health-node-name b { max-width: 100%; overflow: hidden; color: var(--s-ink); font-size: calc(13.5px * var(--ps-text-scale, 1)); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .s-health-node .s-health-pill { color: var(--s-tone); }
 .s-health-metric { display: grid; gap: 4px; min-width: 0; }
 .s-health-metric-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: var(--s-text-sm); }
 .s-health-metric-top > span { color: var(--s-muted); }
 .s-health-metric-top > b { color: var(--s-ink); font-weight: 650; white-space: nowrap; }
-.s-health-metric small { color: var(--s-muted); font-size: 11.5px; }
+.s-health-metric small { color: var(--s-muted); font-size: calc(11.5px * var(--ps-text-scale, 1)); }
 .s-health-meter { display: block; height: 5px; overflow: hidden; border-radius: 3px; background: color-mix(in oklab, var(--s-ink) 12%, transparent); }
 .s-health-meter > span { display: block; height: 100%; background: var(--s-ok); }
 .s-health-meter.is-warning > span { background: var(--s-warn); }
@@ -1601,12 +1601,12 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-preview-app i { background: rgb(255 255 255 / .18); }
 .s-preview-app img { object-fit: cover; background: #fff; }
 .s-preview-app b { width: 34px; height: 5px; border-radius: var(--s-radius-pill); background: rgb(255 255 255 / .3); }
-.s-preview-app.is-ours b { width: auto; height: auto; max-width: 100%; background: none; font-size: 10px; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-preview-app.is-ours b { width: auto; height: auto; max-width: 100%; background: none; font-size: calc(10px * var(--ps-text-scale, 1)); font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-preview-android { display: grid; gap: var(--s-space-2); padding: 0 0 var(--s-space-3); border-radius: var(--s-radius); background: #18181b; overflow: hidden; }
-.s-preview-status { display: flex; align-items: center; gap: var(--s-space-2); height: 26px; padding: 0 var(--s-space-3); font-size: 11px; color: #fff; }
+.s-preview-status { display: flex; align-items: center; gap: var(--s-space-2); height: 26px; padding: 0 var(--s-space-3); font-size: var(--ps-text-xs); color: #fff; }
 .s-preview-status img { width: 14px; height: 14px; object-fit: contain; filter: brightness(0) invert(1); }
 .s-preview-status-end { width: 13px; height: 13px; margin-left: auto; }
-.s-preview-note { display: flex; align-items: center; gap: var(--s-space-2); margin: 0 var(--s-space-2); padding: var(--s-space-2) var(--s-space-3); border-radius: var(--s-radius); background: #27272a; font-size: 11px; color: #d4d4d8; }
+.s-preview-note { display: flex; align-items: center; gap: var(--s-space-2); margin: 0 var(--s-space-2); padding: var(--s-space-2) var(--s-space-3); border-radius: var(--s-radius); background: #27272a; font-size: var(--ps-text-xs); color: #d4d4d8; }
 .s-preview-note img { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; flex: none; }
 .s-preview-note span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-preview-note strong { color: #fff; font-weight: 500; }
@@ -1647,7 +1647,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 }
 
 .s-preview-name > span:first-child {
-  font-size: 16px;
+  font-size: calc(16px * var(--ps-text-scale, 1));
   font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1656,7 +1656,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 
 .s-preview-suffix {
   color: var(--s-muted);
-  font-size: 12px;
+  font-size: var(--ps-text-sm);
   white-space: nowrap;
 }
 
@@ -1706,8 +1706,8 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 
 /* The name stays whole on one line; a state that is long in another language ("Εκτελείται") moves under it instead of
    pushing into it (K-B119). */
-.s-preview-server-name strong { color: var(--s-ink); font-size: 14px; overflow-wrap: normal; white-space: nowrap; }
-.s-preview-server-name small { color: var(--s-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-preview-server-name strong { color: var(--s-ink); font-size: var(--ps-text); overflow-wrap: normal; white-space: nowrap; }
+.s-preview-server-name small { color: var(--s-muted); font-size: var(--ps-text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The state keeps its own colour; the accent never stands for a state. */
 .s-preview-server-state {
@@ -1715,7 +1715,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
   color: var(--s-ok);
   display: inline-flex;
   flex: none;
-  font-size: 12px;
+  font-size: var(--ps-text-sm);
   font-weight: 600;
   gap: 6px;
   margin-inline-start: auto;
@@ -1738,7 +1738,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-preview-server-meters span {
   color: var(--s-muted);
   display: grid;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--ps-text-scale, 1));
   gap: 4px;
 }
 
@@ -1760,7 +1760,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
   border-radius: var(--s-radius-sm);
   color: var(--s-ink);
   display: inline-flex;
-  font-size: 12px;
+  font-size: var(--ps-text-sm);
   font-weight: 600;
   gap: 6px;
   height: 30px;
@@ -1888,7 +1888,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
   border-radius: 8px;
   color: var(--s-ink);
   flex: 1;
-  font: 600 13px ui-monospace, monospace;
+  font: 600 calc(13px * var(--ps-text-scale, 1)) ui-monospace, monospace;
   height: 30px;
   min-width: 0;
   padding: 0 8px;
@@ -1900,7 +1900,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
   border: 0;
   color: var(--s-muted);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--ps-text-sm);
   padding: 0;
   text-decoration: underline;
 }
@@ -1923,7 +1923,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
   cursor: pointer;
   display: inline-flex;
   flex-direction: column;
-  font-size: 13px;
+  font-size: calc(13px * var(--ps-text-scale, 1));
   justify-content: center;
   line-height: 1.25;
   min-height: 32px;
@@ -2112,7 +2112,7 @@ html.ps-frame .s-done {
    On a narrow screen the preview comes first and only its top bar stays at the top. */
 .s-look-heading {
   color: var(--s-muted);
-  font-size: 12px;
+  font-size: var(--ps-text-sm);
   font-weight: 700;
   letter-spacing: .06em;
   margin: var(--s-space-2) 0 calc(var(--s-space-1) * -1);
@@ -2173,8 +2173,8 @@ html.ps-frame .s-done {
   text-align: start;
 }
 
-.s-preset-bar { background: #18181b; color: #fafafa; font-size: 16px; line-height: 1.25; overflow: hidden; padding: 14px 12px; text-overflow: ellipsis; white-space: nowrap; }
-.s-preset-label { color: var(--s-muted); font-size: 12px; font-weight: 600; padding: 6px 12px; }
+.s-preset-bar { background: #18181b; color: #fafafa; font-size: calc(16px * var(--ps-text-scale, 1)); line-height: 1.25; overflow: hidden; padding: 14px 12px; text-overflow: ellipsis; white-space: nowrap; }
+.s-preset-label { color: var(--s-muted); font-size: var(--ps-text-sm); font-weight: 600; padding: 6px 12px; }
 .s-preset[aria-checked="true"] { border-color: var(--s-accent); box-shadow: 0 0 0 2px var(--s-accent); }
 .s-preset:focus-visible { outline: 2px solid var(--s-accent); outline-offset: 2px; }
 
@@ -2190,7 +2190,7 @@ html.ps-frame .s-done {
   color: var(--s-ink);
   cursor: pointer;
   display: flex;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--ps-text-scale, 1));
   gap: 10px;
   padding: 11px 2px;
   text-align: start;
@@ -2219,8 +2219,8 @@ html.ps-frame .s-done {
   padding: 8px 4px 6px;
 }
 
-.s-font-tile b { font-size: 20px; line-height: 1.15; }
-.s-font-tile span { color: var(--s-muted); font-size: 11px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-font-tile b { font-size: calc(20px * var(--ps-text-scale, 1)); line-height: 1.15; }
+.s-font-tile span { color: var(--s-muted); font-size: var(--ps-text-xs); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .s-font-tile[aria-pressed="true"] { background: color-mix(in srgb, var(--s-accent) 12%, var(--s-surface)); border-color: var(--s-accent); }
 
 
@@ -2286,14 +2286,14 @@ html.ps-frame .s-done {
 /* A description under a column's text (a plugin's summary, the event of an activity line, a schedule's time zone) is
    one grey line, cut off where the row ends (Jeroen 21-11): hidden, a plugin was a bare name. Eggs keep theirs out of
    the list: a paragraph each, which shows on the egg's own page. */
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-cell :is([class$="-description"], [class*="-description "]) { display: block; overflow: hidden; color: var(--s-muted, inherit); font-size: 12px; font-weight: 400; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-cell :is([class$="-description"], [class*="-description "]) { display: block; overflow: hidden; color: var(--s-muted, inherit); font-size: var(--ps-text-sm); font-weight: 400; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-resource-eggs .fi-ta-table .fi-ta-cell :is([class$="-description"], [class*="-description "]) { display: none !important; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table { display: var(--ps-list-table, block); width: 100%; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody { display: var(--ps-list-parts, block); width: 100%; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-content-ctn { overflow-x: hidden !important; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { display: var(--ps-list-row, flex); flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 14px; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { display: block; order: 4; flex: 0 1 auto; min-width: 0; max-width: 100%; width: auto !important; padding: 0 !important; overflow: hidden; color: var(--s-muted, inherit); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { display: block; order: 4; flex: 0 1 auto; min-width: 0; max-width: 100%; width: auto !important; padding: 0 !important; overflow: hidden; color: var(--s-muted, inherit); font-size: var(--ps-text-sm); text-overflow: ellipsis; white-space: nowrap; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell :not(button, .fi-icon-btn, .fi-icon-btn *) { padding-block: 0 !important; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell > * { padding-inline: 0 !important; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell:not(:is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)), :has(img)) * { min-width: 0; max-width: 100%; }
@@ -2305,7 +2305,7 @@ html.ps-frame .s-done {
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell:has(img) img { flex: none; width: 32px !important; max-width: none !important; height: 32px !important; object-fit: cover; }
 /* The name: the first column with plain text (not the icon, a status badge, a select or the buttons), taking what is
    left of the first line; the row's buttons end that line. */
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell:nth-child(1 of .fi-ta-cell:not(.fi-ta-selection-cell, :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)), :has(img, .fi-badge, select, .fi-ta-icon))) { order: 1; flex: 1 1 0; color: inherit; font-size: 14px; font-weight: 600; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell:nth-child(1 of .fi-ta-cell:not(.fi-ta-selection-cell, :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)), :has(img, .fi-badge, select, .fi-ta-icon))) { order: 1; flex: 1 1 0; color: inherit; font-size: var(--ps-text); font-weight: 600; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)) { order: 2; flex: none; margin-inline-start: auto; overflow: visible; }
 /* Phones leave out the checkboxes; wider screens keep them at the start of the row, for the bulk actions, and put each
    row on one line. */
@@ -2326,7 +2326,7 @@ html.ps-frame .s-done {
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:has(> .fi-ta-selection-cell) > .fi-ta-cell:has(img) { margin-inline-start: 0; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { padding: 12px 18px; gap: 4px var(--ps-list-row-gap, 14px); }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:has(> .fi-ta-cell img) { padding-inline-start: 64px; }
-  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { font-size: 13px; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { font-size: calc(13px * var(--ps-text-scale, 1)); }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row:hover { background: color-mix(in srgb, var(--s-ink, currentColor) 4%, transparent); }
   /* Columns in line (V67, Jeroen 29-11): where a row is one line, the whole list shares one set of columns, so a
      longer name or node no longer pushes the rest of its row aside. The list is a grid and every row takes its
@@ -2348,7 +2348,7 @@ html.ps-frame .s-done {
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:not(:last-child) { display: none; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child { display: var(--ps-list-row, none); align-items: center; padding: 6px 18px; border-bottom: 1px solid var(--s-line, var(--ps-line, currentColor)); }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table:has(> tbody > .fi-ta-row > .fi-ta-cell img):not(:has(> tbody > .fi-ta-row > .fi-ta-selection-cell)) > thead > tr:last-child { padding-inline-start: 64px; }
-  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th { display: block; order: 2; min-width: 0; margin-inline-end: var(--ps-list-gap, 0px); padding: 0; overflow: hidden; color: var(--s-muted, inherit); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th { display: block; order: 2; min-width: 0; margin-inline-end: var(--ps-list-gap, 0px); padding: 0; overflow: hidden; color: var(--s-muted, inherit); font-size: var(--ps-text-sm); font-weight: 500; line-height: 1.4; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
   /* Filament's cells keep their text 12px in (px-3): a title starts where the text under it starts. */
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th.fi-ta-header-cell { padding-inline: 12px; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child > th.fi-ta-selection-cell { order: 0; width: 16px; overflow: visible; }
@@ -2383,13 +2383,13 @@ html.ps-frame .s-done {
 
 /* Unsaved changes (P-38, unsaved.js): a bar at the bottom says "Changes made" with Discard and Save; leaving the
    page with changes asks Save, Discard or Cancel. Above the console and the bottom nav. */
-.s-unsaved { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 14px; border: 1px solid rgb(245 158 11 / .55); border-radius: var(--ps-radius-popup); background: var(--s-surface, #fff); color: var(--s-ink, #18181b); font-size: 14px; font-weight: 600; box-shadow: 0 12px 34px rgb(0 0 0 / .3); transform: translateX(-50%); animation: s-unsaved-in .18s ease-out both; }
+.s-unsaved { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 14px; border: 1px solid rgb(245 158 11 / .55); border-radius: var(--ps-radius-popup); background: var(--s-surface, #fff); color: var(--s-ink, #18181b); font-size: var(--ps-text); font-weight: 600; box-shadow: 0 12px 34px rgb(0 0 0 / .3); transform: translateX(-50%); animation: s-unsaved-in .18s ease-out both; }
 .s-unsaved[hidden] { display: none; }
 .s-unsaved[data-mode="failed"] { border-color: rgb(239 68 68 / .7); }
 .s-unsaved svg { flex: none; width: 20px; height: 20px; fill: none; stroke: #f59e0b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .s-unsaved[data-mode="failed"] svg { stroke: #ef4444; }
 .s-unsaved-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.s-unsaved-btn { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--s-line, rgb(0 0 0 / .15)); border-radius: var(--ps-radius-btn); background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.s-unsaved-btn { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--s-line, rgb(0 0 0 / .15)); border-radius: var(--ps-radius-btn); background: transparent; color: inherit; font: inherit; font-size: calc(13px * var(--ps-text-scale, 1)); cursor: pointer; }
 .s-unsaved-btn:hover { background: var(--s-raised, rgb(0 0 0 / .05)); }
 .s-unsaved-btn.is-primary { border-color: transparent; background: var(--s-accent, var(--primary-600, #2563eb)); color: #fff; }
 .s-unsaved-btn.is-primary:hover { filter: brightness(1.08); }
@@ -2397,8 +2397,8 @@ html.ps-frame .s-done {
 .s-unsaved-btn:focus-visible { outline: 2px solid var(--s-accent, #2563eb); outline-offset: 2px; }
 .s-unsaved-layer { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .45); }
 .s-unsaved-dialog { width: min(420px, 100%); padding: 20px; border-radius: calc(var(--ps-radius-popup) * 8 / 7); background: var(--s-bg, #fff); color: var(--s-ink, #18181b); box-shadow: 0 20px 50px rgb(0 0 0 / .35); }
-.s-unsaved-dialog h2 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
-.s-unsaved-dialog p { margin: 0 0 18px; color: var(--s-muted, inherit); font-size: 14px; line-height: 1.45; }
+.s-unsaved-dialog h2 { margin: 0 0 6px; font-size: calc(16px * var(--ps-text-scale, 1)); font-weight: 700; }
+.s-unsaved-dialog p { margin: 0 0 18px; color: var(--s-muted, inherit); font-size: var(--ps-text); line-height: 1.45; }
 .s-unsaved-dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .s-unsaved-dialog .s-unsaved-btn { border-color: var(--s-border, rgb(0 0 0 / .15)); }
 .s-unsaved-dialog .s-unsaved-btn:not(.is-primary):hover { background: var(--s-hover, rgb(0 0 0 / .05)); }
@@ -2661,7 +2661,7 @@ html.ps-frame .s-done {
    keep the smaller fields. */
 @media (max-width: 600px) {
   html :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]), select, textarea) {
-    font-size: 16px !important;
+    font-size: calc(16px * var(--ps-text-scale, 1)) !important;
   }
 }
 
@@ -2705,7 +2705,7 @@ html.ps-frame .s-done {
   background-color: var(--s-surface, transparent);
   color: var(--s-ink, inherit);
   font: inherit;
-  font-size: 13px;
+  font-size: calc(13px * var(--ps-text-scale, 1));
 }
 
 .s-sort-dir {
@@ -2753,7 +2753,7 @@ html.ps-frame .s-done {
 .ps-server-top.is-locked :is(.ps-info-address, .ps-statusbar-address, .ps-statusbar-power) { display: none !important; }
 .ps-server-top.is-locked .ps-info-power { flex-wrap: wrap; justify-content: flex-end; }
 .ps-locked-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.ps-locked-notice { display: flex; flex-basis: 100%; align-items: center; justify-content: flex-end; gap: 6px; margin: 0; color: var(--ps-muted); font-size: 13px; line-height: 1.35; }
+.ps-locked-notice { display: flex; flex-basis: 100%; align-items: center; justify-content: flex-end; gap: 6px; margin: 0; color: var(--ps-muted); font-size: calc(13px * var(--ps-text-scale, 1)); line-height: 1.35; }
 .ps-locked-notice svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* The "Announcement" task in Pelican's schedules (announcements/task-field): its parts look like Filament's own fields. */
@@ -2881,7 +2881,7 @@ html.ps-frame .s-done {
 
 /* Settings › General › Health: three sample bars in the colours of the two limits (partials/load-limits). */
 .s-load-sample { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.s-load-sample small { display: block; overflow: hidden; color: var(--gray-500); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.s-load-sample small { display: block; overflow: hidden; color: var(--gray-500); font-size: var(--ps-text-sm); text-overflow: ellipsis; white-space: nowrap; }
 .s-load-sample > div > span { display: block; height: 4px; margin-top: 5px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--gray-500) 22%, transparent); }
 .s-load-sample > div > span > span { display: block; height: 100%; border-radius: inherit; }
 .s-load-ok > span > span { background: var(--success-600); }
@@ -2926,9 +2926,9 @@ body:not(:has(.ps)) .fi-simple-main .fi-input-wrp { border-radius: var(--ps-radi
 .s-auth-icon { display: block; width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 14px; }
 /* Settings › Emails: the example email beside the fields, as tall as an email; it stays in view while the fields scroll. */
 .s-mail-preview { position: sticky; top: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.s-mail-preview-label { margin: 0; font-size: 13px; font-weight: 500; color: var(--ps-muted); }
+.s-mail-preview-label { margin: 0; font-size: calc(13px * var(--ps-text-scale, 1)); font-weight: 500; color: var(--ps-muted); }
 .s-mail-preview-frame { width: 100%; height: 460px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: #f4f4f5; }
-.s-mail-help { margin: -8px 0 0; font-size: 13px; color: var(--ps-muted); }
+.s-mail-help { margin: -8px 0 0; font-size: calc(13px * var(--ps-text-scale, 1)); color: var(--ps-muted); }
 
 /* Hover lands at once and only fading back stays soft (K-B146). Touch screens keep their timing. Last in the file so it
    wins from the rules above that set a transition on these controls. */

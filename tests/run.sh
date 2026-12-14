@@ -15,6 +15,7 @@ php tests/server-groups.php
 php tests/host-health.php
 php tests/node-reserved.php
 php tests/node-rows.php
+php tests/theme-hooks.php
 node tests/health-bar-colours.cjs
 php tests/health-hook.php
 php tests/fresh-views.php
@@ -80,6 +81,7 @@ node tests/card-title-font.cjs
 node tests/phone-list-players.cjs
 node tests/frame-checkbox.cjs
 node tests/hover-speed.cjs
+node tests/theme-hooks.cjs
 node tests/labeled-from.cjs
 node tests/beta-footer.cjs
 node tests/create-popup-unsaved.cjs

@@ -792,7 +792,7 @@
       /** Shows the status bar while the server card is scrolled out of view. */
       /** A server an add-on keeps to itself (Addon::lockedServer): the console output runs on, the rest cannot be used. */
       lockPage() {
-        const LOCKED = '#send-command, .ps-server-stats, .ps-server-menu, .ps-phone-sections, .sm-quick-commands, .ps-console-clear, .fi-header-actions-ctn';
+        const LOCKED = '#send-command, .ps-server-stats, .ps-server-menu, .ps-phone-sections, .sm-quick-commands, .tk-quick-commands, .ps-console-clear, .fi-header-actions-ctn';
         const lock = () => document.querySelectorAll(LOCKED).forEach((el) => {
           if (el.matches('input, textarea, button')) el.disabled = true;
           if (!el.inert) el.inert = true;
