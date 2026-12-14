@@ -22,7 +22,9 @@ let failures = 0;
 const check = (name, ok, detail) => { if (!ok) { console.log(`FAIL ${name}${detail === undefined ? '' : ' ' + JSON.stringify(detail)}`); failures++; } };
 const word = (name) => new RegExp(`(^|[\\s"'\`.:{(\\[,])${name.replace(/[-.]/g, '\\$&')}(?=$|[\\s"'\`.:}),\\]>+\\[])`, 'm');
 // A class is in the markup on its own; a variant "block.is-x" also needs the variant in the markup.
-const inMarkup = (entry) => entry.split('.').every((part) => word(part).test(markup) || (part.startsWith('s-') && word(part).test(css)));
+// A part named in the markup from a value ('ps-card-part-'+metric.key) counts when its family is built that way.
+const built = (part) => markup.includes(`'${part.slice(0, part.lastIndexOf('-') + 1)}'+`);
+const inMarkup = (entry) => entry.split('.').every((part) => word(part).test(markup) || built(part) || (part.startsWith('s-') && word(part).test(css)));
 
 const promised = new Set();
 const ids = new Set();
@@ -42,9 +44,11 @@ for (const block of hooks.blocks) {
   }
   for (const state of block.states) {
     promised.add(state.selector);
-    const [base, ...variants] = state.selector.replace(/^\./, '').split('.');
-    check(`state ${state.selector} (${block.id}) is a class with is-/has- variants and says what it is`, className(base) && variants.length > 0 && variants.every((v) => /^(is|has)-[a-z0-9-]+$/.test(v)) && !!state.does, state);
-    check(`state ${state.selector} (${block.id}) is in Simplify's markup`, inMarkup([base, ...variants].join('.')));
+    // A state is a variant class (.ps-btn.is-primary) or a data attribute on the block (.ps-server-card[data-status]).
+    const data = state.selector.match(/^\.((?:ps|s)-[a-z0-9-]+)\[(data-[a-z-]+)\]$/);
+    const [base, ...variants] = data ? [data[1]] : state.selector.replace(/^\./, '').split('.');
+    check(`state ${state.selector} (${block.id}) is a class with is-/has- variants or a data attribute, and says what it is`, className(base) && (data || (variants.length > 0 && variants.every((v) => /^(is|has)-[a-z0-9-]+$/.test(v)))) && !!state.does, state);
+    check(`state ${state.selector} (${block.id}) is in Simplify's markup`, inMarkup([base, ...variants].join('.')) && (!data || new RegExp(`:?${data[2]}=`).test(markup)));
   }
   for (const variable of block.vars) {
     promised.add(variable.name);

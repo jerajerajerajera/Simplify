@@ -75,6 +75,7 @@
 .ps-btn.is-sm
 .ps-btn.is-subtle
 .ps-menu-item.is-danger
+.ps-server-card[data-status]
 ps-account
 ps-account-button
 ps-account-menu
@@ -85,6 +86,19 @@ ps-btn
 ps-card
 ps-card-background
 ps-card-logo
+ps-card-part-badge
+ps-card-part-cpu
+ps-card-part-dot
+ps-card-part-egg
+ps-card-part-extras
+ps-card-part-game
+ps-card-part-icon
+ps-card-part-motd
+ps-card-part-open
+ps-card-part-players
+ps-card-part-ram
+ps-card-part-status
+ps-card-part-title
 ps-card-title
 ps-check
 ps-chip

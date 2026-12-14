@@ -818,9 +818,66 @@
         {
           "class": "ps-card-title",
           "does": "The server name"
+        },
+        {
+          "class": "ps-card-part-icon",
+          "does": "The server icon"
+        },
+        {
+          "class": "ps-card-part-egg",
+          "does": "The egg icon"
+        },
+        {
+          "class": "ps-card-part-title",
+          "does": "The name, or the logo in its place"
+        },
+        {
+          "class": "ps-card-part-motd",
+          "does": "The message of the day"
+        },
+        {
+          "class": "ps-card-part-status",
+          "does": "The status badge"
+        },
+        {
+          "class": "ps-card-part-dot",
+          "does": "The dot in the status badge"
+        },
+        {
+          "class": "ps-card-part-game",
+          "does": "The game or egg name"
+        },
+        {
+          "class": "ps-card-part-badge",
+          "does": "An add-on label and a season label"
+        },
+        {
+          "class": "ps-card-part-extras",
+          "does": "The other add-on labels"
+        },
+        {
+          "class": "ps-card-part-players",
+          "does": "The player count"
+        },
+        {
+          "class": "ps-card-part-cpu",
+          "does": "CPU use"
+        },
+        {
+          "class": "ps-card-part-ram",
+          "does": "RAM use"
+        },
+        {
+          "class": "ps-card-part-open",
+          "does": "The arrow that opens the server"
         }
       ],
-      "states": [],
+      "states": [
+        {
+          "selector": ".ps-server-card[data-status]",
+          "does": "The server's status: running, starting, stopping, offline, installing and others"
+        }
+      ],
       "vars": [
         {
           "name": "--ps-radius-card",
@@ -829,8 +886,7 @@
         }
       ],
       "since": 12,
-      "owner": "simplify",
-      "note": "The card's parts (ps-card-part-*) and data-status come with the card layout."
+      "owner": "simplify"
     },
     {
       "id": "ps-host-health",

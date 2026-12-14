@@ -147,7 +147,7 @@ without notice**, so a theme keeps working after an update.
 - **Shape.** `tokens`: every `--ps-*` token, each with `name`, `does` (what it changes) and `kind` (`colour`, `length`,
   `text-size`, `font`, `number`, `shadow`, `time`, `easing`). `blocks`: each with `id` (its class), `name`, `page`
   (`everywhere`, `overview`, `server`, `admin`), `class`, `does`, `parts` (`class`, `does`), `states` (`selector`,
-  `does`, such as `.ps-btn.is-primary`), `vars` (`name`, `does`, `kind`), `since` and `owner` (`simplify` or an
+  `does`, such as `.ps-btn.is-primary` or `.ps-server-card[data-status]`), `vars` (`name`, `does`, `kind`), `since` and `owner` (`simplify` or an
   add-on's id). `deprecated`: `name`, `use` (the new name), `since`, `until`. `name` and `does` are English.
 - **Read it in PHP** with `Simplify\Core\Themes\ThemeHooks::all()` (since API 17): Simplify's list with every add-on's
   blocks from `Addon::themeHooks()` added, each with its add-on's id as `owner`. Check `class_exists` first.
