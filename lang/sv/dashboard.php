@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count nod rapporterade inte|:count noder rapporterade inte',
         ],
         'page' => [
+            'nodes' => 'Noder',
+            'node_back' => 'Siffrorna kommer tillbaka av sig själva när noden svarar igen.',
             'attention' => ':count behöver åtgärdas|:count behöver åtgärdas',
             'ok' => ':count ok',
             'all_good' => 'Allt är bra',

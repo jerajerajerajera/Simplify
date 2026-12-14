@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node did not report|:count nodes did not report',
         ],
         'page' => [
+            'nodes' => 'Nodes',
+            'node_back' => 'The numbers come back on their own once the node answers again.',
             'attention' => ':count needs attention|:count need attention',
             'ok' => ':count ok',
             'all_good' => 'All good',

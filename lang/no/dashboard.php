@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node rapporterte ikke|:count noder rapporterte ikke',
         ],
         'page' => [
+            'nodes' => 'Noder',
+            'node_back' => 'Tallene kommer tilbake av seg selv når noden svarer igjen.',
             'attention' => ':count trenger oppmerksomhet|:count trenger oppmerksomhet',
             'ok' => ':count ok',
             'all_good' => 'Alt er i orden',

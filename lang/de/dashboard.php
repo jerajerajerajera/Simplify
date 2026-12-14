@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count Node hat sich nicht gemeldet|:count Nodes haben sich nicht gemeldet',
         ],
         'page' => [
+            'nodes' => 'Nodes',
+            'node_back' => 'Die Werte kommen von selbst zurück, sobald der Node wieder antwortet.',
             'attention' => ':count braucht Aufmerksamkeit|:count brauchen Aufmerksamkeit',
             'ok' => ':count in Ordnung',
             'all_good' => 'Alles in Ordnung',

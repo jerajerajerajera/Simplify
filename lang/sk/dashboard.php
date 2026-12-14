@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node neposlal údaje|:count nodes neposlali údaje|:count nodes neposlalo údaje',
         ],
         'page' => [
+            'nodes' => 'Uzly',
+            'node_back' => 'Hodnoty sa vrátia samy, keď uzol znova odpovie.',
             'attention' => ':count vyžaduje pozornosť|:count vyžadujú pozornosť|:count vyžaduje pozornosť',
             'ok' => ':count v poriadku',
             'all_good' => 'Všetko v poriadku',

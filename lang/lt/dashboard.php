@@ -272,6 +272,8 @@ return [
             'nodes_silent' => 'Duomenų neatsiuntė :count node|Duomenų neatsiuntė :count nodes|Duomenų neatsiuntė :count nodes',
         ],
         'page' => [
+            'nodes' => 'Mazgai',
+            'node_back' => 'Skaičiai grįš patys, kai mazgas vėl atsakys.',
             'attention' => ':count reikalauja dėmesio|:count reikalauja dėmesio|:count reikalauja dėmesio',
             'ok' => ':count tvarkoje',
             'all_good' => 'Viskas tvarkoje',

@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count nod nu a raportat|:count noduri nu au raportat|:count de noduri nu au raportat',
         ],
         'page' => [
+            'nodes' => 'Noduri',
+            'node_back' => 'Valorile revin singure de îndată ce nodul răspunde din nou.',
             'attention' => ':count necesită atenție|:count necesită atenție',
             'ok' => ':count în regulă',
             'all_good' => 'Totul este în regulă',

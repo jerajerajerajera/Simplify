@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node nie raportuje|:count nody nie raportują|:count nodów nie raportuje',
         ],
         'page' => [
+            'nodes' => 'Węzły',
+            'node_back' => 'Wartości wrócą same, gdy węzeł znów odpowie.',
             'attention' => ':count wymaga uwagi|:count wymagają uwagi|:count wymaga uwagi',
             'ok' => ':count w porządku',
             'all_good' => 'Wszystko w porządku',
