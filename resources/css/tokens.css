@@ -70,6 +70,12 @@
   /* The height of Simplify's buttons (.ps-btn, .ps-btn.is-sm), for a theme's button size; fields keep --ps-h. */
   --ps-btn-h: var(--ps-h);
   --ps-btn-h-sm: var(--ps-h-sm);
+  /* Sizes of single blocks, for a theme's "per part" (resources/theme-hooks.json). Each is what the block had. */
+  --ps-brand-logo-width: 240px;
+  --ps-admin-menu-width: 252px;
+  --ps-server-menu-width: 220px;
+  --ps-server-card-pad: 18px;
+  --ps-stat-value-size: calc(20px * var(--ps-text-scale));
 
   --ps-shadow-sm: 0 1px 2px rgb(0 0 0 / .05);
   --ps-shadow: 0 6px 20px rgb(0 0 0 / .08);

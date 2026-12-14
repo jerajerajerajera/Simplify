@@ -7,6 +7,11 @@
       "kind": "colour"
     },
     {
+      "name": "--ps-admin-menu-width",
+      "does": "Width of the menu beside admin pages",
+      "kind": "length"
+    },
+    {
       "name": "--ps-backdrop",
       "does": "Behind a popup",
       "kind": "colour"
@@ -15,6 +20,11 @@
       "name": "--ps-bg",
       "does": "Page background",
       "kind": "colour"
+    },
+    {
+      "name": "--ps-brand-logo-width",
+      "does": "Widest the logo in the top bar may be",
+      "kind": "length"
     },
     {
       "name": "--ps-btn-h",
@@ -217,6 +227,16 @@
       "kind": "length"
     },
     {
+      "name": "--ps-server-card-pad",
+      "does": "Room inside a server card",
+      "kind": "length"
+    },
+    {
+      "name": "--ps-server-menu-width",
+      "does": "Width of the menu beside a server",
+      "kind": "length"
+    },
+    {
       "name": "--ps-shadow",
       "does": "Shadow",
       "kind": "shadow"
@@ -280,6 +300,11 @@
       "name": "--ps-space-6",
       "does": "Spacing step 6",
       "kind": "length"
+    },
+    {
+      "name": "--ps-stat-value-size",
+      "does": "Size of the numbers in the number cards",
+      "kind": "text-size"
     },
     {
       "name": "--ps-surface",
@@ -654,7 +679,14 @@
         }
       ],
       "states": [],
-      "vars": [],
+      "vars": [
+        {
+          "name": "--ps-brand-logo-width",
+          "does": "Widest the logo in the top bar may be",
+          "kind": "length",
+          "since": 18
+        }
+      ],
       "since": 17,
       "owner": "simplify"
     },
@@ -737,7 +769,20 @@
         }
       ],
       "states": [],
-      "vars": [],
+      "vars": [
+        {
+          "name": "--ps-admin-menu-width",
+          "does": "Width of the menu beside admin pages",
+          "kind": "length",
+          "since": 18
+        },
+        {
+          "name": "--ps-server-menu-width",
+          "does": "Width of the menu beside a server",
+          "kind": "length",
+          "since": 18
+        }
+      ],
       "since": 17,
       "owner": "simplify"
     },
@@ -883,6 +928,12 @@
           "name": "--ps-radius-card",
           "does": "Rounding of cards",
           "kind": "length"
+        },
+        {
+          "name": "--ps-server-card-pad",
+          "does": "Room inside a server card",
+          "kind": "length",
+          "since": 18
         }
       ],
       "since": 12,
@@ -988,7 +1039,14 @@
         }
       ],
       "states": [],
-      "vars": [],
+      "vars": [
+        {
+          "name": "--ps-stat-value-size",
+          "does": "Size of the numbers in the number cards",
+          "kind": "text-size",
+          "since": 18
+        }
+      ],
       "since": 17,
       "owner": "simplify"
     },

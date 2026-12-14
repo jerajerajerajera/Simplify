@@ -1,8 +1,10 @@
 # Every class and token Simplify ever promised in resources/theme-hooks.json. Add new names; never remove one
 # (deprecate it in the list instead, ADDONS.md "Stable classes and tokens").
 --ps-accent
+--ps-admin-menu-width
 --ps-backdrop
 --ps-bg
+--ps-brand-logo-width
 --ps-btn-h
 --ps-btn-h-sm
 --ps-console-bg
@@ -43,6 +45,8 @@
 --ps-radius-xl
 --ps-raised
 --ps-scroll-gap
+--ps-server-card-pad
+--ps-server-menu-width
 --ps-shadow
 --ps-shadow-lg
 --ps-shadow-modal
@@ -56,6 +60,7 @@
 --ps-space-4
 --ps-space-5
 --ps-space-6
+--ps-stat-value-size
 --ps-surface
 --ps-text
 --ps-text-lg
