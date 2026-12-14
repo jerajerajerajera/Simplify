@@ -52,7 +52,7 @@ $names = ['simplify.addons', 'simplify.problems', 'simplify.push', 'simplify.emb
     'data-simplify-unsaved', 'data-simplify-save', 'SimplifyUnsaved', 's-fit', 'ps-card-background', 'ps-card-logo', 'ps-card-title',
     // The parts of a server card a theme may move, hide or restyle (API 16).
     'ps-card-part-icon', 'ps-card-part-egg', 'ps-card-part-title', 'ps-card-part-motd', 'ps-card-part-status', 'ps-card-part-dot',
-    'ps-card-part-game', 'ps-card-part-players', 'ps-card-part-open', 'data-status'];
+    'ps-card-part-game', 'ps-card-part-badge', 'ps-card-part-extras', 'ps-card-part-players', 'ps-card-part-open', 'data-status'];
 foreach ($names as $name) {
     $check(str_contains($code, $name), "the code still has $name");
     $check(str_contains($docs, $name), "ADDONS.md names $name");
