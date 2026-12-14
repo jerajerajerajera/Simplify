@@ -1,0 +1,452 @@
+{
+  "about": "Simplify's stable classes and tokens for themes and custom CSS (ADDONS.md, 'Stable classes and tokens'). A name here is never renamed or removed without a deprecation: the old name keeps working for at least one release next to the new one, and the CHANGELOG says so. tests/theme-hooks.cjs fails when a name here is missing from the code or from tests/theme-hooks.names.",
+  "tokens": [
+    "--ps-accent",
+    "--ps-backdrop",
+    "--ps-bg",
+    "--ps-btn-h",
+    "--ps-btn-h-sm",
+    "--ps-console-bg",
+    "--ps-console-card",
+    "--ps-console-ink",
+    "--ps-console-line",
+    "--ps-console-muted",
+    "--ps-console-raised",
+    "--ps-contrast-bg",
+    "--ps-contrast-ink",
+    "--ps-contrast-line",
+    "--ps-danger",
+    "--ps-ease",
+    "--ps-ease-out",
+    "--ps-fast",
+    "--ps-field",
+    "--ps-font",
+    "--ps-h",
+    "--ps-h-lg",
+    "--ps-h-sm",
+    "--ps-info",
+    "--ps-ink",
+    "--ps-line",
+    "--ps-line-strong",
+    "--ps-mono",
+    "--ps-muted",
+    "--ps-ok",
+    "--ps-on-accent",
+    "--ps-radius",
+    "--ps-radius-badge",
+    "--ps-radius-btn",
+    "--ps-radius-card",
+    "--ps-radius-field",
+    "--ps-radius-lg",
+    "--ps-radius-pill",
+    "--ps-radius-popup",
+    "--ps-radius-sm",
+    "--ps-radius-xl",
+    "--ps-raised",
+    "--ps-scroll-gap",
+    "--ps-shadow",
+    "--ps-shadow-lg",
+    "--ps-shadow-modal",
+    "--ps-shadow-sm",
+    "--ps-sheet-in",
+    "--ps-sheet-out",
+    "--ps-slow",
+    "--ps-space-1",
+    "--ps-space-2",
+    "--ps-space-3",
+    "--ps-space-4",
+    "--ps-space-5",
+    "--ps-space-6",
+    "--ps-surface",
+    "--ps-text",
+    "--ps-text-lg",
+    "--ps-text-md",
+    "--ps-text-scale",
+    "--ps-text-sm",
+    "--ps-text-xl",
+    "--ps-text-xs",
+    "--ps-warn",
+    "--ps-z-dropdown",
+    "--ps-z-modal",
+    "--ps-z-sticky",
+    "--ps-z-toast",
+    "--ps-z-tooltip"
+  ],
+  "blocks": [
+    {
+      "id": "ps-btn",
+      "name": "Button",
+      "screen": "everywhere",
+      "classes": [
+        "ps-btn",
+        "ps-btn.is-primary",
+        "ps-btn.is-sm",
+        "ps-btn.is-icon",
+        "ps-btn.is-subtle"
+      ],
+      "variables": [
+        "--ps-btn-h",
+        "--ps-btn-h-sm",
+        "--ps-radius-btn"
+      ],
+      "since": 15
+    },
+    {
+      "id": "ps-input",
+      "name": "Text field",
+      "screen": "everywhere",
+      "classes": [
+        "ps-input",
+        "ps-field",
+        "ps-label",
+        "ps-help"
+      ],
+      "variables": [
+        "--ps-h",
+        "--ps-radius-field"
+      ],
+      "since": 17
+    },
+    {
+      "id": "ps-switch",
+      "name": "Switch",
+      "screen": "everywhere",
+      "classes": [
+        "ps-switch"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-check",
+      "name": "Check box with its label",
+      "screen": "everywhere",
+      "classes": [
+        "ps-check"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-badge",
+      "name": "Badge",
+      "screen": "everywhere",
+      "classes": [
+        "ps-badge",
+        "ps-status"
+      ],
+      "variables": [
+        "--ps-radius-badge"
+      ],
+      "since": 15
+    },
+    {
+      "id": "ps-chip",
+      "name": "Chip",
+      "screen": "everywhere",
+      "classes": [
+        "ps-chip"
+      ],
+      "variables": [
+        "--ps-radius-badge"
+      ],
+      "since": 17
+    },
+    {
+      "id": "ps-card",
+      "name": "Card",
+      "screen": "everywhere",
+      "classes": [
+        "ps-card"
+      ],
+      "variables": [
+        "--ps-radius-card"
+      ],
+      "since": 15
+    },
+    {
+      "id": "ps-dropdown",
+      "name": "Dropdown menu",
+      "screen": "everywhere",
+      "classes": [
+        "ps-dropdown",
+        "ps-dropdown-title",
+        "ps-dropdown-actions",
+        "ps-menu-item",
+        "ps-menu-item.is-danger"
+      ],
+      "variables": [
+        "--ps-radius-popup"
+      ],
+      "since": 17
+    },
+    {
+      "id": "ps-modal",
+      "name": "Popup",
+      "screen": "everywhere",
+      "classes": [
+        "ps-modal-layer",
+        "ps-modal",
+        "ps-modal-head",
+        "ps-modal-body"
+      ],
+      "variables": [
+        "--ps-radius-popup"
+      ],
+      "since": 17
+    },
+    {
+      "id": "ps-toast",
+      "name": "Toast",
+      "screen": "everywhere",
+      "classes": [
+        "ps-toasts",
+        "ps-toast"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-empty",
+      "name": "Empty state",
+      "screen": "everywhere",
+      "classes": [
+        "ps-empty"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-top",
+      "name": "Top bar",
+      "screen": "frame",
+      "classes": [
+        "ps-top",
+        "ps-brand",
+        "ps-panel-name",
+        "ps-top-actions"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-notify",
+      "name": "Bell and notifications",
+      "screen": "frame",
+      "classes": [
+        "ps-notify",
+        "ps-notify-menu",
+        "ps-notify-item",
+        "ps-notify-icon",
+        "ps-notify-title",
+        "ps-notify-text"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-account",
+      "name": "Account menu",
+      "screen": "frame",
+      "classes": [
+        "ps-account",
+        "ps-account-button",
+        "ps-account-menu"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-side-menu",
+      "name": "Side menu (admin pages and a server's sections)",
+      "screen": "frame",
+      "classes": [
+        "ps-side-menu",
+        "ps-side-menu-group",
+        "ps-side-menu-link",
+        "ps-side-menu-icon",
+        "ps-side-menu-label"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-tabbar",
+      "name": "Tab bar on a phone",
+      "screen": "frame",
+      "classes": [
+        "ps-tabbar",
+        "ps-tab"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-overview",
+      "name": "Overview",
+      "screen": "overview",
+      "classes": [
+        "ps-overview",
+        "ps-heading",
+        "ps-server-grid"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-filter",
+      "name": "Filter",
+      "screen": "overview",
+      "classes": [
+        "ps-filter",
+        "ps-filter-button",
+        "ps-filter-menu"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-server-card",
+      "name": "Server card",
+      "screen": "overview",
+      "classes": [
+        "ps-server-card",
+        "ps-card-background",
+        "ps-card-logo",
+        "ps-card-title"
+      ],
+      "variables": [],
+      "since": 12,
+      "note": "The card's parts (ps-card-part-*) and data-status come with the card layout (API 16)."
+    },
+    {
+      "id": "ps-host-health",
+      "name": "Host health",
+      "screen": "overview",
+      "classes": [
+        "ps-host-health",
+        "ps-health-card",
+        "ps-node-health"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-server-info",
+      "name": "Server title card",
+      "screen": "server",
+      "classes": [
+        "ps-server-info",
+        "ps-game-title",
+        "ps-info-icon",
+        "ps-info-meta",
+        "ps-info-address",
+        "ps-info-power"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-statusbar",
+      "name": "Status bar while scrolled",
+      "screen": "server",
+      "classes": [
+        "ps-statusbar",
+        "ps-statusbar-name"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-stat",
+      "name": "Number cards (players, CPU, RAM, storage, network)",
+      "screen": "server",
+      "classes": [
+        "ps-server-stats",
+        "ps-stat",
+        "ps-stat-label",
+        "ps-stat-icon",
+        "ps-stat-value",
+        "ps-stat-detail"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-install",
+      "name": "Installation steps",
+      "screen": "server",
+      "classes": [
+        "ps-install",
+        "ps-install-title",
+        "ps-install-elapsed",
+        "ps-install-typical",
+        "ps-install-steps",
+        "ps-install-step",
+        "ps-install-step-label",
+        "ps-install-step-detail"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "ps-console-title",
+      "name": "Console title row",
+      "screen": "server",
+      "classes": [
+        "ps-console-title",
+        "ps-console-dot",
+        "ps-console-state"
+      ],
+      "variables": [
+        "--ps-console-bg",
+        "--ps-console-card",
+        "--ps-console-raised",
+        "--ps-console-line",
+        "--ps-console-ink",
+        "--ps-console-muted"
+      ],
+      "since": 17
+    },
+    {
+      "id": "ps-admin-crumb",
+      "name": "Admin page title",
+      "screen": "admin",
+      "classes": [
+        "ps-admin-crumb"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "s-health",
+      "name": "Health page",
+      "screen": "admin",
+      "classes": [
+        "s-health",
+        "s-health-nodes",
+        "s-health-node",
+        "s-health-metric",
+        "s-health-row"
+      ],
+      "variables": [],
+      "since": 17
+    },
+    {
+      "id": "s-card",
+      "name": "Settings page",
+      "screen": "settings",
+      "classes": [
+        "s-card",
+        "s-btn",
+        "s-btn-primary",
+        "s-switch",
+        "s-badge",
+        "s-fit"
+      ],
+      "variables": [],
+      "since": 17
+    }
+  ],
+  "deprecated": []
+}

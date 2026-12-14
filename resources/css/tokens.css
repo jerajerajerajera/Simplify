@@ -32,12 +32,15 @@
 
   --ps-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ps-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --ps-text-xs: 11px;
-  --ps-text-sm: 12px;
-  --ps-text: 14px;
-  --ps-text-md: 15px;
-  --ps-text-lg: 18px;
-  --ps-text-xl: 22px;
+  /* One knob for every text size (Themes, "Set the sizes"): 1 is Simplify's own; each size below and every other
+     size in Simplify's CSS scales with it. */
+  --ps-text-scale: 1;
+  --ps-text-xs: calc(11px * var(--ps-text-scale));
+  --ps-text-sm: calc(12px * var(--ps-text-scale));
+  --ps-text: calc(14px * var(--ps-text-scale));
+  --ps-text-md: calc(15px * var(--ps-text-scale));
+  --ps-text-lg: calc(18px * var(--ps-text-scale));
+  --ps-text-xl: calc(22px * var(--ps-text-scale));
 
   --ps-radius-sm: 7px;
   --ps-radius: 10px;

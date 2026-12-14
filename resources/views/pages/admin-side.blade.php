@@ -96,7 +96,7 @@
             <span class="ps-admin-crumb-part"><svg class="ps-admin-crumb-sep" aria-hidden="true"><use href="#ps-chevron"/></svg><strong x-text="part"></strong></span>
         </template>
     </nav>
-    <aside id="ps-admin-side" class="ps-host-side" aria-label="{{ $u('admin_sections') }}">
+    <aside id="ps-admin-side" class="ps-host-side ps-side-menu" aria-label="{{ $u('admin_sections') }}">
         <div class="ps-host-side-scroll" wire:navigate:scroll>
             {{-- A section with one page opens it (AdminTree single); the others fold open and shut. Pelican plugins and Simplify add-ons stay a group, so a plugin shows its own name. --}}
             <nav class="ps-host-tree" aria-label="{{ $u('admin_sections') }}">
@@ -104,18 +104,18 @@
                 @foreach ($sections as $section)
                     <div @class(['ps-host-group', 'is-apart' => $section['apart'] ?? false]) wire:key="section-{{ $section['key'] }}" :class="{'is-open': branches[@js($section['key'])]}" style="--ps-tone: {{ $section['color'] }}">
                         @if ($section['single'] ?? false)
-                            <a class="ps-host-group-head" href="{{ $section['pages'][0]['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($section['pages'][0]['key'] ?? '')) ? 'page' : null">
-                                <svg aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span>{{ $section['label'] }}</span>
+                            <a class="ps-host-group-head ps-side-menu-group" href="{{ $section['pages'][0]['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($section['pages'][0]['key'] ?? '')) ? 'page' : null">
+                                <svg class="ps-side-menu-icon" aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span class="ps-side-menu-label">{{ $section['label'] }}</span>
                             </a>
                         @elseif ($section['key'] === 'extensions')
                             {{-- Pelican plugins: a heading with its plugins under it, never folded; past five, Show more (Jeroen 5-11). --}}
-                            <div class="ps-host-group-head is-heading">
-                                <svg aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span>{{ $section['label'] }}</span>
+                            <div class="ps-host-group-head ps-side-menu-group is-heading">
+                                <svg class="ps-side-menu-icon" aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span class="ps-side-menu-label">{{ $section['label'] }}</span>
                             </div>
                             <div class="ps-host-branch is-list" x-data="{ more: @js(count($section['pages']) <= 5) }">
                                 @foreach ($section['pages'] as $page)
-                                    <a class="ps-host-leaf" href="{{ $page['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($page['key'] ?? '')) ? 'page' : null" @if ($loop->index >= 5) x-show="more || here === @js($section['key'].'/'.($page['key'] ?? ''))" x-cloak @endif>
-                                        <span>{{ $page['label'] }}</span>
+                                    <a class="ps-host-leaf ps-side-menu-link" href="{{ $page['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($page['key'] ?? '')) ? 'page' : null" @if ($loop->index >= 5) x-show="more || here === @js($section['key'].'/'.($page['key'] ?? ''))" x-cloak @endif>
+                                        <span class="ps-side-menu-label">{{ $page['label'] }}</span>
                                     </a>
                                 @endforeach
                                 @if (count($section['pages']) > 5)
@@ -123,14 +123,14 @@
                                 @endif
                             </div>
                         @else
-                            <button type="button" class="ps-host-group-head" :aria-expanded="!!branches[@js($section['key'])]" x-on:click="branches[@js($section['key'])] = !branches[@js($section['key'])]">
-                                <svg aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span>{{ $section['label'] }}</span>
+                            <button type="button" class="ps-host-group-head ps-side-menu-group" :aria-expanded="!!branches[@js($section['key'])]" x-on:click="branches[@js($section['key'])] = !branches[@js($section['key'])]">
+                                <svg class="ps-side-menu-icon" aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span class="ps-side-menu-label">{{ $section['label'] }}</span>
                                 <svg class="ps-host-group-chevron" aria-hidden="true"><use href="#ps-chevron"/></svg>
                             </button>
                             <div class="ps-host-branch" x-show="branches[@js($section['key'])]" x-cloak>
                                 @foreach ($section['pages'] as $page)
-                                    <a class="ps-host-leaf" href="{{ $page['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($page['key'] ?? '')) ? 'page' : null">
-                                        <span>{{ $page['label'] }}</span>
+                                    <a class="ps-host-leaf ps-side-menu-link" href="{{ $page['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($page['key'] ?? '')) ? 'page' : null">
+                                        <span class="ps-side-menu-label">{{ $page['label'] }}</span>
                                     </a>
                                 @endforeach
                             </div>

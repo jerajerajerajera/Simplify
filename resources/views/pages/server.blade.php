@@ -166,7 +166,7 @@
                     <h2 x-text="installTitle()"></h2>
                     <p x-text="installText()"></p>
                 </div>
-                <span class="ps-install-time" x-show="installElapsed()"><strong x-text="installElapsed()"></strong><small x-show="installTypical()" x-text="installTypical()"></small></span>
+                <span class="ps-install-time" x-show="installElapsed()"><strong class="ps-install-elapsed" x-text="installElapsed()"></strong><small class="ps-install-typical" x-show="installTypical()" x-text="installTypical()"></small></span>
                 <div class="ps-install-actions">
                     <button type="button" class="ps-btn" x-show="server.setup === 'installing'" :class="{'is-on': installNotify}" :aria-pressed="installNotify" x-on:click="toggleInstallNotify()"><svg aria-hidden="true"><use :href="installNotify ? '#ps-check' : '#ps-bell'"/></svg><span x-show="!installNotify">{{ $u('notify_me') }}<span class="ps-install-long"> {{ $u('when_ready') }}</span></span><span x-show="installNotify">{{ $u('you_get_a_notification') }}</span></button>
                     <button type="button" class="ps-btn is-primary" x-show="installFailed() && server.permissions['settings.reinstall']" x-on:click="reinstall()" :disabled="busy"><svg aria-hidden="true"><use href="#ps-restart"/></svg><span>{{ $u('try_again') }}</span></button>
@@ -183,7 +183,7 @@
                             <i x-show="step.state === 'active'"></i>
                             <b x-show="step.state === 'todo'" x-text="index + 1"></b>
                         </span>
-                        <span class="ps-install-step-text"><strong x-text="step.label"></strong><small x-text="step.detail"></small></span>
+                        <span class="ps-install-step-text"><strong class="ps-install-step-label" x-text="step.label"></strong><small class="ps-install-step-detail" x-text="step.detail"></small></span>
                     </li>
                 </template>
             </ol>
@@ -192,16 +192,16 @@
         {{-- Live numbers in one row: players and the resource metrics. --}}
         <section class="ps-server-stats" x-show="!installView()" aria-label="{{ $u('server_status') }}">
             <article class="ps-card ps-stat ps-players-stat" x-show="server.players != null || server.minecraft">
-                <div class="ps-stat-top"><span>{{ $u('players') }}</span><svg aria-hidden="true"><use href="#ps-players"/></svg></div>
-                <strong><span x-text="server.players ?? '—'"></span><span class="ps-stat-total" x-text="server.max_players ? ' / '+server.max_players : ''"></span></strong>
-                <small class="ps-player-empty" x-text="server.players>0 ? @js($u('names_not_available')) : @js($u('no_players_online'))"></small>
+                <div class="ps-stat-top"><span class="ps-stat-label">{{ $u('players') }}</span><svg class="ps-stat-icon" aria-hidden="true"><use href="#ps-players"/></svg></div>
+                <strong class="ps-stat-value"><span x-text="server.players ?? '—'"></span><span class="ps-stat-total" x-text="server.max_players ? ' / '+server.max_players : ''"></span></strong>
+                <small class="ps-stat-detail ps-player-empty" x-text="server.players>0 ? @js($u('names_not_available')) : @js($u('no_players_online'))"></small>
             </article>
             <template x-for="metric in metrics" :key="metric.key">
                 <article class="ps-card ps-stat">
-                    <div class="ps-stat-top" :data-tip="metric.title"><span x-text="metric.label"></span><svg aria-hidden="true"><use :href="'#ps-'+metric.icon"/></svg></div>
-                    <template x-if="metric.key !== 'network'"><strong x-text="metricValue(metric.key)"></strong></template>
+                    <div class="ps-stat-top" :data-tip="metric.title"><span class="ps-stat-label" x-text="metric.label"></span><svg class="ps-stat-icon" aria-hidden="true"><use :href="'#ps-'+metric.icon"/></svg></div>
+                    <template x-if="metric.key !== 'network'"><strong class="ps-stat-value" x-text="metricValue(metric.key)"></strong></template>
                     {{-- Download and upload each with their own number: the line of bars has download above, upload below. --}}
-                    <template x-if="metric.key === 'network'"><strong class="ps-stat-rates"><span x-text="'↓ ' + rate('rx')"></span><span class="is-up" x-text="'↑ ' + rate('tx')"></span></strong></template>
+                    <template x-if="metric.key === 'network'"><strong class="ps-stat-value ps-stat-rates"><span x-text="'↓ ' + rate('rx')"></span><span class="is-up" x-text="'↑ ' + rate('tx')"></span></strong></template>
                     {{-- The last measurements as bars next to the number, from 0 to the limit; only the bars take the colour of the load. --}}
                     <svg class="ps-spark" :class="metric.key === 'network' ? 'is-net' : metricLevel(metric.key)" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
                         <path class="ps-spark-axis" :d="metric.key === 'network' ? 'M0 15H100' : 'M0 28.5H100'"/>
@@ -209,7 +209,7 @@
                         <g class="is-tx" x-show="metric.key === 'network'"><path :d="metric.key === 'network' ? spark('tx') : ''"/><path class="ps-spark-now" :d="metric.key === 'network' ? spark('tx', true) : ''"/></g>
                     </svg>
                     {{-- A long line (traffic "since server start") keeps its first part; the whole line is the tooltip. --}}
-                    <small x-text="metricLimit(metric.key).split(' · ')[0]" :data-tip="metricLimit(metric.key).includes(' · ') ? metricLimit(metric.key) : null"></small>
+                    <small class="ps-stat-detail" x-text="metricLimit(metric.key).split(' · ')[0]" :data-tip="metricLimit(metric.key).includes(' · ') ? metricLimit(metric.key) : null"></small>
                 </article>
             </template>
         </section>
@@ -222,19 +222,19 @@
          rarely used pages and deleting the server under Advanced. --}}
     @php($onAdvanced = in_array(true, array_column($menu['advanced'], 'active'), true))
     @php($navigate = \Simplify\Core\Server\ServerMenu::navigates())
-    <nav class="ps-server-menu" aria-label="{{ $u('server_sections') }}" wire:ignore>
+    <nav class="ps-server-menu ps-side-menu" aria-label="{{ $u('server_sections') }}" wire:ignore>
         @foreach ($menu['main'] as $item)
-            <a class="ps-widget" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif>
+            <a class="ps-widget ps-side-menu-link" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif>
                 <span class="ps-widget-icon">@if ($item['icon'])<x-filament::icon :icon="$item['icon']" />@endif</span>
-                <span><strong>{{ $item['label'] }}</strong></span>
+                <span><strong class="ps-side-menu-label">{{ $item['label'] }}</strong></span>
             </a>
         @endforeach
         <details class="ps-server-menu-more" @if ($onAdvanced) open @endif>
             <summary class="ps-widget"><span class="ps-widget-icon"><svg aria-hidden="true"><use href="#ps-advanced"/></svg></span><span><strong>{{ $u('advanced') }}</strong></span><svg class="ps-server-menu-chevron" aria-hidden="true"><use href="#ps-chevron"/></svg></summary>
             @foreach ($menu['advanced'] as $item)
-                <a class="ps-widget" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif>
+                <a class="ps-widget ps-side-menu-link" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif>
                     <span class="ps-widget-icon">@if ($item['icon'])<x-filament::icon :icon="$item['icon']" />@endif</span>
-                    <span><strong>{{ $item['label'] }}</strong></span>
+                    <span><strong class="ps-side-menu-label">{{ $item['label'] }}</strong></span>
                 </a>
             @endforeach
         </details>
