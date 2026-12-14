@@ -110,6 +110,7 @@ Een thema zet ze met `overviewDefaults()`. **Nieuwe keuze in de kern: Themes bes
 | KP-65 | kernklasse | `Simplify\Core\Subdomains\Subdomains` | simplify | simplify-servermaker | Server Maker, website-plugin |
 | KP-66 | kernklasse | `Simplify\Core\Embed\Services\EmbedServers` | simplify | | website-plugin |
 | KP-67 | kernklasse | `Simplify\Core\Health\HostHealth` | simplify | | (geen add-on nu) |
+| KP-79 | kernklasse | `Simplify\Core\Themes\ThemeHooks` | simplify | simplify-themes | Themes (Developer: namen per pagina; Easy: --ps-text-scale) |
 | KP-68 | tokens | `--ps-*` | simplify | simplify-toolkit, simplify-servermaker, simplify-hosting, simplify-themes, simplify-explain | Themes (tokens per onderdeel); andere add-ons met fallback |
 
 ## Klassen van add-ons die andere plugins gebruiken
