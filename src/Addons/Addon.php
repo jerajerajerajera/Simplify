@@ -28,10 +28,10 @@ abstract class Addon
      * 3 since 1.3 (setupFields, setupState, saveSetup), 4 since 1.5.5 (accountPages), 5 since 1.5.6 (startUrl), 6 since
      * 2.0 (connections), 7 since 2.0 (serverSections gone), 8 since 2.0 (settingsForm), 9 since 2.0 (serverTabs,
      * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults), 13 since 2.0 (the theme tokens per part in tokens.css, ADDONS.md), 14 since 2.0 (PanelSettings::supportUrl), 15 since 2.0 (mailAccent), 16 since 2.0 (the
-     * server card's parts, ps-card-part-* and data-status, ADDONS.md). Raised
+     * server card's parts, ps-card-part-* and data-status, ADDONS.md), 17 since 2.0 (themeHooks, ThemeHooks::all, resources/theme-hooks.json). Raised
      * whenever a method is added or removed, or something add-ons build on.
      */
-    public const API = 16;
+    public const API = 17;
 
     /** The add-on's plugin id, for example "simplify-servermaker". */
     abstract public function id(): string;
@@ -272,5 +272,17 @@ abstract class Addon
     public function mailAccent(): ?string
     {
         return null;
+    }
+
+    /**
+     * Your add-on's own stable classes and variables for themes and custom CSS, in the shape of a block in Simplify's
+     * resources/theme-hooks.json (id, name, page, class, does, parts, states, vars, since). Themes lists them next to
+     * Simplify's own (ThemeHooks::all()); what you list here you keep, as Simplify does with its own.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function themeHooks(): array
+    {
+        return [];
     }
 }

@@ -98,14 +98,13 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `statusPageHead(): string`, `statusPageBody(): string` | `''` | HTML at the end of the head and of the body of the public status page (its own address, `/status` and the list as a page), never in the list inside another website. Styles may be inline; scripts only from the panel itself (the page's policy). While a head is given, the page follows the device for light and dark instead of its own fixed theme and accent, unless the address asks for one. The cards take `--simplify-embed-bg`, `-card`, `-ink`, `-muted`, `-line`, `-soft`, `-ok`, `-warn`, `-bad`, `-accent`, `-radius` and `-font` from the page around them (since 2.0, API 11) |
 | `overviewDefaults(?User $user): array` | `[]` | the standard layout of the overview's Customize, for example a theme's: `fullWidth` (bool), `columns` (`'auto'`, 2–6), `cardWidth` (`'narrow'`, `'normal'`, `'wide'`) and the other Customize choices by their key. Unknown keys and values are left out. What someone chose in Customize stays theirs, Reset layout goes back to this, and with several add-ons a later one wins per key (since 2.0, API 12) |
 | `mailAccent(): ?string` | `null` | the colour (`#rrggbb`) of the buttons and links in every email of the panel while the root admin picks "Default theme" under Settings › Emails, for example the accent of the theme everyone sees. The option shows only while an add-on gives a colour; with several add-ons a later one wins (since 2.0, API 15) |
+| `themeHooks(): array` | `[]` | your add-on's own stable classes and variables for themes and custom CSS, as blocks in the shape of `resources/theme-hooks.json` ("Stable classes and tokens"). Themes lists them next to Simplify's. What you list, you keep: rename or remove a name only with a deprecation, as Simplify does. Since API 17. |
 
 **For themes: the server card.** Each server in the overview's listing has `background_place` (`{x, y, zoom}` in %, or `null` for the middle) and `logo` (a URL, or `null`), both set by the server's owner on the server page (pencil › Server background). Simplify draws the background with that place as `object-position`, `transform-origin` and `scale` on `img.ps-card-background`, so a theme that moves the background with `transform` keeps it. The logo is an `img.ps-card-logo` inside `.ps-card-title`, hidden by `display: none`; a theme may show it in place of the name. Both since 2.0 (API 12); on an older core neither is there.
 
 **For themes: the parts of a server card.** Every part of a card on the overview is an element of its own with a class that stays the same: `ps-card-part-icon` (the server's icon), `ps-card-part-egg` (the software's icon), `ps-card-part-title` (the name), `ps-card-part-motd`, `ps-card-part-status` (the status label), `ps-card-part-dot` (a status dot, hidden by `display: none` until a theme shows it), `ps-card-part-game` (the game or egg), `ps-card-part-badge` (an add-on's first badge, and the birthday cake), `ps-card-part-extras` (the row of an add-on's other badges), `ps-card-part-players` (the player count), `ps-card-part-cpu`, `ps-card-part-ram` and `ps-card-part-open` (the arrow). The card itself, `article.ps-server-card`, carries the server's state in `data-status` (`running`, `starting`, `stopping`, `offline`, `installing` and so on), so a rule can differ per state: `.ps-server-card[data-status="offline"] .ps-card-part-status`. A theme may move, hide or restyle each part; the wrappers around them (`.ps-card-head`, `.ps-card-bottom` and the like) are not part of this and may change. Since 2.0, API 16: check `Addon::API >= 16` before leaning on them.
 
 **For themes: rounding and button size per part.** Set these on `:root` to round each part on its own: `--ps-radius-card` (cards, panels, the content box, the server card), `--ps-radius-btn` (buttons; a small button is 0.7 of it), `--ps-radius-field` (inputs, selects, search fields), `--ps-radius-badge` (badges and chips) and `--ps-radius-popup` (menus, dialogs, sheets, tooltips). Sizes that differ within a part, such as a sheet on a phone, scale with its token; circles stay round. `--ps-btn-h` and `--ps-btn-h-sm` set the height of buttons only; fields keep `--ps-h`. On a touch screen keep buttons at least 44px high, for example `max(44px, …)` inside `@media (pointer: coarse)`. Since 2.0, API 13: check `Addon::API >= 13` before leaning on them; an older core only ignores them.
-
-`Button` is `new Button(string $label, string $url, ?string $icon = null, bool $primary = false)`.
 
 Return an empty list when the current user may not use something. Simplify does not check permissions for you.
 
@@ -128,10 +127,40 @@ public function saveSetup(array $state): void
 }
 ```
 
+## Stable classes and tokens
+
+Themes (the Themes add-on, a theme's own CSS) and anyone's custom CSS may build on the classes and tokens listed in
+**`resources/theme-hooks.json`**, since API 17. They are a promise: **a name in that list is never renamed or removed
+without notice**, so a theme keeps working after an update.
+
+- The list has every `--ps-*` token of `tokens.css`, and per block (a part you can point at, such as the top bar, the
+  side menu, the number cards on the server page, the Health page) its classes and its variables, the screen it is
+  on, and since which `Addon::API` it is there.
+- A name in the list changes only with a deprecation: the old name keeps working next to the new one for at least one
+  release, it is listed under `deprecated` (with the name to use and the version it goes), and the CHANGELOG says so.
+  Only a new major version removes it.
+- `tests/theme-hooks.cjs` in Simplify's CI fails when a listed name is missing from the code, or leaves the list
+  without a deprecation (`tests/theme-hooks.names` holds every name ever promised).
+- Everything not in the list is internal: the order of elements in a block, tags such as `strong` or `span`, and
+  every other class can change in any release. Style a part by its class, never by its place (`> span`,
+  `:first-child`) or by an inline style (`[style*=…]`).
+- **Shape.** `tokens`: every `--ps-*` token, each with `name`, `does` (what it changes) and `kind` (`colour`, `length`,
+  `text-size`, `font`, `number`, `shadow`, `time`, `easing`). `blocks`: each with `id` (its class), `name`, `page`
+  (`everywhere`, `overview`, `server`, `admin`), `class`, `does`, `parts` (`class`, `does`), `states` (`selector`,
+  `does`, such as `.ps-btn.is-primary` or `.ps-server-card[data-status]`), `vars` (`name`, `does`, `kind`), `since` and `owner` (`simplify` or an
+  add-on's id). `deprecated`: `name`, `use` (the new name), `since`, `until`. `name` and `does` are English.
+- **Read it in PHP** with `Simplify\Core\Themes\ThemeHooks::all()` (since API 17): Simplify's list with every add-on's
+  blocks from `Addon::themeHooks()` added, each with its add-on's id as `owner`. Check `class_exists` first.
+- Classes are `ps-<block>` and `ps-<block>-<part>` (settings pages `s-…`); a variant is `is-…` next to the class
+  (`ps-btn is-primary`); something from the data is a `data-…` attribute on the block. Prefer a variable over a
+  class: what a theme changes often (colour, rounding, size, spacing) is a variable.
+
+`Button` is `new Button(string $label, string $url, ?string $icon = null, bool $primary = false)`.
+
 ## Rules
 
 - New methods are only ever added with a default, so an add-on keeps working when Simplify updates. A test in Simplify's CI fails when a method without a default is added.
-- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`). It goes up by one whenever something is added to or removed from this page.
+- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`). It goes up by one whenever something is added to or removed from this page.
 - A newer add-on on an older Simplify just works: Simplify never calls the methods it does not know yet. Check `defined(Addon::class.'::API') ? Addon::API : 1` only when your add-on wants to show something different on an older core.
 - If your add-on throws, Simplify reports the error and leaves your add-on out. It never breaks a Simplify page.
 - Install other plugins only from the Pelican Hub, and list every outside service you call in your README.
@@ -459,7 +488,7 @@ So that your add-on keeps working, do not build on these; they change without no
 - other classes in `Simplify\Core` (for example the admin menu's tree, the overview's listing, the setup's catalog);
 - Simplify's views and partials other than `simplify::partials.page-head`, its routes and its database tables;
 - `PanelSettings::get()` and its keys: use the named methods under "Helpers";
-- CSS classes other than `s-fit`, `ps-card-background`, `ps-card-logo`, `ps-card-title` and the `ps-card-part-*` classes on a server card. Style with the `--ps-*`
+- CSS classes and tokens that are not in `resources/theme-hooks.json` ("Stable classes and tokens"). Style with the `--ps-*`
   tokens from Simplify's `tokens.css`, always with a fallback (`var(--ps-radius-btn, 8px)`), so your add-on also
   looks right without Simplify.
 

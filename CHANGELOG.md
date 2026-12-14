@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Themes and custom CSS: `resources/theme-hooks.json` lists the classes and tokens Simplify promises to keep (ADDONS.md, "Stable classes and tokens", API 17). A listed name is never renamed or removed without a deprecation of at least one release, noted here.
+- Every text size follows one token, `--ps-text-scale` (1 by default), so a theme can make all text larger or smaller at once. Nothing changes without a theme.
+- The number cards, installation steps, notifications and side menus have a class for each part (`ps-stat-value`, `ps-install-step-label`, `ps-notify-title`, `ps-side-menu-link` and others).
 - For themes: every part of a server card on the overview (icon, name, MOTD, status, game, add-on labels, player count, CPU, RAM, arrow) has a class of its own that stays the same, and the card says whether its server is running or offline. A theme can now move, hide or restyle each part (see ADDONS.md). Nothing changes in how the cards look.
 - Admin › Plugins: tick the plugins that have an update and press Update selected, or press Update all at the top once two or more plugins have one. After one question they update one after another in the background, Simplify first; the bell tells you when each one is done.
 - Health: every node has a row at the top of the page with its CPU, RAM, storage and network, and what its servers have reserved, as under Host health on the overview. A node that does not answer says why.
