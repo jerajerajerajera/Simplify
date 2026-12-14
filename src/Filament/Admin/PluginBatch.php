@@ -79,6 +79,12 @@ final class PluginBatch
     public static function updatable(Plugin $plugin): bool
     {
         try {
+            // Only an answer Pelican already has: drawing the buttons never asks a feed, so the list still comes
+            // after the page while a feed is not known (K-B110, PluginFeeds).
+            if ((string) ($plugin->update_url ?? '') !== '' && ! cache()->has(PluginFeeds::key((string) $plugin->id))) {
+                return false;
+            }
+
             return (bool) user()?->can('update', $plugin) && $plugin->isUpdateAvailable();
         } catch (Throwable $error) {
             report($error);

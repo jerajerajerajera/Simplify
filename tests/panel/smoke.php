@@ -5,6 +5,7 @@
 use App\Enums\ContainerStatus;
 use App\Filament\Admin\Pages\Health;
 use App\Filament\Admin\Pages\ListLogs;
+use App\Jobs\Plugin\UpdatePlugin;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
 use App\Models\Plugin;
@@ -858,7 +859,7 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
 step('Admin > Plugins: a plugin with an update can be ticked and updated with others, one after another and Simplify first', function () use ($admin) {
     // Jeroen 14-12: "Update selected" for ticked plugins and "Update all" from two updates on (PluginBatch). Each
     // update is Pelican's own job; Simplify only queues them in a row.
-    if (! class_exists(App\Jobs\Plugin\UpdatePlugin::class)) {
+    if (! class_exists(UpdatePlugin::class)) {
         throw new RuntimeException('Pelican has no UpdatePlugin job: PluginBatch has nothing to queue on this version');
     }
     Once::flush();
@@ -891,7 +892,7 @@ step('Admin > Plugins: a plugin with an update can be ticked and updated with ot
     }
     Bus::fake();
     PluginBatch::queue(['simplify-toolkit', 'simplify'], $admin);
-    $first = Bus::dispatched(App\Jobs\Plugin\UpdatePlugin::class)->first();
+    $first = Bus::dispatched(UpdatePlugin::class)->first();
     $next = is_string($first?->chained[0] ?? null) ? unserialize($first->chained[0]) : null;
     if (($first?->pluginId ?? null) !== 'simplify' || ($next?->pluginId ?? null) !== 'simplify-toolkit' || count($first->chained) !== 1) {
         throw new RuntimeException('the updates are not one chain with Simplify first: '.json_encode([$first?->pluginId, $next?->pluginId]));
