@@ -49,11 +49,19 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/re
     $code .= file_get_contents((string) $file);
 }
 $names = ['simplify.addons', 'simplify.problems', 'simplify.push', 'simplify.embed.server', 'simplify:create', 'simplify::problem.actions',
-    'data-simplify-unsaved', 'data-simplify-save', 'SimplifyUnsaved', 's-fit', 'ps-card-background', 'ps-card-logo', 'ps-card-title'];
+    'data-simplify-unsaved', 'data-simplify-save', 'SimplifyUnsaved', 's-fit', 'ps-card-background', 'ps-card-logo', 'ps-card-title',
+    // The parts of a server card a theme may move, hide or restyle (API 16).
+    'ps-card-part-icon', 'ps-card-part-egg', 'ps-card-part-title', 'ps-card-part-motd', 'ps-card-part-status', 'ps-card-part-dot',
+    'ps-card-part-game', 'ps-card-part-badge', 'ps-card-part-extras', 'ps-card-part-players', 'ps-card-part-open', 'data-status'];
 foreach ($names as $name) {
     $check(str_contains($code, $name), "the code still has $name");
     $check(str_contains($docs, $name), "ADDONS.md names $name");
 }
+// Themes before the part classes finds the player count as the first element of the card's bottom row: it stays first.
+$check((bool) preg_match('/class="ps-card-bottom"[^>]*>\s*<span class="ps-card-part-players"/', $code), 'the player count is still the first element of .ps-card-bottom');
+// CPU and RAM get their class from the metric's key, so the code holds the two names in one piece.
+$check(str_contains($code, "'ps-card-part-'+metric.key"), 'the code still gives CPU and RAM their ps-card-part- class');
+$check(str_contains($docs, 'ps-card-part-cpu') && str_contains($docs, 'ps-card-part-ram'), 'ADDONS.md names ps-card-part-cpu and ps-card-part-ram');
 $check(is_file($root.'/resources/views/partials/page-head.blade.php') && str_contains($docs, 'simplify::partials.page-head'), 'the partial simplify::partials.page-head is there and described');
 
 // Every method of Addon is described, and the list of versions reaches the current one.
