@@ -1550,7 +1550,8 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-empty { margin: 0; color: var(--s-muted); }
 /* Health › Nodes: one row per node with its CPU, RAM, storage and network, as the node card of Host health on the
    overview, and what its servers have reserved. A node that does not answer says why. */
-.s-health-nodes { display: grid; gap: var(--s-space-3); padding-bottom: var(--s-space-3); border-bottom: 1px solid var(--s-line); }
+.s-health-nodes { display: grid; gap: var(--s-space-3); padding-block: var(--s-space-3); border-block: 1px solid var(--s-line); }
+.s-health > .s-health-nodes:first-child { padding-top: 0; border-top: 0; }
 .s-health-dot.is-warn { background: var(--s-warn); }
 .s-health-node { --s-tone: var(--s-ok); display: grid; grid-template-columns: minmax(150px, 1.1fr) repeat(4, minmax(0, 1fr)); align-items: center; gap: var(--s-space-3) 14px; min-width: 0; padding: 10px 12px; border: 1px solid var(--s-line); border-radius: var(--s-radius); background: var(--s-surface); }
 .s-health-node.is-warn { --s-tone: var(--s-warn); border-color: color-mix(in oklab, var(--s-warn) 40%, var(--s-line)); }
