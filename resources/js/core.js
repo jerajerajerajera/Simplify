@@ -189,7 +189,7 @@
     ui.tipTarget = target;
     ui.tipTimer = setTimeout(() => showTip(target), delay);
   };
-  document.addEventListener('pointerover', (event) => event.pointerType !== 'touch' && enterTip(event, 350), { passive: true });
+  document.addEventListener('pointerover', (event) => event.pointerType !== 'touch' && enterTip(event, 200), { passive: true });
   document.addEventListener('focusin', (event) => enterTip(event, 0));
   document.addEventListener('pointerout', (event) => {
     if (ui.tipTarget && !ui.tipTarget.contains(event.relatedTarget)) hideTip();

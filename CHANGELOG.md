@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Health: every node has a row at the top of the page with its CPU, RAM, storage and network, and what its servers have reserved, as under Host health on the overview. A node that does not answer says why.
+- Buttons change colour the moment the mouse is over them; only fading back stays soft. Tooltips show after 0.2 seconds instead of 0.35.
 - Admin menu: Plugins, Panel logs and Activity are in a group of their own, System, instead of under Pelican settings.
 - Health: the button, the details under it and the health bar in the Admin menu use one word. While Pelican's health checks need attention, all three say "Attention needed".
 - Overview: on a phone the filter button says "Filter" while nothing is chosen, instead of "All servers" (on a computer each filter names its own choice, such as "All eggs").

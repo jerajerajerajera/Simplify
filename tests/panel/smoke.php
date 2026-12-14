@@ -1383,6 +1383,18 @@ step('host health loads for a root admin and names a node that does not answer',
         throw new RuntimeException('a node in Health has no reserved RAM, CPU and disk: '.json_encode($reserved));
     }
 });
+step('admin › Health shows every node, and why one does not answer', function () use ($admin) {
+    $node = \App\Models\Node::query()->orderBy('name')->firstOrFail();
+    $url = Health::getUrl(panel: 'admin');
+    $response = visit($admin, $url);
+    expectOk($response, $url);
+    $html = $response->getContent();
+    foreach (['s-health-nodes', 's-health-node ', e($node->name), e(__('simplify::dashboard.health.page.node_back'))] as $needle) {
+        if (! str_contains($html, $needle)) {
+            throw new RuntimeException("Health has no row for node {$node->id}: {$needle} is missing");
+        }
+    }
+});
 step('the Health button knows when Pelican\'s health checks need attention', function () use ($admin) {
     // The page under the button counts the checks that failed, crashed or warn; the button gets that count's words.
     $store = fn (array $statuses) => app()->instance(ResultStore::class, new class($statuses) implements ResultStore

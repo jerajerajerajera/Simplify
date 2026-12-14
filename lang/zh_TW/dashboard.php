@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count 個節點未報告',
         ],
         'page' => [
+            'nodes' => '節點',
+            'node_back' => '節點再次回應後，數值會自動恢復。',
             'attention' => ':count 項需要處理',
             'ok' => ':count 項正常',
             'all_good' => '一切正常',

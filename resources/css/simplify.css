@@ -1548,6 +1548,33 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-row.is-bad .s-health-pill { color: var(--s-danger); }
 .s-health-row.is-warn .s-health-pill { color: var(--s-warn); }
 .s-health-empty { margin: 0; color: var(--s-muted); }
+/* Health › Nodes: one row per node with its CPU, RAM, storage and network, as the node card of Host health on the
+   overview, and what its servers have reserved. A node that does not answer says why. */
+.s-health-nodes { display: grid; gap: var(--s-space-3); padding-bottom: var(--s-space-3); border-bottom: 1px solid var(--s-line); }
+.s-health-dot.is-warn { background: var(--s-warn); }
+.s-health-node { --s-tone: var(--s-ok); display: grid; grid-template-columns: minmax(150px, 1.1fr) repeat(4, minmax(0, 1fr)); align-items: center; gap: var(--s-space-3) 14px; min-width: 0; padding: 10px 12px; border: 1px solid var(--s-line); border-radius: var(--s-radius); background: var(--s-surface); }
+.s-health-node.is-warn { --s-tone: var(--s-warn); border-color: color-mix(in oklab, var(--s-warn) 40%, var(--s-line)); }
+.s-health-node.is-bad { --s-tone: var(--s-danger); border-color: color-mix(in oklab, var(--s-danger) 40%, var(--s-line)); }
+.s-health-node-name { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+.s-health-node-name b { max-width: 100%; overflow: hidden; color: var(--s-ink); font-size: 13.5px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.s-health-node .s-health-pill { color: var(--s-tone); }
+.s-health-metric { display: grid; gap: 4px; min-width: 0; }
+.s-health-metric-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: var(--s-text-sm); }
+.s-health-metric-top > span { color: var(--s-muted); }
+.s-health-metric-top > b { color: var(--s-ink); font-weight: 650; white-space: nowrap; }
+.s-health-metric small { color: var(--s-muted); font-size: 11.5px; }
+.s-health-meter { display: block; height: 5px; overflow: hidden; border-radius: 3px; background: color-mix(in oklab, var(--s-ink) 12%, transparent); }
+.s-health-meter > span { display: block; height: 100%; background: var(--s-ok); }
+.s-health-meter.is-warning > span { background: var(--s-warn); }
+.s-health-meter.is-critical > span { background: var(--s-danger); }
+.s-health-meter.is-none > span { background: transparent; }
+/* Reserved reads as on the overview's node card: quiet while there is room, orange nearly full, red past the limit. */
+.s-health-metric small.s-health-reserved { overflow-wrap: anywhere; }
+.s-health-metric small.s-health-reserved.is-warning { color: var(--s-warn); font-weight: 600; }
+.s-health-metric small.s-health-reserved.is-critical { color: var(--s-danger); font-weight: 600; }
+.s-health-node-silent { grid-column: 2 / -1; color: var(--s-muted); font-size: var(--s-text-sm); }
+.s-health-node-problem { color: var(--s-danger); }
+@media (max-width: 760px) { .s-health-node { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-health-node-name, .s-health-node-silent { grid-column: 1 / -1; } }
 /* Health › System diagnostics (V68): the setup's checks, folded to one line while all pass, open when one is missing. */
 .s-health-system { display: grid; gap: var(--s-space-3); padding-top: var(--s-space-3); border-top: 1px solid var(--s-line); }
 .s-health-system > summary { cursor: pointer; list-style: none; }
@@ -2866,3 +2893,11 @@ body:not(:has(.ps)) .fi-simple-main .fi-input-wrp { border-radius: var(--ps-radi
 .s-mail-preview-label { margin: 0; font-size: 13px; font-weight: 500; color: var(--ps-muted); }
 .s-mail-preview-frame { width: 100%; height: 460px; border: 1px solid var(--ps-line); border-radius: var(--ps-radius-card); background: #f4f4f5; }
 .s-mail-help { margin: -8px 0 0; font-size: 13px; color: var(--ps-muted); }
+
+/* Hover lands at once and only fading back stays soft (K-B146). Touch screens keep their timing. Last in the file so it
+   wins from the rules above that set a transition on these controls. */
+@media (hover: hover) {
+  :is(.s-btn, .s-switch):hover,
+  :is(.fi-ta-header-toolbar, .fi-ta-header, .fi-header-actions-ctn, .fi-ta-actions) .fi-icon-btn:hover,
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) input[type="checkbox"]:is(.fi-checkbox-input, .fi-ta-record-checkbox, .fi-ta-page-checkbox):not(.ps-switch):hover { transition-duration: 0s; }
+}

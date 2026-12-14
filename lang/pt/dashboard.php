@@ -272,6 +272,8 @@ return [
             'nodes_silent' => ':count node não enviou dados|:count nodes não enviaram dados',
         ],
         'page' => [
+            'nodes' => 'Nós',
+            'node_back' => 'Os valores voltam sozinhos assim que o nó responder de novo.',
             'attention' => ':count precisa de atenção|:count precisam de atenção',
             'ok' => ':count ok',
             'all_good' => 'Tudo bem',

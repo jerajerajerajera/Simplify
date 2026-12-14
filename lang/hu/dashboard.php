@@ -272,6 +272,8 @@ return [
             'nodes_silent' => 'Nem jelentett: :count csomópont|Nem jelentett: :count csomópont',
         ],
         'page' => [
+            'nodes' => 'Csomópontok',
+            'node_back' => 'A számok maguktól visszatérnek, amint a csomópont újra válaszol.',
             'attention' => ':count figyelmet igényel|:count figyelmet igényel',
             'ok' => ':count rendben',
             'all_good' => 'Minden rendben',

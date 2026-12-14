@@ -511,3 +511,11 @@ label.ps-notify-setting { cursor: pointer; }
 /* Create server in a popup: Server Maker's own page fills it, and only that page scrolls. */
 .ps-create-popup .ps-modal { --ps-modal-w: 1080px; --ps-modal-h: 860px; }
 .ps-create-frame { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; background: var(--ps-surface); }
+
+/* Hover lands at once and only fading back stays soft, so a mouse never waits on a colour (K-B146). Touch screens keep
+   their timing: there :hover sticks after a tap and the press effect needs it. Last in the file, with .ps in front, so
+   it wins from every rule above that sets a transition on these controls. */
+@media (hover: hover) {
+  :is(.ps-btn, .ps-chip, .ps-menu-item, .ps-tab, .ps-widget, .ps-host-health, .ps-node-health):hover,
+  :is(.ps, .ps-ui) :is(.ps-btn, .ps-chip, .ps-menu-item, .ps-tab, .ps-server-open):hover { transition-duration: 0s; }
+}
