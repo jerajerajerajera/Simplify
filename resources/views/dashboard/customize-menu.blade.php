@@ -3,7 +3,8 @@
         adminTop: !!$el.closest('.ps-admin-top'),
         tab: (() => { try { return localStorage.getItem('ps.customize.tab') || 'theme'; } catch { return 'theme'; } })(),
         tabs() {
-            const list = [{ key: 'theme', label: @js($u('theme')), icon: 'palette' }];
+            // Always dark (Settings › Appearance) leaves no theme to choose.
+            const list = window.SimplifyTheme?.alwaysDark() ? [] : [{ key: 'theme', label: @js($u('theme')), icon: 'palette' }];
             if (this.adminTop) return list;
             if (this.server) return [...list, { key: 'server', label: @js($u('server_pages')), icon: 'terminal' }];
             list.push({ key: 'groups', label: @js($u('server_groups')), icon: 'files' }, { key: 'layout', label: @js($u('layout')), icon: 'grid' }, { key: 'cards', label: @js($u('cards')), icon: 'grid-small' }, { key: 'grouping', label: @js($u('grouping')), icon: 'host' });

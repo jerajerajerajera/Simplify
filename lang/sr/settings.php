@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Сваки сервер добија сопствену боју, од своје групе или изабрану за њега. Искључено: сви сервери користе боју нагласка.',
         'seasonal' => 'Сезонски детаљи',
         'seasonal_help' => 'Мали детаљи за празнике током године. Свако их може искључити за себе у Customize.',
+        'always_dark' => 'Uvek tamno',
+        'always_dark_help' => 'Svi vide tamni izgled, a prekidač svetlo/tamno je sakriven. Ko je izabrao OLED, zadržava ga.',
         'pelican_suffix' => 'Прикажи „× Pelican” после назива',
         'font' => 'Фонт',
         'font_inter' => 'Inter (подразумевано)',

@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Mỗi máy chủ có màu riêng, theo nhóm của nó hoặc màu được chọn cho nó. Tắt: mọi máy chủ dùng màu nhấn.',
         'seasonal' => 'Điểm xuyết theo mùa',
         'seasonal_help' => 'Những điểm xuyết nhỏ vào các ngày lễ trong năm. Mỗi người vẫn có thể tự tắt trong Customize.',
+        'always_dark' => 'Luôn tối',
+        'always_dark_help' => 'Mọi người đều thấy giao diện tối và nút chuyển sáng/tối bị ẩn. Ai đã chọn OLED vẫn giữ nguyên.',
         'pelican_suffix' => 'Hiện "× Pelican" sau tên',
         'font' => 'Phông chữ',
         'font_inter' => 'Inter (mặc định)',

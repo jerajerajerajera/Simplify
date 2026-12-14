@@ -48,7 +48,9 @@
     if (CHOICES.includes(saved)) preference = saved;
   } catch {}
 
-  const dark = () => preference === 'dark' || preference === 'oled' || (preference === 'system' && media.matches);
+  // Always dark (Settings › Appearance, head.blade.php): dark for everyone; only OLED can still be chosen.
+  const alwaysDark = () => root.hasAttribute('data-ps-always-dark');
+  const dark = () => alwaysDark() || preference === 'dark' || preference === 'oled' || (preference === 'system' && media.matches);
   const oled = () => preference === 'oled';
   const accentInk = (color) => {
     const [r, g, b] = color.slice(1).match(/../g).map((v) => {
@@ -69,10 +71,11 @@
 
   window.SimplifyTheme = {
     accentInk,
+    alwaysDark,
     dark,
     preference: () => preference,
     set(value) {
-      if (!CHOICES.includes(value)) return;
+      if (!CHOICES.includes(value) || (alwaysDark() && value !== 'dark' && value !== 'oled')) return;
       preference = value;
       try {
         localStorage.setItem(KEY, value);

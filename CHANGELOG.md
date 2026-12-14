@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: Settings › Appearance › Always dark. Everyone sees the dark look, also on Pelican's own pages, and the light/dark switch is hidden (Customize and Pelican's own). People who chose OLED keep it; everyone's own choice comes back when it is turned off. Thanks to Markus for the idea.
+- For themes: an offline server's label takes its colour from `--ps-offline` when a theme sets it (Themes, Offline label), else the colour for errors.
 - Themes and custom CSS: `resources/theme-hooks.json` lists the classes and tokens Simplify promises to keep (ADDONS.md, "Stable classes and tokens", API 17). A listed name is never renamed or removed without a deprecation of at least one release, noted here.
 - Every text size follows one token, `--ps-text-scale` (1 by default), so a theme can make all text larger or smaller at once. Nothing changes without a theme.
 - The number cards, installation steps, notifications and side menus have a class for each part (`ps-stat-value`, `ps-install-step-label`, `ps-notify-title`, `ps-side-menu-link` and others).

@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Każdy serwer ma własny kolor, z grupy lub wybrany dla niego. Wyłączone: wszystkie serwery używają koloru akcentu.',
         'seasonal' => 'Akcenty sezonowe',
         'seasonal_help' => 'Drobne akcenty w święta w ciągu roku. Każdy może je wyłączyć dla siebie w Customize.',
+        'always_dark' => 'Zawsze ciemny',
+        'always_dark_help' => 'Wszyscy widzą ciemny wygląd, a przełącznik jasny/ciemny jest ukryty. Kto wybrał OLED, zachowuje go.',
         'pelican_suffix' => 'Pokazuj "× Pelican" po nazwie',
         'font' => 'Czcionka',
         'font_inter' => 'Inter (domyślna)',

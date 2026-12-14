@@ -26,8 +26,14 @@
     // plugin's palette (tokens.css .ps-panel-theme) and OLED (core.js). Grey Admin pages and a black overview after
     // going back and forth came from the overview setting the theme class later (Jeroen 5-11).
     document.documentElement.classList.toggle('ps-panel-theme', @js(\Simplify\Core\Support\PanelTheme::active()));
+    // Always dark (Settings › Appearance): the dark look for everyone, OLED stays; the own choice is kept for when it is
+    // turned off again, only Filament's keys follow (core.js hides the switches by html[data-ps-always-dark]).
+    const simplifyAlwaysDark = @js((bool) \Simplify\Core\Support\PanelSettings::get('always_dark'));
+    document.documentElement.toggleAttribute('data-ps-always-dark', simplifyAlwaysDark);
+    if (simplifyAlwaysDark) document.documentElement.classList.add('dark');
     try {
-        const choice = localStorage.getItem('pelicanSimplify.theme');
+        let choice = localStorage.getItem('pelicanSimplify.theme');
+        if (simplifyAlwaysDark && choice !== 'oled') choice = 'dark';
         document.documentElement.classList.toggle('ps-oled', choice === 'oled');
         // Filament 5 sets the class dark from its own key when Alpine starts; Simplify's choice wins (K-B98).
         if (['light', 'dark', 'oled', 'system'].includes(choice)) {
@@ -132,3 +138,7 @@
         addEventListener('load', () => [0, 300, 1000, 2500].forEach((ms) => setTimeout(queue, ms)));
     }
 </script>
+@if (\Simplify\Core\Support\PanelSettings::get('always_dark'))
+{{-- Always dark: Pelican's own light/dark switch goes too. --}}
+<style>.fi-theme-switcher { display: none !important; }</style>
+@endif

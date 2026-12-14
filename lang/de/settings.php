@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Jeder Server bekommt eine eigene Farbe, von seiner Gruppe oder für ihn gewählt. Aus: Jeder Server nutzt die Akzentfarbe.',
         'seasonal' => 'Saisonale Details',
         'seasonal_help' => 'Kleine Details an Feiertagen über das Jahr. Jeder kann sie unter Customize für sich ausschalten.',
+        'always_dark' => 'Immer dunkel',
+        'always_dark_help' => 'Alle sehen die dunkle Ansicht, der Hell/Dunkel-Schalter ist ausgeblendet. Wer OLED gewählt hat, behält es.',
         'pelican_suffix' => '"× Pelican" nach dem Namen zeigen',
         'font' => 'Schrift',
         'font_inter' => 'Inter (Standard)',

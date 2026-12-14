@@ -79,6 +79,8 @@ return [
         'server_colours_help' => '每台伺服器使用自己的顏色：所屬群組的顏色或為它選擇的顏色。關閉後，所有伺服器都使用強調色。',
         'seasonal' => '節日點綴',
         'seasonal_help' => '一年中各個節日的小點綴。每個人仍可在 Customize 中為自己關閉。',
+        'always_dark' => '永遠深色',
+        'always_dark_help' => '所有人都看到深色外觀，淺色/深色切換會被隱藏。選擇了 OLED 的人保持不變。',
         'pelican_suffix' => '在名稱後顯示「× Pelican」',
         'font' => '字型',
         'font_inter' => 'Inter（預設）',

@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Ogni server ha il proprio colore, quello del suo gruppo o scelto per lui. Disattivato: ogni server usa il colore principale.',
         'seasonal' => 'Tocchi stagionali',
         'seasonal_help' => 'Piccoli tocchi nelle feste dell\'anno. Ognuno può disattivarli per sé in Customize.',
+        'always_dark' => 'Sempre scuro',
+        'always_dark_help' => 'Tutti vedono l\'aspetto scuro e l\'interruttore chiaro/scuro è nascosto. Chi ha scelto OLED lo mantiene.',
         'pelican_suffix' => 'Mostra "× Pelican" dopo il nome',
         'font' => 'Font',
         'font_inter' => 'Inter (predefinito)',
