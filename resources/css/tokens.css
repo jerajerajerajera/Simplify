@@ -21,6 +21,8 @@
   --ps-warn: #a16207;
   --ps-danger: #be3348;
   --ps-info: #2563eb;
+  /* --ps-offline is not set here: a theme may set it (Themes, Offline label); an offline server's label then has that
+     colour, else --ps-danger (components.css). */
 
   --ps-console-bg: #09090b;
   /* The console's card: Pelican's own terminal colour, which a theme can change (K-B96). */

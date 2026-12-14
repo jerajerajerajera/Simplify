@@ -79,6 +79,8 @@ return [
         'server_colours_help' => '各サーバーはグループの色、または個別に選んだ色を使います。オフにすると、すべてのサーバーがアクセントカラーを使います。',
         'seasonal' => '季節の演出',
         'seasonal_help' => '一年を通して祝日にささやかな演出を表示します。各ユーザーは Customize で自分だけオフにできます。',
+        'always_dark' => '常にダーク',
+        'always_dark_help' => '全員にダーク表示が使われ、ライト/ダークの切り替えは非表示になります。OLED を選んだ人はそのままです。',
         'pelican_suffix' => '名前の後に「× Pelican」を表示',
         'font' => 'フォント',
         'font_inter' => 'Inter(既定)',

@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Hver server får sin egen farge, fra gruppen sin eller valgt for den. Av: alle servere bruker aksentfargen.',
         'seasonal' => 'Sesongpreg',
         'seasonal_help' => 'Små detaljer på høytidsdager gjennom året. Alle kan slå dem av for seg selv under Customize.',
+        'always_dark' => 'Alltid mørk',
+        'always_dark_help' => 'Alle ser det mørke utseendet, og lys/mørk-bryteren er skjult. De som valgte OLED, beholder det.',
         'pelican_suffix' => 'Vis "× Pelican" etter navnet',
         'font' => 'Skrifttype',
         'font_inter' => 'Inter (standard)',

@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Jokainen palvelin saa oman värinsä, ryhmästään tai sille valittuna. Pois: kaikki palvelimet käyttävät korostusväriä.',
         'seasonal' => 'Vuodenaikojen yksityiskohdat',
         'seasonal_help' => 'Pieniä yksityiskohtia juhlapäivinä ympäri vuoden. Jokainen voi poistaa ne itseltään käytöstä kohdassa Customize.',
+        'always_dark' => 'Aina tumma',
+        'always_dark_help' => 'Kaikki näkevät tumman ulkoasun, ja vaalea/tumma-valitsin on piilotettu. OLEDin valinneet pitävät sen.',
         'pelican_suffix' => 'Näytä "× Pelican" nimen jälkeen',
         'font' => 'Fontti',
         'font_inter' => 'Inter (oletus)',

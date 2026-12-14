@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Elke server krijgt een eigen kleur, van zijn groep of voor hem gekozen. Uit: elke server gebruikt de accentkleur.',
         'seasonal' => 'Seizoensaccenten',
         'seasonal_help' => 'Kleine accenten op feestdagen door het jaar heen. Iedereen kan ze voor zichzelf uitzetten onder Customize.',
+        'always_dark' => 'Altijd donker',
+        'always_dark_help' => 'Iedereen ziet de donkere weergave en de schakelaar licht/donker is verborgen. Wie OLED koos, houdt dat.',
         'pelican_suffix' => '"× Pelican" achter de naam tonen',
         'font' => 'Lettertype',
         'font_inter' => 'Inter (standaard)',

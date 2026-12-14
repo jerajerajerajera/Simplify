@@ -214,7 +214,9 @@ input[type="file"].ps-input::file-selector-button {
 .ps-badge.is-strong { background: var(--ps-contrast-bg); color: var(--ps-contrast-ink); box-shadow: inset 0 0 0 1px var(--ps-contrast-line); }
 :is(.ps-badge, .ps-alert, .ps-toast).is-ok, .ps-status:is(.running, .healthy) { --ps-tone: var(--ps-ok); }
 :is(.ps-badge, .ps-alert, .ps-toast).is-warn, .ps-status:is(.starting, .stopping, .warning, .installing) { --ps-tone: var(--ps-warn); }
-:is(.ps-badge, .ps-alert, .ps-toast).is-danger, .ps-status:is(.offline, .critical, .install.failed) { --ps-tone: var(--ps-danger); }
+:is(.ps-badge, .ps-alert, .ps-toast).is-danger, .ps-status:is(.critical, .install.failed) { --ps-tone: var(--ps-danger); }
+/* An offline server: red, or the colour a theme gives --ps-offline (Themes, Offline label; tokens.css). */
+.ps-status.offline { --ps-tone: var(--ps-offline, var(--ps-danger)); }
 :is(.ps-badge, .ps-alert, .ps-toast).is-info, .ps-status:is(.installing, .restoring) { --ps-tone: var(--ps-info); }
 .ps-badge:is(.is-ok, .is-warn, .is-danger, .is-info), .ps-badge.ps-status:not(.unavailable) { background: color-mix(in srgb, var(--ps-tone) 14%, var(--ps-surface)); }
 

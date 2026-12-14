@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: Settings › Appearance › Always dark. Everyone sees the dark look, also on Pelican's own pages, and the light/dark switch is hidden (Customize and Pelican's own). People who chose OLED keep it; everyone's own choice comes back when it is turned off. Thanks to Markus for the idea.
+- For themes: an offline server's label takes its colour from `--ps-offline` when a theme sets it (Themes, Offline label), else the colour for errors.
 - Admin › Plugins: tick the plugins that have an update and press Update selected, or press Update all at the top once two or more plugins have one. After one question they update one after another in the background, Simplify first; the bell tells you when each one is done.
 - Health: every node has a row at the top of the page with its CPU, RAM, storage and network, and what its servers have reserved, as under Host health on the overview. A node that does not answer says why.
 - Buttons change colour the moment the mouse is over them; only fading back stays soft. Tooltips show after 0.2 seconds instead of 0.35.

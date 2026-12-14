@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Each server gets its own colour, from its group or chosen for it. Off: every server uses the accent colour.',
         'seasonal' => 'Seasonal touches',
         'seasonal_help' => 'Small touches on holidays through the year. Everyone can still turn them off for themselves under Customize.',
+        'always_dark' => 'Always dark',
+        'always_dark_help' => 'Everyone sees the dark look, and the light/dark switch is hidden. People who chose OLED keep it.',
         'pelican_suffix' => 'Show "× Pelican" after the name',
         'font' => 'Font',
         'font_inter' => 'Inter (default)',

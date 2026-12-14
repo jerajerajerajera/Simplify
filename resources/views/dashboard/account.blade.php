@@ -13,7 +13,8 @@
             {{-- Connections: the add-ons' outside accounts (Steam, CurseForge), only when an add-on gives a row. --}}
             <a class="ps-btn is-icon" x-show="boot.connections_url" x-cloak :href="boot.connections_url" wire:navigate data-tip="{{ $u('connections') }}" aria-label="{{ $u('connections') }}"><svg aria-hidden="true"><use href="#ps-link"/></svg></a>
             {{-- Customize Simplify: the theme, the look of the overview and of the server pages, and the server groups. --}}
-            <button type="button" class="ps-btn is-icon" x-on:click.stop="accountMenu=false; appearanceMenu=true" data-tip="{{ $u('customize') }}" aria-label="{{ $u('customize') }}"><svg aria-hidden="true"><use href="#ps-wand"/></svg></button>
+            {{-- On the Admin page Customize has only the theme: with Always dark there is nothing to customize there. --}}
+            <button type="button" class="ps-btn is-icon" x-show="!(window.SimplifyTheme?.alwaysDark() && $el.closest('.ps-admin-top'))" x-on:click.stop="accountMenu=false; appearanceMenu=true" data-tip="{{ $u('customize') }}" aria-label="{{ $u('customize') }}"><svg aria-hidden="true"><use href="#ps-wand"/></svg></button>
             {{-- Add-on pages (such as Server Maker's Steam account): Pelican's account panel inside Simplify (AdminTop). --}}
             <template x-for="page in boot.account_pages || []" :key="page.key">
                 <a class="ps-btn is-icon" :href="page.url" wire:navigate :data-tip="page.label" :aria-label="page.label" x-html="page.icon"></a>

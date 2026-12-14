@@ -48,6 +48,8 @@ final class PanelSettings
         'brand_effect' => ['plain', ['required', 'in:plain,glow,shadow']],
         'brand_show' => ['logo', ['required', 'in:logo,text,both']],
         'seasonal' => [true, ['required', 'boolean']],
+        // Settings › Appearance: everyone sees the dark look; the light/dark switch is hidden (OLED stays).
+        'always_dark' => [false, ['required', 'boolean']],
         'brand_logo' => [null, ['nullable', 'string', 'regex:#^'.Brand::DIRECTORY.'/'.Brand::FILE_PATTERN.'$#']],
         'app_icon' => [null, ['nullable', 'string', 'regex:#^'.Brand::DIRECTORY.'/'.Brand::FILE_PATTERN.'$#']],
         'app_badge' => [null, ['nullable', 'string', 'regex:#^'.Brand::DIRECTORY.'/'.Brand::FILE_PATTERN.'$#']],
