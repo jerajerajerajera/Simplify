@@ -175,6 +175,11 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps.dark .ps-card-background { opacity: .32; }
 /* A server's own logo: Simplify shows the name; a theme may show this instead (ADDONS.md). */
 .ps-card-logo { display: none; }
+/* A status dot of its own on a card: hidden; a theme that lays out the card may show it (ADDONS.md). */
+.ps-card-part-dot { display: none; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--ps-muted); }
+.ps-card-part-dot.running { background: var(--ps-ok); }
+.ps-card-part-dot.offline { background: var(--ps-offline, var(--ps-danger)); }
+.ps-card-part-dot:is(.starting, .stopping, .installing) { background: var(--ps-warn); }
 .ps-offline-artwork { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; color: var(--ps-muted); opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-slow); }
 .ps.dark .ps-offline-artwork { opacity: .32; }
 .ps-offline-artwork svg { position: absolute; top: 50%; inset-inline-end: -10%; width: auto; height: 80%; aspect-ratio: 1; fill: currentColor; stroke: none; transform: translateY(-50%); }
