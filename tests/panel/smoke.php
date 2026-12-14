@@ -7,6 +7,7 @@ use App\Filament\Admin\Pages\Health;
 use App\Filament\Admin\Pages\ListLogs;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Models\ActivityLog;
+use App\Models\Node;
 use App\Models\Plugin;
 use App\Models\Role;
 use App\Models\Schedule;
@@ -1384,7 +1385,7 @@ step('host health loads for a root admin and names a node that does not answer',
     }
 });
 step('admin › Health shows every node, and why one does not answer', function () use ($admin) {
-    $node = \App\Models\Node::query()->orderBy('name')->firstOrFail();
+    $node = Node::query()->orderBy('name')->firstOrFail();
     $url = Health::getUrl(panel: 'admin');
     $response = visit($admin, $url);
     expectOk($response, $url);
