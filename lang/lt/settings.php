@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Kiekvienas serveris gauna savo spalvą – savo grupės arba jam pasirinktą. Išjungta: visi serveriai naudoja akcento spalvą.',
         'seasonal' => 'Sezoniniai akcentai',
         'seasonal_help' => 'Maži akcentai per metų šventes. Kiekvienas gali juos išjungti sau skiltyje Customize.',
+        'always_dark' => 'Visada tamsi',
+        'always_dark_help' => 'Visi mato tamsią išvaizdą, o šviesi/tamsi jungiklis paslėptas. Kas pasirinko OLED, jį pasilieka.',
         'pelican_suffix' => 'Rodyti "× Pelican" po pavadinimu',
         'font' => 'Šriftas',
         'font_inter' => 'Inter (numatytasis)',

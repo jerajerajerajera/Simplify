@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Cada servidor recebe sua própria cor, do seu grupo ou escolhida para ele. Desligado: todos os servidores usam a cor de destaque.',
         'seasonal' => 'Toques sazonais',
         'seasonal_help' => 'Pequenos toques nos feriados ao longo do ano. Cada pessoa pode desativá-los para si em Customize.',
+        'always_dark' => 'Sempre escuro',
+        'always_dark_help' => 'Todos veem a aparência escura e o seletor claro/escuro fica oculto. Quem escolheu OLED continua com ele.',
         'pelican_suffix' => 'Mostrar "× Pelican" depois do nome',
         'font' => 'Fonte',
         'font_inter' => 'Inter (padrão)',

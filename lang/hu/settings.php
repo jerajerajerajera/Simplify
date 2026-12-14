@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Minden szerver saját színt kap, a csoportjáét vagy a neki választottat. Kikapcsolva: minden szerver a kiemelőszínt használja.',
         'seasonal' => 'Szezonális díszek',
         'seasonal_help' => 'Apró díszek az év ünnepein. Mindenki kikapcsolhatja magának a Customize alatt.',
+        'always_dark' => 'Mindig sötét',
+        'always_dark_help' => 'Mindenki a sötét megjelenést látja, a világos/sötét kapcsoló el van rejtve. Aki OLED-et választott, megtartja.',
         'pelican_suffix' => '„× Pelican” megjelenítése a név után',
         'font' => 'Betűtípus',
         'font_inter' => 'Inter (alapértelmezett)',

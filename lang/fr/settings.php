@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Chaque serveur reçoit sa propre couleur, celle de son groupe ou choisie pour lui. Désactivé : chaque serveur utilise la couleur d\'accent.',
         'seasonal' => 'Touches saisonnières',
         'seasonal_help' => 'De petites touches pour les fêtes de l\'année. Chacun peut les désactiver pour lui-même dans Customize.',
+        'always_dark' => 'Toujours sombre',
+        'always_dark_help' => 'Tout le monde voit l\'apparence sombre et le sélecteur clair/sombre est masqué. Ceux qui ont choisi OLED le gardent.',
         'pelican_suffix' => 'Afficher « × Pelican » après le nom',
         'font' => 'Police',
         'font_inter' => 'Inter (par défaut)',

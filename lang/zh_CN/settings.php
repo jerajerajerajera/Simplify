@@ -79,6 +79,8 @@ return [
         'server_colours_help' => '每台服务器使用自己的颜色：所在分组的颜色或为它选择的颜色。关闭后，所有服务器都使用强调色。',
         'seasonal' => '节日点缀',
         'seasonal_help' => '一年中各个节日的小点缀。每个人仍可在 Customize 中为自己关闭。',
+        'always_dark' => '始终深色',
+        'always_dark_help' => '所有人都看到深色外观，浅色/深色切换被隐藏。选择了 OLED 的人保持不变。',
         'pelican_suffix' => '在名称后显示“× Pelican”',
         'font' => '字体',
         'font_inter' => 'Inter（默认）',

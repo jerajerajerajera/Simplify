@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Fiecare server primește propria culoare, de la grupul său sau aleasă pentru el. Oprit: toate serverele folosesc culoarea de accent.',
         'seasonal' => 'Accente sezoniere',
         'seasonal_help' => 'Mici accente de sărbători de-a lungul anului. Oricine le poate dezactiva pentru sine din Customize.',
+        'always_dark' => 'Mereu întunecat',
+        'always_dark_help' => 'Toți văd aspectul întunecat, iar comutatorul luminos/întunecat este ascuns. Cine a ales OLED îl păstrează.',
         'pelican_suffix' => 'Afișați „× Pelican” după nume',
         'font' => 'Font',
         'font_inter' => 'Inter (implicit)',

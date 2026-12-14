@@ -142,6 +142,9 @@ final class SettingsFields
                     ->helperText(__(self::T.'appearance.server_colours_help')),
                 Toggle::make('seasonal')->label(__(self::T.'appearance.seasonal'))
                     ->helperText(__(self::T.'appearance.seasonal_help')),
+                // Everyone in the dark look, for a panel built around a dark picture (tester Markus, 14-12).
+                Toggle::make('always_dark')->label(__(self::T.'appearance.always_dark'))
+                    ->helperText(__(self::T.'appearance.always_dark_help')),
                 self::heading('appearance.brand'),
                 Grid::make(['sm' => 2])->schema([
                     Group::make([

@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Každý server má vlastnú farbu, zo svojej skupiny alebo vybranú preň. Vypnuté: všetky servery používajú farbu zvýraznenia.',
         'seasonal' => 'Sezónne detaily',
         'seasonal_help' => 'Drobné detaily počas sviatkov v roku. Každý si ich môže vypnúť v Customize.',
+        'always_dark' => 'Vždy tmavý',
+        'always_dark_help' => 'Všetci vidia tmavý vzhľad a prepínač svetlý/tmavý je skrytý. Kto zvolil OLED, ponechá si ho.',
         'pelican_suffix' => 'Zobraziť "× Pelican" za názvom',
         'font' => 'Písmo',
         'font_inter' => 'Inter (predvolené)',

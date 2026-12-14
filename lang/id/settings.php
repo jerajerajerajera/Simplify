@@ -79,6 +79,8 @@ return [
         'server_colours_help' => 'Setiap server mendapat warnanya sendiri, dari grupnya atau yang dipilih untuknya. Mati: semua server memakai warna aksen.',
         'seasonal' => 'Sentuhan musiman',
         'seasonal_help' => 'Sentuhan kecil pada hari raya sepanjang tahun. Setiap orang tetap bisa mematikannya untuk dirinya di Customize.',
+        'always_dark' => 'Selalu gelap',
+        'always_dark_help' => 'Semua orang melihat tampilan gelap dan sakelar terang/gelap disembunyikan. Yang memilih OLED tetap memakainya.',
         'pelican_suffix' => 'Tampilkan "× Pelican" setelah nama',
         'font' => 'Font',
         'font_inter' => 'Inter (bawaan)',
