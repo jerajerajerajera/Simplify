@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'جارٍ البحث عن تحديثات…',
     'asking_nodes' => 'جارٍ سؤال العقد…',
     'open_plugins' => 'فتح الإضافات',
+    'update_all' => 'تحديث الكل',
+    'update_selected' => 'تحديث المحدد',
+    'update_heading' => 'تحديث هذه الإضافات؟',
+    'update_description' => 'يتم تحديثها واحدة تلو الأخرى في الخلفية، Simplify أولًا. يمكنك متابعة العمل.',
+    'update' => 'تحديث',
+    'update_none' => 'لا شيء للتحديث',
+    'update_started' => 'بدأت التحديثات',
+    'update_started_body' => 'سيخبرك الجرس عند اكتمال كل إضافة.',
 ];

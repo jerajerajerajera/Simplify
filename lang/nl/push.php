@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Zoeken naar updates…',
     'asking_nodes' => 'Nodes worden gevraagd…',
     'open_plugins' => 'Plugins openen',
+    'update_all' => 'Alles bijwerken',
+    'update_selected' => 'Selectie bijwerken',
+    'update_heading' => 'Deze plugins bijwerken?',
+    'update_description' => 'Ze worden op de achtergrond één voor één bijgewerkt, Simplify eerst. Je kunt gewoon verder werken.',
+    'update' => 'Bijwerken',
+    'update_none' => 'Niets om bij te werken',
+    'update_started' => 'Updates gestart',
+    'update_started_body' => 'De bel laat weten wanneer elke plugin klaar is.',
 ];

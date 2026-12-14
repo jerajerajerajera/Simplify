@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Ieškoma atnaujinimų…',
     'asking_nodes' => 'Klausiama nodes…',
     'open_plugins' => 'Atidaryti įskiepius',
+    'update_all' => 'Atnaujinti viską',
+    'update_selected' => 'Atnaujinti pasirinktus',
+    'update_heading' => 'Atnaujinti šiuos įskiepius?',
+    'update_description' => 'Jie atnaujinami vienas po kito fone, pirmiausia Simplify. Galite toliau dirbti.',
+    'update' => 'Atnaujinti',
+    'update_none' => 'Nėra ką atnaujinti',
+    'update_started' => 'Atnaujinimai pradėti',
+    'update_started_body' => 'Varpelis praneš, kai kiekvienas įskiepis bus paruoštas.',
 ];

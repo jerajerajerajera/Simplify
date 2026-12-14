@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Tarkistetaan päivityksiä…',
     'asking_nodes' => 'Kysytään solmuilta…',
     'open_plugins' => 'Avaa lisäosat',
+    'update_all' => 'Päivitä kaikki',
+    'update_selected' => 'Päivitä valitut',
+    'update_heading' => 'Päivitetäänkö nämä lisäosat?',
+    'update_description' => 'Ne päivitetään yksi kerrallaan taustalla, Simplify ensin. Voit jatkaa työskentelyä.',
+    'update' => 'Päivitä',
+    'update_none' => 'Ei päivitettävää',
+    'update_started' => 'Päivitykset aloitettu',
+    'update_started_body' => 'Kello kertoo, kun kukin lisäosa on valmis.',
 ];

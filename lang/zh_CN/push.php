@@ -43,4 +43,12 @@ return [
     'checking_updates' => '正在检查更新…',
     'asking_nodes' => '正在询问节点…',
     'open_plugins' => '打开插件',
+    'update_all' => '全部更新',
+    'update_selected' => '更新所选',
+    'update_heading' => '更新这些插件？',
+    'update_description' => '它们会在后台逐个更新，Simplify 优先。你可以继续工作。',
+    'update' => '更新',
+    'update_none' => '没有可更新的内容',
+    'update_started' => '已开始更新',
+    'update_started_body' => '每个插件完成后，铃铛会通知你。',
 ];

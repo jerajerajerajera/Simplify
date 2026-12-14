@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Verificando atualizações…',
     'asking_nodes' => 'Consultando os nodes…',
     'open_plugins' => 'Abrir plugins',
+    'update_all' => 'Atualizar tudo',
+    'update_selected' => 'Atualizar seleção',
+    'update_heading' => 'Atualizar estes plugins?',
+    'update_description' => 'Eles são atualizados um após o outro em segundo plano, primeiro o Simplify. Você pode continuar trabalhando.',
+    'update' => 'Atualizar',
+    'update_none' => 'Nada para atualizar',
+    'update_started' => 'Atualizações iniciadas',
+    'update_started_body' => 'O sino avisa quando cada plugin terminar.',
 ];

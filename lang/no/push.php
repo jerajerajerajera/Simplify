@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Ser etter oppdateringer…',
     'asking_nodes' => 'Spør nodene…',
     'open_plugins' => 'Åpne plugins',
+    'update_all' => 'Oppdater alle',
+    'update_selected' => 'Oppdater valgte',
+    'update_heading' => 'Oppdatere disse programtilleggene?',
+    'update_description' => 'De oppdateres én etter én i bakgrunnen, Simplify først. Du kan jobbe videre.',
+    'update' => 'Oppdater',
+    'update_none' => 'Ingenting å oppdatere',
+    'update_started' => 'Oppdateringer startet',
+    'update_started_body' => 'Bjella sier fra når hvert programtillegg er ferdig.',
 ];

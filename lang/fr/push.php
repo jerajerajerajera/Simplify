@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Recherche de mises à jour…',
     'asking_nodes' => 'Interrogation des nodes…',
     'open_plugins' => 'Ouvrir les plugins',
+    'update_all' => 'Tout mettre à jour',
+    'update_selected' => 'Mettre à jour la sélection',
+    'update_heading' => 'Mettre à jour ces plugins ?',
+    'update_description' => 'Ils sont mis à jour l\'un après l\'autre en arrière-plan, Simplify d\'abord. Vous pouvez continuer à travailler.',
+    'update' => 'Mettre à jour',
+    'update_none' => 'Rien à mettre à jour',
+    'update_started' => 'Mises à jour lancées',
+    'update_started_body' => 'La cloche vous prévient quand chaque plugin est prêt.',
 ];

@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Frissítések keresése…',
     'asking_nodes' => 'Csomópontok lekérdezése…',
     'open_plugins' => 'Bővítmények megnyitása',
+    'update_all' => 'Összes frissítése',
+    'update_selected' => 'Kijelöltek frissítése',
+    'update_heading' => 'Frissíted ezeket a bővítményeket?',
+    'update_description' => 'Egymás után frissülnek a háttérben, először a Simplify. Közben dolgozhatsz tovább.',
+    'update' => 'Frissítés',
+    'update_none' => 'Nincs mit frissíteni',
+    'update_started' => 'Frissítések elindítva',
+    'update_started_body' => 'A csengő szól, amikor egy-egy bővítmény elkészül.',
 ];

@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Checking for updates…',
     'asking_nodes' => 'Asking the nodes…',
     'open_plugins' => 'Open plugins',
+    'update_all' => 'Update all',
+    'update_selected' => 'Update selected',
+    'update_heading' => 'Update these plugins?',
+    'update_description' => 'They update one after another in the background, Simplify first. You can keep working.',
+    'update' => 'Update',
+    'update_none' => 'Nothing to update',
+    'update_started' => 'Updates started',
+    'update_started_body' => 'The bell tells you when each plugin is done.',
 ];

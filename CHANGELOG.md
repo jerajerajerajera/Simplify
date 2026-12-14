@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Admin › Plugins: tick the plugins that have an update and press Update selected, or press Update all at the top once two or more plugins have one. After one question they update one after another in the background, Simplify first; the bell tells you when each one is done.
 - Admin menu: Plugins, Panel logs and Activity are in a group of their own, System, instead of under Pelican settings.
 - Health: the button, the details under it and the health bar in the Admin menu use one word. While Pelican's health checks need attention, all three say "Attention needed".
 - Overview: on a phone the filter button says "Filter" while nothing is chosen, instead of "All servers" (on a computer each filter names its own choice, such as "All eggs").

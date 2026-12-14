@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Sprawdzanie aktualizacji…',
     'asking_nodes' => 'Odpytywanie nodów…',
     'open_plugins' => 'Otwórz wtyczki',
+    'update_all' => 'Zaktualizuj wszystko',
+    'update_selected' => 'Zaktualizuj zaznaczone',
+    'update_heading' => 'Zaktualizować te wtyczki?',
+    'update_description' => 'Aktualizują się po kolei w tle, najpierw Simplify. Możesz dalej pracować.',
+    'update' => 'Zaktualizuj',
+    'update_none' => 'Nic do zaktualizowania',
+    'update_started' => 'Aktualizacje rozpoczęte',
+    'update_started_body' => 'Dzwonek powie, kiedy każda wtyczka będzie gotowa.',
 ];

@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Проверка обновлений…',
     'asking_nodes' => 'Опрос nodes…',
     'open_plugins' => 'Открыть плагины',
+    'update_all' => 'Обновить все',
+    'update_selected' => 'Обновить выбранные',
+    'update_heading' => 'Обновить эти плагины?',
+    'update_description' => 'Они обновляются по очереди в фоне, сначала Simplify. Можно продолжать работу.',
+    'update' => 'Обновить',
+    'update_none' => 'Нечего обновлять',
+    'update_started' => 'Обновления запущены',
+    'update_started_body' => 'Колокольчик сообщит, когда каждый плагин будет готов.',
 ];

@@ -43,4 +43,12 @@ return [
     'checking_updates' => '正在檢查更新…',
     'asking_nodes' => '正在詢問節點…',
     'open_plugins' => '開啟外掛',
+    'update_all' => '全部更新',
+    'update_selected' => '更新所選',
+    'update_heading' => '要更新這些外掛嗎？',
+    'update_description' => '它們會在背景逐一更新，Simplify 優先。你可以繼續工作。',
+    'update' => '更新',
+    'update_none' => '沒有可更新的項目',
+    'update_started' => '已開始更新',
+    'update_started_body' => '每個外掛完成時，鈴鐺會通知你。',
 ];

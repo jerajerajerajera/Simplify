@@ -43,4 +43,12 @@ return [
     'checking_updates' => '업데이트 확인 중…',
     'asking_nodes' => '노드에 확인하는 중…',
     'open_plugins' => '플러그인 열기',
+    'update_all' => '모두 업데이트',
+    'update_selected' => '선택 항목 업데이트',
+    'update_heading' => '이 플러그인들을 업데이트할까요?',
+    'update_description' => '백그라운드에서 하나씩 업데이트되며 Simplify가 먼저입니다. 계속 작업하셔도 됩니다.',
+    'update' => '업데이트',
+    'update_none' => '업데이트할 항목이 없습니다',
+    'update_started' => '업데이트를 시작했습니다',
+    'update_started_body' => '각 플러그인이 완료되면 벨로 알려 드립니다.',
 ];

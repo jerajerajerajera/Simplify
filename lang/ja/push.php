@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'アップデートを確認しています…',
     'asking_nodes' => 'ノードに問い合わせています…',
     'open_plugins' => 'プラグインを開く',
+    'update_all' => 'すべて更新',
+    'update_selected' => '選択した項目を更新',
+    'update_heading' => 'これらのプラグインを更新しますか？',
+    'update_description' => 'バックグラウンドで1つずつ更新します（Simplifyが最初）。作業を続けられます。',
+    'update' => '更新',
+    'update_none' => '更新するものはありません',
+    'update_started' => '更新を開始しました',
+    'update_started_body' => '各プラグインが完了するとベルでお知らせします。',
 ];

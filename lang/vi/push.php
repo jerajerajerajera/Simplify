@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Đang kiểm tra cập nhật…',
     'asking_nodes' => 'Đang hỏi các node…',
     'open_plugins' => 'Mở plugin',
+    'update_all' => 'Cập nhật tất cả',
+    'update_selected' => 'Cập nhật mục đã chọn',
+    'update_heading' => 'Cập nhật các plugin này?',
+    'update_description' => 'Chúng được cập nhật lần lượt trong nền, Simplify trước. Bạn có thể tiếp tục làm việc.',
+    'update' => 'Cập nhật',
+    'update_none' => 'Không có gì để cập nhật',
+    'update_started' => 'Đã bắt đầu cập nhật',
+    'update_started_body' => 'Chuông sẽ báo khi từng plugin hoàn tất.',
 ];

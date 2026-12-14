@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Söker efter uppdateringar…',
     'asking_nodes' => 'Frågar noderna…',
     'open_plugins' => 'Öppna plugins',
+    'update_all' => 'Uppdatera alla',
+    'update_selected' => 'Uppdatera valda',
+    'update_heading' => 'Uppdatera dessa plugins?',
+    'update_description' => 'De uppdateras en i taget i bakgrunden, Simplify först. Du kan fortsätta arbeta.',
+    'update' => 'Uppdatera',
+    'update_none' => 'Inget att uppdatera',
+    'update_started' => 'Uppdateringar startade',
+    'update_started_body' => 'Klockan meddelar när varje plugin är klart.',
 ];

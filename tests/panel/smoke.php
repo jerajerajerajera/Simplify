@@ -33,6 +33,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
@@ -81,6 +82,7 @@ use Simplify\Core\Filament\Admin\CategoryFilter;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
+use Simplify\Core\Filament\Admin\PluginBatch;
 use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\Admin\SlowLists;
 use Simplify\Core\Filament\App\Pages\Connections;
@@ -852,6 +854,49 @@ step('the Plugins page asks the update feeds together and Pelican reads the answ
     if (collect($sent)->countBy('url')->filter(fn (int $n) => $n > 1)->keys()->all() !== []) {
         throw new RuntimeException('a known feed was asked again on the next visit: '.json_encode(array_column($sent, 'url')));
     }
+});
+step('Admin > Plugins: a plugin with an update can be ticked and updated with others, one after another and Simplify first', function () use ($admin) {
+    // Jeroen 14-12: "Update selected" for ticked plugins and "Update all" from two updates on (PluginBatch). Each
+    // update is Pelican's own job; Simplify only queues them in a row.
+    if (! class_exists(App\Jobs\Plugin\UpdatePlugin::class)) {
+        throw new RuntimeException('Pelican has no UpdatePlugin job: PluginBatch has nothing to queue on this version');
+    }
+    Once::flush();
+    Http::fake(['*' => Http::response([], 200)]);
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $plugin = Plugin::query()->find('simplify');
+    if (! $plugin instanceof Plugin) {
+        throw new RuntimeException('Simplify is not in Pelican\'s plugin list');
+    }
+    cache()->put(PluginFeeds::key('simplify'), ['*' => ['version' => '99.0.0', 'download_url' => 'https://example.com/simplify.zip']], PluginFeeds::TTL);
+    auth()->setUser($admin);
+    if (! PluginBatch::updatable($plugin) || ! array_key_exists('simplify', PluginBatch::available())) {
+        throw new RuntimeException('Simplify with a newer version in its feed cannot be ticked');
+    }
+    $list = Livewire\Livewire::actingAs($admin)->test(CategoryFilter::PAGE);
+    $list->call('loadTable');
+    $names = array_map(fn ($action) => $action->getName(), array_values($list->instance()->getTable()->getToolbarActions()));
+    foreach (['simplify_update_all', 'simplify_update_selected'] as $name) {
+        if (! in_array($name, $names, true)) {
+            throw new RuntimeException("the Plugins table has no $name: ".json_encode($names));
+        }
+    }
+    $html = $list->html();
+    if (! str_contains($html, (string) __('simplify::push.update_selected')) || ! str_contains($html, 'ps-plugin-batch-button')) {
+        throw new RuntimeException('Update selected is not on the Plugins page with an update available');
+    }
+    $all = str_contains($html, (string) __('simplify::push.update_all'));
+    if ($all !== (count(PluginBatch::available()) > 1)) {
+        throw new RuntimeException('Update all shows '.($all ? 'with one update' : 'without, with two or more updates'));
+    }
+    Bus::fake();
+    PluginBatch::queue(['simplify-toolkit', 'simplify'], $admin);
+    $first = Bus::dispatched(App\Jobs\Plugin\UpdatePlugin::class)->first();
+    $next = is_string($first?->chained[0] ?? null) ? unserialize($first->chained[0]) : null;
+    if (($first?->pluginId ?? null) !== 'simplify' || ($next?->pluginId ?? null) !== 'simplify-toolkit' || count($first->chained) !== 1) {
+        throw new RuntimeException('the updates are not one chain with Simplify first: '.json_encode([$first?->pluginId, $next?->pluginId]));
+    }
+    cache()->forget(PluginFeeds::key('simplify'));
 });
 step('Admin > Servers and Nodes show at once and load their rows after the nodes answered', function () use ($admin, $server) {
     // Jeroen 29-11: these lists ask the nodes before they can be drawn. While an answer is not known, the table loads

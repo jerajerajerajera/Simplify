@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Søger efter opdateringer…',
     'asking_nodes' => 'Spørger noderne…',
     'open_plugins' => 'Åbn plugins',
+    'update_all' => 'Opdater alle',
+    'update_selected' => 'Opdater valgte',
+    'update_heading' => 'Opdater disse plugins?',
+    'update_description' => 'De opdateres én efter én i baggrunden, Simplify først. Du kan arbejde videre.',
+    'update' => 'Opdater',
+    'update_none' => 'Intet at opdatere',
+    'update_started' => 'Opdateringer startet',
+    'update_started_body' => 'Klokken fortæller, når hvert plugin er færdigt.',
 ];
