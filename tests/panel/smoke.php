@@ -1441,6 +1441,10 @@ step('admin › Health shows every node, and why one does not answer', function 
             throw new RuntimeException("Health has no row for node {$node->id}: {$needle} is missing");
         }
     }
+    // Every word on the rows is translated: a key that does not exist shows as the key itself.
+    if (preg_match('/simplify::[a-z_.-]+|\b(reserved_of|reserved_no_limit|hosts_reporting)\b/', $html, $raw)) {
+        throw new RuntimeException("Health shows an untranslated key: {$raw[0]}");
+    }
 });
 step('the Health button knows when Pelican\'s health checks need attention', function () use ($admin) {
     // The page under the button counts the checks that failed, crashed or warn; the button gets that count's words.
