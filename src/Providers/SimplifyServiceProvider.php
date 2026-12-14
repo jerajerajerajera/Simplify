@@ -25,6 +25,7 @@ use Simplify\Core\Announcements\Tasks\AnnouncementTask;
 use Simplify\Core\Console\UpdateNoticesCommand;
 use Simplify\Core\Embed\Console\RecordUptime;
 use Simplify\Core\Embed\EmbedController;
+use Simplify\Core\Filament\Admin\PluginBatch;
 use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\Admin\SlowLists;
 use Simplify\Core\Http\Controllers\AnnouncementEmailsController;
@@ -78,6 +79,8 @@ final class SimplifyServiceProvider extends ServiceProvider
 
         // Admin › Plugins shows at once; the table follows once the update feeds are asked together (K-B110).
         Table::configureUsing(fn (Table $table) => PluginFeeds::table($table));
+        // Admin › Plugins: tick plugins with an update and "Update selected", or "Update all" (PluginBatch).
+        Table::configureUsing(fn (Table $table) => PluginBatch::table($table));
         // Admin › Servers and Nodes show at once; their rows follow once the nodes have answered (SlowLists).
         Table::configureUsing(fn (Table $table) => SlowLists::table($table));
 

@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Hledání aktualizací…',
     'asking_nodes' => 'Dotazování nodes…',
     'open_plugins' => 'Otevřít pluginy',
+    'update_all' => 'Aktualizovat vše',
+    'update_selected' => 'Aktualizovat vybrané',
+    'update_heading' => 'Aktualizovat tyto pluginy?',
+    'update_description' => 'Aktualizují se jeden po druhém na pozadí, nejdřív Simplify. Můžete dál pracovat.',
+    'update' => 'Aktualizovat',
+    'update_none' => 'Není co aktualizovat',
+    'update_started' => 'Aktualizace spuštěny',
+    'update_started_body' => 'Zvonek dá vědět, až bude každý plugin hotový.',
 ];

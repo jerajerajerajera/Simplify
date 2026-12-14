@@ -53,7 +53,7 @@ final class PluginUpdates
     }
 
     /** The version Pelican's update check offers, read from the answer Pelican just cached (null when unknown). */
-    private static function latest(Plugin $plugin): ?string
+    public static function latest(Plugin $plugin): ?string
     {
         $data = cache()->get('plugins.'.$plugin->id.'.update');
         if (! is_array($data)) {

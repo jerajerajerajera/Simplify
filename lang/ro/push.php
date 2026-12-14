@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Se caută actualizări…',
     'asking_nodes' => 'Se întreabă nodurile…',
     'open_plugins' => 'Deschide pluginurile',
+    'update_all' => 'Actualizează tot',
+    'update_selected' => 'Actualizează selecția',
+    'update_heading' => 'Actualizezi aceste pluginuri?',
+    'update_description' => 'Se actualizează unul după altul în fundal, întâi Simplify. Poți lucra în continuare.',
+    'update' => 'Actualizează',
+    'update_none' => 'Nimic de actualizat',
+    'update_started' => 'Actualizări pornite',
+    'update_started_body' => 'Clopoțelul te anunță când fiecare plugin este gata.',
 ];

@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Güncellemeler denetleniyor…',
     'asking_nodes' => 'Node\'lara soruluyor…',
     'open_plugins' => 'Eklentileri aç',
+    'update_all' => 'Tümünü güncelle',
+    'update_selected' => 'Seçilenleri güncelle',
+    'update_heading' => 'Bu eklentiler güncellensin mi?',
+    'update_description' => 'Arka planda sırayla güncellenirler, önce Simplify. Çalışmaya devam edebilirsin.',
+    'update' => 'Güncelle',
+    'update_none' => 'Güncellenecek bir şey yok',
+    'update_started' => 'Güncellemeler başladı',
+    'update_started_body' => 'Her eklenti hazır olduğunda zil haber verir.',
 ];

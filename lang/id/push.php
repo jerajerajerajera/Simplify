@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Memeriksa pembaruan…',
     'asking_nodes' => 'Menanyakan ke node…',
     'open_plugins' => 'Buka plugin',
+    'update_all' => 'Perbarui semua',
+    'update_selected' => 'Perbarui yang dipilih',
+    'update_heading' => 'Perbarui plugin ini?',
+    'update_description' => 'Plugin diperbarui satu per satu di latar belakang, Simplify lebih dulu. Kamu bisa terus bekerja.',
+    'update' => 'Perbarui',
+    'update_none' => 'Tidak ada yang perlu diperbarui',
+    'update_started' => 'Pembaruan dimulai',
+    'update_started_body' => 'Lonceng memberi tahu saat setiap plugin selesai.',
 ];

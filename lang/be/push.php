@@ -43,4 +43,12 @@ return [
     'checking_updates' => 'Праверка абнаўленняў…',
     'asking_nodes' => 'Апытанне nodes…',
     'open_plugins' => 'Адкрыць плагіны',
+    'update_all' => 'Абнавіць усе',
+    'update_selected' => 'Абнавіць выбраныя',
+    'update_heading' => 'Абнавіць гэтыя плагіны?',
+    'update_description' => 'Яны абнаўляюцца па чарзе ў фоне, спачатку Simplify. Можна працаваць далей.',
+    'update' => 'Абнавіць',
+    'update_none' => 'Няма чаго абнаўляць',
+    'update_started' => 'Абнаўленні запушчаны',
+    'update_started_body' => 'Званочак паведаміць, калі кожны плагін будзе гатовы.',
 ];

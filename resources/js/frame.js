@@ -57,7 +57,10 @@
     // Simplify's settings save with the button under the form; in the tree their header (Run setup again) stays hidden.
     const settings = document.querySelector('.s-settings > .s-bar button[type="submit"]');
     const header = document.querySelector('.s-settings') && root.dataset.psTree ? [] : [...document.querySelectorAll(HEADER_ACTIONS)].filter((el) => !el.closest('.fi-modal'));
-    const sources = visible ? [...header, ...(table?.querySelectorAll('.fi-ta-header-toolbar > .fi-ta-actions > :is(button, a)') || []), ...(settings ? [settings] : [])].filter((el) => !el.closest('.fi-dropdown')) : [];
+    // A bulk action (Update selected on Plugins) only shows with rows ticked: it stays in the list's own toolbar, which
+    // shows while a box is ticked (simplify.css).
+    const bulk = '[x-show="getSelectedRecordsCount()"]';
+    const sources = visible ? [...header, ...(table?.querySelectorAll(`.fi-ta-header-toolbar > .fi-ta-actions > :is(button, a):not(${bulk})`) || []), ...(settings ? [settings] : [])].filter((el) => !el.closest('.fi-dropdown')) : [];
     // A Simplify page with its own toolbar (.s-toolbar): tabs, search and the add button.
     const own = visible ? document.querySelector('.fi-main .s-toolbar') : null;
     const segments = own ? [...own.querySelectorAll('.s-segments > button')] : [];

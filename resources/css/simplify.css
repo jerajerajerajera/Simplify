@@ -1185,7 +1185,7 @@ html.ps-frame[data-ps-frame="native"] .fi-ta-ctn:not(.fi-section .fi-ta-ctn) :is
   background: transparent !important;
 }
 
-html.ps-frame[data-ps-head-tools] :is(.fi-header-actions-ctn .fi-ac > :is(button, a), .fi-header-actions-ctn > :is(button, a):is(.fi-btn, .fi-icon-btn, .fi-link), .fi-header-actions-ctn > :not(.fi-ac) :is(button, a):is(.fi-btn, .fi-icon-btn, .fi-link):not(.fi-modal *), .fi-ta-ctn:not(:is(.fi-resource-relation-managers, .fi-resource-relation-manager, .fi-sc-tabs, .fi-section, .fi-modal, .fi-ta-ctn) *) :is(.fi-ta-header-toolbar > .fi-ta-actions > :is(button, a), .fi-ta-search-field)) {
+html.ps-frame[data-ps-head-tools] :is(.fi-header-actions-ctn .fi-ac > :is(button, a), .fi-header-actions-ctn > :is(button, a):is(.fi-btn, .fi-icon-btn, .fi-link), .fi-header-actions-ctn > :not(.fi-ac) :is(button, a):is(.fi-btn, .fi-icon-btn, .fi-link):not(.fi-modal *), .fi-ta-ctn:not(:is(.fi-resource-relation-managers, .fi-resource-relation-manager, .fi-sc-tabs, .fi-section, .fi-modal, .fi-ta-ctn) *) :is(.fi-ta-header-toolbar > .fi-ta-actions > :is(button, a):not([x-show="getSelectedRecordsCount()"]), .fi-ta-search-field)) {
   display: none !important;
 }
 
@@ -2442,6 +2442,41 @@ html.ps-frame .s-done {
 
 .fi-ta-header-toolbar .ps-category-filter .ps-filter-menu {
   inset-inline-start: 0;
+}
+
+/* Update all and Update selected (PluginBatch) end the toolbar's buttons, just before the search and import buttons,
+   where the row's other actions are. The list of plugins in their question has one line per plugin, no box in a box. */
+.fi-ta-header-toolbar > .fi-ta-actions:has(.ps-plugin-batch-button) {
+  flex: 1 1 auto;
+}
+
+.fi-ta-header-toolbar > .fi-ta-actions > .ps-plugin-batch-button:first-of-type,
+.fi-ta-header-toolbar > .fi-ta-actions > :not(.ps-plugin-batch-button) + .ps-plugin-batch-button {
+  margin-inline-start: auto;
+}
+
+.ps-plugin-batch {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.ps-plugin-batch > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ps-space-1) var(--ps-space-3);
+  padding-block: var(--ps-space-2);
+}
+
+.ps-plugin-batch > li + li {
+  border-top: 1px solid var(--s-line, var(--ps-line));
+}
+
+.ps-plugin-batch small {
+  color: var(--s-muted, var(--ps-muted));
+  font-variant-numeric: tabular-nums;
 }
 
 /* In a narrow card (a tablet, with the Admin menu beside it) the row keeps its filter, search and import buttons
