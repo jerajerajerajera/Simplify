@@ -171,7 +171,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
   transition: box-shadow var(--ps-slow), border-color var(--ps-slow);
 }
 .ps-server-card:hover { box-shadow: 0 5px 22px color-mix(in srgb, var(--ps-accent) 12%, transparent); }
-.ps-card-background { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; height: 100%; object-fit: cover; opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-slow); }
+.ps-card-background { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; height: 100%; object-fit: cover; opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-fast); }
 .ps.dark .ps-card-background { opacity: .32; }
 /* A server's own logo: Simplify shows the name; a theme may show this instead (ADDONS.md). */
 .ps-card-logo { display: none; }
@@ -180,10 +180,10 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-card-part-dot.running { background: var(--ps-ok); }
 .ps-card-part-dot.offline { background: var(--ps-offline, var(--ps-danger)); }
 .ps-card-part-dot:is(.starting, .stopping, .installing) { background: var(--ps-warn); }
-.ps-offline-artwork { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; color: var(--ps-muted); opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-slow); }
+.ps-offline-artwork { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; color: var(--ps-muted); opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-fast); }
 .ps.dark .ps-offline-artwork { opacity: .32; }
 .ps-offline-artwork svg { position: absolute; top: 50%; inset-inline-end: -10%; width: auto; height: 80%; aspect-ratio: 1; fill: currentColor; stroke: none; transform: translateY(-50%); }
-.ps-server-open { display: flex; flex-direction: column; width: 100%; height: calc(320px + var(--ps-power-room, 0px)); padding: var(--ps-server-card-pad, 18px); border: 0; background: transparent; color: var(--ps-ink); text-align: start; transition: padding var(--ps-slow); }
+.ps-server-open { display: flex; flex-direction: column; width: 100%; height: calc(320px + var(--ps-power-room, 0px)); padding: var(--ps-server-card-pad, 18px); border: 0; background: transparent; color: var(--ps-ink); text-align: start; transition: padding var(--ps-fast); }
 .ps-server-open:disabled { cursor: default; }
 .ps-server-open:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -4px; border-radius: var(--ps-radius-card); }
 .ps-server-open[aria-disabled="true"], .ps-list-player-count[aria-disabled="true"] { cursor: default; }
@@ -194,7 +194,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-server-grid.quick-actions-on:not(.is-list) { --ps-power-room: 58px; }
 .ps-server-grid:not(.is-list).no-metrics.no-quick-actions .ps-server-open { height: 200px; }
 .ps-server-grid:not(.is-list).no-metrics.no-quick-actions.has-motd .ps-server-open { height: 260px; }
-.ps-card-head { display: flex; flex: none; align-items: flex-start; justify-content: space-between; min-height: 44px; margin-bottom: 18px; transition: margin var(--ps-slow); }
+.ps-card-head { display: flex; flex: none; align-items: flex-start; justify-content: space-between; min-height: 44px; margin-bottom: 18px; transition: margin var(--ps-fast); }
 /* Server and egg icons keep fixed slots; "Egg icon" swaps their place and size with a short animation. */
 .ps-card-icons {
   --ps-icon-big: 48px;
@@ -240,7 +240,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-card-metric-name > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
 .ps-card-metric-name > svg, .ps-card-usage-label > strong { flex: none; }
 .ps-card-metric-name svg { width: 12px; height: 12px; }
-.ps-card-graph { display: block; width: 100%; height: 46px; margin-top: 5px; overflow: hidden; color: var(--ps-muted); fill: currentColor; transition: height var(--ps-slow); }
+.ps-card-graph { display: block; width: 100%; height: 46px; margin-top: 5px; overflow: hidden; color: var(--ps-muted); fill: currentColor; transition: height var(--ps-fast); }
 .ps-card-graph path { opacity: .35; }
 .ps-card-graph path.is-now { opacity: 1; }
 .ps-card-graph.is-ok { color: var(--ps-ok); }
@@ -290,7 +290,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-server-grid.is-list .ps-card-suspended { position: static; padding: 0 16px 14px; background: none; }
 /* On a card the note covers the usage tiles; none of them may show half above it. */
 @media (min-width: 601px) { .ps-server-grid:not(.is-list) .is-suspended .ps-card-usage { visibility: hidden; } }
-.ps-overview-power-wrap { position: absolute; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; z-index: 4; visibility: hidden; pointer-events: none; transform: translateY(100%); transition: transform var(--ps-slow), visibility var(--ps-slow); }
+.ps-overview-power-wrap { position: absolute; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; z-index: 4; visibility: hidden; pointer-events: none; transform: translateY(100%); transition: transform var(--ps-fast), visibility var(--ps-fast); }
 .ps-overview-power { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 7px; border-top: 1px solid var(--ps-line); background: var(--ps-surface); }
 .ps-overview-power > .ps-btn { width: 100%; transition: opacity var(--ps-fast), transform var(--ps-fast); }
 .ps-overview-power.is-confirming > .ps-btn { visibility: hidden; opacity: 0; transform: translateX(-20px); }

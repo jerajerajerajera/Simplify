@@ -72,7 +72,24 @@ const page = (brand, word, late = false) => `<!doctype html><html><head><meta ch
     setTimeout(() => {
       const short = measure(), settled = flips;
       flips = 0;
-      setTimeout(() => { document.getElementById('out').textContent = JSON.stringify({ ...first, short, flipsAfter: flips, settled }); }, 1000);
+      pill.setAttribute('style', pill.getAttribute('style') || '');
+      setTimeout(() => {
+        // K-B156: the overview's refresh writes the same word and style again every 15 s. That may not measure (each
+        // measure lays out the whole page); a real change still does.
+        const flipsAfter = flips;
+        let measured = 0;
+        const read = window.getComputedStyle;
+        window.getComputedStyle = (...args) => { measured++; return read.apply(window, args); };
+        for (let i = 0; i < 5; i++) { word.textContent = word.textContent; pill.setAttribute('style', pill.getAttribute('style') || ''); }
+        setTimeout(() => {
+          const same = measured;
+          word.textContent = word.textContent + '!';
+          setTimeout(() => {
+            window.getComputedStyle = read;
+            document.getElementById('out').textContent = JSON.stringify({ ...first, short, flipsAfter, settled, sameMeasured: same, changedMeasured: measured - same });
+          }, 200);
+        }, 200);
+      }, 1000);
     }, 600);
   }, 300));
 </script></body></html>`;
@@ -142,6 +159,7 @@ const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${nam
     const fits = wordShows ? r.word && !r.iconOnly && !r.wordCut : !r.word && r.iconOnly;
     if (r.word) check(`${name}; the word reads on the button (4.5:1)`, contrast(r.ink, r.ground) >= 4.5, { ink: r.ink, ground: r.ground, ratio: contrast(r.ink, r.ground).toFixed(2) });
     check(`${name}; the button stays put (no word/heart loop)`, r.flipsAfter === 0, { flipsAfter: r.flipsAfter, settled: r.settled });
+    check(`${name}; the same word written again measures nothing, a new word does (K-B156)`, r.sameMeasured === 0 && r.changedMeasured > 0, { same: r.sameMeasured, changed: r.changedMeasured });
     if (late) check(`${name}; the name is not cut`, !r.nameCut, r);
     check(name, r.width === width && fits && !r.topOverflow && !r.headingOverflow && r.pageScrollX <= 0, r);
     if (shortShows) check(`${name}; a short word afterwards shows`, r.short.word && !r.short.iconOnly && !r.short.topOverflow, r.short);

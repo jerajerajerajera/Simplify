@@ -370,8 +370,16 @@
       top?.querySelectorAll(':scope > .ps-heading .ps-identity > *').forEach((el) => resized.observe(el));
     }
     if (window.MutationObserver) {
-      new MutationObserver(() => fit()).observe(word, { childList: true, characterData: true, subtree: true });
-      new MutationObserver(() => fit()).observe(button, { attributes: true, attributeFilter: ['style'] });
+      // Alpine writes the word and the style again on every refresh of the overview, also when they stay the same. Only
+      // a real change measures again: measuring makes the browser lay out the whole page at once, and every 15 s that
+      // held up a hover (K-B156).
+      let seen = word.textContent + '|' + button.getAttribute('style');
+      const changed = () => {
+        const now = word.textContent + '|' + button.getAttribute('style');
+        if (now !== seen) { seen = now; fit(); }
+      };
+      new MutationObserver(changed).observe(word, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(changed).observe(button, { attributes: true, attributeFilter: ['style'] });
     }
     document.fonts?.ready?.then(fit);
     fit();
