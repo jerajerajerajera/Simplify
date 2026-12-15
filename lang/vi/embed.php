@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Thêm :permission vào token trong Subdomains rồi nhấn Lưu lại.',
         'state_permission_rules_help' => 'Cloudflare không kiểm tra được chứng chỉ cho địa chỉ này, nên Simplify đặt SSL "Full" chỉ cho địa chỉ này bằng một Configuration Rule. Token trong Subdomains được sửa DNS nhưng không được sửa các quy tắc này: nó cần thêm :permission. Đây là một quyền riêng, không phải Zone Settings và không phải DNS.',
         'permission_rules_step_token' => 'Trong Cloudflare, mở My Profile › API Tokens và sửa token bạn dùng trong Subdomains.',
-        'permission_rules_step_add' => 'Thêm quyền :permission (ba ô: Zone, Config Rules, Edit) rồi lưu token.',
+        'permission_rules_step_add' => 'Thêm quyền Config Rules với Edit cho tên miền này: trong trình chỉnh sửa mới của Cloudflare, gõ Config Rules vào "Search for permission groups" rồi đánh dấu Edit; trong bản cũ chọn Zone, Config Rules, Edit (:permission). Sau đó lưu token.',
         'permission_rules_step_save' => 'Nhấn Lưu ở đây lần nữa. Cloudflare cấp token mới? Hãy dán nó vào Subdomains trước.',
         'permission_rules_manual' => 'Hoặc tự tạo quy tắc, không cần quyền này: trong Cloudflare mở tên miền của bạn › Rules › Create rule › Configuration Rule, cho hostname :host, với SSL đặt là Full.',
         'state_cloudflare' => 'Cloudflare từ chối',

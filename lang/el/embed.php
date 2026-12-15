@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Προσθέστε το :permission στο token στο Subdomains και πατήστε ξανά Αποθήκευση.',
         'state_permission_rules_help' => 'Το Cloudflare δεν μπορεί να ελέγξει το πιστοποιητικό αυτής της διεύθυνσης, οπότε το Simplify ορίζει SSL "Full" μόνο για αυτή τη διεύθυνση, με ένα Configuration Rule. Το token στο Subdomains μπορεί να αλλάζει το DNS, αλλά όχι αυτούς τους κανόνες: χρειάζεται και το :permission. Είναι ξεχωριστό δικαίωμα, όχι Zone Settings και όχι DNS.',
         'permission_rules_step_token' => 'Στο Cloudflare ανοίξτε My Profile › API Tokens και επεξεργαστείτε το token που χρησιμοποιείτε στο Subdomains.',
-        'permission_rules_step_add' => 'Προσθέστε το δικαίωμα :permission (τρία πεδία: Zone, Config Rules, Edit) και αποθηκεύστε το token.',
+        'permission_rules_step_add' => 'Προσθέστε το δικαίωμα Config Rules με Edit για αυτόν τον τομέα: στον νεότερο επεξεργαστή του Cloudflare γράψτε Config Rules στο "Search for permission groups" και τσεκάρετε Edit· στον παλαιότερο επιλέξτε Zone, Config Rules, Edit (:permission). Μετά αποθηκεύστε το token.',
         'permission_rules_step_save' => 'Πατήστε ξανά Αποθήκευση εδώ. Σας έδωσε το Cloudflare νέο token; Επικολλήστε το πρώτα στο Subdomains.',
         'permission_rules_manual' => 'Ή φτιάξτε τον κανόνα μόνοι σας, χωρίς αυτό το δικαίωμα: στο Cloudflare ανοίξτε τον τομέα σας › Rules › Create rule › Configuration Rule, για το όνομα κεντρικού υπολογιστή :host, με SSL σε Full.',
         'state_cloudflare' => 'Το Cloudflare αρνήθηκε',

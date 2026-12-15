@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Tilføj :permission til tokenet under Subdomains, og tryk Gem igen.',
         'state_permission_rules_help' => 'Cloudflare kan ikke tjekke certifikatet for denne adresse, så Simplify sætter SSL "Full" kun for denne adresse, med en Configuration Rule. Tokenet under Subdomains må ændre DNS, men ikke disse regler: det skal også have :permission. Det er en tilladelse for sig, ikke Zone Settings og ikke DNS.',
         'permission_rules_step_token' => 'Åbn My Profile › API Tokens i Cloudflare, og rediger det token, du bruger under Subdomains.',
-        'permission_rules_step_add' => 'Tilføj tilladelsen :permission (tre felter: Zone, Config Rules, Edit), og gem tokenet.',
+        'permission_rules_step_add' => 'Tilføj tilladelsen Config Rules med Edit for dette domæne: i Cloudflares nyere editor skriver du Config Rules i "Search for permission groups" og sætter flueben ved Edit; i den ældre vælger du Zone, Config Rules, Edit (:permission). Gem derefter tokenet.',
         'permission_rules_step_save' => 'Tryk Gem her igen. Gav Cloudflare dig et nyt token? Indsæt det først under Subdomains.',
         'permission_rules_manual' => 'Eller lav reglen selv, uden denne tilladelse: åbn dit domæne › Rules › Create rule › Configuration Rule i Cloudflare, for værtsnavnet :host, med SSL sat til Full.',
         'state_cloudflare' => 'Cloudflare afviste',

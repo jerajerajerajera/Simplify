@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Subdomains altında token\'a :permission ekleyin ve yeniden Kaydet\'e basın.',
         'state_permission_rules_help' => 'Cloudflare bu adresin sertifikasını doğrulayamıyor, bu yüzden Simplify yalnızca bu adres için bir Configuration Rule ile SSL\'i "Full" yapar. Subdomains altındaki token DNS\'i değiştirebilir ama bu kuralları değiştiremez: ayrıca :permission iznine ihtiyacı var. Bu ayrı bir izindir; Zone Settings ya da DNS değildir.',
         'permission_rules_step_token' => 'Cloudflare\'de My Profile › API Tokens\'ı açın ve Subdomains altında kullandığınız token\'ı düzenleyin.',
-        'permission_rules_step_add' => ':permission iznini ekleyin (üç kutu: Zone, Config Rules, Edit) ve token\'ı kaydedin.',
+        'permission_rules_step_add' => 'Bu alan adı için Edit ile Config Rules iznini ekleyin: Cloudflare\'in yeni düzenleyicisinde "Search for permission groups" alanına Config Rules yazıp Edit\'i işaretleyin; eskisinde Zone, Config Rules, Edit seçin (:permission). Sonra token\'ı kaydedin.',
         'permission_rules_step_save' => 'Burada yeniden Kaydet\'e basın. Cloudflare size yeni bir token mı verdi? Önce onu Subdomains altına yapıştırın.',
         'permission_rules_manual' => 'Ya da bu izin olmadan kuralı kendiniz oluşturun: Cloudflare\'de alan adınız › Rules › Create rule › Configuration Rule\'u açın, ana bilgisayar adı :host için SSL\'i Full yapın.',
         'state_cloudflare' => 'Cloudflare reddetti',

@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Subdomains でトークンに :permission を追加し、もう一度保存を押してください。',
         'state_permission_rules_help' => 'Cloudflare がこのアドレスの証明書を確認できないため、Simplify は Configuration Rule でこのアドレスだけ SSL を "Full" にします。Subdomains のトークンは DNS を変更できますが、このルールは変更できません。:permission も必要です。これは独立した権限で、Zone Settings でも DNS でもありません。',
         'permission_rules_step_token' => 'Cloudflare で My Profile › API Tokens を開き、Subdomains で使っているトークンを編集します。',
-        'permission_rules_step_add' => '権限 :permission（3 つの欄: Zone、Config Rules、Edit）を追加し、トークンを保存します。',
+        'permission_rules_step_add' => 'このドメインに Config Rules の Edit 権限を追加します。Cloudflare の新しいエディターでは "Search for permission groups" に Config Rules と入力して Edit にチェック、古いエディターでは Zone、Config Rules、Edit を選びます（:permission）。その後トークンを保存します。',
         'permission_rules_step_save' => 'ここでもう一度保存を押します。Cloudflare から新しいトークンが発行された場合は、先に Subdomains に貼り付けてください。',
         'permission_rules_manual' => 'またはこの権限なしで自分でルールを作成します: Cloudflare でドメイン › Rules › Create rule › Configuration Rule を開き、ホスト名 :host に対して SSL を Full にします。',
         'state_cloudflare' => 'Cloudflare に拒否されました',

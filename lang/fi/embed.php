@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Lisää :permission tunnukseen kohdassa Subdomains ja paina Tallenna uudelleen.',
         'state_permission_rules_help' => 'Cloudflare ei voi tarkistaa tämän osoitteen varmennetta, joten Simplify asettaa SSL:n "Full" vain tälle osoitteelle Configuration Rulella. Subdomains-kohdan tunnus saa muuttaa DNS:ää, mutta ei näitä sääntöjä: se tarvitsee myös :permission. Se on oma oikeutensa, ei Zone Settings eikä DNS.',
         'permission_rules_step_token' => 'Avaa Cloudflaressa My Profile › API Tokens ja muokkaa tunnusta, jota käytät Subdomains-kohdassa.',
-        'permission_rules_step_add' => 'Lisää oikeus :permission (kolme kenttää: Zone, Config Rules, Edit) ja tallenna tunnus.',
+        'permission_rules_step_add' => 'Lisää tälle verkkotunnukselle oikeus Config Rules ja Edit: Cloudflaren uudemmassa editorissa kirjoita Config Rules kenttään "Search for permission groups" ja valitse Edit; vanhemmassa valitse Zone, Config Rules, Edit (:permission). Tallenna sitten tunnus.',
         'permission_rules_step_save' => 'Paina täällä uudelleen Tallenna. Antoiko Cloudflare uuden tunnuksen? Liitä se ensin Subdomains-kohtaan.',
         'permission_rules_manual' => 'Tai tee sääntö itse ilman tätä oikeutta: avaa Cloudflaressa verkkotunnuksesi › Rules › Create rule › Configuration Rule isäntänimelle :host, SSL-asetuksena Full.',
         'state_cloudflare' => 'Cloudflare kieltäytyi',

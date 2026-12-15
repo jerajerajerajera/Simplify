@@ -2736,7 +2736,7 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         // K-B158: under that message the steps in Cloudflare's token page (with its link) and the rule made by hand.
         $rules = StatusAddress::rulesSteps($result, 'live.example.com');
         if ($rules === null || count($rules['steps']) !== 3 || ! str_contains($rules['steps'][0], 'API Tokens')
-            || ! str_contains($rules['steps'][1], StatusAddress::PERMISSION_RULES) || ! str_contains($rules['steps'][1], 'Config Rules, Edit')
+            || ! str_contains($rules['steps'][1], StatusAddress::PERMISSION_RULES) || ! str_contains($rules['steps'][1], 'Search for permission groups')
             || ! str_contains($rules['manual'], 'live.example.com') || ! str_contains($rules['manual'], 'Configuration Rule')) {
             throw new RuntimeException('the Config Rules steps are missing or unclear: '.json_encode($rules));
         }

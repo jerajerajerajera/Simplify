@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Pridajte :permission k tokenu v Subdomains a znova stlačte Uložiť.',
         'state_permission_rules_help' => 'Cloudflare nemôže overiť certifikát pre túto adresu, preto Simplify nastaví SSL "Full" len pre túto adresu pomocou Configuration Rule. Token v Subdomains smie meniť DNS, ale nie tieto pravidlá: potrebuje aj :permission. Je to samostatné oprávnenie, nie Zone Settings a nie DNS.',
         'permission_rules_step_token' => 'V Cloudflare otvorte My Profile › API Tokens a upravte token, ktorý používate v Subdomains.',
-        'permission_rules_step_add' => 'Pridajte oprávnenie :permission (tri polia: Zone, Config Rules, Edit) a token uložte.',
+        'permission_rules_step_add' => 'Pridajte oprávnenie Config Rules s Edit pre túto doménu: v novšom editore Cloudflare napíšte Config Rules do "Search for permission groups" a zaškrtnite Edit; v staršom zvoľte Zone, Config Rules, Edit (:permission). Potom token uložte.',
         'permission_rules_step_save' => 'Tu znova stlačte Uložiť. Dal vám Cloudflare nový token? Najprv ho vložte do Subdomains.',
         'permission_rules_manual' => 'Alebo pravidlo vytvorte sami, bez tohto oprávnenia: v Cloudflare otvorte svoju doménu › Rules › Create rule › Configuration Rule pre názov hostiteľa :host a SSL nastavte na Full.',
         'state_cloudflare' => 'Cloudflare odmietol',

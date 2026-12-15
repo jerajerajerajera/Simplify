@@ -97,7 +97,7 @@ return [
         'state_permission_help' => '在 Subdomains 為權杖加入 :permission，然後再按一次儲存。',
         'state_permission_rules_help' => 'Cloudflare 無法檢查此位址的憑證，因此 Simplify 以一條 Configuration Rule 僅為此位址將 SSL 設為 "Full"。Subdomains 中的權杖可以變更 DNS，但不能變更這些規則：它還需要 :permission。這是獨立的權限，不是 Zone Settings，也不是 DNS。',
         'permission_rules_step_token' => '在 Cloudflare 中開啟 My Profile › API Tokens，編輯你在 Subdomains 中使用的權杖。',
-        'permission_rules_step_add' => '加入權限 :permission（三個欄位：Zone、Config Rules、Edit），然後儲存權杖。',
+        'permission_rules_step_add' => '為此網域加入 Config Rules 的 Edit 權限：在 Cloudflare 新版編輯器中，於 "Search for permission groups" 輸入 Config Rules 並勾選 Edit；在舊版中選擇 Zone、Config Rules、Edit（:permission）。然後儲存權杖。',
         'permission_rules_step_save' => '在這裡再按一次儲存。Cloudflare 給了你新權杖？請先將它貼到 Subdomains。',
         'permission_rules_manual' => '或者不用此權限，自行建立規則：在 Cloudflare 中開啟你的網域 › Rules › Create rule › Configuration Rule，主機名稱為 :host，SSL 設為 Full。',
         'state_cloudflare' => 'Cloudflare 拒絕了',

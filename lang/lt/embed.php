@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Pridėkite :permission raktui skiltyje Subdomains ir vėl paspauskite Išsaugoti.',
         'state_permission_rules_help' => 'Cloudflare negali patikrinti šio adreso sertifikato, todėl Simplify nustato SSL "Full" tik šiam adresui, naudodamas Configuration Rule. Raktas skiltyje Subdomains gali keisti DNS, bet ne šias taisykles: jam reikia ir :permission. Tai atskiras leidimas, ne Zone Settings ir ne DNS.',
         'permission_rules_step_token' => 'Cloudflare atverkite My Profile › API Tokens ir redaguokite raktą, kurį naudojate skiltyje Subdomains.',
-        'permission_rules_step_add' => 'Pridėkite leidimą :permission (trys laukai: Zone, Config Rules, Edit) ir išsaugokite raktą.',
+        'permission_rules_step_add' => 'Pridėkite leidimą Config Rules su Edit šiam domenui: naujesniame Cloudflare redaktoriuje įrašykite Config Rules į "Search for permission groups" ir pažymėkite Edit; senesniame pasirinkite Zone, Config Rules, Edit (:permission). Tada išsaugokite raktą.',
         'permission_rules_step_save' => 'Čia vėl paspauskite Išsaugoti. Cloudflare davė naują raktą? Pirmiausia įklijuokite jį skiltyje Subdomains.',
         'permission_rules_manual' => 'Arba sukurkite taisyklę patys, be šio leidimo: Cloudflare atverkite savo domeną › Rules › Create rule › Configuration Rule, pagrindinio kompiuterio vardui :host, su SSL nustatymu Full.',
         'state_cloudflare' => 'Cloudflare atsisakė',

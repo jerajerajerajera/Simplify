@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Ajoutez :permission au jeton sous Subdomains, puis appuyez de nouveau sur Enregistrer.',
         'state_permission_rules_help' => 'Cloudflare ne peut pas vérifier le certificat de cette adresse, donc Simplify règle SSL "Full" pour cette adresse seulement, avec une Configuration Rule. Le jeton sous Subdomains peut modifier le DNS, mais pas ces règles : il lui faut aussi :permission. C\'est une autorisation à part, ni Zone Settings ni DNS.',
         'permission_rules_step_token' => 'Dans Cloudflare, ouvrez My Profile › API Tokens et modifiez le jeton utilisé sous Subdomains.',
-        'permission_rules_step_add' => 'Ajoutez l\'autorisation :permission (trois cases : Zone, Config Rules, Edit) et enregistrez le jeton.',
+        'permission_rules_step_add' => 'Ajoutez l\'autorisation Config Rules avec Edit pour ce domaine : dans le nouvel éditeur de Cloudflare, tapez Config Rules dans "Search for permission groups" et cochez Edit ; dans l\'ancien, choisissez Zone, Config Rules, Edit (:permission). Puis enregistrez le jeton.',
         'permission_rules_step_save' => 'Appuyez de nouveau sur Enregistrer ici. Cloudflare vous a donné un nouveau jeton ? Collez-le d\'abord sous Subdomains.',
         'permission_rules_manual' => 'Ou créez la règle vous-même, sans cette autorisation : dans Cloudflare, ouvrez votre domaine › Rules › Create rule › Configuration Rule, pour le nom d\'hôte :host, avec SSL sur Full.',
         'state_cloudflare' => 'Cloudflare a refusé',

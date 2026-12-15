@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'أضف :permission إلى الرمز في Subdomains ثم اضغط حفظ مجددًا.',
         'state_permission_rules_help' => 'لا يستطيع Cloudflare التحقق من شهادة هذا العنوان، لذلك يضبط Simplify ‏SSL على "Full" لهذا العنوان فقط عبر Configuration Rule. يمكن للرمز في Subdomains تغيير DNS، لكن ليس هذه القواعد: يحتاج أيضًا إلى :permission. هذه صلاحية مستقلة، ليست Zone Settings وليست DNS.',
         'permission_rules_step_token' => 'في Cloudflare افتح My Profile › API Tokens وعدّل الرمز الذي تستخدمه في Subdomains.',
-        'permission_rules_step_add' => 'أضف الصلاحية :permission (ثلاثة حقول: Zone وConfig Rules وEdit) واحفظ الرمز.',
+        'permission_rules_step_add' => 'أضف الصلاحية Config Rules مع Edit لهذا النطاق: في محرر Cloudflare الأحدث اكتب Config Rules في "Search for permission groups" وحدد Edit؛ وفي الأقدم اختر Zone وConfig Rules وEdit ‏(:permission). ثم احفظ الرمز.',
         'permission_rules_step_save' => 'اضغط حفظ هنا مجددًا. هل أعطاك Cloudflare رمزًا جديدًا؟ الصقه أولًا في Subdomains.',
         'permission_rules_manual' => 'أو أنشئ القاعدة بنفسك دون هذه الصلاحية: في Cloudflare افتح نطاقك › Rules › Create rule › Configuration Rule، لاسم المضيف :host، مع ضبط SSL على Full.',
         'state_cloudflare' => 'رفض Cloudflare',

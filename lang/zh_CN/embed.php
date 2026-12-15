@@ -97,7 +97,7 @@ return [
         'state_permission_help' => '在 Subdomains 中为令牌添加 :permission，然后再按一次保存。',
         'state_permission_rules_help' => 'Cloudflare 无法检查此地址的证书，因此 Simplify 用一条 Configuration Rule 仅为此地址把 SSL 设为 "Full"。Subdomains 中的令牌可以更改 DNS，但不能更改这些规则：它还需要 :permission。这是单独的权限，不是 Zone Settings，也不是 DNS。',
         'permission_rules_step_token' => '在 Cloudflare 中打开 My Profile › API Tokens，编辑你在 Subdomains 中使用的令牌。',
-        'permission_rules_step_add' => '添加权限 :permission（三个框：Zone、Config Rules、Edit），然后保存令牌。',
+        'permission_rules_step_add' => '为此域名添加 Config Rules 的 Edit 权限：在 Cloudflare 新版编辑器中，在 "Search for permission groups" 输入 Config Rules 并勾选 Edit；在旧版中选择 Zone、Config Rules、Edit（:permission）。然后保存令牌。',
         'permission_rules_step_save' => '在这里再按一次保存。Cloudflare 给了你新令牌？请先把它粘贴到 Subdomains。',
         'permission_rules_manual' => '或者不用此权限，自己创建规则：在 Cloudflare 中打开你的域名 › Rules › Create rule › Configuration Rule，主机名为 :host，SSL 设为 Full。',
         'state_cloudflare' => 'Cloudflare 拒绝了',

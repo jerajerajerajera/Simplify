@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Añade :permission al token en Subdomains y pulsa Guardar de nuevo.',
         'state_permission_rules_help' => 'Cloudflare no puede comprobar el certificado de esta dirección, así que Simplify pone SSL "Full" solo para esta dirección, con una Configuration Rule. El token en Subdomains puede cambiar el DNS, pero no estas reglas: también necesita :permission. Es un permiso aparte, no Zone Settings ni DNS.',
         'permission_rules_step_token' => 'En Cloudflare, abre My Profile › API Tokens y edita el token que usas en Subdomains.',
-        'permission_rules_step_add' => 'Añade el permiso :permission (tres casillas: Zone, Config Rules, Edit) y guarda el token.',
+        'permission_rules_step_add' => 'Añade el permiso Config Rules con Edit para este dominio: en el editor nuevo de Cloudflare escribe Config Rules en "Search for permission groups" y marca Edit; en el antiguo elige Zone, Config Rules, Edit (:permission). Luego guarda el token.',
         'permission_rules_step_save' => 'Pulsa Guardar aquí de nuevo. ¿Cloudflare te dio un token nuevo? Pégalo antes en Subdomains.',
         'permission_rules_manual' => 'O crea la regla tú mismo, sin este permiso: en Cloudflare abre tu dominio › Rules › Create rule › Configuration Rule, para el nombre de host :host, con SSL en Full.',
         'state_cloudflare' => 'Cloudflare lo rechazó',

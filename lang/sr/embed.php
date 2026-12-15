@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Dodajte :permission tokenu u Subdomains, pa ponovo pritisnite Sačuvaj.',
         'state_permission_rules_help' => 'Cloudflare ne može da proveri sertifikat za ovu adresu, pa Simplify postavlja SSL "Full" samo za ovu adresu, pomoću Configuration Rule. Token u Subdomains sme da menja DNS, ali ne i ova pravila: treba mu i :permission. To je posebna dozvola, nije Zone Settings i nije DNS.',
         'permission_rules_step_token' => 'U Cloudflare otvorite My Profile › API Tokens i izmenite token koji koristite u Subdomains.',
-        'permission_rules_step_add' => 'Dodajte dozvolu :permission (tri polja: Zone, Config Rules, Edit) i sačuvajte token.',
+        'permission_rules_step_add' => 'Dodajte dozvolu Config Rules sa Edit za ovaj domen: u novijem Cloudflare uređivaču upišite Config Rules u "Search for permission groups" i štiklirajte Edit; u starijem izaberite Zone, Config Rules, Edit (:permission). Zatim sačuvajte token.',
         'permission_rules_step_save' => 'Ovde ponovo pritisnite Sačuvaj. Da li vam je Cloudflare dao novi token? Prvo ga nalepite u Subdomains.',
         'permission_rules_manual' => 'Ili napravite pravilo sami, bez ove dozvole: u Cloudflare otvorite svoj domen › Rules › Create rule › Configuration Rule, za ime hosta :host, sa SSL na Full.',
         'state_cloudflare' => 'Cloudflare je odbio',

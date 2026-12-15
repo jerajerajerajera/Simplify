@@ -97,7 +97,7 @@ return [
         'state_permission_help' => 'Subdomains에서 토큰에 :permission을(를) 추가하고 다시 저장을 누르세요.',
         'state_permission_rules_help' => 'Cloudflare가 이 주소의 인증서를 확인할 수 없어서, Simplify는 Configuration Rule로 이 주소에만 SSL을 "Full"로 설정합니다. Subdomains의 토큰은 DNS는 바꿀 수 있지만 이 규칙은 바꿀 수 없습니다. :permission 권한도 필요합니다. 이것은 별도의 권한이며 Zone Settings나 DNS가 아닙니다.',
         'permission_rules_step_token' => 'Cloudflare에서 My Profile › API Tokens를 열고 Subdomains에서 쓰는 토큰을 편집하세요.',
-        'permission_rules_step_add' => ':permission 권한(세 칸: Zone, Config Rules, Edit)을 추가하고 토큰을 저장하세요.',
+        'permission_rules_step_add' => '이 도메인에 Config Rules의 Edit 권한을 추가하세요. Cloudflare 새 편집기에서는 "Search for permission groups"에 Config Rules를 입력하고 Edit에 체크, 이전 편집기에서는 Zone, Config Rules, Edit를 고르세요(:permission). 그런 다음 토큰을 저장하세요.',
         'permission_rules_step_save' => '여기서 다시 저장을 누르세요. Cloudflare가 새 토큰을 줬나요? 먼저 Subdomains에 붙여 넣으세요.',
         'permission_rules_manual' => '또는 이 권한 없이 직접 규칙을 만드세요: Cloudflare에서 도메인 › Rules › Create rule › Configuration Rule을 열고, 호스트 이름 :host에 대해 SSL을 Full로 설정하세요.',
         'state_cloudflare' => 'Cloudflare가 거부했습니다',
