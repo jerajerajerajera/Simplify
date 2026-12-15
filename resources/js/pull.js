@@ -13,9 +13,12 @@
     const d = ps && window.Alpine ? window.Alpine.$data(ps) : null;
     return !!d && !d.server && !document.documentElement.classList.contains('ps-shell');
   };
+  // An open sheet or popup (sheet.js) owns every touch until it closes: a pull beside it must not reload (K-B155).
+  const SHEETS = '.ps .ps-dropdown, .ps .account-open > .ps-account-menu, .ps-modal-layer[data-open="true"] > .ps-modal';
+  const sheetOpen = () => [...document.querySelectorAll(SHEETS)].some((el) => el.getClientRects().length > 0);
   // Something under the finger that scrolls and is not at its top, a console, or a field takes the gesture itself.
   const blocked = (el) => {
-    if (!overview()) return true;
+    if (!overview() || sheetOpen()) return true;
     for (; el && el.nodeType === 1; el = el.parentElement) {
       if (el.matches('input, textarea, select, [contenteditable], #terminal, .xterm, [role=dialog], .fi-modal-window, .ps-dropdown, .ps-account-menu')) return true;
       const style = getComputedStyle(el);
