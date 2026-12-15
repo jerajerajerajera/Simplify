@@ -2733,6 +2733,20 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         if (str_contains(StatusAddress::message(['state' => 'permission', 'code' => 0, 'to' => '', 'error' => StatusAddress::PERMISSION_DNS]), 'Configuration Rule')) {
             throw new RuntimeException('the DNS permission message talks about the SSL rule');
         }
+        // K-B158: under that message the steps in Cloudflare's token page (with its link) and the rule made by hand.
+        $rules = StatusAddress::rulesSteps($result, 'live.example.com');
+        if ($rules === null || count($rules['steps']) !== 3 || ! str_contains($rules['steps'][0], 'API Tokens')
+            || ! str_contains($rules['steps'][1], StatusAddress::PERMISSION_RULES) || ! str_contains($rules['steps'][1], 'Config Rules, Edit')
+            || ! str_contains($rules['manual'], 'live.example.com') || ! str_contains($rules['manual'], 'Configuration Rule')) {
+            throw new RuntimeException('the Config Rules steps are missing or unclear: '.json_encode($rules));
+        }
+        if (StatusAddress::rulesSteps(['state' => 'permission', 'code' => 0, 'to' => '', 'error' => StatusAddress::PERMISSION_DNS], 'live.example.com') !== null) {
+            throw new RuntimeException('the DNS permission shows the Config Rules steps');
+        }
+        $html = view('simplify::embed.status', ['waiting' => false, 'host' => 'live.example.com', 'state' => $result, 'message' => $text, 'rules' => $rules, 'cloudflare' => true, 'record' => '', 'panel' => 'panel.example.com', 'wildcard' => '*.example.com'])->render();
+        if (! str_contains($html, 'data-rules-steps') || ! str_contains($html, StatusAddress::TOKENS_URL)) {
+            throw new RuntimeException('the settings page does not show the Config Rules steps with the link');
+        }
         $cf['deny'] = '';
         // Removed: nothing of Simplify is left.
         if (StatusAddress::apply('live.example.com', '', $cloudflare, $probe)['state'] !== 'none' || array_column($cf['records'], 'name') !== ['other.example.com']) {

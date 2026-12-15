@@ -4,6 +4,7 @@
 
 - Faster: the overview's refresh every 15 seconds now only writes the numbers that changed instead of drawing every card again, so a hover in that moment no longer waits for it (about 40% less work per refresh in our test panel).
 - A server card's border and the editable server name now light up at once under the mouse, like the buttons since rc.6, and the power buttons slide in faster (0.15 s instead of 0.25 s); fading back stays soft and touch screens keep their timing.
+- Website, status page on its own address: when the Cloudflare token lacks Zone › Config Rules › Edit, the message now lists where to add it (My Profile › API Tokens, with a link; the three boxes Zone, Config Rules, Edit), says it is a permission of its own (not Zone Settings or DNS), and how to make the SSL rule by hand instead. Thanks to Londikk_ for the report.
 
 ## 2.0.0-rc.6
 
