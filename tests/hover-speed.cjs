@@ -102,6 +102,12 @@ const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${nam
   }
   const touch = await run(page, 390, 800, true);
   check('touch screen: a tapped button keeps its timing', !!touch && touch['ps-btn'] > 0 && touch['s-btn'] > 0, touch);
+  // The power buttons that slide in under the mouse on a server card, and what moves up for them: --ps-fast, not
+  // --ps-slow (K-B157, regisseur 15-12).
+  const dash = fs.readFileSync(path.join(css, 'dashboard.css'), 'utf8');
+  const slide = ['.ps-overview-power-wrap {', '.ps-server-open {', '.ps-card-head {', '.ps-card-graph {', '.ps-card-background {', '.ps-offline-artwork {']
+    .map((rule) => [rule, (dash.split('\n').find((line) => line.startsWith(rule)) || '').match(/transition:[^;]*/)?.[0] || '']);
+  check('the power buttons slide in within 0.15s (K-B157)', slide.every(([, t]) => t.includes('var(--ps-fast)') && !t.includes('--ps-slow')), slide);
   const core = fs.readFileSync(path.join(__dirname, '..', 'resources', 'js', 'core.js'), 'utf8');
   const delay = Number(core.match(/'pointerover'[^\n]*enterTip\(event, (\d+)\)/)?.[1]);
   check('a tooltip under the mouse shows after 200ms, not 350ms (K-B146)', delay === 200, delay);
