@@ -2982,7 +2982,11 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
     };
     $before = EmbedOptions::all();
     $schedule = null;
+    // The page shows one coming restart per server, the soonest. A schedule the panel already has on this server (the
+    // lab's demo data restarts at 04:01) would win between 01:01 and 04:01, so it waits during this step (K-B154).
+    $paused = $server->schedules()->where('is_active', true)->pluck('id')->all();
     try {
+        $server->schedules()->whereIn('id', $paused)->update(['is_active' => false]);
         EmbedServers::replace([(int) $server->id]);
         EmbedOptions::save([...$before, 'upcoming' => true, 'incidents' => true, 'feed' => true]);
         $schedule = $server->schedules()->create(['name' => 'Smoke nightly restart', 'cron_minute' => '0', 'cron_hour' => '4', 'cron_day_of_month' => '*',
@@ -3038,6 +3042,7 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
     } finally {
         $schedule?->tasks()->delete();
         $schedule?->delete();
+        $server->schedules()->whereIn('id', $paused)->update(['is_active' => true]);
         EmbedOptions::save($before);
         EmbedServers::replace([]);
         SafeCache::forget(ServerList::UPCOMING);
