@@ -42,6 +42,24 @@
   const POWER_LABELS = { start: t('dashboard.start'), stop: t('dashboard.stop'), restart: t('dashboard.restart'), kill: t('dashboard.force_stop') };
   // core.js (loaded with the page) owns the contrast calculation.
   const accentInk = (color) => window.SimplifyTheme.accentInk(color);
+  // A refresh writes only what changed into the server objects the cards already show (K-B156). A whole new list made
+  // Alpine draw every card again, thousands of changes every 15 s, and a hover that fell in that moment waited for it.
+  const same = (a, b) => a === b || (Array.isArray(a) && Array.isArray(b) && JSON.stringify(a) === JSON.stringify(b));
+  const plain = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const mergeInto = (into, from) => {
+    for (const [key, value] of Object.entries(from)) {
+      if (plain(value) && plain(into[key])) mergeInto(into[key], value);
+      else if (!same(into[key], value)) into[key] = value;
+    }
+    for (const key of Object.keys(into)) if (!(key in from)) delete into[key];
+    return into;
+  };
+  /** The fresh list, with the objects of the servers that stay; the same array as before while no server came or went. */
+  const mergeServers = (current, fresh) => {
+    const known = new Map((current || []).map((s) => [s.uuid, s]));
+    const next = fresh.map((s) => (known.has(s.uuid) ? mergeInto(known.get(s.uuid), { ...s, badges: known.get(s.uuid).badges || [] }) : { ...s, badges: [] }));
+    return current && next.length === current.length && next.every((s, i) => s === current[i]) ? current : next;
+  };
 
   // Today's holidays (seasonsToday), kept outside Alpine's state so working them out never triggers a redraw.
   let seasonCache = null;
@@ -1417,8 +1435,8 @@
           this.pollNotifications();
           const [servers, health] = await Promise.all([wire.listing(), this.boot.features?.host_health ? wire.hostHealth() : Promise.resolve({})]);
           if (this.destroyed) return;
-          const badges = Object.fromEntries(this.boot.servers.map((s) => [s.uuid, s.badges]));
-          this.boot.servers = servers.map((s) => ({ ...s, badges: badges[s.uuid] || [] }));
+          const next = mergeServers(this.boot.servers, servers);
+          if (next !== this.boot.servers) this.boot.servers = next;
           if (this.eggFilter !== 'all' && !this.eggOptions().some((g) => g.key === this.eggFilter)) this.eggFilter = 'all';
           this.setHostHealth(health);
           this.healthOpenNodes = this.healthOpenNodes.filter((id) => health.nodes?.some((n) => String(n.id) === String(id)));

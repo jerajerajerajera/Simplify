@@ -519,5 +519,7 @@ label.ps-notify-setting { cursor: pointer; }
    it wins from every rule above that sets a transition on these controls. */
 @media (hover: hover) {
   :is(.ps-btn, .ps-chip, .ps-menu-item, .ps-tab, .ps-widget, .ps-host-health, .ps-node-health):hover,
-  :is(.ps, .ps-ui) :is(.ps-btn, .ps-chip, .ps-menu-item, .ps-tab, .ps-server-open):hover { transition-duration: 0s; }
+  :is(.ps, .ps-ui) :is(.ps-btn, .ps-chip, .ps-menu-item, .ps-tab, .ps-server-open):hover,
+  /* A server card's border and the editable server name lit up in a quarter second (K-B157). */
+  :is(.ps, .ps-ui) :is(.ps-server-card, .ps-game-title h2.is-editable):hover { transition-duration: 0s; }
 }

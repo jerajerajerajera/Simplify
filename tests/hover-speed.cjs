@@ -27,6 +27,9 @@ const controls = {
   'ps-menu-item': '<div class="ps-ui"><a class="ps-menu-item" data-hover id="ps-menu-item">Console</a></div>',
   's-btn': '<div class="s-card"><button class="s-btn" data-hover id="s-btn">Save</button><button class="s-btn" id="s-btn-rest">Save</button></div>',
   'fi-icon-btn': '<div class="fi-ta-header-toolbar"><button class="fi-icon-btn" data-hover id="fi-icon-btn">x</button></div>',
+  // K-B157: a server card's border faded in over --ps-slow, the editable server name over --ps-fast.
+  'ps-server-card': '<div class="ps"><div class="ps-server-grid"><article class="ps-server-card" data-hover id="ps-server-card">Card</article><article class="ps-server-card" id="ps-server-card-rest">Card</article></div></div>',
+  'ps-name': '<div class="ps"><div class="ps-game-title"><h2 class="is-editable" data-hover id="ps-name">Survival</h2></div></div>',
 };
 const page = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/components.css">
@@ -37,7 +40,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8">
   // Longest duration of a transition, in seconds; -1 when the forced hover did not take.
   const longest = (id) => { const el = document.getElementById(id); return el.hasAttribute('data-hover') && !el.matches(':hover') ? -1 : Math.max(...getComputedStyle(el).transitionDuration.split(',').map(parseFloat)); };
   window.read = () => { document.getElementById('out').textContent = JSON.stringify(Object.fromEntries(
-    [...${JSON.stringify(Object.keys(controls))}, 'ps-btn-rest', 's-btn-rest'].map((id) => [id, longest(id)]))); };
+    [...${JSON.stringify(Object.keys(controls))}, 'ps-btn-rest', 's-btn-rest', 'ps-server-card-rest'].map((id) => [id, longest(id)]))); };
 </script></body></html>`;
 
 // Headless Chrome reports no mouse, so the kind of screen is set at start: a mouse (hover, fine pointer) or a finger.
@@ -93,7 +96,8 @@ const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${nam
 (async () => {
   for (const [label, width] of [['computer', 1280], ['narrow window', 560]]) {
     const mouse = await run(page, width, 800, false);
-    for (const id of Object.keys(controls)) check(`${label}: a hovered ${id} changes colour at once (K-B146)`, !!mouse && mouse[id] === 0, mouse);
+    for (const id of Object.keys(controls)) check(`${label}: a hovered ${id} changes colour at once (${['ps-server-card', 'ps-name'].includes(id) ? 'K-B157' : 'K-B146'})`, !!mouse && mouse[id] === 0, mouse);
+    check(`${label}: a server card that is not hovered keeps its soft fade back (K-B157)`, !!mouse && mouse['ps-server-card-rest'] > 0, mouse);
     check(`${label}: a button that is not hovered keeps its soft fade back`, !!mouse && mouse['ps-btn-rest'] > 0 && mouse['s-btn-rest'] > 0, mouse);
   }
   const touch = await run(page, 390, 800, true);

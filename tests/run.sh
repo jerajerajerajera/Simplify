@@ -95,6 +95,7 @@ node tests/overview-filters.cjs
 node tests/customize-reset.cjs
 node tests/banner-place.cjs
 node tests/card-bars.cjs
+node tests/refresh-merge.cjs
 node tests/health-pill-steady.cjs
 node tests/health-pill-attention.cjs
 node tests/admin-menu-page.cjs
