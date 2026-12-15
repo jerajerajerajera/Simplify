@@ -775,7 +775,7 @@ html.ps-shell:not(.ps-frame) body .fi-layout {
 }
 
 html.ps-shell-menu:not(.ps-frame) body .fi-layout {
-  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-columns: var(--ps-admin-menu-width, 252px) minmax(0, 1fr);
 }
 
 /* The header (its dropdowns and popups) and the Admin menu (its sheet on a phone) lie above the card, which is

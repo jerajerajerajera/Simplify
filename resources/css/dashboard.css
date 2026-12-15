@@ -74,7 +74,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 /* "× Pelican" stays one word; on a narrow screen the panel name wraps instead. */
 .ps-title-pelican { flex: none; white-space: nowrap; color: var(--ps-muted); }
 .ps-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .3em; }
-.ps-brand .ps-brand-logo { max-width: 240px; width: auto; object-fit: contain; }
+.ps-brand .ps-brand-logo { max-width: var(--ps-brand-logo-width, 240px); width: auto; object-fit: contain; }
 .ps-top-actions { position: relative; display: flex; align-items: center; gap: 6px; }
 .ps-nav-items { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
 /* Desktop order: admin buttons left, own view in the middle, the bell next to the account. Phones keep the markup order (see below). */
@@ -183,7 +183,7 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-offline-artwork { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 80%; color: var(--ps-muted); opacity: .27; filter: blur(1.5px); pointer-events: none; mask-image: linear-gradient(to left, #000, transparent 95%); transition: transform var(--ps-slow); }
 .ps.dark .ps-offline-artwork { opacity: .32; }
 .ps-offline-artwork svg { position: absolute; top: 50%; inset-inline-end: -10%; width: auto; height: 80%; aspect-ratio: 1; fill: currentColor; stroke: none; transform: translateY(-50%); }
-.ps-server-open { display: flex; flex-direction: column; width: 100%; height: calc(320px + var(--ps-power-room, 0px)); padding: 18px; border: 0; background: transparent; color: var(--ps-ink); text-align: start; transition: padding var(--ps-slow); }
+.ps-server-open { display: flex; flex-direction: column; width: 100%; height: calc(320px + var(--ps-power-room, 0px)); padding: var(--ps-server-card-pad, 18px); border: 0; background: transparent; color: var(--ps-ink); text-align: start; transition: padding var(--ps-slow); }
 .ps-server-open:disabled { cursor: default; }
 .ps-server-open:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -4px; border-radius: var(--ps-radius-card); }
 .ps-server-open[aria-disabled="true"], .ps-list-player-count[aria-disabled="true"] { cursor: default; }
@@ -720,7 +720,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 /* Each card: the number with its line under it on the left; the icon and short name in the top-right corner, the bars below it. */
 .ps-server-stats .ps-stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 2px 10px; padding: 10px 14px 9px; }
 .ps-server-stats .ps-stat-top { grid-area: 1 / 2; flex-direction: row-reverse; justify-content: flex-start; gap: 6px; }
-.ps-server-stats .ps-stat > strong { grid-area: 1 / 1; font-size: calc(20px * var(--ps-text-scale, 1)); line-height: 1.2; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-server-stats .ps-stat > strong { grid-area: 1 / 1; font-size: var(--ps-stat-value-size, calc(20px * var(--ps-text-scale, 1))); line-height: 1.2; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ps-server-stats .ps-stat > small { grid-area: 2 / 1; align-self: end; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ps-server-stats .ps-players-stat > small { grid-column: 1 / -1; }
 .ps-server-stats .ps-spark { grid-area: 2 / 2; align-self: stretch; }
@@ -838,7 +838,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
    tiles, underlined tabs. Menu and page each scroll on their own. */
 /* The title and the top navigation line up with the host workspace below them. */
 .ps.host-mode .ps-top { max-width: 1680px; }
-.ps-host { position: relative; display: grid; flex: 1 1 0; grid-template-columns: 252px minmax(0, 1fr); width: 100%; max-width: 1680px; min-height: 0; margin: 0 auto; overflow: hidden; }
+.ps-host { position: relative; display: grid; flex: 1 1 0; grid-template-columns: var(--ps-admin-menu-width, 252px) minmax(0, 1fr); width: 100%; max-width: 1680px; min-height: 0; margin: 0 auto; overflow: hidden; }
 .ps-host-menu-toggle, .ps-host-backdrop, .ps-host-menu-close { display: none; }
 /* One admin page from Admin tools outside host mode: the same frame and title bar, without the tree, and a close
    button back to the overview. */
@@ -1437,7 +1437,7 @@ html[data-ps-admin-slide="out"]::view-transition-new(ps-admin-menu), html[data-p
 @keyframes ps-admin-menu-in { from { transform: translateX(-100%); } }
 body:has(.ps-server-top) .fi-main-ctn {
   display: grid !important;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: var(--ps-server-menu-width, 220px) minmax(0, 1fr);
   grid-template-areas: "top top" "nav main";
   align-content: start;
   gap: 0 14px;
