@@ -480,6 +480,34 @@ final class StatusAddress
         return ['state' => $state, 'code' => $code, 'to' => $to, 'error' => $error];
     }
 
+    /** Cloudflare's page where a token's permissions are changed. */
+    public const TOKENS_URL = 'https://dash.cloudflare.com/profile/api-tokens';
+
+    /**
+     * For the missing Config Rules permission: the steps to add it in Cloudflare's token page, and the way without
+     * it (the rule made by hand). Null for every other state. The settings page shows them under the message
+     * (Londikk_ 15-12, K-B158: the message alone did not say where in Cloudflare).
+     *
+     * @param  array{state: string, code: int, to: string, error: string}  $state
+     * @return array{steps: list<string>, manual: string}|null
+     */
+    public static function rulesSteps(array $state, string $host): ?array
+    {
+        if ($state['state'] !== 'permission' || $state['error'] !== self::PERMISSION_RULES) {
+            return null;
+        }
+        $t = 'simplify::embed.settings.permission_rules_';
+
+        return [
+            'steps' => [
+                __($t.'step_token'),
+                __($t.'step_add', ['permission' => self::PERMISSION_RULES]),
+                __($t.'step_save'),
+            ],
+            'manual' => __($t.'manual', ['host' => $host]),
+        ];
+    }
+
     /**
      * The state in plain words, as the settings page and the notification after Save show it.
      *

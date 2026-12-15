@@ -21,6 +21,15 @@
             <div>
                 <strong>{{ __($t.'state_'.$state['state']) }}</strong>
                 <p>{{ $message }}</p>
+                @if ($rules ?? null)
+                    {{-- The missing Config Rules permission: where to add it in Cloudflare, and the way without it (K-B158). --}}
+                    <ol class="se-rules-steps" data-rules-steps>
+                        @foreach ($rules['steps'] as $i => $step)
+                            <li>{{ $step }}@if ($i === 0) <a href="{{ \Simplify\Core\Embed\Services\StatusAddress::TOKENS_URL }}" target="_blank" rel="noopener noreferrer">{{ __('simplify::subdomains.setup.open_cloudflare') }} ↗</a>@endif</li>
+                        @endforeach
+                    </ol>
+                    <p class="se-muted">{{ $rules['manual'] }}</p>
+                @endif
                 @if ($live)
                     <p class="se-muted">{{ __($t.'live_tip') }}</p>
                 @endif
@@ -69,6 +78,8 @@ sudo nginx -t && sudo systemctl reload nginx</pre>
     .se-state > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
     .se-state p { margin: 0; overflow-wrap: anywhere; }
     .se-state-actions { flex: none; }
+    .se-rules-steps { margin: 4px 0 2px; padding-left: 20px; display: grid; gap: 2px; }
+    .se-rules-steps a { text-decoration: underline; }
     .se-status-record { margin: 0; padding: 10px 12px; border-radius: 8px; background: #0b0b0e; color: #e4e4e7; font: 12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
     .se-setup { border: 1px solid var(--s-line); border-radius: 10px; min-width: 0; }
     .se-setup summary { cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 600; }

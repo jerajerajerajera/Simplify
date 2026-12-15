@@ -326,7 +326,7 @@ final class EmbedSettings extends FormPage
      * always-on /status address, and how the own address answers. Without $ask an answer that is not remembered is
      * not asked for: the page says it is checking and asks once it shows.
      *
-     * @return array{host: string, cloudflare: bool, domain: string, subdomains: string, always: string, waiting: bool, state: array{state: string, code: int, to: string, error: string}|null, message: string, record: string, panel: string, wildcard: string}
+     * @return array{host: string, cloudflare: bool, domain: string, subdomains: string, always: string, waiting: bool, state: array{state: string, code: int, to: string, error: string}|null, message: string, rules: array{steps: list<string>, manual: string}|null, record: string, panel: string, wildcard: string}
      */
     private static function statusData(bool $ask = true): array
     {
@@ -344,6 +344,7 @@ final class EmbedSettings extends FormPage
             'waiting' => $waiting,
             'state' => $state,
             'message' => $state === null ? '' : StatusAddress::message($state, $host),
+            'rules' => $state === null ? null : StatusAddress::rulesSteps($state, $host),
             'record' => $host === '' ? '' : StatusAddress::record($host),
             'panel' => StatusAddress::panelHost(),
             'wildcard' => StatusAddress::wildcard($host),
