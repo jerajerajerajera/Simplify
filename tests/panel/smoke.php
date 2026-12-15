@@ -2743,8 +2743,9 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         if (StatusAddress::rulesSteps(['state' => 'permission', 'code' => 0, 'to' => '', 'error' => StatusAddress::PERMISSION_DNS], 'live.example.com') !== null) {
             throw new RuntimeException('the DNS permission shows the Config Rules steps');
         }
-        $html = view('simplify::embed.status', ['waiting' => false, 'host' => 'live.example.com', 'state' => $result, 'message' => $text, 'rules' => $rules, 'cloudflare' => true, 'record' => '', 'panel' => 'panel.example.com', 'wildcard' => '*.example.com'])->render();
-        if (! str_contains($html, 'data-rules-steps') || ! str_contains($html, StatusAddress::TOKENS_URL)) {
+        // Read, not rendered: rendering a page view outside a request breaks Filament's components for later steps.
+        $view = (string) file_get_contents(dirname(__DIR__, 2).'/resources/views/embed/status.blade.php');
+        if (! str_contains($view, 'data-rules-steps') || ! str_contains($view, 'StatusAddress::TOKENS_URL') || ! str_contains($view, "\$rules['manual']")) {
             throw new RuntimeException('the settings page does not show the Config Rules steps with the link');
         }
         $cf['deny'] = '';
