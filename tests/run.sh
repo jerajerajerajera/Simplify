@@ -82,6 +82,7 @@ node tests/phone-list-players.cjs
 node tests/frame-checkbox.cjs
 node tests/hover-speed.cjs
 node tests/pull-sheet.cjs
+node tests/health-node-lines.cjs
 node tests/theme-hooks.cjs
 node tests/labeled-from.cjs
 node tests/beta-footer.cjs
