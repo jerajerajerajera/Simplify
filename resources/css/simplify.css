@@ -1574,6 +1574,16 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-metric small.s-health-reserved.is-warning { color: var(--s-warn); font-weight: 600; }
 .s-health-metric small.s-health-reserved.is-critical { color: var(--s-danger); font-weight: 600; }
 .s-health-node-silent { grid-column: 2 / -1; color: var(--s-muted); font-size: var(--s-text-sm); }
+/* Every metric shares the same three lines (label and value, meter, Reserved or Used), also Network without a meter and a
+   value that wraps; Network gets the most room so its rate fits on one line (K-B159, Londikk). */
+@media (min-width: 761px) {
+  .s-health-node { grid-template-columns: minmax(120px, .8fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); grid-template-rows: auto auto auto; align-items: start; }
+  .s-health-node-name { grid-row: 1 / 4; align-self: center; }
+  .s-health-node-silent { grid-row: 1 / 4; align-self: center; }
+  .s-health-metric { grid-row: 1 / 4; grid-template-rows: subgrid; row-gap: 4px; }
+  .s-health-metric > small { grid-row: 3; }
+  .s-health-metric-top { align-self: end; }
+}
 .s-health-node-problem { color: var(--s-danger); }
 @media (max-width: 760px) { .s-health-node { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-health-node-name, .s-health-node-silent { grid-column: 1 / -1; } }
 /* Health › System diagnostics (V68): the setup's checks, folded to one line while all pass, open when one is missing. */
