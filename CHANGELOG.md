@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- For developers: ADDONS.md says what a patch, a minor and a major version may change for add-ons, and marks `hostModeDefault()` as deprecated (it stays through 2.x). A check now fails when the parameters or the return type of a public add-on method change.
 - Embed: the website side of the list is now a promise for all of 2.x: the code to paste, its `data-*` attributes, the `::part()` names, the `--simplify-embed-*` variables, the fields of `servers.json`, and `/status` with its RSS feed (README, "Embed on your website: what stays"; `tests/embed.names`).
 - Fixed: admin › Health › Nodes lines up every column of a node (label and value, bar, Reserved or Used), Network included. Thanks to Londikk.
 - Faster: the overview's refresh every 15 seconds now only writes the numbers that changed instead of drawing every card again, so a hover in that moment no longer waits for it (about 40% less work per refresh in our test panel).
