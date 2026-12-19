@@ -219,6 +219,19 @@ Alerts for incidents that are not planned:
 - **Bell**: root admins get each incident in Pelican's bell, and on their devices when Updates is on under
   Notifications.
 
+### Embed on your website: what stays
+
+Websites build on the list, so its website side stays the same for all of Simplify 2.x: the code to paste from
+Settings › Website (`<div id="simplify-servers">` with `/simplify/embed.js`, or the iframe on `/simplify/embed`), its
+`data-*` attributes (`style`, `accent`, `corners`, `players`, `modpack`, `join`, `uptime`, `server`, `servers`, `game`,
+`target`, `incidents`) and the iframe's query, the `::part()` names (`list`, `card`, `card-down`, `icon`, `name`,
+`state` and `state-<state>`, `join`, `uptime`, `banner`, `incidents`, `incident`, `upcoming`, `upcoming-item`), the
+`--simplify-embed-*` variables, the fields of `/simplify/embed/servers.json`, and the addresses `/status` and
+`/status/feed.xml` (or `/` and `/feed.xml` on the status page's own address). New ones may come in a minor version.
+One is renamed or removed only after a deprecation of at least one release, noted in the CHANGELOG, and never within
+2.x without the old name still working. The full list is `tests/embed.names`; `tests/embed-names.php` fails when one
+is gone.
+
 ## Add-ons
 
 Anyone can build an add-on: it is a normal Pelican plugin that also shows up inside Simplify when Simplify is
