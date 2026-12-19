@@ -264,18 +264,21 @@ jobs:
           (cd lab/panel-moved && php artisan tinker --execute="DB::table('simplify_settings')->insert(['key' => 'support_url', 'value' => json_encode('https://example.com/kept')]);")
           plugin/tests/lab/lab.sh smoke moved simplify
       # P-39: this core must not break an add-on that is already out. The newest release of each add-on (not its main)
-      # goes on the same panel, all together as on a real panel, and each runs its own panel smoke.
+      # goes on the same panel next to this core and runs its own panel smoke. One at a time, as in the add-on's own
+      # CI: a smoke checks what its add-on does without the others (Explain: no ticket link without Hosting), and a
+      # plugin that is only turned off still has its classes, so its folder leaves the panel afterwards.
       - name: Released add-ons on this core
         run: |
+          mkdir -p addons lab/off
           for repo in Simplify-EggUpdates Simplify-Explain Simplify-Hosting Simplify-ServerMaker Simplify-Themes Simplify-Toolkit; do
             tag="$(git -c versionsort.suffix=- ls-remote --tags --refs --sort=-v:refname "https://github.com/jerajerajerajera/$repo.git" 'v*' | head -n 1 | sed 's#.*refs/tags/##')"
             git clone --quiet --depth 1 --branch "$tag" "https://github.com/jerajerajerajera/$repo.git" "addons/$repo"
-            echo "$repo $tag"
-          done
-          plugin/tests/lab/lab.sh plugins moved addons/*
-          for id in simplify-eggupdates simplify-explain simplify-hosting simplify-servermaker simplify-themes simplify-toolkit; do
-            echo "::group::$id"
+            id="$(php -r 'echo json_decode(file_get_contents($argv[1]."/plugin.json"), true)["id"];' "addons/$repo")"
+            echo "::group::$repo $tag"
+            plugin/tests/lab/lab.sh plugins moved "addons/$repo"
             plugin/tests/lab/lab.sh smoke moved "$id"
+            mv "lab/panel-moved/plugins/$id" "lab/off/$id"
+            (cd lab/panel-moved && php artisan optimize:clear >/dev/null)
             echo "::endgroup::"
           done
       - name: What the parts of the walk said
