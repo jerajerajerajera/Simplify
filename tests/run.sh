@@ -36,6 +36,7 @@ php tests/announcements-email.php
 php tests/mail-look.php
 php tests/sftp-url.php
 php tests/embed.php
+php tests/embed-names.php
 php tests/picture.php
 php tests/upload-limit.php
 php tests/plugin-feeds.php
