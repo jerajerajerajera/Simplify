@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- For developers: ADDONS.md says what a patch, a minor and a major version may change for add-ons, and marks `hostModeDefault()` as deprecated (it stays through 2.x). A check now fails when the parameters or the return type of a public add-on method change.
 - Fixed: admin › Health › Nodes lines up every column of a node (label and value, bar, Reserved or Used), Network included. Thanks to Londikk.
 - Faster: the overview's refresh every 15 seconds now only writes the numbers that changed instead of drawing every card again, so a hover in that moment no longer waits for it (about 40% less work per refresh in our test panel).
 - A server card's border and the editable server name now light up at once under the mouse, like the buttons since rc.6, and the power buttons slide in faster (0.15 s instead of 0.25 s); fading back stays soft and touch screens keep their timing.

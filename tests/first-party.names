@@ -1,0 +1,36 @@
+# Names in Simplify's own code that are not public API (ADDONS.md, resources/theme-hooks.json), but that a released
+# add-on of ours builds on: name | who, as of which release. tests/public-api.php fails when one leaves the code.
+# Before you rename or remove one: release those add-ons without it first (docs/koppelingen.md, "Mee moeten"), or move
+# the name to the public list. A line goes only when no supported release of that add-on uses the name any more.
+ps-frame | simplify-servermaker 2.0.0-rc.6, simplify-themes 2.0.0-rc.4 (html class: the page is inside Simplify's frame)
+ps-shell | simplify-themes 2.0.0-rc.4 (html class)
+ps-shell-menu | simplify-themes 2.0.0-rc.4 (html class)
+ps-oled | simplify-themes 2.0.0-rc.4 (html class)
+ps-ui | simplify-themes 2.0.0-rc.4
+ps-panel | simplify-themes 2.0.0-rc.4
+ps-admin-side | simplify-themes 2.0.0-rc.4
+ps-host-side | simplify-themes 2.0.0-rc.4
+ps-host-group-head | simplify-themes 2.0.0-rc.4
+ps-host-health-bar | simplify-themes 2.0.0-rc.4
+ps-card-head | simplify-themes 2.0.0-rc.4
+ps-card-bottom | simplify-themes 2.0.0-rc.4
+ps-card-title-row | simplify-themes 2.0.0-rc.4
+ps-card-badges | simplify-themes 2.0.0-rc.4
+ps-card-icons | simplify-themes 2.0.0-rc.4
+ps-card-graph | simplify-themes 2.0.0-rc.4
+ps-card-mini-metric | simplify-themes 2.0.0-rc.4
+ps-card-usage | simplify-themes 2.0.0-rc.4
+ps-card-usage-label | simplify-themes 2.0.0-rc.4
+ps-server-open | simplify-themes 2.0.0-rc.4
+ps-incoming | simplify-themes 2.0.0-rc.4
+ps-offline-artwork | simplify-themes 2.0.0-rc.4
+ps-season-cake | simplify-themes 2.0.0-rc.4
+data-ps-footer | simplify-themes 2.0.0-rc.4
+--ps-offline | simplify-themes 2.0.0-rc.4 (set by a theme; CHANGELOG 2.0.0-rc.6)
+--ps-tone | simplify-themes 2.0.0-rc.4
+--ps-power-room | simplify-themes 2.0.0-rc.4
+ps-fit | simplify-toolkit 2.0.0-rc.6
+ps-server-top | simplify-toolkit 2.0.0-rc.6
+s-unsaved | simplify-servermaker 2.0.0-rc.6
+simplify_legacy | simplify-servermaker 2.0.0-rc.6 (session key and query parameter of the legacy panel)
+simplify_embed | simplify-servermaker 2.0.0-rc.6 (query parameter of a page inside Simplify's frame)

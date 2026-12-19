@@ -30,7 +30,10 @@ Then rename it and add what you need from the sections below.
   go is first marked "Deprecated" on this page for at least one release, and only goes in a new major version.
 - **Is Simplify there?** `class_exists(\Simplify\Core\Addons\Addon::class)`. For something newer than your oldest
   supported Simplify, check the version (`Addon::API >= 8`) or the method (`method_exists(...)`), as each part says.
-- `tests/public-api.php` in Simplify's CI fails when a name on this page disappears from the code.
+- **Version numbers** say the same from 2.0.0 on: a patch (2.0.x) only fixes, a minor (2.x.0) may add to this page, and
+  only a major (3.0.0) may remove or change what is on it.
+- `tests/public-api.php` in Simplify's CI fails when a name on this page disappears from the code, or when the
+  parameters or the return type of a public method change (`tests/public-api.signatures`).
 
 ## 1. Tag your add-on class
 
@@ -85,7 +88,7 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `serverInfo(Server $server): array` | `[]` | players, max_players, motd, version and icon of a running game, on the server's card and page (since 1.1, API 2) |
 | `serverLinks(Server $server): list<Button>` | `[]` | links in the ⋯ menu of the server page, opened in a new tab (since 1.1, API 2); a `primary` link also shows on a suspended server's card for its owner, under a line that the hoster paused it (since 1.5.5) |
 | `customerLinks(User $user): list<Button>` | `[]` | links for customers (not admins) beside a greeting at the top of the overview; the panel's support link follows (since 1.1, API 2). A link with an `icon` (a Tabler name such as `tabler-receipt`) is also an icon button in the account menu, before Support, for everyone it is given to |
-| `hostModeDefault(): bool` | `false` | No effect since the Admin page (every admin has it); kept so add-ons that override it still load (since 1.1, API 2) |
+| `hostModeDefault(): bool` | `false` | **Deprecated** since 2.0: no effect since the Admin page (every admin has it). It stays through 2.x so add-ons that override it still load, and goes in 3.0; do not use it in a new add-on (since 1.1, API 2) |
 | `setupFields(): list<Component>` | `[]` | your most important settings as Filament fields in the last step of Simplify's setup, so a new panel is set up in one go (since 1.3, API 3) |
 | `setupState(): array` | `[]` | the current values for those fields, by field name (since 1.3, API 3) |
 | `saveSetup(array $state): void` | nothing | saves what the setup asked, by field name (since 1.3, API 3) |
@@ -160,7 +163,7 @@ without notice**, so a theme keeps working after an update.
 ## Rules
 
 - New methods are only ever added with a default, so an add-on keeps working when Simplify updates. A test in Simplify's CI fails when a method without a default is added.
-- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`), 18 since 2.0 (variables per block: `--ps-brand-logo-width`, `--ps-admin-menu-width`, `--ps-server-menu-width`, `--ps-server-card-pad`, `--ps-stat-value-size`). It goes up by one whenever something is added to or removed from this page.
+- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`), 18 since 2.0 (variables per block: `--ps-brand-logo-width`, `--ps-admin-menu-width`, `--ps-server-menu-width`, `--ps-server-card-pad`, `--ps-stat-value-size`). It goes up by one whenever something is added to this page; within 2.x nothing is removed from it (7 was the last removal, before 2.0.0).
 - A newer add-on on an older Simplify just works: Simplify never calls the methods it does not know yet. Check `defined(Addon::class.'::API') ? Addon::API : 1` only when your add-on wants to show something different on an older core.
 - If your add-on throws, Simplify reports the error and leaves your add-on out. It never breaks a Simplify page.
 - Install other plugins only from the Pelican Hub, and list every outside service you call in your README.
@@ -207,6 +210,7 @@ Use the number below as `$navigationSort` for your add-on's main admin page (its
 | Embed (core) | 30 |
 | Explain | 40 |
 | Hosting | 50 |
+| Themes | 60 |
 | Server Maker | 80 |
 | Subdomains (core) | 90 |
 | Toolkit | 95 |
