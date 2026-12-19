@@ -77,6 +77,59 @@ foreach ($example->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
     $check(method_exists(Addon::class, $method->name), 'the example only overrides Addon methods, not '.$method->name.'()');
 }
 
+// The shape of every public method: a changed parameter, type or default breaks an add-on that calls or overrides it
+// (a method an add-on overrides with another signature is a fatal error in PHP). tests/public-api.signatures holds each
+// one as it was promised; a line there never changes within 2.x, new ones are added.
+$signature = function (string $file, string $name) use ($root): ?string {
+    $code = (string) file_get_contents($root.'/'.$file);
+    if (ctype_upper($name[0])) {
+        return preg_match('/public const '.$name.'\b/', $code) ? 'const' : null;
+    }
+    if (! preg_match('/public (?:static )?function '.$name.'\(([^{;]*?)\)(\s*:\s*[^\s{;]+)?\s*(?:\{|;)/s', $code, $found)) {
+        return null;
+    }
+    $parameters = trim((string) preg_replace('/\s+/', ' ', $found[1]));
+    $parameters = (string) preg_replace('/\b(?:public|protected|private|readonly) /', '', rtrim($parameters, ', '));
+
+    return '('.$parameters.')'.(isset($found[2]) ? ': '.trim($found[2], ": \n") : '');
+};
+$now = [];
+foreach ((new ReflectionClass(Addon::class))->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
+    $now['Addon::'.$method->name] = $signature('src/Addons/Addon.php', $method->name);
+}
+$now['Button::__construct'] = $signature('src/Addons/Button.php', '__construct');
+$now['ThemeHooks::all'] = $signature('src/Themes/ThemeHooks.php', 'all');
+foreach ($helpers as $file => $names) {
+    foreach ($names as $name) {
+        $now[basename($file, '.php').'::'.$name] = $signature($file, $name);
+    }
+}
+$kept = [];
+foreach (file($root.'/tests/public-api.signatures', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+    if ($line[0] !== '#') {
+        [$name, $shape] = explode(' ', $line, 2);
+        $kept[$name] = $shape;
+    }
+}
+$lowest = (int) ($kept['Addon::API>='] ?? 0);
+unset($kept['Addon::API>=']);
+foreach ($kept as $name => $shape) {
+    $check(($now[$name] ?? null) === $shape, "$name is still $shape (tests/public-api.signatures), not ".($now[$name] ?? 'gone'));
+}
+foreach ($now as $name => $shape) {
+    $check(isset($kept[$name]), "$name is in tests/public-api.signatures (add the line: $name $shape)");
+}
+$check($lowest > 0 && $lowest <= Addon::API, 'Addon::API never goes down: at least '.$lowest.' (tests/public-api.signatures)');
+
+// Names that are not public API, but that a released add-on of ours builds on (tests/first-party.names: the name and
+// who uses it). They stay in the code until those add-ons have a release without them; then the line goes.
+foreach (file($root.'/tests/first-party.names', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+    if ($line[0] !== '#') {
+        [$name, $users] = array_map('trim', explode('|', $line, 2));
+        $check((bool) preg_match('/(?<![\w-])'.preg_quote($name, '/').'(?![\w-])/', $code), "the code still has $name, which $users builds on (tests/first-party.names)");
+    }
+}
+
 if ($failures) {
     echo "FAIL public add-on API:\n  ".implode("\n  ", $failures)."\n";
     exit(1);

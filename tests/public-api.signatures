@@ -1,0 +1,52 @@
+# The shape of every public method of the add-on API (ADDONS.md), as promised for Simplify 2.x: name, parameters with
+# their names, types and defaults, and the return type. tests/public-api.php fails when one differs from the code.
+# A line here never changes or goes within 2.x; a new method gets a new line. The last line is the lowest Addon::API.
+Addon::id (): string
+Addon::name (): string
+Addon::description (): string
+Addon::icon (): string
+Addon::dashboardActions (): array
+Addon::settingsUrl (): ?string
+Addon::settingsForm (): ?string
+Addon::hiddenServerPrefixes (): array
+Addon::tileBadges (Server $server): array
+Addon::serverInfo (Server $server): array
+Addon::serverLinks (Server $server): array
+Addon::customerLinks (User $user): array
+Addon::accountPages (User $user): array
+Addon::connections (User $user): array
+Addon::hostModeDefault (): bool
+Addon::startUrl (User $user): ?string
+Addon::serverTabs (): array
+Addon::replacedServerPages (): array
+Addon::lockedServer (Server $server): ?array
+Addon::setupFields (): array
+Addon::setupState (): array
+Addon::saveSetup (array $state): void
+Addon::statusPageHead (): string
+Addon::statusPageBody (): string
+Addon::overviewDefaults (?User $user): array
+Addon::mailAccent (): ?string
+Addon::themeHooks (): array
+Button::__construct (string $label, string $url, ?string $icon = null, bool $primary = false)
+ThemeHooks::all (): array
+Subdomains::ready (): bool
+Subdomains::domain (): string
+Subdomains::check (string $name, ?string $uuid = null): ?string
+Subdomains::suggest (string $serverName, ?string $uuid = null): string
+Subdomains::allocationFor (int $nodeId): ?int
+Subdomains::address (Server $server): ?string
+Subdomains::gameAddress (Server $server): ?string
+Subdomains::state (Server $server): array
+Subdomains::request (Server $server, string $name): void
+Looks::for (Server $server): array
+Looks::save (Server $server, ?string $color, string|false|null $banner): void
+Looks::COLORS const
+Looks::DIRECTORY const
+PanelSettings::friendsMode (): bool
+PanelSettings::supportUrl (): ?string
+EmbedServers::visible (Server $server): bool
+EmbedServers::setVisible (Server $server, bool $visible): void
+HostHealth::cached (): array
+Settings::addonUrl (string $id): string
+Addon::API>= 18
