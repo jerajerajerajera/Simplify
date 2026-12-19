@@ -2501,6 +2501,11 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
     }
     $before = EmbedOptions::all();
     EmbedServers::replace([]);
+    // This step is the panel without Cloudflare. A panel updated from PelicanSimplify 0.7.0 has its token taken over
+    // (checks.yml, from070): put it aside, so Save asks Cloudflare nothing and the steps by hand show (K-B160).
+    $token = DB::table(SubdomainSettings::TABLE)->where('key', 'token')->value('value');
+    DB::table(SubdomainSettings::TABLE)->where('key', 'token')->delete();
+    SubdomainSettings::flush();
     try {
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
         $page = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)
@@ -2755,6 +2760,10 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         }
         StatusAddress::forget('status.example.com');
     } finally {
+        if ($token !== null) {
+            DB::table(SubdomainSettings::TABLE)->insert(['key' => 'token', 'value' => $token]);
+            SubdomainSettings::flush();
+        }
         EmbedOptions::save($before);
         StatusAddress::forget();
         DB::table(Uptime::TABLE)->where('server_id', $server->id)->delete();
