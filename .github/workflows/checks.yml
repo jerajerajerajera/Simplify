@@ -224,7 +224,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     name: simulation (moved from Pterodactyl, Redis)
     services:
       mariadb:
@@ -263,6 +263,21 @@ jobs:
           # As in panel-smoke: a panel that already has a setting but never finished the setup.
           (cd lab/panel-moved && php artisan tinker --execute="DB::table('simplify_settings')->insert(['key' => 'support_url', 'value' => json_encode('https://example.com/kept')]);")
           plugin/tests/lab/lab.sh smoke moved simplify
+      # P-39: this core must not break an add-on that is already out. The newest release of each add-on (not its main)
+      # goes on the same panel, all together as on a real panel, and each runs its own panel smoke.
+      - name: Released add-ons on this core
+        run: |
+          for repo in Simplify-EggUpdates Simplify-Explain Simplify-Hosting Simplify-ServerMaker Simplify-Themes Simplify-Toolkit; do
+            tag="$(git -c versionsort.suffix=- ls-remote --tags --refs --sort=-v:refname "https://github.com/jerajerajerajera/$repo.git" 'v*' | head -n 1 | sed 's#.*refs/tags/##')"
+            git clone --quiet --depth 1 --branch "$tag" "https://github.com/jerajerajerajera/$repo.git" "addons/$repo"
+            echo "$repo $tag"
+          done
+          plugin/tests/lab/lab.sh plugins moved addons/*
+          for id in simplify-eggupdates simplify-explain simplify-hosting simplify-servermaker simplify-themes simplify-toolkit; do
+            echo "::group::$id"
+            plugin/tests/lab/lab.sh smoke moved "$id"
+            echo "::endgroup::"
+          done
       - name: What the parts of the walk said
         if: failure()
         run: tail -n 30 lab/out/moved/*.txt | cut -c1-600 || true
