@@ -122,6 +122,8 @@ return [
         'memory' => 'Bộ nhớ',
         'network_usage' => 'Sử dụng mạng',
         'the_browser_blocked_the_new_window' => 'Trình duyệt đã chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên cho panel này để mở console riêng.',
+        'console_latest' => 'Mới nhất',
+        'console_new_lines' => ':count dòng mới',
         'force_stop_title' => 'Buộc dừng máy chủ này?',
         'force_stop_message' => 'Máy chủ dừng ngay lập tức. Tiến trình chưa lưu có thể bị mất.',
         'not_reported' => 'Không có báo cáo',

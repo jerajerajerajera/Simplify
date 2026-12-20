@@ -54,6 +54,40 @@
     }, { passive: true, capture: true });
     element.addEventListener('touchcancel', () => { y = null; }, { passive: true, capture: true });
   };
+  /* Back to the newest line (Jeroen 20-12): once you scroll up in the output, a button in its bottom corner says how many
+     lines came in since (or "Latest") and takes you back down. It goes away at the bottom, also when you scroll there
+     yourself. xterm keeps its place while you read, so without it a busy server ran on out of sight. */
+  const latestButton = (terminal, element) => {
+    if (!element || element.querySelector(':scope > .ps-console-latest')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ps-console-latest';
+    button.hidden = true;
+    button.innerHTML = '<svg aria-hidden="true"><use href="#ps-arrow-down"/></svg><span></span>';
+    element.append(button);
+    let fresh = 0, frame = 0;
+    // More than a row from the bottom: a row is the margin a resize or a half-drawn line can leave.
+    const away = () => { const buffer = terminal.buffer?.active; return !!buffer && buffer.baseY - buffer.viewportY > 1; };
+    const draw = () => {
+      frame = 0;
+      const up = away();
+      if (!up) fresh = 0;
+      button.hidden = !up;
+      button.lastChild.textContent = fresh > 0 ? window.Simplify.tc('dashboard.console_new_lines', fresh) : t('dashboard.console_latest');
+    };
+    const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    terminal.onLineFeed?.(() => { if (away()) fresh++; later(); });
+    terminal.onScroll?.(later);
+    terminal.onResize?.(later);
+    // A mouse wheel, the scrollbar or a finger (touchScroll) move the output without always telling the terminal's events.
+    for (const type of ['wheel', 'scroll', 'touchmove', 'keyup']) element.addEventListener(type, later, { passive: true, capture: true });
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      terminal.scrollToBottom();
+      fresh = 0;
+      draw();
+    });
+  };
   /* Pelican's console paints its output on a half see-through background of its own, which the card shows as a lighter
      box inside the box. Its terminal is made with a clear background instead, so the card's colour runs underneath. */
   const clearTerminal = (xterm) => {
@@ -66,6 +100,7 @@
       open(parent) {
         super.open(parent);
         try { touchScroll(this, this.element || parent); } catch {}
+        try { latestButton(this, this.element || parent); } catch {}
       }
     }
     Terminal.simplifyClear = true;

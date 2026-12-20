@@ -122,6 +122,8 @@ return [
         'memory' => 'Pamięć',
         'network_usage' => 'Użycie sieci',
         'the_browser_blocked_the_new_window' => 'Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna dla tego panelu, aby otworzyć konsolę osobno.',
+        'console_latest' => 'Najnowsze',
+        'console_new_lines' => 'Nowe wiersze: :count|Nowe wiersze: :count|Nowe wiersze: :count',
         'force_stop_title' => 'Wymusić zatrzymanie tego serwera?',
         'force_stop_message' => 'Serwer zatrzyma się natychmiast. Niezapisany postęp może zostać utracony.',
         'not_reported' => 'Brak danych',

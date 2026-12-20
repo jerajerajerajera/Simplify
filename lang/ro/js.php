@@ -122,6 +122,8 @@ return [
         'memory' => 'Memorie',
         'network_usage' => 'Utilizare rețea',
         'the_browser_blocked_the_new_window' => 'Browserul a blocat fereastra nouă. Permiteți ferestrele pop-up pentru acest panou pentru a deschide consola separat.',
+        'console_latest' => 'Cele mai noi',
+        'console_new_lines' => ':count linie nouă|:count linii noi|:count de linii noi',
         'force_stop_title' => 'Opriți forțat acest server?',
         'force_stop_message' => 'Serverul se oprește imediat. Progresul nesalvat se poate pierde.',
         'not_reported' => 'Neraportat',

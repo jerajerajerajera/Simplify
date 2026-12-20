@@ -122,6 +122,8 @@ return [
         'memory' => 'Geheugen',
         'network_usage' => 'Netwerkgebruik',
         'the_browser_blocked_the_new_window' => 'De browser blokkeerde het nieuwe venster. Sta pop-ups toe voor dit paneel om de console apart te openen.',
+        'console_latest' => 'Nieuwste',
+        'console_new_lines' => ':count nieuwe regel|:count nieuwe regels',
         'force_stop_title' => 'Deze server geforceerd stoppen?',
         'force_stop_message' => 'De server stopt meteen. Niet-opgeslagen voortgang kan verloren gaan.',
         'not_reported' => 'Niet gemeld',

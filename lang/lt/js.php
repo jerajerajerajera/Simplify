@@ -122,6 +122,8 @@ return [
         'memory' => 'Atmintis',
         'network_usage' => 'Tinklo srautas',
         'the_browser_blocked_the_new_window' => 'Naršyklė užblokavo naują langą. Leiskite iššokančiuosius langus šiam skydeliui, kad konsolę atidarytumėte atskirai.',
+        'console_latest' => 'Naujausi',
+        'console_new_lines' => 'Naujų eilučių: :count|Naujų eilučių: :count|Naujų eilučių: :count',
         'force_stop_title' => 'Priverstinai sustabdyti šį serverį?',
         'force_stop_message' => 'Serveris sustoja iš karto. Neišsaugota pažanga gali būti prarasta.',
         'not_reported' => 'Nepranešta',

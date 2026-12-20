@@ -122,6 +122,8 @@ return [
         'memory' => 'Hukommelse',
         'network_usage' => 'Netværksforbrug',
         'the_browser_blocked_the_new_window' => 'Browseren blokerede det nye vindue. Tillad pop op-vinduer for dette panel for at åbne konsollen separat.',
+        'console_latest' => 'Seneste',
+        'console_new_lines' => ':count ny linje|:count nye linjer',
         'force_stop_title' => 'Tving denne server til at stoppe?',
         'force_stop_message' => 'Serveren stopper med det samme. Ikke-gemt fremskridt kan gå tabt.',
         'not_reported' => 'Ikke rapporteret',

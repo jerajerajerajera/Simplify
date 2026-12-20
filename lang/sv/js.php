@@ -122,6 +122,8 @@ return [
         'memory' => 'Minne',
         'network_usage' => 'Nätverksanvändning',
         'the_browser_blocked_the_new_window' => 'Webbläsaren blockerade det nya fönstret. Tillåt popup-fönster för den här panelen för att öppna konsolen separat.',
+        'console_latest' => 'Senaste',
+        'console_new_lines' => ':count ny rad|:count nya rader',
         'force_stop_title' => 'Tvinga den här servern att stoppa?',
         'force_stop_message' => 'Servern stoppas direkt. Osparade framsteg kan gå förlorade.',
         'not_reported' => 'Inte rapporterat',

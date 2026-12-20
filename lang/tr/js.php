@@ -122,6 +122,8 @@ return [
         'memory' => 'Bellek',
         'network_usage' => 'Ağ kullanımı',
         'the_browser_blocked_the_new_window' => 'Tarayıcı yeni pencereyi engelledi. Konsolu ayrı açmak için bu panelde açılır pencerelere izin ver.',
+        'console_latest' => 'En yeni',
+        'console_new_lines' => ':count yeni satır',
         'force_stop_title' => 'Bu sunucu zorla durdurulsun mu?',
         'force_stop_message' => 'Sunucu hemen durur. Kaydedilmemiş ilerleme kaybolabilir.',
         'not_reported' => 'Bildirilmedi',

@@ -122,6 +122,8 @@ return [
         'memory' => 'Memory',
         'network_usage' => 'Network usage',
         'the_browser_blocked_the_new_window' => 'The browser blocked the new window. Allow pop-ups for this panel to open the console separately.',
+        'console_latest' => 'Latest',
+        'console_new_lines' => ':count new line|:count new lines',
         'force_stop_title' => 'Force stop this server?',
         'force_stop_message' => 'The server stops immediately. Unsaved progress may be lost.',
         'not_reported' => 'Not reported',

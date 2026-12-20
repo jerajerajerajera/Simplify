@@ -122,6 +122,8 @@ return [
         'memory' => '内存',
         'network_usage' => '网络使用',
         'the_browser_blocked_the_new_window' => '浏览器阻止了新窗口。请允许此面板弹出窗口，以便单独打开控制台。',
+        'console_latest' => '最新',
+        'console_new_lines' => '新增 :count 行',
         'force_stop_title' => '强制停止此服务器？',
         'force_stop_message' => '服务器会立即停止。未保存的进度可能会丢失。',
         'not_reported' => '未报告',

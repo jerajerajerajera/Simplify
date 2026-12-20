@@ -122,6 +122,8 @@ return [
         'memory' => 'Memória',
         'network_usage' => 'Hálózathasználat',
         'the_browser_blocked_the_new_window' => 'A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ennél a panelnél, hogy a konzol külön nyíljon meg.',
+        'console_latest' => 'Legújabb',
+        'console_new_lines' => ':count új sor|:count új sor',
         'force_stop_title' => 'Kényszerítve leállítod ezt a szervert?',
         'force_stop_message' => 'A szerver azonnal leáll. A nem mentett előrehaladás elveszhet.',
         'not_reported' => 'Nincs jelentve',

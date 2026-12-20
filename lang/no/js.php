@@ -122,6 +122,8 @@ return [
         'memory' => 'Minne',
         'network_usage' => 'Nettverksbruk',
         'the_browser_blocked_the_new_window' => 'Nettleseren blokkerte det nye vinduet. Tillat popup-vinduer for dette panelet for å åpne konsollen separat.',
+        'console_latest' => 'Nyeste',
+        'console_new_lines' => ':count ny linje|:count nye linjer',
         'force_stop_title' => 'Tvinge denne serveren til å stoppe?',
         'force_stop_message' => 'Serveren stopper umiddelbart. Ulagret fremgang kan gå tapt.',
         'not_reported' => 'Ikke rapportert',

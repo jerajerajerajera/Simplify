@@ -1149,6 +1149,18 @@
       "owner": "simplify"
     },
     {
+      "id": "ps-console-latest",
+      "name": "Back to latest",
+      "page": "server",
+      "class": "ps-console-latest",
+      "does": "The button in the console's bottom corner after you scroll up: new lines since, and back to the newest line",
+      "parts": [],
+      "states": [],
+      "vars": [],
+      "since": 18,
+      "owner": "simplify"
+    },
+    {
       "id": "ps-admin-crumb",
       "name": "Admin page title",
       "page": "admin",
