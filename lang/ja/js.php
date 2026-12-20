@@ -122,6 +122,8 @@ return [
         'memory' => 'メモリ',
         'network_usage' => 'ネットワーク使用量',
         'the_browser_blocked_the_new_window' => 'ブラウザーが新しいウィンドウをブロックしました。コンソールを別ウィンドウで開くには、このパネルのポップアップを許可してください。',
+        'console_latest' => '最新へ',
+        'console_new_lines' => '新しい行 :count 件',
         'force_stop_title' => 'このサーバーを強制停止しますか?',
         'force_stop_message' => 'サーバーはすぐに停止します。保存されていない進行状況が失われる可能性があります。',
         'not_reported' => '未報告',

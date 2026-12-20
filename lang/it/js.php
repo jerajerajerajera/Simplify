@@ -122,6 +122,8 @@ return [
         'memory' => 'Memoria',
         'network_usage' => 'Uso della rete',
         'the_browser_blocked_the_new_window' => 'Il browser ha bloccato la nuova finestra. Consenti i pop-up per questo pannello per aprire la console a parte.',
+        'console_latest' => 'Più recenti',
+        'console_new_lines' => ':count nuova riga|:count nuove righe',
         'force_stop_title' => 'Forzare l\'arresto di questo server?',
         'force_stop_message' => 'Il server si ferma subito. I progressi non salvati potrebbero andare persi.',
         'not_reported' => 'Non segnalato',

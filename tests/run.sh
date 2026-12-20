@@ -57,6 +57,7 @@ node tests/player-count.cjs
 node tests/notify-sheet-height.cjs
 node tests/tabbar-safe-area.cjs
 node tests/console-touch-scroll.cjs
+node tests/console-latest.cjs
 node tests/health-popup-scroll.cjs
 node tests/unsaved.cjs
 node tests/theme-background.cjs

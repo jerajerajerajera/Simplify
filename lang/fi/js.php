@@ -122,6 +122,8 @@ return [
         'memory' => 'Muisti',
         'network_usage' => 'Verkon käyttö',
         'the_browser_blocked_the_new_window' => 'Selain esti uuden ikkunan. Salli ponnahdusikkunat tälle paneelille avataksesi konsolin erikseen.',
+        'console_latest' => 'Uusimmat',
+        'console_new_lines' => ':count uusi rivi|:count uutta riviä',
         'force_stop_title' => 'Pakotetaanko tämän palvelimen pysäytys?',
         'force_stop_message' => 'Palvelin pysähtyy heti. Tallentamaton edistyminen voi kadota.',
         'not_reported' => 'Ei ilmoitettu',

@@ -122,6 +122,8 @@ return [
         'memory' => 'Pamäť',
         'network_usage' => 'Sieťová prevádzka',
         'the_browser_blocked_the_new_window' => 'Prehliadač zablokoval nové okno. Povoľte vyskakovacie okná pre tento panel, ak chcete konzolu otvoriť zvlášť.',
+        'console_latest' => 'Najnovšie',
+        'console_new_lines' => 'Nové riadky: :count|Nové riadky: :count|Nové riadky: :count',
         'force_stop_title' => 'Vynútiť zastavenie tohto servera?',
         'force_stop_message' => 'Server sa okamžite zastaví. Neuložený postup sa môže stratiť.',
         'not_reported' => 'Bez údajov',

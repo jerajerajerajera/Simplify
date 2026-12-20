@@ -122,6 +122,8 @@ return [
         'memory' => 'Memoria',
         'network_usage' => 'Uso de red',
         'the_browser_blocked_the_new_window' => 'El navegador bloqueó la nueva ventana. Permite las ventanas emergentes para este panel para abrir la consola aparte.',
+        'console_latest' => 'Lo último',
+        'console_new_lines' => ':count línea nueva|:count líneas nuevas',
         'force_stop_title' => '¿Forzar la detención de este servidor?',
         'force_stop_message' => 'El servidor se detiene al instante. Puede perderse el progreso sin guardar.',
         'not_reported' => 'Sin datos',

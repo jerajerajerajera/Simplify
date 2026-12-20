@@ -122,6 +122,8 @@ return [
         'memory' => 'Memori',
         'network_usage' => 'Penggunaan jaringan',
         'the_browser_blocked_the_new_window' => 'Browser memblokir jendela baru. Izinkan pop-up untuk panel ini agar konsol dapat dibuka terpisah.',
+        'console_latest' => 'Terbaru',
+        'console_new_lines' => ':count baris baru',
         'force_stop_title' => 'Paksa hentikan server ini?',
         'force_stop_message' => 'Server langsung berhenti. Progres yang belum disimpan bisa hilang.',
         'not_reported' => 'Tidak dilaporkan',

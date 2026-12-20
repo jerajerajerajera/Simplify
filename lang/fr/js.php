@@ -122,6 +122,8 @@ return [
         'memory' => 'Mémoire',
         'network_usage' => 'Utilisation réseau',
         'the_browser_blocked_the_new_window' => 'Le navigateur a bloqué la nouvelle fenêtre. Autorisez les pop-ups pour ce panel afin d’ouvrir la console à part.',
+        'console_latest' => 'Plus récent',
+        'console_new_lines' => ':count nouvelle ligne|:count nouvelles lignes',
         'force_stop_title' => 'Forcer l’arrêt de ce serveur ?',
         'force_stop_message' => 'Le serveur s’arrête immédiatement. La progression non enregistrée peut être perdue.',
         'not_reported' => 'Non indiqué',

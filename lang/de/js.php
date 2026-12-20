@@ -122,6 +122,8 @@ return [
         'memory' => 'Arbeitsspeicher',
         'network_usage' => 'Netzwerknutzung',
         'the_browser_blocked_the_new_window' => 'Der Browser hat das neue Fenster blockiert. Erlaube Pop-ups für dieses Panel, um die Konsole separat zu öffnen.',
+        'console_latest' => 'Neueste',
+        'console_new_lines' => ':count neue Zeile|:count neue Zeilen',
         'force_stop_title' => 'Diesen Server erzwungen stoppen?',
         'force_stop_message' => 'Der Server stoppt sofort. Ungespeicherter Fortschritt kann verloren gehen.',
         'not_reported' => 'Nicht gemeldet',

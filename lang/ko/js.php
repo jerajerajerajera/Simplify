@@ -122,6 +122,8 @@ return [
         'memory' => '메모리',
         'network_usage' => '네트워크 사용량',
         'the_browser_blocked_the_new_window' => '브라우저가 새 창을 차단했습니다. 콘솔을 따로 열려면 이 패널의 팝업을 허용하세요.',
+        'console_latest' => '최신으로',
+        'console_new_lines' => '새 줄 :count개',
         'force_stop_title' => '이 서버를 강제 정지할까요?',
         'force_stop_message' => '서버가 즉시 멈춥니다. 저장되지 않은 진행 상황이 사라질 수 있습니다.',
         'not_reported' => '보고 안 됨',

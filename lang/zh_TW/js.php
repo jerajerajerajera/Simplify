@@ -122,6 +122,8 @@ return [
         'memory' => '記憶體',
         'network_usage' => '網路使用',
         'the_browser_blocked_the_new_window' => '瀏覽器阻止了新視窗。請允許此面板彈出視窗，以便單獨開啟主控台。',
+        'console_latest' => '最新',
+        'console_new_lines' => '新增 :count 行',
         'force_stop_title' => '強制停止此伺服器？',
         'force_stop_message' => '伺服器會立即停止。未儲存的進度可能會丟失。',
         'not_reported' => '未報告',

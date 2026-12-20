@@ -122,6 +122,8 @@ return [
         'memory' => 'Memória',
         'network_usage' => 'Uso de rede',
         'the_browser_blocked_the_new_window' => 'O navegador bloqueou a nova janela. Permita pop-ups para este painel para abrir o console separadamente.',
+        'console_latest' => 'Mais recente',
+        'console_new_lines' => ':count linha nova|:count linhas novas',
         'force_stop_title' => 'Forçar a parada deste servidor?',
         'force_stop_message' => 'O servidor para imediatamente. O progresso não salvo pode ser perdido.',
         'not_reported' => 'Não informado',
