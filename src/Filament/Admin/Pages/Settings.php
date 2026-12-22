@@ -16,6 +16,7 @@ use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Simplify\Core\Addons\Addon;
@@ -200,8 +201,21 @@ final class Settings extends Page implements HasForms
             'key' => 'pelican-'.$key,
             'label' => (string) __('admin/setting.navigation.'.$key),
             'icon' => 'tabler-'.$icon,
-            'url' => PelicanSettings::getUrl(['tab' => $key.'::data::tab'], panel: 'admin'),
+            'url' => self::pelicanTabUrl($key),
         ], array_keys($icons), $icons);
+    }
+
+    /**
+     * A link to one tab of Pelican's own settings (general, captcha, mail, backup, oauth, misc). Filament keys a tab in
+     * the address by the slug of its label in the visitor's language (Tab::setUp: "E-Mail" in German is
+     * "e-mail::data::tab"), so a fixed "mail::data::tab" opened General in every language with another word for it
+     * (K-B161, Markus).
+     */
+    public static function pelicanTabUrl(string $key): string
+    {
+        $slug = Str::slug(Str::transliterate((string) __('admin/setting.navigation.'.$key), strict: true));
+
+        return PelicanSettings::getUrl(['tab' => ($slug !== '' ? $slug : $key).'::data::tab'], panel: 'admin');
     }
 
     /** Removes an uploaded server banner; its servers go back to their automatic scene. */

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Simplify\Core\Announcements\Services;
 
-use App\Filament\Admin\Pages\Settings as PelicanSettings;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -12,6 +11,7 @@ use Illuminate\Support\Facades\URL;
 use Simplify\Core\Announcements\Mail\AnnouncementMail;
 use Simplify\Core\Announcements\Models\Announcement;
 use Simplify\Core\Announcements\Support\Diagnose;
+use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Support\Preferences;
 use Throwable;
 
@@ -57,7 +57,7 @@ final class Email
     public static function settingsUrl(): ?string
     {
         try {
-            return PelicanSettings::getUrl(['tab' => 'mail::data::tab'], panel: 'admin');
+            return Settings::pelicanTabUrl('mail');
         } catch (Throwable) {
             return null;
         }
