@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.8
+
 - Fixed: in another language than English, Settings › E-Mail (and other tabs of Pelican's settings, such as Misc) opened the General tab. The link to the mail settings under Announcements › Email had the same problem. Thanks to Markus.
 
 ## 2.0.0-rc.7
