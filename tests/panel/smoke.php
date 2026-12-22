@@ -1094,6 +1094,28 @@ step('the server menu leaves Pelican\'s Open in Admin out, in every language (K-
     }
     app()->setLocale('en');
 });
+step('Settings: each of Pelican\'s tabs opens on that tab, in every language (K-B161)', function () use ($admin) {
+    // Filament keys a tab in the address by the slug of its label in the visitor's language. A fixed "mail::data::tab"
+    // opened General in German ("E-Mail"), French, Dutch and every other language with another word (Markus).
+    $language = $admin->language;
+    try {
+        foreach (['en', 'de', 'fr', 'nl', 'es'] as $locale) {
+            $admin->forceFill(['language' => $locale])->saveQuietly();
+            app()->setLocale($locale);
+            foreach (['general' => 1, 'captcha' => 2, 'mail' => 3, 'backup' => 4, 'oauth' => 5, 'misc' => 6] as $key => $position) {
+                $url = Settings::pelicanTabUrl($key);
+                $page = visit($admin->fresh(), $url);
+                expectOk($page, $url);
+                if (! preg_match('/activeTab:\s*(\d+)/', $page->getContent(), $match) || (int) $match[1] !== $position) {
+                    throw new RuntimeException("in $locale the $key link opens tab ".($match[1] ?? '?')." instead of $position: $url");
+                }
+            }
+        }
+    } finally {
+        $admin->forceFill(['language' => $language])->saveQuietly();
+        app()->setLocale('en');
+    }
+});
 step('Files: a file\'s Delete is in its menu, not a red button of its own', function () use ($admin, $server) {
     Http::fake([
         '*/files/list-directory*' => Http::response([['name' => 'server.properties', 'created' => '2026-01-01T00:00:00Z', 'modified' => '2026-01-01T00:00:00Z', 'mode' => '-rw-r--r--', 'mode_bits' => '644', 'size' => 120, 'directory' => false, 'file' => true, 'symlink' => false, 'mime' => 'text/plain']]),
