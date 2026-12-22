@@ -1106,8 +1106,12 @@ step('Settings: each of Pelican\'s tabs opens on that tab, in every language (K-
                 $url = Settings::pelicanTabUrl($key);
                 $page = visit($admin->fresh(), $url);
                 expectOk($page, $url);
-                if (! preg_match('/activeTab:\s*(\d+)/', $page->getContent(), $match) || (int) $match[1] !== $position) {
-                    throw new RuntimeException("in $locale the $key link opens tab ".($match[1] ?? '?')." instead of $position: $url");
+                // The tab whose key is in the address opens: on the server (Filament 5.12+) and in the browser (older).
+                preg_match_all('/data-tab-key="([^"]+)"/', $page->getContent(), $match);
+                $keys = array_values(array_unique(array_map('html_entity_decode', $match[1])));
+                parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+                if (($keys[$position - 1] ?? null) !== ($query['tab'] ?? '')) {
+                    throw new RuntimeException("in $locale the $key link asks for tab ".($query['tab'] ?? '?').', the page has '.json_encode($keys));
                 }
             }
         }
