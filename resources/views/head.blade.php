@@ -28,19 +28,23 @@
     document.documentElement.classList.toggle('ps-panel-theme', @js(\Simplify\Core\Support\PanelTheme::active()));
     // Always dark (Settings › Appearance): the dark look for everyone, OLED stays; the own choice is kept for when it is
     // turned off again, only Filament's keys follow (core.js hides the switches by html[data-ps-always-dark]).
-    const simplifyAlwaysDark = @js((bool) \Simplify\Core\Support\PanelSettings::get('always_dark'));
-    document.documentElement.toggleAttribute('data-ps-always-dark', simplifyAlwaysDark);
-    if (simplifyAlwaysDark) document.documentElement.classList.add('dark');
-    try {
-        let choice = localStorage.getItem('pelicanSimplify.theme');
-        if (simplifyAlwaysDark && choice !== 'oled') choice = 'dark';
-        document.documentElement.classList.toggle('ps-oled', choice === 'oled');
-        // Filament 5 sets the class dark from its own key when Alpine starts; Simplify's choice wins (K-B98).
-        if (['light', 'dark', 'oled', 'system'].includes(choice)) {
-            localStorage.setItem('filament:theme:mode', choice === 'oled' ? 'dark' : choice);
-            localStorage.setItem('theme', choice === 'oled' ? 'dark' : choice);
-        }
-    } catch {}
+    // In a block of its own: wire:navigate runs this script again in the same window when the next page's differs (Always
+    // dark just changed, a theme for one part of the panel), and a second const outside it is an error (K-B164).
+    {
+        const simplifyAlwaysDark = @js((bool) \Simplify\Core\Support\PanelSettings::get('always_dark'));
+        document.documentElement.toggleAttribute('data-ps-always-dark', simplifyAlwaysDark);
+        if (simplifyAlwaysDark) document.documentElement.classList.add('dark');
+        try {
+            let choice = localStorage.getItem('pelicanSimplify.theme');
+            if (simplifyAlwaysDark && choice !== 'oled') choice = 'dark';
+            document.documentElement.classList.toggle('ps-oled', choice === 'oled');
+            // Filament 5 sets the class dark from its own key when Alpine starts; Simplify's choice wins (K-B98).
+            if (['light', 'dark', 'oled', 'system'].includes(choice)) {
+                localStorage.setItem('filament:theme:mode', choice === 'oled' ? 'dark' : choice);
+                localStorage.setItem('theme', choice === 'oled' ? 'dark' : choice);
+            }
+        } catch {}
+    }
 </script>
 <script>
     // A page inside host mode's frame drops Pelican's own menus; it keeps that through every link it follows.
