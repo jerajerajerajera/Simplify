@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.9
+
 - Changed: the Admin menu is ordered by what you look for: Servers, Nodes, People, Look, Website, Connections, Settings and System. Whether something belongs to Pelican, Simplify or an add-on no longer matters: every setting of an add-on stands at its subject, such as Billing under Connections, and it is also behind the gear of that add-on under Plugins & add-ons. Every old address still works.
 - Changed: a server's menu has Sharing (it was Users, under Advanced) and, on a server with a modpack, Modpack (with Simplify Toolkit). Address & website moved to Advanced; the pencil beside the address opens it.
 - New: a server's card shows "Update to 1.8.4" when an add-on knows of one, and the name and version of its modpack.
