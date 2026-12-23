@@ -136,7 +136,7 @@ final class Listing
             default => $server->status->value,
         };
         // Pelican refuses every power action then (Power::allowed), so no button offers one (K-B166).
-        $free = $status !== 'suspended' && ! $server->node?->isUnderMaintenance();
+        $free = $status !== 'suspended' && ! $server->node->isUnderMaintenance();
         $minecraft = Games::minecraft($server);
         $info = in_array($status, ['offline', 'installing', 'install failed'], true) ? ['players' => 0] : self::info($server);
         $egg = $server->egg?->icon;
