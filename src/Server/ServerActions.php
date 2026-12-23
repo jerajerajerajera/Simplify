@@ -80,13 +80,16 @@ final class ServerActions
         try {
             $table = $component->getTable();
             foreach ([...$table->getToolbarActions(), ...$table->getHeaderActions()] as $action) {
-                // Files has six: a name on the two that make something and on Upload, or they fill half a phone.
+                // Files has six: a name on the two that make something and on Upload, and on a phone only their icons, or
+                // they push the files themselves off the screen.
                 if ($action instanceof Action && (! $component instanceof ListFiles || in_array($action->getName(), ['new_file', 'new_folder'], true))) {
                     self::name($action);
+                    $component instanceof ListFiles && $action->labeledFrom('md');
                 }
             }
             if ($component instanceof ListFiles && ($upload = $component->getAction('fileUpload')) instanceof Action) {
                 self::name($upload);
+                $upload->labeledFrom('md');
                 // The page asks for it by the name of the method, and would make a new one.
                 (fn () => $this->cachedActions['fileUploadAction'] = $upload)->call($component);
             }
