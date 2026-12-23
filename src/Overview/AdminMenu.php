@@ -43,7 +43,7 @@ final class AdminMenu
         return [];
     }
 
-    /** @return list<array{label: string, items: list<array{key: string, label: string, url: string, icon: string, origin: string}>}> */
+    /** @return list<array{label: string, items: list<array{key: string, label: string, url: string, icon: string, origin: string, class: string}>}> */
     public static function items(): array
     {
         if (! user()?->isAdmin()) {
@@ -75,6 +75,7 @@ final class AdminMenu
                     'url' => $resource ? $class::getUrl('index', panel: 'admin') : $class::getUrl(panel: 'admin'),
                     'icon' => self::ICONS[$name] ?? 'plugins',
                     'origin' => self::origin($class),
+                    'class' => $class,
                 ];
             } catch (Throwable) {
                 continue;

@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Najpierw wpisz token API Cloudflare.',
         'domain_first' => 'Najpierw wpisz domenę.',
-        'refused' => 'Cloudflare odrzucił token: :error. Potrzebuje Zone → DNS → Edit dla tej strefy.',
+        'refused' => 'Cloudflare nie przyjmuje tego tokenu: :error. Skopiuj ponownie cały token albo utwórz nowy z Zone → DNS → Edit dla tej strefy.',
         'works' => 'Token działa. Znaleziono strefę :zone.',
         'unreachable' => 'Nie można połączyć się z Cloudflare. Spróbuj ponownie za chwilę.',
         'cannot_see' => 'Ten token nie widzi :domain. Daj mu dostęp do tej strefy albo sprawdź domenę.',

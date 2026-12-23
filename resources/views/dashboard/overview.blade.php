@@ -100,6 +100,8 @@
                                     <div class="ps-card-motd ps-card-part-motd ps-motd-preview ps-motd-display" x-show="overviewPreferences.showMotd && s.game==='minecraft' && s.motd" x-data="{observer:null,init(){this.observer=new ResizeObserver(()=>this.fitMotd(this.$el));this.observer.observe(this.$el)},destroy(){this.observer?.disconnect()}}" x-effect="s.motd; overviewPreferences.showMotd; $nextTick(()=>fitMotd($el))"><template x-for="(part,index) in motdPreview(s.motd)" :key="index"><span :style="part.style" x-text="part.text"></span></template></div>
                                     {{-- Add-on badges: on cards the first (such as the version) joins game and status in the corner and the rest (such as the address) get the full width under the name; the list shows them all under the name. --}}
                                     <div class="ps-card-extras ps-card-part-extras" x-show="(s.badges || []).length > (overviewView==='grid' ? 1 : 0)"><template x-for="badge in (s.badges || []).slice(overviewView==='grid' ? 1 : 0)" :key="badge"><span class="ps-badge" x-text="badge"></span></template></div>
+                                    {{-- Something to do now, such as "Update to 1.8.4": a label that opens its page (Addon::tileLinks); the card itself opens the server, whose menu has the same page. --}}
+                                    <div class="ps-card-links ps-card-part-links" x-show="(s.tile_links || []).length"><template x-for="link in s.tile_links || []" :key="link.url"><span class="ps-badge ps-card-link" x-on:click.stop="location.href=safeLink(link.url)" x-text="link.label"></span></template></div>
                                 </div>
                                 <div class="ps-card-usage" x-show="overviewMetrics().length || (overviewView==='list' && listPlayers(s))" :class="{'single-metric': overviewMetrics().length===1}">
                                     <template x-for="metric in overviewMetrics()" :key="metric.key">
@@ -165,7 +167,13 @@
                     </div>
                 </template>
             </div>
-            <p x-show="!boot.servers.length" class="ps-empty">{{ $u('no_servers_yet') }}</p>
+            {{-- Nothing yet: what comes next, for who may make a server and for who gets one. --}}
+            <div x-show="!boot.servers.length" class="ps-empty ps-empty-overview">
+                <strong>{{ $u('no_servers_yet') }}</strong>
+                <p x-text="createButtons().length ? @js($u('no_servers_create')) : @js($u('no_servers_wait'))"></p>
+                <button type="button" class="ps-btn is-primary" x-show="createButtons().length" x-on:click="openCreate(null, createButtons()[0]) || (location.href = createButtons()[0].url)"><svg aria-hidden="true"><use href="#ps-plus"/></svg><span>{{ $u('create_server') }}</span></button>
+                <a class="ps-btn" x-show="!createButtons().length && boot.support_url" x-cloak :href="boot.support_url" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ps-question"/></svg><span>{{ $u('support') }}</span></a>
+            </div>
         </div>
     </div>
 

@@ -3,7 +3,9 @@
    Filament page watches "data" by default) and, when its save is not the form's own submit, data-simplify-save with
    the Livewire method. As soon as what it holds differs from what was loaded or last saved, a bar says "Changes made"
    with Discard and Save. Leaving the page with changes asks first: a link, a menu click (wire:navigate), going back,
-   or closing the tab (the browser's own question). Add-ons use the same two attributes; on an older Simplify they do
+   or closing the tab (the browser's own question). With data-simplify-keep="Keep draft" there is no bar while someone
+   works, only that question, with this name on the button that saves: for a form that has a main button of its own
+   (Server Maker's Create server). Add-ons use the same two attributes; on an older Simplify they do
    nothing. */
 (() => {
   if (window.SimplifyUnsaved) return;
@@ -130,7 +132,8 @@
   };
   const refreshBar = () => {
     const dirty = dirtyForms();
-    if (dirty.length) showBar(dirty.some((form) => form.failed) ? 'failed' : 'changes');
+    const failed = dirty.some((form) => form.failed);
+    if (failed || dirty.some((form) => !form.el.dataset.simplifyKeep)) showBar(failed ? 'failed' : 'changes');
     else if (bar) bar.hidden = true;
   };
   const check = () => {
@@ -148,7 +151,7 @@
     form.sent = null;
     form.failed = false;
     form.done = resolve;
-    showBar('changes');
+    if (!form.el.dataset.simplifyKeep) showBar('changes');
     const method = form.el.dataset.simplifySave;
     const wire = livewire(form.el);
     const submit = form.el.matches('form') ? form.el : form.el.querySelector('form') || form.el.closest('form');
@@ -179,6 +182,9 @@
     location.reload();
   };
 
+  /** The name of the button that saves when the one form with changes gives it (data-simplify-keep). */
+  const keepWord = () => { const dirty = dirtyForms(); return dirty.length === 1 ? dirty[0].el.dataset.simplifyKeep || '' : ''; };
+
   /* Leaving ------------------------------------------------------------------------------------------- */
   /** Save, Discard or Cancel before leaving; resolves to 'save', 'discard' or null. */
   const ask = () => new Promise((resolve) => {
@@ -196,7 +202,7 @@
     message.textContent = words('leave_message');
     const foot = document.createElement('footer');
     const close = (value) => { layer.remove(); resolve(value); };
-    foot.append(button(cancelWord(), false, () => close(null)), button(words('discard'), false, () => close('discard')), button(words('save'), true, () => close('save')));
+    foot.append(button(cancelWord(), false, () => close(null)), button(words('discard'), false, () => close('discard')), button(keepWord() || words('save'), true, () => close('save')));
     box.append(title, message, foot);
     layer.append(box);
     layer.addEventListener('click', (event) => event.target === layer && close(null));

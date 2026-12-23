@@ -35,7 +35,7 @@
 | 6 | Create server op het overzicht | De Server Maker opent als Simplify-popup, nooit Pelicans formulier | `create-server` | Echt paneel (met Server Maker) |
 | 7 | Settings: iets wijzigen, dan Save | Na de wijziging "Changes made" met Save; na Save "Settings saved" | `settings` | Auto: "Settings saves from the title bar" |
 | 8 | Settings: iets wijzigen en naar een andere pagina gaan | Eerst de vraag Save of Discard; niets wordt stil opgeslagen of weggegooid | `settings-leave` | Deels auto: audit `unsaved` |
-| 9 | Admin openen | Admin opent op Health; het menu staat in de vaste volgorde (Health, Servers, Nodes, People & roles, Integrations, Simplify settings, Pelican settings, dan Simplify add-ons en Pelican plugins) | `admin-health` | Auto: "Admin opens without a full page load" |
+| 9 | Admin openen | Admin opent op Health; het menu staat in de vaste volgorde op onderwerp (Servers, Nodes, People, Look, Website, Connections, Settings, System, Health, dan wat geen onderwerp heeft) | `admin-health` | Auto: "Admin opens without a full page load" |
 | 10 | Admin › Servers › een server bewerken, Save, terug | Pelicans pagina in de Simplify-schil; Back to Simplify brengt je terug | `admin-servers` | Echt paneel |
 | 11 | De bel openen | De nieuwste melding staat bovenaan; gelezen gaat naar Archived; alle meldingsopties staan in het venster | `notifications` | Echt paneel (echte meldingen) |
 | 12 | Een server met een subdomein: adres kopiëren en in het spel verbinden | Het adres is het subdomein; verbinden werkt | `server-subdomain` | Echt paneel (Cloudflare) |
@@ -62,11 +62,12 @@ Alleen als de add-on geïnstalleerd is. Elke pagina opent binnen Simplify (P-1),
 | Server Maker | SM1 | Create server vanaf het overzicht, het servermenu en Admin › Servers | Elke keer dezelfde Simplify-popup | `create-server` |
 | Server Maker | SM2 | Een Minecraft-server echt aanmaken | De server installeert, de installatiekaart loopt mee, daarna First start met de EULA | `server-first-start` |
 | Toolkit | TK1 | Op een draaiende Minecraft-server: Plugins via het servermenu | Alleen het contentvak laadt; de console staat er bij terugkeer meteen | `toolkit-plugins` |
+| Toolkit | TK3 | Op een server met een modpack: Modpack in het servermenu | Naam en versie van het pack, en Update to … als er een nieuwere is; dezelfde tekst als label op de kaart | `toolkit-modpack` |
 | Toolkit | TK2 | Minecraft-pagina: de MOTD wijzigen, Save | "Changes made", na Save de herstartmelding; terug naar de console zonder herladen | `toolkit-minecraft` |
-| Egg Updates | EU1 | Admin › Simplify add-ons › Egg Updates, Check now | De lijst met updates; een nieuwe versie staat ook in de bel | `eggupdates` |
+| Egg Updates | EU1 | Admin › Servers › Eggs, Check now | De lijst met updates; een nieuwe versie staat ook in de bel | `eggupdates` |
 | Egg Updates | EU2 | Test first bij één egg | De testserver installeert en start, en is daarna weg (ook als de test faalt) | `eggupdates-test-first` |
 | Explain | EX1 | Explain op een console met een echte fout | Oorzaak en stappen in de taal van het paneel | `explain-console` |
-| Explain | EX2 | Settings › Add-ons › Explain, Test | "Works" of een duidelijke fout; de sleutel staat nergens in beeld | `explain-settings` |
+| Explain | EX2 | Admin › Connections › Explain (AI), Test | "Works" of een duidelijke fout; de sleutel staat nergens in beeld | `explain-settings` |
 | Hosting | HO1 | Als klant (geen admin): het overzicht en het ⋯-menu op een serverpagina | De begroeting met de links; Upgrade this server in ⋯ | `hosting-customer` |
 | Hosting | HO2 | Als klant: het accountmenu | Client area als icoon | `account-menu` |
 

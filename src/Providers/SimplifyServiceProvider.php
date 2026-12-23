@@ -42,6 +42,7 @@ use Simplify\Core\Push\PelicanNotices;
 use Simplify\Core\Push\Push;
 use Simplify\Core\Server\FilesMenu;
 use Simplify\Core\Server\Looks;
+use Simplify\Core\Server\ServerActions;
 use Simplify\Core\Subdomains\Console\SyncSubdomains;
 use Simplify\Core\Subdomains\Subdomains;
 use Simplify\Core\Support\Assets;
@@ -143,6 +144,12 @@ final class SimplifyServiceProvider extends ServiceProvider
         // every later request).
         \Livewire\after('mount', fn ($component) => FilesMenu::tidy($component));
         \Livewire\after('hydrate', fn ($component) => FilesMenu::tidy($component));
+        // The other lists of a server: names on buttons, and why a button is off (ServerActions).
+        \Livewire\after('mount', fn ($component) => ServerActions::tidy($component));
+        \Livewire\after('hydrate', fn ($component) => ServerActions::tidy($component));
+        // Plugins: a gear on Simplify's add-ons and the way to the list of them.
+        \Livewire\after('mount', fn ($component) => PluginBatch::settings($component));
+        \Livewire\after('hydrate', fn ($component) => PluginBatch::settings($component));
 
         // A deleted server's records leave Cloudflare after the response, so deleting never waits for it; the sync retries.
         Server::deleted(function (Server $server) {

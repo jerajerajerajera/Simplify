@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Anna ensin Cloudflaren API-tunnus.',
         'domain_first' => 'Anna ensin verkkotunnus.',
-        'refused' => 'Cloudflare hylkäsi tunnuksen: :error. Se tarvitsee oikeuden Zone → DNS → Edit tälle vyöhykkeelle.',
+        'refused' => 'Cloudflare ei hyväksy tätä tunnusta: :error. Kopioi koko tunnus uudelleen tai luo uusi, jossa on Zone → DNS → Edit tälle vyöhykkeelle.',
         'works' => 'Tunnus toimii. Löytyi vyöhyke: :zone.',
         'unreachable' => 'Cloudflareen ei saatu yhteyttä. Yritä hetken päästä uudelleen.',
         'cannot_see' => 'Tämä tunnus ei näe verkkotunnusta :domain. Anna sille pääsy siihen vyöhykkeeseen tai tarkista verkkotunnus.',

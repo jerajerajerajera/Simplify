@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '先に Cloudflare の API トークンを入力してください。',
         'domain_first' => '先にドメインを入力してください。',
-        'refused' => 'Cloudflare がトークンを拒否しました: :error。このゾーンには Zone → DNS → Edit が必要です。',
+        'refused' => 'Cloudflare がこのトークンを受け付けません: :error。トークン全体をもう一度コピーするか、このゾーンの Zone → DNS → Edit 権限で新しく作成してください。',
         'works' => 'トークンは有効です。ゾーン :zone が見つかりました。',
         'unreachable' => 'Cloudflare に接続できません。少ししてからもう一度お試しください。',
         'cannot_see' => 'このトークンでは :domain が見えません。そのゾーンへのアクセスを与えるか、ドメインを確認してください。',

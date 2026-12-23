@@ -58,7 +58,7 @@ final class EmbedSettings extends FormPage
 
     public static function getNavigationLabel(): string
     {
-        return __('simplify::embed.name');
+        return __('simplify::menu.pages.embed');
     }
 
     /** In the Simplify group of Pelican's menu, with the other Simplify add-ons (Simplify's ADDONS.md, "Admin menu"). */
@@ -158,7 +158,7 @@ final class EmbedSettings extends FormPage
                         'panel' => $t('page_logo_panel'),
                         'upload' => $t('page_logo_upload'),
                         'none' => $t('page_logo_none'),
-                    ])->helperText(__('simplify::embed.settings.page_logo_help', ['page' => MenuPath::settings('settings.appearance.tab')])),
+                    ])->helperText(__('simplify::embed.settings.page_logo_help', ['page' => MenuPath::to('look', 'appearance')])),
                     FileUpload::make('page_logo')->label($t('page_logo_file'))
                         ->visible(fn (Get $get) => $get('options.page_logo') === 'upload')
                         ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(512)

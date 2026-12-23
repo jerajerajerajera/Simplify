@@ -32,7 +32,7 @@ final class AutomaticSubdomains extends FormPage
 
     public static function getNavigationLabel(): string
     {
-        return __('simplify::subdomains.title');
+        return __('simplify::menu.pages.subdomains');
     }
 
     /** In the Simplify group of Pelican's menu, with the other Simplify add-ons (Simplify's ADDONS.md, "Admin menu"). */
@@ -74,7 +74,7 @@ final class AutomaticSubdomains extends FormPage
                 ]),
             Section::make(__('simplify::subdomains.settings.cloudflare_token'))
                 // The status page's own address also needs Config Rules (K-B140): said where the token is made.
-                ->description(__('simplify::subdomains.form.token_help').' '.__('simplify::subdomains.form.token_rules', ['page' => MenuPath::settings('embed.name')]))
+                ->description(__('simplify::subdomains.form.token_help').' '.__('simplify::subdomains.form.token_rules', ['page' => MenuPath::to('website', 'embed')]))
                 ->columns(2)
                 ->schema([
                     TextInput::make('token')
@@ -164,7 +164,7 @@ final class AutomaticSubdomains extends FormPage
         );
         $steps = [
             e(__('simplify::subdomains.setup.step_domain')),
-            e(__('simplify::subdomains.setup.step_token')).$link.' '.e(__('simplify::subdomains.form.token_rules', ['page' => MenuPath::settings('embed.name')])),
+            e(__('simplify::subdomains.setup.step_token')).$link.' '.e(__('simplify::subdomains.form.token_rules', ['page' => MenuPath::to('website', 'embed')])),
             e(__('simplify::subdomains.setup.step_test', ['test' => __('simplify::subdomains.form.test')])),
             e(__('simplify::subdomains.setup.step_save', ['save' => __('simplify::settings.save'), 'menu' => __('simplify::subdomains.subdomain')])),
         ];

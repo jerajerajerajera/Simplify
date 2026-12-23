@@ -7,25 +7,31 @@ namespace Simplify\Core\Overview;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 
 /**
- * The admin pages as the groups of Admin tools and host mode: Pelican's pages, Simplify's settings tabs and the add-ons'
- * pages, each once, in a fixed order. Add-ons with a host mode of their own (Simplify-Hosting) read it here too, so the
- * grouping lives in one place.
+ * The admin menu by subject (V71): a line is named after what an admin looks for, never after the plugin that brings it.
+ * Pelican's pages, Simplify's settings and the add-ons' pages (Addon::adminPages) stand together in one group, each
+ * once, in a fixed order. Host mode reads it here too, so the grouping lives in one place.
  */
 final class AdminTree
 {
-    /** Group key, label key, icon, colour and Pelican's pages in it (AdminMenu keys). */
+    /** Group => icon, colour and its pages in order: keys of AdminMenu, Settings::menu() and the add-ons ("page:…"). */
     private const PLAN = [
-        ['servers', 'servers', 'host', '#5fb87a', ['serverresource', 'eggresource', 'mountresource', 'backupresource']],
-        ['nodes', 'nodes', 'monitor', '#5b9cf0', ['noderesource', 'databasehostresource', 'backuphostresource']],
-        ['people', 'people', 'players', '#a78bfa', ['userresource', 'roleresource']],
-        ['integrations', 'integrations', 'link', '#f0a35b', ['apikeyresource', 'webhookresource']],
-        ['panel', 'panel', 'gear', '#94a3b8', ['settings', 'pluginresource', 'listlogs', 'activityresource']],
-        ['extensions', null, 'plugins', '#2dd4bf', []],
-        ['health', 'health', 'heart', '#f87171', ['health']],
+        'servers' => ['host', '#5fb87a', ['serverresource', 'page:create-servers', 'page:new-servers', 'eggresource', 'page:player-counts', 'backupresource', 'mountresource']],
+        'nodes' => ['monitor', '#5b9cf0', ['noderesource', 'databasehostresource', 'backuphostresource']],
+        'people' => ['players', '#a78bfa', ['userresource', 'roleresource', 'announcementresource', 'page:tickets']],
+        'look' => ['palette', '#f472b6', ['settings:appearance', 'page:themes', 'settings:app']],
+        'website' => ['web', '#2dd4bf', ['embedsettings', 'automaticsubdomains']],
+        'connections' => ['link', '#f0a35b', ['page:game-sites', 'page:explain', 'page:billing', 'apikeyresource', 'webhookresource']],
+        // "settings" is Pelican's settings page as one line, for an admin who may open that and not Simplify's.
+        'settings' => ['gear', '#94a3b8', ['settings:general', 'settings:emails', 'settings:pelican-oauth', 'settings:pelican-captcha', 'settings:pelican-backup', 'settings:pelican-general', 'settings:pelican-misc', 'settings']],
+        'system' => ['tool', '#94a3b8', ['pluginresource', 'listlogs', 'activityresource']],
+        'health' => ['heart', '#f87171', ['health']],
     ];
 
+    /** Pelican's pages that hold more here than their own name says (keys of lang menu.pages). */
+    private const LABELS = ['pluginresource' => 'plugins'];
+
     /**
-     * @return list<array{key: string, label: string, icon: string, color: string, pages: list<array<string, mixed>>, apart: bool, single: bool}>
+     * @return list<array{key: string, label: string, icon: string, color: string, pages: list<array<string, mixed>>, aliases: list<array<string, mixed>>, apart: bool, single: bool}>
      */
     public static function build(): array
     {
@@ -33,62 +39,76 @@ final class AdminTree
         return once(function () {
             $items = array_merge(...array_column(AdminMenu::items(), 'items')) ?: [];
 
-            return self::group($items, Settings::canAccess() ? Settings::menu() : []);
+            return self::group($items, Settings::canAccess() ? Settings::menu() : Settings::addonPages(false), Settings::namespaces());
         });
     }
 
     /**
      * @param  list<array<string, mixed>>  $items  AdminMenu items
-     * @param  list<array<string, mixed>>  $menu  Settings::menu() tabs, each with a group (panel, addons or pelican)
-     * @return list<array{key: string, label: string, icon: string, color: string, pages: list<array<string, mixed>>, apart: bool, single: bool}>
+     * @param  list<array<string, mixed>>  $menu  Settings::menu(): lines with a group, and addresses without a line of their own ("under": the key of the line they belong to)
+     * @param  list<string>  $namespaces  add-ons that place their pages themselves; Pelican's menu items of theirs are left out
+     * @return list<array{key: string, label: string, icon: string, color: string, pages: list<array<string, mixed>>, aliases: list<array<string, mixed>>, apart: bool, single: bool}>
      */
-    public static function group(array $items, array $menu): array
+    public static function group(array $items, array $menu, array $namespaces = []): array
     {
-        $label = fn (?string $key) => $key === null ? __('simplify::js.dashboard.other_plugins') : __('simplify::js.dashboard.admin_groups.'.$key);
-        $plan = array_map(fn (array $p) => ['key' => $p[0], 'label' => $label($p[1]), 'icon' => $p[2], 'color' => $p[3], 'keys' => $p[4], 'tabs' => []], self::PLAN);
-        // The settings are leaves of the tree: Simplify's tabs, the add-ons' pages and Pelican's tabs, each in its group.
-        if ($menu !== []) {
-            $tabs = fn (string $group) => array_values(array_map(fn (array $tab) => [...$tab, 'settings' => true], array_filter($menu, fn (array $tab) => ($tab['group'] ?? null) === $group)));
-            $at = array_search('panel', array_column($plan, 'key'), true);
-            // Simplify settings (with the add-on list last), Pelican settings and System above, then apart
-            // under the menu what does not come with Pelican: Simplify add-ons and Pelican plugins (Jeroen 3-11).
-            $list = array_values(array_filter($tabs('addons'), fn (array $tab) => $tab['key'] === 'settings:addons'));
-            array_splice($plan, (int) $at, 1, [
-                ['key' => 'panel', 'label' => $label('settings'), 'icon' => 'gear', 'color' => '#94a3b8', 'keys' => [], 'tabs' => $tabs('panel'), 'last' => $list],
-                ['key' => 'pelican', 'label' => $label('pelican_settings'), 'icon' => 'settings', 'color' => '#5b9cf0', 'keys' => [], 'tabs' => $tabs('pelican')],
-                // Plugins, Panel logs and Activity are no settings: a group of their own (stable check, K-B149).
-                ['key' => 'system', 'label' => $label('system'), 'icon' => 'tool', 'color' => '#94a3b8', 'keys' => ['pluginresource', 'listlogs', 'activityresource'], 'tabs' => []],
-                ['key' => 'addons', 'label' => $label('addons'), 'icon' => 'plugins', 'color' => '#b48cf2', 'keys' => [], 'tabs' => array_values(array_filter($tabs('addons'), fn (array $tab) => $tab['key'] !== 'settings:addons')), 'apart' => true],
-            ]);
-            // Pelican plugins comes after the add-ons.
-            $plan = [...array_filter($plan, fn (array $p) => $p['key'] !== 'extensions'), ...array_filter($plan, fn (array $p) => $p['key'] === 'extensions')];
+        $aliases = array_filter($menu, fn (array $line) => isset($line['under']));
+        $lines = array_values(array_filter($menu, fn (array $line) => ! isset($line['under'])));
+        $placed = fn (array $item) => array_filter($namespaces, fn (string $namespace) => str_starts_with((string) ($item['class'] ?? ''), $namespace)) !== [];
+        $items = array_values(array_filter($items, fn (array $item) => ! $placed($item)));
+        // Pelican's settings are lines of their own then, not one page.
+        if (array_filter($lines, fn (array $line) => str_starts_with((string) $line['key'], 'settings:'))) {
+            $items = array_values(array_filter($items, fn (array $item) => $item['key'] !== 'settings'));
         }
-        $known = [...array_merge(...array_column($plan, 'keys')), 'settings'];
-        // An add-on's settings page that is also in Pelican's menu (Hosting) shows once, under Add-ons; an add-on page
-        // with the same name as the add-on's settings (Server Maker's own page) shows once.
-        $tabUrls = array_column($menu, 'url');
-        $tabLabels = array_column($menu, 'label');
-        $loose = fn (array $item) => ! in_array($item['key'], $known, true) && ! in_array($item['url'], $tabUrls, true);
-        // Simplify's own pages join its settings, the add-ons' other pages join Add-ons: Other plugins is only for plugins
-        // that are not Simplify.
-        $own = fn (string $origin) => array_values(array_filter($items, fn (array $item) => $item['origin'] === $origin && $loose($item) && ! in_array($item['label'], $tabLabels, true)));
-        $extra = ['panel' => $menu === [] ? [] : $own('core'), 'addons' => $own('addon')];
-        $byKey = array_column($items, null, 'key');
-
-        $tree = [];
-        foreach ($plan as $section) {
-            $pages = $section['key'] === 'extensions'
-                ? array_values(array_filter($items, fn (array $item) => $loose($item) && ! ($menu !== [] && $item['origin'] !== '')))
-                : [...$section['tabs'], ...$extra[$section['key']] ?? [], ...array_values(array_filter(array_map(fn (string $key) => $byKey[$key] ?? null, $section['keys']))), ...$section['last'] ?? []];
-            if ($pages !== []) {
-                // The first group of what is not Pelican's own stands apart, under the rest of the menu.
-                $apart = ($section['apart'] ?? false) || ($section['key'] === 'extensions' && ! in_array(true, array_column($tree, 'apart'), true));
-                // A group with one page opens that page under the group's name; a plugin or an add-on always shows its own
-                // name, so Pelican plugins and Simplify add-ons stay a group even with one page (P-20, K-B97).
-                $single = count($pages) === 1 && ! in_array($section['key'], ['extensions', 'addons'], true);
-                $tree[] = ['key' => $section['key'], 'label' => (string) $section['label'], 'icon' => $section['icon'], 'color' => $section['color'], 'pages' => $pages, 'apart' => $apart, 'single' => $single];
+        $byKey = [...array_column($items, null, 'key'), ...array_column($lines, null, 'key')];
+        foreach (self::LABELS as $key => $name) {
+            if (isset($byKey[$key])) {
+                $byKey[$key]['label'] = __('simplify::menu.pages.'.$name);
             }
         }
+        $known = array_merge(...array_column(self::PLAN, 2));
+        // Lines without a fixed place stand last in the group they ask for, or in Settings.
+        $extra = [];
+        foreach ($lines as $line) {
+            if (! in_array($line['key'], $known, true)) {
+                $extra[isset(self::PLAN[$line['group']]) || $line['group'] === 'addons' ? $line['group'] : 'settings'][] = $line;
+            }
+        }
+        // An add-on that says nothing about its place stands under Simplify add-ons, its settings and its own pages, each
+        // address and each name once. Everything else that Pelican does not know is a Pelican plugin.
+        $taken = fn (array $item) => in_array($item['url'], array_column($lines, 'url'), true);
+        $loose = array_values(array_filter($items, fn (array $item) => ! in_array($item['key'], $known, true) && ! $taken($item)));
+        foreach ($loose as $item) {
+            if ($item['origin'] === 'addon' && ! in_array($item['label'], array_column($extra['addons'] ?? [], 'label'), true)) {
+                $extra['addons'][] = $item;
+            } elseif ($item['origin'] === 'core') {
+                $extra['settings'][] = $item;
+            }
+        }
+
+        $tree = [];
+        $add = function (string $key, string $label, string $icon, string $color, array $pages, bool $apart = false) use (&$tree, $aliases) {
+            if ($pages === []) {
+                return;
+            }
+            $keys = array_column($pages, 'key');
+            $single = count($pages) === 1 && ! in_array($key, ['extensions', 'addons'], true);
+            $tree[] = [
+                'key' => $key, 'label' => $single ? $pages[0]['label'] : $label, 'icon' => $icon, 'color' => $color, 'pages' => $pages,
+                'aliases' => array_values(array_filter($aliases, fn (array $alias) => in_array($alias['under'], $keys, true))),
+                'apart' => $apart,
+                // A group with one page is that page, under its own name: whoever may only answer tickets reads Tickets, not
+                // People (V71). Pelican plugins and Simplify add-ons stay a group even with one page (P-20, K-B97).
+                'single' => $single,
+            ];
+        };
+        foreach (self::PLAN as $key => [$icon, $color, $keys]) {
+            $pages = array_values(array_filter(array_map(fn (string $page) => $byKey[$page] ?? null, $keys)));
+            $add($key, __('simplify::menu.groups.'.$key), $icon, $color, [...$pages, ...$extra[$key] ?? []]);
+        }
+        // Apart, under the rest: what does not come with Pelican and has no subject of its own.
+        $add('addons', __('simplify::menu.groups.addons'), 'plugins', '#b48cf2', $extra['addons'] ?? [], true);
+        $plugins = array_values(array_filter($loose, fn (array $item) => $item['origin'] === ''));
+        $add('extensions', __('simplify::js.dashboard.other_plugins'), 'plugins', '#2dd4bf', $plugins, ($extra['addons'] ?? []) === []);
 
         return $tree;
     }

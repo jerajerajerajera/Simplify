@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Pirmiausia įveskite Cloudflare API raktą.',
         'domain_first' => 'Pirmiausia įveskite domeną.',
-        'refused' => 'Cloudflare atmetė raktą: :error. Jam reikia Zone → DNS → Edit šiai zonai.',
+        'refused' => 'Cloudflare nepriima šio prieigos rakto: :error. Nukopijuokite visą raktą dar kartą arba sukurkite naują su Zone → DNS → Edit šiai zonai.',
         'works' => 'Raktas veikia. Rasta zona :zone.',
         'unreachable' => 'Nepavyko pasiekti Cloudflare. Bandykite dar kartą po akimirkos.',
         'cannot_see' => 'Šis raktas nemato :domain. Suteikite jam prieigą prie tos zonos arba patikrinkite domeną.',

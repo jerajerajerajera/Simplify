@@ -57,7 +57,7 @@
   /** The fresh list, with the objects of the servers that stay; the same array as before while no server came or went. */
   const mergeServers = (current, fresh) => {
     const known = new Map((current || []).map((s) => [s.uuid, s]));
-    const next = fresh.map((s) => (known.has(s.uuid) ? mergeInto(known.get(s.uuid), { ...s, badges: known.get(s.uuid).badges || [] }) : { ...s, badges: [] }));
+    const next = fresh.map((s) => (known.has(s.uuid) ? mergeInto(known.get(s.uuid), { ...s, badges: known.get(s.uuid).badges || [], tile_links: known.get(s.uuid).tile_links || [] }) : { ...s, badges: [], tile_links: [] }));
     return current && next.length === current.length && next.every((s, i) => s === current[i]) ? current : next;
   };
 

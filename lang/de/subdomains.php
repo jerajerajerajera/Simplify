@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Gib zuerst ein Cloudflare-API-Token ein.',
         'domain_first' => 'Gib zuerst die Domain ein.',
-        'refused' => 'Cloudflare hat das Token abgelehnt: :error. Es braucht Zone → DNS → Edit für diese Zone.',
+        'refused' => 'Cloudflare akzeptiert diesen Token nicht: :error. Kopiere den ganzen Token noch einmal oder erstelle einen neuen mit Zone → DNS → Edit für diese Zone.',
         'works' => 'Token funktioniert. Zone :zone gefunden.',
         'unreachable' => 'Cloudflare ist nicht erreichbar. Versuch es gleich noch einmal.',
         'cannot_see' => 'Dieses Token sieht :domain nicht. Gib ihm Zugriff auf diese Zone oder prüfe die Domain.',

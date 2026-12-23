@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Simplify\Core;
 
+use App\Filament\Admin\Pages\Settings as PelicanSettings;
 use App\Models\Server;
 use Filament\Actions\Action;
 use Filament\Contracts\Plugin;
@@ -29,16 +30,20 @@ use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\App\Pages\Connections;
 use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Filament\Server\ServerPage;
+use Simplify\Core\Http\Middleware\AdminStart;
 use Simplify\Core\Http\Middleware\FramePolicy;
 use Simplify\Core\Http\Middleware\LegacyChoice;
 use Simplify\Core\Http\Middleware\LockedServerPages;
 use Simplify\Core\Http\Middleware\MaintenanceGate;
+use Simplify\Core\Http\Middleware\SharingName;
 use Simplify\Core\Http\Middleware\StartPage;
 use Simplify\Core\Push\Push;
+use Simplify\Core\Server\ServerActions;
 use Simplify\Core\Server\ServerMenu;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Support\Brand;
+use Simplify\Core\Support\Legacy;
 use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\WebApp\WebApp;
@@ -92,8 +97,9 @@ final class SimplifyPlugin implements Plugin
             $panel->renderHook(PanelsRenderHook::CONTENT_BEFORE, fn () => self::serverTop());
             $panel->renderHook('panels::head.end', fn () => self::serverTitle());
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn (array $scopes = []) => self::pageTabs($scopes));
+            ServerActions::register();
             // A server an add-on keeps to itself (Addon::lockedServer) has only its console.
-            $panel->tenantMiddleware([LockedServerPages::class]);
+            $panel->tenantMiddleware([LockedServerPages::class, SharingName::class]);
         }
         if (in_array($panel->getId(), ['app', 'admin'], true)) {
             // The Admin page (V52) and the account pages: Pelican's pages inside Simplify, with its header (and on the
@@ -102,6 +108,7 @@ final class SimplifyPlugin implements Plugin
             $panel->renderHook(PanelsRenderHook::LAYOUT_START, fn () => self::adminTop());
         }
         if ($panel->getId() === 'admin') {
+            $panel->middleware([AdminStart::class]);
             $panel->pages([Settings::class, Setup::class, SetupDone::class]);
             if (class_exists(ComponentHook::class)) {
                 Livewire::componentHook(LogColumnsHook::class);
@@ -111,6 +118,7 @@ final class SimplifyPlugin implements Plugin
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => PluginFeeds::warm(), CategoryFilter::PAGE);
         }
         if ($panel->getId() === 'admin') {
+            $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => Settings::canAccess() && ! Legacy::on() ? view('simplify::partials.email-tabs', ['sending' => true])->render() : '', PelicanSettings::class);
             $panel->resources([AnnouncementResource::class]);
         } elseif ($panel->getId() !== 'server') {
             // The announcement bars sit where Pelican shows its own alert banners; a server's pages have them in the
@@ -157,15 +165,20 @@ final class SimplifyPlugin implements Plugin
     }
 
     /**
-     * Backups and Schedules share one menu item (ServerMenu); their pages get a tab for each.
+     * Pages that share one menu item (ServerMenu) get a tab for each: Backups and Schedules, the subdomain and the website.
      *
      * @param  list<string>  $scopes  the page being drawn (Filament passes it, also on Livewire updates)
      */
     private static function pageTabs(array $scopes): string
     {
-        $tabs = ServerMenu::tabs($scopes);
+        foreach (['backups' => 'backups_and_tasks', 'address' => 'address_and_website'] as $group => $label) {
+            $tabs = ServerMenu::tabs($scopes, $group);
+            if (count($tabs) > 1 && ServerMenu::onTabs($tabs)) {
+                return view('simplify::partials.page-tabs', ['tabs' => $tabs, 'label' => __('simplify::dashboard.ui.'.$label)])->render();
+            }
+        }
 
-        return count($tabs) > 1 && ServerMenu::onTabs($tabs) ? view('simplify::partials.page-tabs', ['tabs' => $tabs])->render() : '';
+        return '';
     }
 
     /** Back to Simplify from Pelican's own pages; Simplify's own pages have their own header, a frame has host mode's. */

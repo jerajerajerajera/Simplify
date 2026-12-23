@@ -14,12 +14,16 @@
         here: '',
         path: '',
         crumb: null,
-        // The page name in the breadcrumb opens the other pages of its group (Simplify settings, Pelican settings), in the
+        // The page name in the breadcrumb opens the other pages of its group, for the groups that hold settings, in the
         // menu's own order; it took the place of the row of tabs over the settings (Jeroen 29-11).
         switcher: false,
-        siblings() { return this.crumb?.page && !this.crumb.sub && ['panel', 'pelican'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4]) : []; },
+        siblings() { return this.crumb?.page && !this.crumb.sub && ['look', 'website', 'connections', 'settings'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4] && page[7] === null) : []; },
         go(url) { this.switcher = false; window.Livewire?.navigate ? Livewire.navigate(url) : (location.href = url); },
-        pages: @js(collect($sections)->flatMap(fn ($section) => collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! ($section['single'] ?? false) ? $page['label'] : '', $section['icon'], $section['color']]))->values()),
+        {{-- [group, page, address, group name, page name, icon, colour, name under the page]: an alias is another address of a page. --}}
+        pages: @js(collect($sections)->flatMap(fn ($section) => [
+            ...collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! ($section['single'] ?? false) ? $page['label'] : '', $section['icon'], $section['color'], null]),
+            ...collect($section['aliases'] ?? [])->map(fn ($alias) => [$section['key'], $alias['under'], $alias['url'], $section['label'], ! ($section['single'] ?? false) ? (string) (collect($section['pages'])->firstWhere('key', $alias['under'])['label'] ?? '') : '', $section['icon'], $section['color'], $alias['label']]),
+        ])->values()),
         // Where you are; with `to`, where a click in the menu is taking you, so the menu and the breadcrumb answer at
         // once while that page loads (admin-loading.js shows the loading icon in the page's place).
         locate(slide = false, to = null) {
@@ -45,10 +49,10 @@
             this.switcher = false;
             // On a settings page that is a tab of its own page, the switcher stands for the page's own row of tabs; a page
             // under it (Setup done, an edit page) has no such row and no switcher.
-            document.documentElement.classList.toggle('ps-crumb-tabs', length >= 0 && ['panel', 'pelican'].includes(best[0]) && /[?&]tab=/.test(best[2])
+            document.documentElement.classList.toggle('ps-crumb-tabs', length >= 0 && /[?&]tab=/.test(best[2])
                 && this.path === new URL(best[2], location.origin).pathname.replace(/\/$/, ''));
             this.crumb = length < 0 ? (title ? { key: '', group: title, icon: 'shield', color: 'currentColor', page: '', sub: '' } : null)
-                : { key: best[0], group: best[3], page: best[4], icon: best[5], color: best[6], sub: exact || title === best[4] || title === best[3] ? '' : title };
+                : { key: best[0], group: best[3], page: best[4], icon: best[5], color: best[6], sub: best[7] || (exact || title === best[4] || title === best[3] ? '' : title) };
             // Admin in the bottom bar comes with #menu: the menu as a page (phones). Livewire also sends navigated on the first load.
             // After a tap in the menu (navigated) the menu slides away over the page; on the first load it is just there.
             this.slide(where.hash === '#menu' && this.phone(), slide);
@@ -101,7 +105,9 @@
         <div class="ps-host-side-scroll" wire:navigate:scroll>
             {{-- A section with one page opens it (AdminTree single); the others fold open and shut. Pelican plugins and Simplify add-ons stay a group, so a plugin shows its own name. --}}
             <nav class="ps-host-tree" aria-label="{{ $u('admin_sections') }}">
+                @if (collect($sections)->contains(fn ($section) => ! ($section['single'] ?? false) && $section['key'] !== 'extensions'))
                 <button type="button" class="ps-host-expand" x-on:click="toggleAll()" x-text="all() ? @js($u('collapse_all')) : @js($u('expand_all'))">{{ $u('expand_all') }}</button>
+                @endif
                 @foreach ($sections as $section)
                     <div @class(['ps-host-group', 'is-apart' => $section['apart'] ?? false]) wire:key="section-{{ $section['key'] }}" :class="{'is-open': branches[@js($section['key'])]}" style="--ps-tone: {{ $section['color'] }}">
                         @if ($section['single'] ?? false)

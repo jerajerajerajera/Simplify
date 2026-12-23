@@ -111,6 +111,9 @@ check($required === ['id', 'name'], 'only id() and name() are abstract: '.json_e
 check(is_int(Addon::API) && Addon::API >= 5, 'Addon::API names the contract version');
 $plain->saveSetup(['anything' => true]);
 check($plain->setupFields() === [] && $plain->setupState() === [], 'an add-on asks nothing in the setup unless it wants to');
+// API 19: the defaults leave an add-on where it was: a line of its own, no labels, no pages about the look.
+$bare = new ReflectionClass(Addon::class);
+check(Addon::API >= 19 && $plain->adminPages() === [] && $bare->hasMethod('tileLinks') && $bare->hasMethod('serverSoftware') && $bare->hasMethod('lookPages'), 'an add-on that names no subject changes nothing');
 // API 12: an add-on (a theme) may set the overview's standard layout; the core passes only plain values on.
 check(Addon::API >= 12 && $plain->overviewDefaults(null) === [], 'an add-on sets no standard layout unless it wants to');
 check(OverviewDefaults::merge([['fullWidth' => true, 'columns' => 4, 'cardWidth' => 'normal'], 'not a list', ['cardWidth' => 'wide', 'bad key!' => 1, 'nested' => ['x'], 'long' => str_repeat('a', 21), 'gone' => null]])

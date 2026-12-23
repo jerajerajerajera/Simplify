@@ -901,6 +901,10 @@
           "does": "The other add-on labels"
         },
         {
+          "class": "ps-card-part-links",
+          "does": "Labels that open a page, such as an update"
+        },
+        {
           "class": "ps-card-part-players",
           "does": "The player count"
         },

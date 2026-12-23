@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Először adj meg egy Cloudflare API-tokent.',
         'domain_first' => 'Először add meg a domaint.',
-        'refused' => 'A Cloudflare elutasította a tokent. Hiba: :error. Zone → DNS → Edit jog kell hozzá ennél a zónánál.',
+        'refused' => 'A Cloudflare nem fogadja el ezt a tokent: :error. Másold be újra a teljes tokent, vagy készíts újat Zone → DNS → Edit joggal ehhez a zónához.',
         'works' => 'A token működik. Megtalált zóna: :zone.',
         'unreachable' => 'A Cloudflare nem érhető el. Próbáld újra egy kicsit később.',
         'cannot_see' => 'Ez a token nem látja ezt a domaint: :domain. Adj neki hozzáférést a zónához, vagy ellenőrizd a domaint.',

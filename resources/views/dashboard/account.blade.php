@@ -14,7 +14,7 @@
             <a class="ps-btn is-icon" x-show="boot.connections_url" x-cloak :href="boot.connections_url" wire:navigate data-tip="{{ $u('connections') }}" aria-label="{{ $u('connections') }}"><svg aria-hidden="true"><use href="#ps-link"/></svg></a>
             {{-- Customize Simplify: the theme, the look of the overview and of the server pages, and the server groups. --}}
             {{-- On the Admin page Customize has only the theme: with Always dark there is nothing to customize there. --}}
-            <button type="button" class="ps-btn is-icon" x-show="!(window.SimplifyTheme?.alwaysDark() && $el.closest('.ps-admin-top'))" x-on:click.stop="accountMenu=false; appearanceMenu=true" data-tip="{{ $u('customize') }}" aria-label="{{ $u('customize') }}"><svg aria-hidden="true"><use href="#ps-wand"/></svg></button>
+            <button type="button" class="ps-btn is-icon" x-show="!(window.SimplifyTheme?.alwaysDark() && !(boot.look_pages || []).length && $el.closest('.ps-admin-top'))" x-on:click.stop="accountMenu=false; appearanceMenu=true" data-tip="{{ $u('customize') }}" aria-label="{{ $u('customize') }}"><svg aria-hidden="true"><use href="#ps-wand"/></svg></button>
             {{-- Add-on pages (such as Server Maker's Steam account): Pelican's account panel inside Simplify (AdminTop). --}}
             <template x-for="page in boot.account_pages || []" :key="page.key">
                 <a class="ps-btn is-icon" :href="page.url" wire:navigate :data-tip="page.label" :aria-label="page.label" x-html="page.icon"></a>
@@ -22,7 +22,7 @@
             <template x-for="link in boot.account_links" :key="link.url">
                 <a class="ps-btn is-icon" :href="link.url" target="_blank" rel="noopener" :data-tip="link.label" :aria-label="Simplify.fill(@js($u('opens_in_new_tab')), { label: link.label })" x-html="link.icon"></a>
             </template>
-            <a class="ps-btn is-icon" x-show="boot.support_url" x-cloak :href="boot.support_url" target="_blank" rel="noopener noreferrer" data-tip="{{ $u('support') }}" aria-label="{{ $u('opens_in_new_tab', ['label' => $u('support')]) }}"><svg aria-hidden="true"><use href="#ps-question"/></svg></a>
+            <a class="ps-btn is-icon" x-show="boot.support_url && !boot.help_page" x-cloak :href="boot.support_url" target="_blank" rel="noopener noreferrer" data-tip="{{ $u('support') }}" aria-label="{{ $u('opens_in_new_tab', ['label' => $u('support')]) }}"><svg aria-hidden="true"><use href="#ps-question"/></svg></a>
             {{-- Install app (phones; the top bar has it elsewhere). --}}
             <button type="button" class="ps-btn is-icon ps-phone-only" x-show="installable" x-cloak x-on:click="accountMenu=false; installApp()" data-tip="{{ $u('install_app') }}" aria-label="{{ $u('install_app') }}"><svg aria-hidden="true"><use href="#ps-download"/></svg></button>
             <form method="post" :action="boot.logout_url">@csrf

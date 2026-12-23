@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '먼저 Cloudflare API 토큰을 입력하세요.',
         'domain_first' => '먼저 도메인을 입력하세요.',
-        'refused' => 'Cloudflare가 토큰을 거부했습니다: :error. 이 영역에 Zone → DNS → Edit 권한이 필요합니다.',
+        'refused' => 'Cloudflare가 이 토큰을 받아들이지 않습니다: :error. 토큰 전체를 다시 복사하거나 이 영역에 Zone → DNS → Edit 권한이 있는 새 토큰을 만드세요.',
         'works' => '토큰이 작동합니다. 영역 :zone을(를) 찾았습니다.',
         'unreachable' => 'Cloudflare에 연결할 수 없습니다. 잠시 후 다시 시도하세요.',
         'cannot_see' => '이 토큰으로는 :domain이(가) 보이지 않습니다. 해당 영역에 대한 액세스 권한을 주거나 도메인을 확인하세요.',

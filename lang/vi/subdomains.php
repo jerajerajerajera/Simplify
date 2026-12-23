@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Hãy nhập API token của Cloudflare trước.',
         'domain_first' => 'Hãy nhập tên miền trước.',
-        'refused' => 'Cloudflare từ chối token: :error. Token cần quyền Zone → DNS → Edit cho vùng này.',
+        'refused' => 'Cloudflare không chấp nhận token này: :error. Hãy sao chép lại toàn bộ token hoặc tạo token mới với Zone → DNS → Edit cho vùng này.',
         'works' => 'Token hoạt động. Đã tìm thấy vùng :zone.',
         'unreachable' => 'Không kết nối được Cloudflare. Hãy thử lại sau giây lát.',
         'cannot_see' => 'Token này không thấy :domain. Hãy cấp quyền cho vùng đó hoặc kiểm tra lại tên miền.',
