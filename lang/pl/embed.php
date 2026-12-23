@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo panelu',
         'page_logo_upload' => 'Prześlij',
         'page_logo_none' => 'Brak',
-        'page_logo_help' => 'Logo panelu: to z Settings › Branding.',
+        'page_logo_help' => 'Logo panelu: to z :page.',
         'page_logo_file' => 'Logo dla strony',
         'page_intro' => 'Wstęp',
         'page_intro_help' => 'Zwykły tekst pod tytułem, maksymalnie 300 znaków. Podziały wierszy zostają.',

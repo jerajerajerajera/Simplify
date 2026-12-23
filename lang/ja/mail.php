@@ -40,6 +40,6 @@ return [
     'test_help' => 'このページの今の内容で Pelican のテストメールをあなたに送ります。保存前でも使えます。',
     'test_sent' => 'テストメールを :email に送信中です。',
     'test_failed' => 'テストメールを送れませんでした。',
-    'test_no_mail' => '先にパネルのメールを設定してください（Pelican › Mail）。',
+    'test_no_mail' => '先にパネルのメールを設定してください（:page）。',
     'test_logged' => 'メールがまだ設定されていないため、テストメールはパネルのログに書き込まれました (storage/logs)。',
 ];

@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Paneelin logo',
         'page_logo_upload' => 'Lataa',
         'page_logo_none' => 'Ei mitään',
-        'page_logo_help' => 'Paneelin logo: se, joka on kohdassa Settings › Branding.',
+        'page_logo_help' => 'Paneelin logo: se, joka on kohdassa :page.',
         'page_logo_file' => 'Sivun logo',
         'page_intro' => 'Johdanto',
         'page_intro_help' => 'Pelkkää tekstiä otsikon alla, enintään 300 merkkiä. Rivinvaihdot säilyvät.',

@@ -229,6 +229,8 @@
                 <span><strong class="ps-side-menu-label">{{ $item['label'] }}</strong></span>
             </a>
         @endforeach
+        {{-- Someone who only has the console (or a suspended server) has nothing under Advanced: no empty group (K-B167). --}}
+        @if ($menu['advanced'] !== [])
         <details class="ps-server-menu-more" @if ($onAdvanced) open @endif>
             <summary class="ps-widget"><span class="ps-widget-icon"><svg aria-hidden="true"><use href="#ps-advanced"/></svg></span><span><strong>{{ $u('advanced') }}</strong></span><svg class="ps-server-menu-chevron" aria-hidden="true"><use href="#ps-chevron"/></svg></summary>
             @foreach ($menu['advanced'] as $item)
@@ -238,6 +240,7 @@
                 </a>
             @endforeach
         </details>
+        @endif
     </nav>
     {{-- Phones: the same bottom bar everywhere (V55): Servers, New and Admin for who may use them, and Sections, which
          opens every section of this server as one sheet (V56), Console first. --}}

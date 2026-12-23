@@ -40,6 +40,6 @@ return [
     'test_help' => 'Pošle vám skúšobný e-mail Pelicanu s tým, čo táto stránka teraz ukazuje, aj pred uložením.',
     'test_sent' => 'Skúšobný e-mail je na ceste na :email.',
     'test_failed' => 'Skúšobný e-mail sa nepodarilo odoslať.',
-    'test_no_mail' => 'Najprv nastavte poštu panela (Pelican › Mail).',
+    'test_no_mail' => 'Najprv nastavte poštu panela (:page).',
     'test_logged' => 'E-mail ešte nie je nastavený, preto bol testovací e-mail zapísaný do logu panela (storage/logs).',
 ];

@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Paneellogo',
         'page_logo_upload' => 'Uploaden',
         'page_logo_none' => 'Geen',
-        'page_logo_help' => 'Paneellogo: het logo onder Settings › Branding.',
+        'page_logo_help' => 'Paneellogo: het logo onder :page.',
         'page_logo_file' => 'Logo voor de pagina',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Platte tekst onder de titel, maximaal 300 tekens. Regeleinden blijven.',

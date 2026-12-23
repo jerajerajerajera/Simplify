@@ -40,6 +40,6 @@ return [
     'test_help' => '用本頁目前的內容寄給你 Pelican 的測試郵件，儲存前也可以。',
     'test_sent' => '測試郵件正寄往 :email。',
     'test_failed' => '測試郵件寄送失敗。',
-    'test_no_mail' => '請先設定面板的郵件（Pelican › Mail）。',
+    'test_no_mail' => '請先設定面板的郵件（:page）。',
     'test_logged' => '郵件尚未設定，因此測試郵件已寫入面板日誌 (storage/logs)。',
 ];

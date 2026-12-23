@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Лого на панела',
         'page_logo_upload' => 'Качване',
         'page_logo_none' => 'Без',
-        'page_logo_help' => 'Лого на панела: това от Settings › Branding.',
+        'page_logo_help' => 'Лого на панела: това от :page.',
         'page_logo_file' => 'Лого за страницата',
         'page_intro' => 'Въведение',
         'page_intro_help' => 'Обикновен текст под заглавието, до 300 знака. Новите редове се запазват.',

@@ -40,6 +40,6 @@ return [
     'test_help' => 'Sender Pelicans test-e-mail til dig med det, siden viser nu, også før Gem.',
     'test_sent' => 'En test-e-mail er på vej til :email.',
     'test_failed' => 'Test-e-mailen kunne ikke sendes.',
-    'test_no_mail' => 'Opsæt først panelets mail (Pelican › Mail).',
+    'test_no_mail' => 'Opsæt først panelets mail (:page).',
     'test_logged' => 'Mail er ikke sat op endnu, så testmailen blev skrevet i panelets log (storage/logs).',
 ];

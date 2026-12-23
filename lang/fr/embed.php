@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo du panel',
         'page_logo_upload' => 'Téléverser',
         'page_logo_none' => 'Aucun',
-        'page_logo_help' => 'Logo du panel : celui de Settings › Branding.',
+        'page_logo_help' => 'Logo du panel : celui de :page.',
         'page_logo_file' => 'Logo de la page',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Texte brut sous le titre, 300 caractères au plus. Les retours à la ligne sont gardés.',

@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Panel logója',
         'page_logo_upload' => 'Feltöltés',
         'page_logo_none' => 'Nincs',
-        'page_logo_help' => 'Panel logója: a Settings › Branding alatti.',
+        'page_logo_help' => 'Panel logója: a :page alatti.',
         'page_logo_file' => 'Logó az oldalhoz',
         'page_intro' => 'Bevezető',
         'page_intro_help' => 'Egyszerű szöveg a cím alatt, legfeljebb 300 karakter. A sortörések megmaradnak.',

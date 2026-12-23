@@ -324,6 +324,9 @@
           if (this.installNotify) this.notifyInstalled();
           this.refreshMenu();
         }
+        // During a restore Pelican closes Files, Backups and more as well: the menu and the page's tabs come back (K-B169).
+        if (this.server?.setup === 'restoring_backup' && !server.setup) this.refreshMenu();
+        if (!server.setup) this.returnTabs();
         this.server = server;
         const u = server.usage || {};
         this.record({ cpu: u.cpu_percent, memory: u.memory_bytes, disk: u.disk_bytes, rx: u.network_rx_bytes, tx: u.network_tx_bytes }, Date.now() / 1000);
@@ -405,7 +408,8 @@
         const stats = window.ServerStats, latest = stats?.latest?.();
         const state = stats?.state?.() || this.socketState;
         this.consoleBar(!!state);
-        if (state && state !== this.server.status) this.server = { ...this.server, status: state };
+        // A suspended server stays that, also while Wings reports it as offline (K-B166).
+        if (state && state !== this.server.status && this.server.status !== 'suspended') this.server = { ...this.server, status: state };
         if (!latest || latest.t === this.liveAt) return;
         this.liveAt = latest.t;
         this.record({ cpu: latest.cpu, memory: latest.memory, disk: latest.disk, rx: latest.rx, tx: latest.tx }, latest.t / 1000);
@@ -476,6 +480,18 @@
           }
         } catch {}
       },
+      /**
+       * Backups & tasks without its tabs: the page was drawn while a backup was being put back. A restore can be over
+       * before the card ever sees it, so this looks at the page itself. Drawn again once, with what is typed in it.
+       */
+      returnTabs() {
+        const here = document.querySelector('.ps-server-menu a[aria-current="page"][data-ps-match*=" "]');
+        if (!here || document.querySelector('.ps-page-tabs')) return void (this.tabsAsked = null);
+        if (this.tabsAsked === location.pathname) return;
+        this.tabsAsked = location.pathname;
+        const id = document.querySelector('.fi-page')?.closest('[wire\\:id]')?.getAttribute('wire:id');
+        window.Livewire?.find?.(id)?.$refresh?.();
+      },
       notifyInstalled() {
         const name = this.server?.name;
         try {
@@ -503,7 +519,7 @@
           const server = await wire.refresh();
           if (this.destroyed) return;
           // On the console page the live numbers win; the rest of the card follows the refresh.
-          if (this.onConsole && this.liveAt && !server.setup && !this.server.setup) this.server = { ...server, status: this.server.status };
+          if (this.onConsole && this.liveAt && !server.setup && !this.server.setup && ![server.status, this.server.status].includes('suspended')) this.server = { ...server, status: this.server.status };
           else this.take(server);
         } catch {}
       },

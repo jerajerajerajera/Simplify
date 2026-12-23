@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Panelens logotyp',
         'page_logo_upload' => 'Ladda upp',
         'page_logo_none' => 'Ingen',
-        'page_logo_help' => 'Panelens logotyp: den under Settings › Branding.',
+        'page_logo_help' => 'Panelens logotyp: den under :page.',
         'page_logo_file' => 'Logotyp för sidan',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Ren text under rubriken, högst 300 tecken. Radbrytningar behålls.',

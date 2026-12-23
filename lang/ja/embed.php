@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'パネルのロゴ',
         'page_logo_upload' => 'アップロード',
         'page_logo_none' => 'なし',
-        'page_logo_help' => 'パネルのロゴ: Settings › Branding のもの。',
+        'page_logo_help' => 'パネルのロゴ: :page のもの。',
         'page_logo_file' => 'ページ用のロゴ',
         'page_intro' => '紹介文',
         'page_intro_help' => 'タイトルの下に表示するプレーンテキスト、300 文字まで。改行はそのまま残ります。',

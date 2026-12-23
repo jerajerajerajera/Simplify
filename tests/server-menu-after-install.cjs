@@ -44,6 +44,38 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'resources', 'js', 's
   await new Promise((resolve) => setTimeout(resolve, 10));
   check(fetched.length === 1, 'a server that was already installed does not ask again');
 
+  // K-B169: the end of a restore brings the menu and the page's tabs back too.
+  let drawn = 0;
+  const page = { closest: () => ({ getAttribute: () => 'page-1' }) };
+  const query = document.querySelector;
+  let tabs = null;
+  document.querySelector = (selector) => (selector === '.fi-page' ? page : selector === '.ps-page-tabs' ? tabs : selector.includes('data-ps-match') ? {} : query(selector));
+  window.Livewire = { find: (id) => (id === 'page-1' ? { $refresh: () => { drawn += 1; } } : null) };
+  c.server = { uuid: 'abc', setup: 'restoring_backup', usage: {} };
+  c.take({ uuid: 'abc', setup: null, usage: {} });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  check(fetched.length === 2 && morphed.length === 4, 'the end of a restore gives the menu its pages back');
+  check(drawn === 1, 'and Backups & tasks without its tabs is drawn again');
+  c.take({ uuid: 'abc', setup: null, usage: {} });
+  check(drawn === 1, 'once, not on every refresh');
+  tabs = {};
+  c.take({ uuid: 'abc', setup: null, usage: {} });
+  tabs = null;
+  c.take({ uuid: 'abc', setup: 'restoring_backup', usage: {} });
+  check(drawn === 1, 'not while the restore is still going');
+  c.take({ uuid: 'abc', setup: null, usage: {} });
+  check(drawn === 2, 'and again after the next restore');
+
+  // K-B166: Wings reports a suspended server as offline; the page keeps saying suspended.
+  c.consoleBar = () => {}; c.liveAt = null;
+  window.ServerStats = { latest: () => null, state: () => 'offline' };
+  c.server = { uuid: 'abc', status: 'suspended', usage: {} };
+  c.live();
+  check(c.server.status === 'suspended', 'a suspended server is not called offline by the live status');
+  c.server = { uuid: 'abc', status: 'running', usage: {} };
+  c.live();
+  check(c.server.status === 'offline', 'any other server follows the live status');
+
   if (fails.length) { console.error(`FAIL ${fails.length} server menu check(s)`); process.exit(1); }
   console.log('PASS the server menu follows the end of an installation');
 })();

@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Panel logo',
         'page_logo_upload' => 'Upload',
         'page_logo_none' => 'None',
-        'page_logo_help' => 'Panel logo: the one under Settings › Branding.',
+        'page_logo_help' => 'Panel logo: the one under :page.',
         'page_logo_file' => 'Logo for the page',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Plain text under the title, at most 300 characters. Line breaks stay.',

@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo panela',
         'page_logo_upload' => 'Otpremi',
         'page_logo_none' => 'Bez',
-        'page_logo_help' => 'Logo panela: onaj u Settings › Branding.',
+        'page_logo_help' => 'Logo panela: onaj u :page.',
         'page_logo_file' => 'Logo za stranicu',
         'page_intro' => 'Uvod',
         'page_intro_help' => 'Običan tekst ispod naslova, najviše 300 znakova. Prelomi reda ostaju.',

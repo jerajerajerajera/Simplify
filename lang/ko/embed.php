@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => '패널 로고',
         'page_logo_upload' => '업로드',
         'page_logo_none' => '없음',
-        'page_logo_help' => '패널 로고: Settings › Branding에 있는 로고.',
+        'page_logo_help' => '패널 로고: :page에 있는 로고.',
         'page_logo_file' => '페이지용 로고',
         'page_intro' => '소개',
         'page_intro_help' => '제목 아래의 일반 텍스트, 최대 300자. 줄바꿈은 유지됩니다.',

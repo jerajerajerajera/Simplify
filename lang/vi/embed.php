@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo bảng điều khiển',
         'page_logo_upload' => 'Tải lên',
         'page_logo_none' => 'Không',
-        'page_logo_help' => 'Logo bảng điều khiển: logo trong Settings › Branding.',
+        'page_logo_help' => 'Logo bảng điều khiển: logo trong :page.',
         'page_logo_file' => 'Logo cho trang',
         'page_intro' => 'Giới thiệu',
         'page_intro_help' => 'Văn bản thuần dưới tiêu đề, tối đa 300 ký tự. Giữ nguyên xuống dòng.',

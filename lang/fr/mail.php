@@ -40,6 +40,6 @@ return [
     'test_help' => 'Vous envoie l\'e-mail de test de Pelican avec ce que montre cette page, même avant d\'enregistrer.',
     'test_sent' => 'Un e-mail de test part vers :email.',
     'test_failed' => 'L\'e-mail de test n\'a pas pu être envoyé.',
-    'test_no_mail' => 'Configurez d\'abord l\'e-mail du panneau (Pelican › Mail).',
+    'test_no_mail' => 'Configurez d\'abord l\'e-mail du panneau (:page).',
     'test_logged' => 'Le courriel n\'est pas encore configuré : l\'e-mail de test a été écrit dans le journal du panneau (storage/logs).',
 ];

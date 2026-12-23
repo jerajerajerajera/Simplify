@@ -40,6 +40,6 @@ return [
     'test_help' => 'Elküldi neked a Pelican teszt e-mailjét azzal, amit ez az oldal most mutat, mentés előtt is.',
     'test_sent' => 'Egy teszt e-mail úton van ide: :email.',
     'test_failed' => 'A teszt e-mailt nem sikerült elküldeni.',
-    'test_no_mail' => 'Előbb állítsd be a panel levelezését (Pelican › Mail).',
+    'test_no_mail' => 'Előbb állítsd be a panel levelezését (:page).',
     'test_logged' => 'A levelezés még nincs beállítva, ezért a teszt e-mail a panel naplójába került (storage/logs).',
 ];
