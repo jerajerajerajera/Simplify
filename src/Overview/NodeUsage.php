@@ -40,7 +40,7 @@ final class NodeUsage
     /** Whether the server's node answers, from the same request the overview shares; null while the node is in maintenance. */
     public static function reachable(Server $server): ?bool
     {
-        $numbers = $server->node === null ? null : self::lists(collect([$server->node]))[$server->node_id] ?? null;
+        $numbers = self::lists(collect([$server->node]))[$server->node_id] ?? null;
 
         return $numbers === null ? null : $numbers !== false;
     }

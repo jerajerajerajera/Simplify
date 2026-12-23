@@ -77,7 +77,8 @@ final class ServerMenu
                     $entry = [...$entry, 'label' => __('simplify::dashboard.ui.'.$label), 'url' => $tabs[0]['url'], 'active' => self::onTabs($tabs), 'match' => array_column($tabs, 'url')];
                 }
                 if (isset($advancedUrls[$url])) {
-                    $advanced[] = $entry;
+                    // Pelican sorts Advanced's pages its own way; keep the order of the list above.
+                    $advanced[(int) array_search($url, array_keys($advancedUrls), true)] = $entry;
 
                     continue;
                 }
@@ -86,14 +87,13 @@ final class ServerMenu
                 }
                 // Pelican's own pages count things (3 / 5 backups); a badge in this menu is news, so only from others.
                 $badge = isset($ranks[$url]) ? '' : trim((string) $item->getBadge());
-                $main[] = [...$entry, 'rank' => $ranks[$url] ?? min(max((int) ($item->getSort() ?? 49), 1), 999), 'badge' => $badge, 'badge_tip' => $badge === '' ? '' : trim((string) $item->getBadgeTooltip())];
+                $main[] = [...$entry, 'rank' => $ranks[$url] ?? ($item->getSort() < 1 ? 49 : min($item->getSort(), 999)), 'badge' => $badge, 'badge_tip' => $badge === '' ? '' : trim((string) $item->getBadgeTooltip())];
             }
         }
         usort($main, fn (array $a, array $b) => $a['rank'] <=> $b['rank']);
-        // Pelican sorts Advanced's pages its own way; keep the order of the list above.
-        usort($advanced, fn (array $a, array $b) => array_search($a['url'], array_keys($advancedUrls), true) <=> array_search($b['url'], array_keys($advancedUrls), true));
+        ksort($advanced);
 
-        return ['main' => $main, 'advanced' => $advanced];
+        return ['main' => $main, 'advanced' => [...$advanced]];
     }
 
     /**

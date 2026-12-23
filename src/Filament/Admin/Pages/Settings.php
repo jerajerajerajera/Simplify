@@ -344,9 +344,20 @@ final class Settings extends Page implements HasForms
                 'id' => $addon->id(), 'name' => $addon->name(), 'description' => $addon->description(), 'icon' => $addon->icon(),
                 'url' => $addon->settingsUrl(),
                 'form' => is_string($form) && is_subclass_of($form, Component::class) ? $form : null,
-                'pages' => array_values(array_filter($addon->adminPages(), fn ($page) => is_array($page) && is_string($page['key'] ?? null))),
+                'pages' => self::validPages($addon->adminPages()),
             ]];
         });
+    }
+
+    /**
+     * What an add-on gave as its pages, without what is no page; another plugin's code is not ours to trust.
+     *
+     * @param  array<mixed>  $pages
+     * @return list<array<string, mixed>>
+     */
+    private static function validPages(array $pages): array
+    {
+        return array_values(array_filter($pages, fn (mixed $page) => is_array($page) && is_string($page['key'] ?? null)));
     }
 
     /** All settings of one add-on on one page; for links to an add-on's settings. */

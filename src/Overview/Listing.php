@@ -67,7 +67,7 @@ final class Listing
             'badges' => self::badges($server, null),
             'software_label' => self::software($server),
             'address_url' => self::addressPage($server),
-            'address' => $subdomain ?? self::gameAddress(self::reachableIp($allocation?->alias, $server->node?->fqdn), self::reachableIp($allocation?->ip, $server->node?->fqdn), (int) $allocation?->port),
+            'address' => $subdomain ?? self::gameAddress(self::reachableIp($allocation?->alias, $server->node->fqdn), self::reachableIp($allocation?->ip, $server->node->fqdn), (int) $allocation?->port),
             'minecraft' => Games::minecraft($server),
             'can_edit' => Looks::canEdit($user, $server),
             ...Installation::info($server),
