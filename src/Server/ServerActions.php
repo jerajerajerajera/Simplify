@@ -209,7 +209,7 @@ final class ServerActions
         }
 
         // rc.2 asks only for the schedule; what it does not know it ignores.
-        return (bool) call_user_func_array([$schema, 'canCreate'], [$schedule ?? (new Schedule)->setRelation('server', $server), user(), $payload]);
+        return (bool) (new \ReflectionMethod($schema, 'canCreate'))->invokeArgs($schema, [$schedule ?? (new Schedule)->setRelation('server', $server), user(), $payload]);
     }
 
     /** The invitation with ready-made choices; the list of every right is there under "Choose yourself". */

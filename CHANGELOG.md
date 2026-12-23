@@ -15,6 +15,7 @@
 - Changed: someone with a role opens /admin on their own first page, such as Tickets, instead of Pelican's welcome page.
 - Changed: sending email (Pelican's page) and its design are one line, Email, with a switch between the two. The overview of someone without servers says what to do next, and a refused Cloudflare token gets a text of its own.
 - For developers: add-on API 19 adds `adminPages()` (where your settings stand in the Admin menu), `tileLinks()`, `serverSoftware()` and `lookPages()`, and `data-simplify-keep`; see ADDONS.md. An add-on that says nothing stays under Simplify add-ons.
+- Fixed: the help on a server's new webhook stood as a blue box over the edge of the page. It is a strip at the top of the page now.
 - Fixed: what you typed while a save was still on its way was lost without a warning. It now stays a change: the "Changes made" bar stays until you save it too. This covers every page with that bar, also in the add-ons.
 - Fixed: after changing the domain, the game address or the zone under Subdomains, existing subdomains stopped working while the panel showed the new addresses. They are now made again within five minutes; until then the server shows its normal address. The old records go only once Cloudflare shows the new ones, and records you made yourself are never touched.
 - Fixed: after Always dark or the theme changed, the next click in a menu could give a script error ("Identifier 'simplifyAlwaysDark' has already been declared"), and the page kept the old look until it was loaded again.

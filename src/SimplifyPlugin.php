@@ -118,7 +118,8 @@ final class SimplifyPlugin implements Plugin
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => PluginFeeds::warm(), CategoryFilter::PAGE);
         }
         if ($panel->getId() === 'admin') {
-            $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => Settings::canAccess() && ! Legacy::on() ? view('simplify::partials.email-tabs', ['sending' => true])->render() : '', PelicanSettings::class);
+            // Above the page's content and under its title bar: the breadcrumb and Save share the first row (V71).
+            $panel->renderHook(PanelsRenderHook::PAGE_HEADER_WIDGETS_BEFORE, fn () => Settings::canAccess() && ! Legacy::on() ? view('simplify::partials.email-tabs', ['sending' => true])->render() : '', PelicanSettings::class);
             $panel->resources([AnnouncementResource::class]);
         } elseif ($panel->getId() !== 'server') {
             // The announcement bars sit where Pelican shows its own alert banners; a server's pages have them in the

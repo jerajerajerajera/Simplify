@@ -29,7 +29,10 @@
         locate(slide = false, to = null) {
             const where = to ? new URL(to, location.href) : location;
             if (to && where.origin !== location.origin) return;
-            const at = where.pathname + where.search;
+            // Simplify's settings without a tab in the address open on Appearance, whichever of their lines comes first.
+            const settings = @js(parse_url(\Simplify\Core\Filament\Admin\Pages\Settings::getUrl(panel: 'admin'), PHP_URL_PATH));
+            const bare = where.pathname.replace(/\/$/, '') === settings && !/[?&](tab|page|addon)=/.test(where.search);
+            const at = bare ? settings + '?tab=appearance' : where.pathname + where.search;
             let best = ['', '', ''], length = -1;
             for (const page of this.pages) {
                 if (!page[2]) continue;
