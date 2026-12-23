@@ -14,7 +14,7 @@
 set -euo pipefail
 kit="$(cd "$(dirname "$0")" && pwd)"
 LAB="${LAB:-$PWD/lab}"
-PELICAN="${PELICAN:-1.0.0-rc.4}"
+PELICAN="${PELICAN:-1.0.0}"
 PTERO="${PTERO:-1.11.11}"
 DB_USER="${LAB_DB_USER:-lab}"; DB_PASS="${LAB_DB_PASS:-lab}"; DB_HOST="${LAB_DB_HOST:-127.0.0.1}"; DB_PORT="${LAB_DB_PORT:-3306}"
 REDIS_HOST="${LAB_REDIS_HOST:-127.0.0.1}"

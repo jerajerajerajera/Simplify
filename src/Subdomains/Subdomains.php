@@ -207,25 +207,59 @@ final class Subdomains
         $row->update(['name' => null, 'status' => Subdomain::REMOVING, 'message' => '']);
     }
 
-    /** Retries pending and failed subdomains, follows port changes and removes records of deleted servers. */
+    /**
+     * Retries pending and failed subdomains, follows port changes and removes records of deleted servers. After another
+     * domain, game address or zone every subdomain is made again first, and then taken out of the zone that was left.
+     */
     public static function tick(): void
     {
         if (! self::ready()) {
             return;
         }
+        $changed = Settings::changed();
         $rows = Subdomain::query()->get()->keyBy('server_uuid');
-        if ($rows->isEmpty()) {
-            return;
-        }
         $servers = Server::query()->with(['allocation', 'egg'])->whereIn('uuid', $rows->keys())->get()->keyBy('uuid');
         foreach ($rows as $uuid => $row) {
             $server = $servers->get($uuid);
             if ($server === null) {
                 self::forget((string) $uuid);
-            } elseif ($row->status !== Subdomain::ACTIVE || $row->port !== (int) $server->allocation?->port) {
+            } elseif ($changed || $row->status !== Subdomain::ACTIVE || $row->port !== (int) $server->allocation?->port) {
                 self::sync($server);
             }
         }
+        if ($changed) {
+            Settings::markMade();
+        }
+        self::leaveOldZones();
+    }
+
+    /** Removes the records in a zone that is no longer used: a server's own, and only once its new ones work. */
+    private static function leaveOldZones(): void
+    {
+        $zones = Settings::oldZones();
+        if ($zones === []) {
+            return;
+        }
+        [$token] = Settings::credentials();
+        $settings = Settings::all();
+        $status = Subdomain::query()->pluck('status', 'server_uuid')->all();
+        $left = [];
+        foreach ($zones as $zone => $old) {
+            $dns = new CloudflareDns(self::$transport ?? CloudflareDns::http($token), (string) $zone, $settings['domain'], $settings['target']);
+            $reached = true;
+            $uuids = array_values(array_filter($old['uuids'], function (string $uuid) use ($dns, $status, &$reached): bool {
+                if (! $reached || ($status[$uuid] ?? Subdomain::ACTIVE) !== Subdomain::ACTIVE) {
+                    return true;
+                }
+                $reached = $dns->remove($uuid) === null;
+
+                return ! $reached;
+            }));
+            if ($uuids !== [] && $old['until'] > time()) {
+                $left[$zone] = ['until' => $old['until'], 'uuids' => $uuids];
+            }
+        }
+        Settings::keepOldZones($left);
     }
 
     private static function names(): Names

@@ -51,6 +51,9 @@ namespace {
 
         public bool $down = false;
 
+        /** Says yes to a new record without keeping it. */
+        public bool $forgetful = false;
+
         private int $next = 0;
 
         public function __invoke(string $method, string $path, ?array $body): array
@@ -69,6 +72,9 @@ namespace {
                     && (! isset($query['name_exact']) || $record['name'] === $query['name_exact'])))];
             }
             $id = basename($path);
+            if ($method === 'POST' && $this->forgetful) {
+                return ['success' => true];
+            }
             match ($method) {
                 'POST' => $this->records[$id = 'r'.(++$this->next)] = $body + ['id' => $id],
                 'PUT' => $this->records[$id] = $body + ['id' => $id],
@@ -109,6 +115,15 @@ namespace {
 
     $dns->sync($oak, 'birch', 25570, false);
     check($cloudflare->names() === ['CNAME birch.example.com'], 'a new name and another game replace the records');
+
+    // K-B163: another domain in the same zone. The new records come first, the old ones go once the new ones are there.
+    $moved = new CloudflareDns($send, str_repeat('a', 32), 'new.example.com', 'play.new.example.com');
+    $cloudflare->forgetful = true;
+    check(str_contains((string) $moved->sync($oak, 'birch', 25570, false), 'errors.refused') && $cloudflare->names() === ['CNAME birch.example.com'], 'the old records stay while Cloudflare does not show the new ones');
+    $cloudflare->forgetful = false;
+    $cloudflare->calls = [];
+    check($moved->sync($oak, 'birch', 25570, false) === null && $cloudflare->names() === ['CNAME birch.new.example.com'], 'another domain moves the records');
+    check(array_values(array_diff($cloudflare->calls, ['GET'])) === ['POST', 'DELETE'], 'the new record is made before the old one goes');
 
     $cloudflare->records['manual'] = ['id' => 'manual', 'type' => 'CNAME', 'name' => 'elm.example.com', 'content' => 'elsewhere.example.com', 'comment' => ''];
     $message = (string) $dns->sync('bbbbbbbb-0000-0000-0000-000000000002', 'elm', 25571, false);

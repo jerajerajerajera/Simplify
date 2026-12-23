@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Fixed: what you typed while a save was still on its way was lost without a warning. It now stays a change: the "Changes made" bar stays until you save it too. This covers every page with that bar, also in the add-ons.
+- Fixed: after changing the domain, the game address or the zone under Subdomains, existing subdomains stopped working while the panel showed the new addresses. They are now made again within five minutes; until then the server shows its normal address. The old records go only once Cloudflare shows the new ones, and records you made yourself are never touched.
+- Fixed: after Always dark or the theme changed, the next click in a menu could give a script error ("Identifier 'simplifyAlwaysDark' has already been declared"), and the page kept the old look until it was loaded again.
+- Fixed: on a slow phone the New button (+) in the bottom bar was grey for a moment when you opened the Admin page.
+
 ## 2.0.0-rc.8
 
 - Fixed: in another language than English, Settings › E-Mail (and other tabs of Pelican's settings, such as Misc) opened the General tab. The link to the mail settings under Announcements › Email had the same problem. Thanks to Markus.
