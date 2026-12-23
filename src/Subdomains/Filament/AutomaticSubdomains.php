@@ -17,6 +17,7 @@ use Simplify\Core\Filament\FormPage;
 use Simplify\Core\Subdomains\Services\CloudflareDns;
 use Simplify\Core\Subdomains\Services\Settings;
 use Simplify\Core\Subdomains\Subdomains;
+use Simplify\Core\Support\MenuPath;
 
 /**
  * Where a root admin sets the domain, the game address, the forwarded ports and the Cloudflare token.
@@ -73,7 +74,7 @@ final class AutomaticSubdomains extends FormPage
                 ]),
             Section::make(__('simplify::subdomains.settings.cloudflare_token'))
                 // The status page's own address also needs Config Rules (K-B140): said where the token is made.
-                ->description(__('simplify::subdomains.form.token_help').' '.__('simplify::subdomains.form.token_rules'))
+                ->description(__('simplify::subdomains.form.token_help').' '.__('simplify::subdomains.form.token_rules', ['page' => MenuPath::settings('embed.name')]))
                 ->columns(2)
                 ->schema([
                     TextInput::make('token')
@@ -163,7 +164,7 @@ final class AutomaticSubdomains extends FormPage
         );
         $steps = [
             e(__('simplify::subdomains.setup.step_domain')),
-            e(__('simplify::subdomains.setup.step_token')).$link.' '.e(__('simplify::subdomains.form.token_rules')),
+            e(__('simplify::subdomains.setup.step_token')).$link.' '.e(__('simplify::subdomains.form.token_rules', ['page' => MenuPath::settings('embed.name')])),
             e(__('simplify::subdomains.setup.step_test', ['test' => __('simplify::subdomains.form.test')])),
             e(__('simplify::subdomains.setup.step_save', ['save' => __('simplify::settings.save'), 'menu' => __('simplify::subdomains.subdomain')])),
         ];

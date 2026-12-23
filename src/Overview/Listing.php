@@ -135,6 +135,8 @@ final class Listing
             'restoring_backup' => 'restoring',
             default => $server->status->value,
         };
+        // Pelican refuses every power action then (Power::allowed), so no button offers one (K-B166).
+        $free = $status !== 'suspended' && ! $server->node?->isUnderMaintenance();
         $minecraft = Games::minecraft($server);
         $info = in_array($status, ['offline', 'installing', 'install failed'], true) ? ['players' => 0] : self::info($server);
         $egg = $server->egg?->icon;
@@ -162,9 +164,9 @@ final class Listing
             'port' => $server->allocation?->port,
             'url' => $open ? Filament::getPanel('server')->getUrl($server) : null,
             'permissions' => [
-                'control.start' => $user->can(SubuserPermission::ControlStart, $server),
-                'control.stop' => $user->can(SubuserPermission::ControlStop, $server),
-                'control.restart' => $user->can(SubuserPermission::ControlRestart, $server),
+                'control.start' => $free && $user->can(SubuserPermission::ControlStart, $server),
+                'control.stop' => $free && $user->can(SubuserPermission::ControlStop, $server),
+                'control.restart' => $free && $user->can(SubuserPermission::ControlRestart, $server),
                 'settings.reinstall' => $user->can(SubuserPermission::SettingsReinstall, $server),
             ],
             'server_icon' => $info['icon'] ?? null,

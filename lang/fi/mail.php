@@ -40,6 +40,6 @@ return [
     'test_help' => 'Lähettää sinulle Pelicanin testiviestin sillä, mitä sivu nyt näyttää, myös ennen tallennusta.',
     'test_sent' => 'Testiviesti on matkalla osoitteeseen :email.',
     'test_failed' => 'Testiviestiä ei voitu lähettää.',
-    'test_no_mail' => 'Määritä ensin paneelin sähköposti (Pelican › Mail).',
+    'test_no_mail' => 'Määritä ensin paneelin sähköposti (:page).',
     'test_logged' => 'Sähköpostia ei ole vielä määritetty, joten testiviesti kirjoitettiin paneelin lokiin (storage/logs).',
 ];

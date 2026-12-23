@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Fixed: on a suspended server the power buttons no longer look usable (Start only failed with "The power action could not be sent"), and its page says Suspended instead of Offline.
+- Fixed: the server menu no longer shows an empty Advanced to someone who may use nothing in it.
+- Fixed: after restoring a backup the server menu and the tabs of Backups & tasks come back by themselves, instead of after loading the page again.
+- Fixed: help texts under Subdomains, Website embed and Emails pointed to menus that have another name now.
+
 ## 2.0.0-rc.8
 
 - Fixed: in another language than English, Settings › E-Mail (and other tabs of Pelican's settings, such as Misc) opened the General tab. The link to the mail settings under Announcements › Email had the same problem. Thanks to Markus.

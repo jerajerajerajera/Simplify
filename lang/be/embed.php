@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Лагатып панэлі',
         'page_logo_upload' => 'Загрузіць',
         'page_logo_none' => 'Няма',
-        'page_logo_help' => 'Лагатып панэлі: той, што ў Settings › Branding.',
+        'page_logo_help' => 'Лагатып панэлі: той, што ў :page.',
         'page_logo_file' => 'Лагатып для старонкі',
         'page_intro' => 'Уступ',
         'page_intro_help' => 'Просты тэкст пад загалоўкам, не больш за 300 сімвалаў. Пераносы радкоў захоўваюцца.',

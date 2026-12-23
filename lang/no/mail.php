@@ -40,6 +40,6 @@ return [
     'test_help' => 'Sender Pelicans test-e-post til deg med det siden viser nå, også før Lagre.',
     'test_sent' => 'En test-e-post er på vei til :email.',
     'test_failed' => 'Test-e-posten kunne ikke sendes.',
-    'test_no_mail' => 'Sett opp panelets e-post først (Pelican › Mail).',
+    'test_no_mail' => 'Sett opp panelets e-post først (:page).',
     'test_logged' => 'E-post er ikke satt opp ennå, så testeposten ble skrevet i panelets logg (storage/logs).',
 ];

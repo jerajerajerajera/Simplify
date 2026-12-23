@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo panel',
         'page_logo_upload' => 'Unggah',
         'page_logo_none' => 'Tidak ada',
-        'page_logo_help' => 'Logo panel: yang ada di Settings › Branding.',
+        'page_logo_help' => 'Logo panel: yang ada di :page.',
         'page_logo_file' => 'Logo untuk halaman',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Teks biasa di bawah judul, maksimal 300 karakter. Baris baru tetap.',

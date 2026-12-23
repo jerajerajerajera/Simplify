@@ -40,6 +40,6 @@ return [
     'test_help' => 'Wysyła ci e-mail testowy Pelicana z tym, co ta strona teraz pokazuje, także przed zapisaniem.',
     'test_sent' => 'E-mail testowy jest w drodze do :email.',
     'test_failed' => 'Nie udało się wysłać e-maila testowego.',
-    'test_no_mail' => 'Najpierw skonfiguruj pocztę panelu (Pelican › Mail).',
+    'test_no_mail' => 'Najpierw skonfiguruj pocztę panelu (:page).',
     'test_logged' => 'Poczta nie jest jeszcze skonfigurowana, więc testowy e-mail zapisano w logu panelu (storage/logs).',
 ];

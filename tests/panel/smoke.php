@@ -1073,6 +1073,12 @@ step('a suspended server shows its owner why and the add-on\'s main link on the 
         if (($theirs['suspended'] ?? []) !== []) {
             throw new RuntimeException('an admin gets the invoice link: '.json_encode($theirs['suspended']));
         }
+        // Pelican refuses every power action on a suspended server, so no Start that only fails, for nobody (K-B166).
+        foreach ([$card, $theirs, Listing::one($admin, $server)] as $seen) {
+            if (array_filter([$seen['permissions']['control.start'], $seen['permissions']['control.stop'], $seen['permissions']['control.restart']])) {
+                throw new RuntimeException('a suspended server offers a power button: '.json_encode($seen['permissions']));
+            }
+        }
     } finally {
         $server->forceFill(['owner_id' => $owner, 'status' => null])->saveQuietly();
     }

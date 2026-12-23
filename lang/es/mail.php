@@ -40,6 +40,6 @@ return [
     'test_help' => 'Te envía el correo de prueba de Pelican con lo que muestra esta página ahora, también antes de Guardar.',
     'test_sent' => 'Un correo de prueba va de camino a :email.',
     'test_failed' => 'No se pudo enviar el correo de prueba.',
-    'test_no_mail' => 'Configura primero el correo del panel (Pelican › Mail).',
+    'test_no_mail' => 'Configura primero el correo del panel (:page).',
     'test_logged' => 'El correo aún no está configurado, así que el correo de prueba se escribió en el registro del panel (storage/logs).',
 ];

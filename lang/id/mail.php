@@ -40,6 +40,6 @@ return [
     'test_help' => 'Mengirim email uji Pelican kepadamu dengan isi halaman ini sekarang, juga sebelum Simpan.',
     'test_sent' => 'Email uji sedang dikirim ke :email.',
     'test_failed' => 'Email uji tidak dapat dikirim.',
-    'test_no_mail' => 'Atur dulu email panel (Pelican › Mail).',
+    'test_no_mail' => 'Atur dulu email panel (:page).',
     'test_logged' => 'Email belum diatur, jadi email uji ditulis ke log panel (storage/logs).',
 ];

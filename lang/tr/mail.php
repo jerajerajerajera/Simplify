@@ -40,6 +40,6 @@ return [
     'test_help' => 'Pelican\'ın test e-postasını bu sayfanın şu an gösterdikleriyle sana gönderir, Kaydet\'ten önce de.',
     'test_sent' => 'Bir test e-postası :email adresine gidiyor.',
     'test_failed' => 'Test e-postası gönderilemedi.',
-    'test_no_mail' => 'Önce panelin e-postasını ayarla (Pelican › Mail).',
+    'test_no_mail' => 'Önce panelin e-postasını ayarla (:page).',
     'test_logged' => 'E-posta henüz ayarlanmadı, bu yüzden test e-postası panelin günlüğüne yazıldı (storage/logs).',
 ];

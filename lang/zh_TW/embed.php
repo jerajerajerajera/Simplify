@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => '面板標誌',
         'page_logo_upload' => '上傳',
         'page_logo_none' => '無',
-        'page_logo_help' => '面板標誌：Settings › Branding 中的那個。',
+        'page_logo_help' => '面板標誌：:page 中的那個。',
         'page_logo_file' => '頁面標誌',
         'page_intro' => '簡介',
         'page_intro_help' => '標題下的純文字，最多 300 個字元。保留換行。',

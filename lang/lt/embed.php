@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Skydelio logotipas',
         'page_logo_upload' => 'Įkelti',
         'page_logo_none' => 'Jokio',
-        'page_logo_help' => 'Skydelio logotipas: tas, kuris yra Settings › Branding.',
+        'page_logo_help' => 'Skydelio logotipas: tas, kuris yra :page.',
         'page_logo_file' => 'Puslapio logotipas',
         'page_intro' => 'Įžanga',
         'page_intro_help' => 'Paprastas tekstas po pavadinimu, ne daugiau 300 simbolių. Eilučių lūžiai lieka.',

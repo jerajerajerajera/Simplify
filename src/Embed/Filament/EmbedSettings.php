@@ -39,6 +39,7 @@ use Simplify\Core\Overview\ServerGroups;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Services\Settings as SubdomainSettings;
 use Simplify\Core\Support\Assets;
+use Simplify\Core\Support\MenuPath;
 use Simplify\Core\Support\Preferences;
 use Simplify\Core\WebApp\WebApp;
 use Throwable;
@@ -157,7 +158,7 @@ final class EmbedSettings extends FormPage
                         'panel' => $t('page_logo_panel'),
                         'upload' => $t('page_logo_upload'),
                         'none' => $t('page_logo_none'),
-                    ])->helperText($t('page_logo_help')),
+                    ])->helperText(__('simplify::embed.settings.page_logo_help', ['page' => MenuPath::settings('settings.appearance.tab')])),
                     FileUpload::make('page_logo')->label($t('page_logo_file'))
                         ->visible(fn (Get $get) => $get('options.page_logo') === 'upload')
                         ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(512)

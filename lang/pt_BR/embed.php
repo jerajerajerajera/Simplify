@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo do painel',
         'page_logo_upload' => 'Enviar',
         'page_logo_none' => 'Nenhum',
-        'page_logo_help' => 'Logo do painel: o de Settings › Branding.',
+        'page_logo_help' => 'Logo do painel: o de :page.',
         'page_logo_file' => 'Logo para a página',
         'page_intro' => 'Introdução',
         'page_intro_help' => 'Texto simples abaixo do título, no máximo 300 caracteres. As quebras de linha ficam.',
