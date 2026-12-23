@@ -328,6 +328,16 @@ async function run(viewport) {
       say('settings: a page picked from the breadcrumb opens, and the breadcrumb names it', !!after && after.pick === label && !after.open, { label, after });
     }
   }
+  // K-B171: Pelican's help on a new webhook comes under the breadcrumb and the page's button, not behind them.
+  await goto('/admin/webhooks/create');
+  const help = await page.evaluate(() => {
+    const box = (el) => { const r = el?.getBoundingClientRect(); return r && r.height ? { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) } : null; };
+    const callout = document.querySelector('.fi-page > #alert-banner-container > .fi-callout'), text = callout?.querySelector('.fi-callout-heading') ?? callout;
+    const t = text?.getBoundingClientRect(), hit = t ? document.elementFromPoint(t.left + Math.min(8, t.width / 2), t.top + Math.min(8, t.height / 2)) : null;
+    return { help: box(callout), readable: !!hit && !!callout && callout.contains(hit), crumb: box(document.querySelector('.ps-admin-crumb')), button: box(document.querySelector('.fi-header-actions-ctn :is(button, a)')), form: box(document.querySelector('.fi-page-main')) };
+  }).catch(() => null);
+  await shot('admin-webhook-create');
+  say('Create webhook: the help is readable, clear of the breadcrumb, the button and the form', !!help && !!help.help && !!help.crumb && !!help.button && !!help.form && help.readable && help.help.top >= help.crumb.bottom - 1 && (help.button.bottom <= help.help.top + 1 || help.button.top >= help.help.bottom - 1) && help.form.top >= help.help.bottom - 1, help);
   // Jeroen 30-11: the breadcrumb starts at the group (no "All servers"), and on a computer the group's name is plain text.
   const crumbStart = await page.evaluate(() => { const g = document.querySelector('.ps-admin-crumb-group'); return { home: !!document.querySelector('.ps-admin-crumb-home'), first: document.querySelector('.ps-admin-crumb > :not(template)')?.className ?? null, pointer: g ? getComputedStyle(g).pointerEvents : null }; }).catch(() => null);
   say('the Admin breadcrumb starts at the group, which is plain text on a computer', !!crumbStart && !crumbStart.home && /ps-admin-crumb-group/.test(crumbStart.first || '') && (phone ? crumbStart.pointer !== 'none' : crumbStart.pointer === 'none'), crumbStart);

@@ -90,15 +90,62 @@
   };
   /* Pelican's console paints its output on a half see-through background of its own, which the card shows as a lighter
      box inside the box. Its terminal is made with a clear background instead, so the card's colour runs underneath. */
+  const CLEAR = 'rgba(0, 0, 0, 0)';
+  /* The output is drawn on a canvas, so no CSS reaches it (K-B172). On a light console (a theme's --ps-console-card)
+     Pelican's own light letters were gone: there the output takes the console's ink and darker colours. Colours a
+     server picks itself (a plugin's own yellow) are darkened by xterm until they read on the card. */
+  const LIGHT = {
+    black: '#1f2328', red: '#b42318', green: '#1a7f37', yellow: '#8a5a00', blue: '#0a58ca', magenta: '#8250df', cyan: '#0b7285', white: '#57606a',
+    brightBlack: '#6b7280', brightRed: '#b42318', brightGreen: '#1a7f37', brightYellow: '#8a5a00', brightBlue: '#0a58ca', brightMagenta: '#8250df', brightCyan: '#0b7285', brightWhite: '#1f2328',
+    selectionBackground: 'rgba(0, 0, 0, .2)',
+  };
+  // A colour variable as red, green and blue, however a theme wrote it; one the browser cannot read counts as black.
+  const colour = (name) => {
+    const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    if (!brush) return [0, 0, 0];
+    brush.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    brush.fillRect(0, 0, 1, 1);
+    return [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  };
+  const terminalLook = (options) => {
+    const card = colour('--ps-console-card');
+    if (.2126 * card[0] + .7152 * card[1] + .0722 * card[2] <= 140) {
+      return { light: false, theme: { ...options.theme, background: CLEAR }, minimumContrastRatio: options.minimumContrastRatio ?? 1 };
+    }
+    // Still see-through; xterm measures the contrast against this colour.
+    return { light: true, theme: { ...options.theme, ...LIGHT, background: `rgba(${card.join(', ')}, 0)`, foreground: `rgb(${colour('--ps-console-ink').join(', ')})` }, minimumContrastRatio: 4.5 };
+  };
   const clearTerminal = (xterm) => {
     if (!xterm?.Terminal || xterm.Terminal.simplifyClear) return xterm;
     class Terminal extends xterm.Terminal {
       constructor(options = {}) {
-        super({ ...options, allowTransparency: true, theme: { ...options.theme, background: 'rgba(0, 0, 0, 0)' } });
+        const { light, ...look } = terminalLook(options);
+        super({ ...options, allowTransparency: true, ...look });
+        this.psLight = light;
+        let last = JSON.stringify(look);
+        // Light and dark switch by a class on <html>, also while the console is open.
+        this.psLook = new MutationObserver(() => {
+          if (this.psParent && !this.psParent.isConnected) return this.psLook.disconnect();
+          const { light: now, ...next } = terminalLook(options);
+          if (JSON.stringify(next) === last) return;
+          last = JSON.stringify(next);
+          this.psLight = now;
+          this.options.theme = next.theme;
+          this.options.minimumContrastRatio = next.minimumContrastRatio;
+          this.psParent?.toggleAttribute('data-ps-light', now);
+        });
+        this.psLook.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      dispose() {
+        this.psLook.disconnect();
+        super.dispose();
       }
 
       open(parent) {
         super.open(parent);
+        this.psParent = parent;
+        parent?.toggleAttribute?.('data-ps-light', this.psLight);
         try { touchScroll(this, this.element || parent); } catch {}
         try { latestButton(this, this.element || parent); } catch {}
       }

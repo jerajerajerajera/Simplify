@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed: under Admin, Pelican's own notices (the help on a new webhook, safe mode on Plugins) lay behind the title row, and the page's buttons stood too low. The notice now comes under that row.
+- Fixed: with a light theme whose console follows the theme, the console's output was white on white. The text and its colours are dark there now, and change along when you switch between light and dark. A dark console looks as before.
+
 ## 2.0.0-rc.9
 
 - Changed: the Admin menu is ordered by what you look for: Servers, Nodes, People, Look, Website, Connections, Settings and System. Whether something belongs to Pelican, Simplify or an add-on no longer matters: every setting of an add-on stands at its subject, such as Billing under Connections, and it is also behind the gear of that add-on under Plugins & add-ons. Every old address still works.

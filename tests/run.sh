@@ -59,6 +59,7 @@ node tests/tabbar-safe-area.cjs
 node tests/alert-strip.cjs
 node tests/console-touch-scroll.cjs
 node tests/console-latest.cjs
+node tests/console-light.cjs
 node tests/health-popup-scroll.cjs
 node tests/unsaved.cjs
 node tests/theme-background.cjs
