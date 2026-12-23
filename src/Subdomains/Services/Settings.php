@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simplify\Core\Subdomains\Services;
 
 use Illuminate\Support\Facades\DB;
+use Simplify\Core\Subdomains\Models\Subdomain;
 use Throwable;
 
 /**
@@ -18,6 +19,14 @@ final class Settings
     public const HOST = '/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i';
 
     public const ZONE = '/^[a-f0-9]{32}$/';
+
+    /** What the records in Cloudflare were made for: domain|game address|zone. */
+    private const MADE_FOR = 'made_for';
+
+    private const OLD_ZONES = 'old_zones';
+
+    /** A left zone the token cannot reach any more is tried for a week. */
+    private const KEEP_OLD_ZONE = 7 * 86400;
 
     private const DEFAULTS = [
         'domain' => '',
@@ -83,11 +92,79 @@ final class Settings
             $values['token'] = encrypt($token);
         }
 
-        DB::transaction(function () use ($values) {
+        self::$rows = null;
+        $old = self::all();
+        DB::transaction(function () use ($values, $old) {
+            if (self::fingerprint($values) !== self::fingerprint($old)) {
+                $values += self::leaving($old['zone_id'], $values['zone_id']);
+                // Made for the old addresses: not shown as working until tick() has made them again (K-B163).
+                Subdomain::query()->where('status', Subdomain::ACTIVE)->update(['status' => Subdomain::PENDING, 'message' => '']);
+            }
             foreach ($values as $key => $value) {
                 DB::table(self::TABLE)->updateOrInsert(['key' => $key], ['value' => $value]);
             }
         });
+        self::$rows = null;
+    }
+
+    /** Whether the records in Cloudflare were made for another domain, game address or zone than the saved ones. */
+    public static function changed(): bool
+    {
+        return (self::rows()[self::MADE_FOR] ?? '') !== self::fingerprint(self::all());
+    }
+
+    /** Every server had its turn with the saved addresses. */
+    public static function markMade(): void
+    {
+        self::put(self::MADE_FOR, self::fingerprint(self::all()));
+    }
+
+    /**
+     * Zones that were left, with the servers whose records may still be there. Never the zone in use.
+     *
+     * @return array<string, array{until: int, uuids: list<string>}>
+     */
+    public static function oldZones(): array
+    {
+        $zones = json_decode(self::rows()[self::OLD_ZONES] ?? '', true);
+        $zones = is_array($zones) ? $zones : [];
+        unset($zones[self::all()['zone_id']]);
+
+        return $zones;
+    }
+
+    /** @param  array<string, array{until: int, uuids: list<string>}>  $zones */
+    public static function keepOldZones(array $zones): void
+    {
+        self::put(self::OLD_ZONES, (string) json_encode($zones));
+    }
+
+    /**
+     * Notes the zone that is left behind, so tick() can remove its records once the new ones work.
+     *
+     * @return array<string, string>
+     */
+    private static function leaving(string $zone, string $new): array
+    {
+        if ($zone === '' || $zone === $new) {
+            return [];
+        }
+        $zones = self::oldZones();
+        $uuids = [...($zones[$zone]['uuids'] ?? []), ...Subdomain::query()->pluck('server_uuid')->all()];
+        $zones[$zone] = ['until' => time() + self::KEEP_OLD_ZONE, 'uuids' => array_slice(array_values(array_unique($uuids)), 0, 1500)];
+
+        return [self::OLD_ZONES => (string) json_encode($zones)];
+    }
+
+    /** @param  array<string, mixed>  $settings */
+    private static function fingerprint(array $settings): string
+    {
+        return $settings['domain'].'|'.$settings['target'].'|'.$settings['zone_id'];
+    }
+
+    private static function put(string $key, string $value): void
+    {
+        DB::table(self::TABLE)->updateOrInsert(['key' => $key], ['value' => $value]);
         self::$rows = null;
     }
 

@@ -56,6 +56,17 @@ fs.rmSync(dir, { recursive: true, force: true });
 const r = JSON.parse((dom.match(/<pre id="out">([^<]*)<\/pre>/) || [])[1]?.replace(/&quot;/g, '"') || 'null');
 let failures = 0;
 const check = (name, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(r)}`); if (!ok) failures++; };
+// K-B165: New has the header's accent as soon as the bar shows, not only after Alpine's next tick (on a slow phone it
+// was grey until then), and takes a new colour of the header after that tick.
+const view = fs.readFileSync(path.join(__dirname, '..', 'resources', 'views', 'pages', 'admin-side.blade.php'), 'utf8');
+const accent = (view.match(/^ {8}accent\(\) \{.*\},$/m) || [])[0];
+let header = '#5cbf7d', bar = null, later = null;
+const run = new Function('document', 'getComputedStyle', `return { ${accent} }`)({ querySelector: () => ({}) }, () => ({ getPropertyValue: (key) => (key === '--ps-accent' ? header : '') }));
+Object.assign(run, { $root: { style: { setProperty: (key, value) => { bar = value; } } }, $nextTick: (then) => { later = then; } }).accent();
+const atOnce = bar;
+header = '#c0c0c5';
+later();
+check('New has the accent at once, and follows the header after the next tick', atOnce === '#5cbf7d' && bar === '#c0c0c5');
 check('the test runs at phone width', !!r && r.phone);
 check('with the Admin menu open, account, Admin and Servers get their tap', !!r && r.clicks.join() === 'account,admin,servers');
 check('Servers follows its link', !!r && r.hash === '#overview');

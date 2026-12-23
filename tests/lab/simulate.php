@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\TestResponse;
 
 define('LARAVEL_START', microtime(true));
@@ -132,9 +133,18 @@ function simRequest(Application $app, ?int $user, string $method, string $url, a
         $client->actingAs(User::query()->findOrFail($user));
     }
 
+    // A page request does not run in the console: Filament 5.12 answers Livewire calls differently there.
+    $console = new ReflectionProperty(Application::class, 'isRunningInConsole');
+    $console->setValue($app, false);
+
     try {
         return $method === 'GET' ? $client->get($url, $headers) : $client->postJson($url, $data, $headers);
     } finally {
+        $console->setValue($app, true);
+        // Pelican 1.0.0 lists every session on the profile page: this walk makes one per visit.
+        if ($user && Schema::hasTable('user_sessions')) {
+            DB::table('user_sessions')->where('user_id', $user)->delete();
+        }
         release($app);
     }
 }

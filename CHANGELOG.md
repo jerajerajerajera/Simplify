@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed: what you typed while a save was still on its way was lost without a warning. It now stays a change: the "Changes made" bar stays until you save it too. This covers every page with that bar, also in the add-ons.
+- Fixed: after changing the domain, the game address or the zone under Subdomains, existing subdomains stopped working while the panel showed the new addresses. They are now made again within five minutes; until then the server shows its normal address. The old records go only once Cloudflare shows the new ones, and records you made yourself are never touched.
+- Fixed: after Always dark or the theme changed, the next click in a menu could give a script error ("Identifier 'simplifyAlwaysDark' has already been declared"), and the page kept the old look until it was loaded again.
+- Fixed: on a slow phone the New button (+) in the bottom bar was grey for a moment when you opened the Admin page.
 - Fixed: on a suspended server the power buttons no longer look usable (Start only failed with "The power action could not be sent"), and its page says Suspended instead of Offline.
 - Fixed: the server menu no longer shows an empty Advanced to someone who may use nothing in it.
 - Fixed: after restoring a backup the server menu and the tabs of Backups & tasks come back by themselves, instead of after loading the page again.

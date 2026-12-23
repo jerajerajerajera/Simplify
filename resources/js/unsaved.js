@@ -24,15 +24,24 @@
   /** A field typed back to what it was is no change: 20 and "20" are the same, and so are an empty field and none. */
   const same = (key, value) => (typeof value === 'number' ? String(value) : value === '' ? null : value);
   /** What the form holds now: its Livewire properties, or for a plain form the values of its fields. */
+  const properties = (el, all) => {
+    const named = (el.dataset.simplifyUnsaved || '').split(',').map((name) => name.trim()).filter(Boolean);
+    return named.length ? named : ('data' in all ? ['data'] : Object.keys(all));
+  };
   const read = (el) => {
     const wire = livewire(el);
     if (wire) {
       const all = wire.__instance?.ephemeral || {};
-      const named = (el.dataset.simplifyUnsaved || '').split(',').map((name) => name.trim()).filter(Boolean);
-      const props = named.length ? named : ('data' in all ? ['data'] : Object.keys(all));
+      const props = properties(el, all);
       return JSON.stringify(props.map((name) => { try { return wire.$get(name); } catch { return all[name]; } }), same);
     }
     return JSON.stringify([...el.querySelectorAll('input, select, textarea')].map((field) => (['checkbox', 'radio'].includes(field.type) ? field.checked : field.value)));
+  };
+  /** What the server last answered for a Livewire form (canonical), or null when that is not known. */
+  const answered = (el) => {
+    const all = livewire(el)?.__instance?.canonical;
+    if (!all) return null;
+    return JSON.stringify(properties(el, all).map((name) => name.split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), all)), same);
   };
   const entry = (el) => {
     let found = forms.get(el);
@@ -136,6 +145,7 @@
   /** Saves every form with changes; resolves to true when all of them saved without errors. */
   const save = () => Promise.all(unsavedForms().map((form) => new Promise((resolve) => {
     form.saving = true;
+    form.sent = null;
     form.failed = false;
     form.done = resolve;
     showBar('changes');
@@ -149,13 +159,16 @@
   const finished = (form, ok) => {
     form.saving = false;
     if (ok) {
-      form.base = read(form.el);
-      form.dirty = false;
+      // Saved is what the server answered, never what the fields hold by now: someone may have typed on while the
+      // save was on its way, and that is a new change (K-B162).
+      form.base = answered(form.el) ?? form.sent ?? read(form.el);
+      form.dirty = read(form.el) !== form.base;
       form.failed = false;
     } else {
       form.failed = true;
     }
-    form.done?.(ok);
+    form.sent = null;
+    form.done?.(ok && !form.dirty);
     form.done = null;
     // The page's own message says it was saved (a Filament notification); the bar only goes away.
     refreshBar();
@@ -261,21 +274,22 @@
       // A save is the method itself, or a Filament action of that name (the Save button in the page's header).
       const calls = (commit?.calls || []).flatMap((call) => (/^(mountAction|callMountedAction)$/.test(call.method) && typeof call.params?.[0] === 'string' ? [call.method, call.params[0]] : [call.method]));
       // Marked at once, before the answer: a save that sends you on (the end of the setup) never asks to leave.
-      const saving = mine.filter((form) => form.saving || calls.includes(form.el.dataset.simplifySave || 'save'));
-      saving.forEach((form) => (form.saving = true));
+      // Only one request is the save: another one while it is on its way (a live field, a poll) saves nothing.
+      const saving = mine.filter((form) => calls.includes(form.el.dataset.simplifySave || 'save') || (form.saving && form.sent == null));
+      saving.forEach((form) => { form.saving = true; form.sent = read(form.el); });
       succeed(() => setTimeout(() => {
         for (const form of mine) {
           if (saving.includes(form)) {
             const errors = component.snapshot?.memo?.errors || {};
             finished(form, !Object.keys(errors).length);
-          } else if (!form.dirty) {
+          } else if (!form.dirty && !form.saving) {
             // The server may tidy a value (a trimmed name): what it sends back is the new starting point.
             form.base = read(form.el);
           }
         }
         queue();
       }));
-      fail(() => mine.forEach((form) => form.saving && finished(form, false)));
+      fail(() => saving.forEach((form) => finished(form, false)));
     });
   };
   document.addEventListener('livewire:init', hook);
