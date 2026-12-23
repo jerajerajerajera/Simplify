@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Dans Cloudflare, créez un jeton API avec seulement Zone → DNS → Edit pour ce domaine, collez-le ici et cliquez sur Tester : Simplify vérifie le jeton et trouve la zone lui-même. Le jeton est stocké chiffré et n’est plus jamais affiché.',
-        'token_rules' => 'Vous utilisez une page de statut sur sa propre adresse (Settings › Website) ? Donnez aussi au jeton Zone → Config Rules → Edit.',
+        'token_rules' => 'Vous utilisez une page de statut sur sa propre adresse (:page) ? Donnez aussi au jeton Zone → Config Rules → Edit.',
         'api_token' => 'Jeton API',
         'token_saved' => 'Un jeton est enregistré. Laissez vide pour le garder.',
         'token_paste' => 'Collez le jeton de Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Indiquez d’abord un jeton API Cloudflare.',
         'domain_first' => 'Indiquez d’abord le domaine.',
-        'refused' => 'Cloudflare a refusé le jeton : :error. Il lui faut Zone → DNS → Edit pour cette zone.',
+        'refused' => 'Cloudflare n\'accepte pas ce jeton : :error. Copiez à nouveau le jeton entier ou créez-en un avec Zone → DNS → Edit pour cette zone.',
         'works' => 'Le jeton fonctionne. Zone :zone trouvée.',
         'unreachable' => 'Impossible de joindre Cloudflare. Réessayez dans un instant.',
         'cannot_see' => 'Ce jeton ne voit pas :domain. Donnez-lui accès à cette zone, ou vérifiez le domaine.',

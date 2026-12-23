@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare에서 이 도메인에 대해 Zone → DNS → Edit 권한만 있는 API 토큰을 만들어 여기에 붙여 넣고 테스트를 누르세요. Simplify가 토큰을 확인하고 영역을 직접 찾습니다. 토큰은 암호화되어 저장되며 다시 표시되지 않습니다.',
-        'token_rules' => '자체 주소의 상태 페이지(Settings › Website)를 사용하나요? 토큰에 Zone → Config Rules → Edit 권한도 주세요.',
+        'token_rules' => '자체 주소의 상태 페이지(:page)를 사용하나요? 토큰에 Zone → Config Rules → Edit 권한도 주세요.',
         'api_token' => 'API 토큰',
         'token_saved' => '저장된 토큰이 있습니다. 유지하려면 비워 두세요.',
         'token_paste' => 'Cloudflare의 토큰을 붙여 넣으세요',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '먼저 Cloudflare API 토큰을 입력하세요.',
         'domain_first' => '먼저 도메인을 입력하세요.',
-        'refused' => 'Cloudflare가 토큰을 거부했습니다: :error. 이 영역에 Zone → DNS → Edit 권한이 필요합니다.',
+        'refused' => 'Cloudflare가 이 토큰을 받아들이지 않습니다: :error. 토큰 전체를 다시 복사하거나 이 영역에 Zone → DNS → Edit 권한이 있는 새 토큰을 만드세요.',
         'works' => '토큰이 작동합니다. 영역 :zone을(를) 찾았습니다.',
         'unreachable' => 'Cloudflare에 연결할 수 없습니다. 잠시 후 다시 시도하세요.',
         'cannot_see' => '이 토큰으로는 :domain이(가) 보이지 않습니다. 해당 영역에 대한 액세스 권한을 주거나 도메인을 확인하세요.',

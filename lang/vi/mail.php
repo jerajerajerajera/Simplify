@@ -40,6 +40,6 @@ return [
     'test_help' => 'Gửi cho bạn email thử của Pelican với những gì trang này đang hiện, kể cả trước khi Lưu.',
     'test_sent' => 'Một email thử đang được gửi tới :email.',
     'test_failed' => 'Không gửi được email thử.',
-    'test_no_mail' => 'Hãy thiết lập thư của bảng điều khiển trước (Pelican › Mail).',
+    'test_no_mail' => 'Hãy thiết lập thư của bảng điều khiển trước (:page).',
     'test_logged' => 'Thư chưa được thiết lập, nên email thử đã được ghi vào nhật ký của bảng điều khiển (storage/logs).',
 ];

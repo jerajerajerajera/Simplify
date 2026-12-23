@@ -256,6 +256,13 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-server-open:has(.ps-card-badges > .ps-badge:is(:nth-of-type(3), :nth-of-type(4)):not([style*="display: none"])) .ps-card-head { margin-bottom: 26px; }
 .ps-server-grid.is-compact .ps-card-extras { display: none !important; }
 .ps-server-grid.is-list .ps-card-extras { margin-top: 4px; }
+/* Something to do now, such as "Update to 1.8.4" (Addon::tileLinks): the accent, as every other thing you can press. */
+.ps-card-links { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin-top: 6px; }
+.ps-card-link { --ps-tone: var(--ps-on-accent); display: block; overflow: hidden; background: var(--ps-accent); text-overflow: ellipsis; cursor: pointer; }
+.ps-card-link:hover { filter: brightness(1.08); }
+.ps-empty-overview { display: grid; justify-items: center; gap: 10px; }
+.ps-empty-overview strong { color: var(--ps-ink); font-size: var(--ps-text-md); font-weight: 650; }
+.ps-empty-overview p { margin: 0; }
 .ps-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--ps-line); background: color-mix(in srgb, var(--ps-surface) 82%, transparent); transition: padding var(--ps-slow); }
 .ps-list-player-count { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto; min-height: var(--ps-h-sm); padding: 5px 16px; border: 0; background: transparent; color: var(--ps-accent); font-size: var(--ps-text); font-weight: 650; white-space: nowrap; }
 .ps-list-player-count:disabled { cursor: default; }
@@ -645,6 +652,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-address svg { width: 16px; height: 16px; }
 .ps-address:disabled { color: var(--ps-muted); cursor: default; }
 .ps-btn.ps-address { padding: 0 14px; }
+.ps-address-edit { margin-inline-start: -4px; }
 .ps-info-motd { grid-area: motd; width: 340px; margin: 0; padding: 8px 12px; font-size: calc(13px * var(--ps-text-scale, 1)); }
 /* Announcements as two short rows in the top bar, between All servers and the buttons on the right; +n on the
    second opens the rest over the page. Where the bar has no room for them they get a row of their own under it. */
@@ -676,6 +684,9 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps-info-power { grid-area: power; position: relative; display: flex; align-items: center; gap: 8px; }
 .ps-info-power > .ps-btn { background: color-mix(in srgb, var(--ps-surface) 88%, transparent); backdrop-filter: blur(6px); }
 .ps-info-power > .ps-btn.is-primary { background: var(--ps-accent); }
+/* Suspended by the hoster: why and what to do, in the place of Start and Restart. */
+.ps-info-suspended { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
+.ps-info-suspended p { max-width: 320px; margin: 0; color: var(--ps-muted); font-size: calc(13px * var(--ps-text-scale, 1)); line-height: 1.4; }
 .ps-info-power.is-locked { opacity: .45; filter: grayscale(.4); pointer-events: none; }
 .ps-info-menu { top: calc(100% + 8px); width: 230px; }
 .ps-info-menu hr { margin: 2px 0; border: 0; border-top: 1px solid var(--ps-line); }
@@ -750,7 +761,7 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
   background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ps-accent) 7%, transparent) 0 2px, transparent 2px 10px);
   outline: none;
 }
-.ps-widget > span:not(.ps-widget-icon) { display: block; width: 100%; min-width: 0; }
+.ps-widget > span:not(.ps-widget-icon, .ps-menu-count, .ps-menu-dot) { display: block; width: 100%; min-width: 0; }
 .ps-widget-icon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--ps-raised); color: var(--ps-accent); }
 .ps-widget-icon svg { width: 24px; height: 24px; }
 .ps-widget strong { display: -webkit-box; overflow: hidden; font-size: var(--ps-text-md); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -1465,6 +1476,10 @@ body:has(.ps-server-top):has(:is(.ps-server-top.is-server-full-width, .fi-main.f
 .ps-server-menu .ps-widget strong { font-size: var(--ps-text); font-weight: 600; -webkit-line-clamp: 1; }
 .ps-phone-sections .ps-menu-item svg { width: 18px; height: 18px; }
 /* Advanced: Pelican's rarely used pages and deleting the server, folded under one item at the bottom of the menu. */
+/* News on an add-on's page in the menu: a count, or a dot for something new such as a version. */
+:is(.ps-menu-count, .ps-menu-dot) { flex: none; margin-inline-start: auto; }
+.ps-menu-count { min-width: 20px; padding: 2px 6px; border-radius: 999px; background: var(--ps-raised); color: var(--ps-muted); font: 650 var(--ps-text-xs)/1.3 var(--ps-font); text-align: center; }
+.ps-menu-dot { width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--ps-accent); }
 .ps-server-menu-more { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--ps-line); }
 .ps-server-menu-more > summary { list-style: none; cursor: pointer; }
 .ps-server-menu-more > summary::-webkit-details-marker { display: none; }
@@ -1521,6 +1536,10 @@ html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main .fi-fieldset > le
 /* Loose fields and notices (a schedule's name, the startup command, a Minecraft warning) get a section's margin. */
 html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main .fi-sc > .fi-grid-col:not(:has(.fi-section, .fi-ta-ctn, > .fi-sc-component > .fi-sc)):not(:is(.fi-section, .fi-fieldset) *) { padding: 12px 24px; }
 html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main :is(form > :not(.fi-sc), .fi-page-content > :not(.fi-sc, .fi-ta, .relative, form, div:empty)) { margin: 0; padding: 12px 24px; }
+/* Pelican's alert banner (such as the help on a new webhook) is a strip at the top of the page's card, not a box in it. */
+html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-page > div:has(> .fi-callout) { gap: 0; margin: 0; }
+html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main .fi-sc-tabs.fi-contained { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-page > div > .fi-callout { padding: 14px 24px; border: 0; border-bottom: 1px solid var(--ps-line); border-radius: 0; outline: 0; background: transparent; box-shadow: none; }
 html.ps-console-big .ps-server-menu { display: none; }
 html.ps-console-big body:has(.ps-server-top) .fi-main-ctn > .fi-main { grid-column: 1 / -1; }
 
@@ -1543,6 +1562,13 @@ body:has(.ps-server-top.is-console) :is([wire\:name$="\\ServerOverview"], [wire\
 /* The title row lies over xterm's top padding: above xterm's own layers (its viewport covers the whole element, its
    layers go up to z-index 10), which stay inside the console (isolation), so the page's bars and menus stay on top. */
 #terminal > .ps-console-title { position: absolute; inset: 0 0 auto; z-index: 11; height: 56px; color: var(--ps-console-ink); }
+/* Back to the newest line after scrolling up (server.js latestButton): a pill in the output's bottom corner, clear of the
+   scrollbar, in the console's own colours. */
+#terminal .ps-console-latest { position: absolute; inset-inline-end: 26px; bottom: 14px; z-index: 12; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border: 1px solid var(--ps-console-line); border-radius: 999px; background: var(--ps-console-raised); color: var(--ps-console-ink); font: 600 var(--ps-text-sm)/1 var(--ps-font); box-shadow: var(--ps-shadow-lg); cursor: pointer; }
+#terminal .ps-console-latest[hidden] { display: none; }
+#terminal .ps-console-latest:hover { border-color: var(--ps-console-muted); }
+#terminal .ps-console-latest:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
+#terminal .ps-console-latest svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .console-wrapper:has(.ps-console-title) > .console-tools { display: none !important; }
 :has(> #terminal, > .console-wrapper):not(.console-wrapper) > div:has(#send-command) { gap: 10px; min-height: 62px; padding: 10px 14px; border-top: 1px solid var(--ps-console-line); background: transparent !important; color: var(--ps-console-muted); border-radius: 0 !important; }
 #send-command { height: 42px; padding: 8px 10px !important; border: 1px solid var(--ps-console-line) !important; border-radius: calc(var(--ps-radius-field) * 7 / 10); background: var(--ps-console-bg) !important; color: var(--ps-console-ink); font: calc(13px * var(--ps-text-scale, 1)) var(--ps-mono); }

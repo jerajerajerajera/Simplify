@@ -4,7 +4,7 @@
         tab: (() => { try { return localStorage.getItem('ps.customize.tab') || 'theme'; } catch { return 'theme'; } })(),
         tabs() {
             // Always dark (Settings › Appearance) leaves no theme to choose.
-            const list = window.SimplifyTheme?.alwaysDark() ? [] : [{ key: 'theme', label: @js($u('theme')), icon: 'palette' }];
+            const list = window.SimplifyTheme?.alwaysDark() && !(this.boot.look_pages || []).length ? [] : [{ key: 'theme', label: @js($u('theme')), icon: 'palette' }];
             if (this.adminTop) return list;
             if (this.server) return [...list, { key: 'server', label: @js($u('server_pages')), icon: 'terminal' }];
             list.push({ key: 'groups', label: @js($u('server_groups')), icon: 'files' }, { key: 'layout', label: @js($u('layout')), icon: 'grid' }, { key: 'cards', label: @js($u('cards')), icon: 'grid-small' }, { key: 'grouping', label: @js($u('grouping')), icon: 'host' });
@@ -39,7 +39,7 @@
         <div class="ps-customize-pane">
         {{-- The theme, on every page (Jeroen 3-11: in Customize Simplify instead of the account menu). --}}
         <div class="ps-customize ps-customize-theme" x-show="shown('theme')">
-            <div class="ps-customize-row is-first">
+            <div class="ps-customize-row is-first" x-show="!window.SimplifyTheme?.alwaysDark()">
                 <div><strong>{{ $u('theme') }}</strong><small>{{ $u('theme_hint') }}</small></div>
                 <div class="ps-segmented" role="group" aria-label="{{ $u('theme') }}">
                     <template x-for="t in [{key:'light',label:@js($u('light')),icon:'sun'},{key:'dark',label:@js($u('dark')),icon:'moon'},{key:'oled',label:@js($u('oled')),icon:'moon-stars'},{key:'system',label:@js($u('system')),icon:'monitor'}]" :key="t.key">
@@ -47,6 +47,9 @@
                     </template>
                 </div>
             </div>
+            <template x-for="page in boot.look_pages || []" :key="page.key">
+                <a class="ps-btn is-sm ps-customize-edit" :href="page.url" wire:navigate><span x-text="page.label"></span><svg class="ps-customize-go" aria-hidden="true"><use href="#ps-chevron"/></svg></a>
+            </template>
         </div>
         {{-- The Admin page and the account pages have only the theme. --}}
         <template x-if="!server && !adminTop">

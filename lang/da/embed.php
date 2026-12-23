@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Panelets logo',
         'page_logo_upload' => 'Upload',
         'page_logo_none' => 'Intet',
-        'page_logo_help' => 'Panelets logo: det under Settings › Branding.',
+        'page_logo_help' => 'Panelets logo: det under :page.',
         'page_logo_file' => 'Logo til siden',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Ren tekst under titlen, højst 300 tegn. Linjeskift bevares.',

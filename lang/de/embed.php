@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Panel-Logo',
         'page_logo_upload' => 'Hochladen',
         'page_logo_none' => 'Keins',
-        'page_logo_help' => 'Panel-Logo: das unter Settings › Branding.',
+        'page_logo_help' => 'Panel-Logo: das unter :page.',
         'page_logo_file' => 'Logo für die Seite',
         'page_intro' => 'Intro',
         'page_intro_help' => 'Reiner Text unter dem Titel, höchstens 300 Zeichen. Zeilenumbrüche bleiben.',

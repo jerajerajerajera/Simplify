@@ -54,6 +54,40 @@
     }, { passive: true, capture: true });
     element.addEventListener('touchcancel', () => { y = null; }, { passive: true, capture: true });
   };
+  /* Back to the newest line (Jeroen 20-12): once you scroll up in the output, a button in its bottom corner says how many
+     lines came in since (or "Latest") and takes you back down. It goes away at the bottom, also when you scroll there
+     yourself. xterm keeps its place while you read, so without it a busy server ran on out of sight. */
+  const latestButton = (terminal, element) => {
+    if (!element || element.querySelector(':scope > .ps-console-latest')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ps-console-latest';
+    button.hidden = true;
+    button.innerHTML = '<svg aria-hidden="true"><use href="#ps-arrow-down"/></svg><span></span>';
+    element.append(button);
+    let fresh = 0, frame = 0;
+    // More than a row from the bottom: a row is the margin a resize or a half-drawn line can leave.
+    const away = () => { const buffer = terminal.buffer?.active; return !!buffer && buffer.baseY - buffer.viewportY > 1; };
+    const draw = () => {
+      frame = 0;
+      const up = away();
+      if (!up) fresh = 0;
+      button.hidden = !up;
+      button.lastChild.textContent = fresh > 0 ? window.Simplify.tc('dashboard.console_new_lines', fresh) : t('dashboard.console_latest');
+    };
+    const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    terminal.onLineFeed?.(() => { if (away()) fresh++; later(); });
+    terminal.onScroll?.(later);
+    terminal.onResize?.(later);
+    // A mouse wheel, the scrollbar or a finger (touchScroll) move the output without always telling the terminal's events.
+    for (const type of ['wheel', 'scroll', 'touchmove', 'keyup']) element.addEventListener(type, later, { passive: true, capture: true });
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      terminal.scrollToBottom();
+      fresh = 0;
+      draw();
+    });
+  };
   /* Pelican's console paints its output on a half see-through background of its own, which the card shows as a lighter
      box inside the box. Its terminal is made with a clear background instead, so the card's colour runs underneath. */
   const clearTerminal = (xterm) => {
@@ -66,6 +100,7 @@
       open(parent) {
         super.open(parent);
         try { touchScroll(this, this.element || parent); } catch {}
+        try { latestButton(this, this.element || parent); } catch {}
       }
     }
     Terminal.simplifyClear = true;
@@ -289,6 +324,9 @@
           if (this.installNotify) this.notifyInstalled();
           this.refreshMenu();
         }
+        // During a restore Pelican closes Files, Backups and more as well: the menu and the page's tabs come back (K-B169).
+        if (this.server?.setup === 'restoring_backup' && !server.setup) this.refreshMenu();
+        if (!server.setup) this.returnTabs();
         this.server = server;
         const u = server.usage || {};
         this.record({ cpu: u.cpu_percent, memory: u.memory_bytes, disk: u.disk_bytes, rx: u.network_rx_bytes, tx: u.network_tx_bytes }, Date.now() / 1000);
@@ -370,7 +408,8 @@
         const stats = window.ServerStats, latest = stats?.latest?.();
         const state = stats?.state?.() || this.socketState;
         this.consoleBar(!!state);
-        if (state && state !== this.server.status) this.server = { ...this.server, status: state };
+        // A suspended server stays that, also while Wings reports it as offline (K-B166).
+        if (state && state !== this.server.status && this.server.status !== 'suspended') this.server = { ...this.server, status: state };
         if (!latest || latest.t === this.liveAt) return;
         this.liveAt = latest.t;
         this.record({ cpu: latest.cpu, memory: latest.memory, disk: latest.disk, rx: latest.rx, tx: latest.tx }, latest.t / 1000);
@@ -441,6 +480,18 @@
           }
         } catch {}
       },
+      /**
+       * Backups & tasks without its tabs: the page was drawn while a backup was being put back. A restore can be over
+       * before the card ever sees it, so this looks at the page itself. Drawn again once, with what is typed in it.
+       */
+      returnTabs() {
+        const here = document.querySelector('.ps-server-menu > a[aria-current="page"][data-ps-match*=" "]');
+        if (!here || document.querySelector('.ps-page-tabs')) return void (this.tabsAsked = null);
+        if (this.tabsAsked === location.pathname) return;
+        this.tabsAsked = location.pathname;
+        const id = document.querySelector('.fi-page')?.closest('[wire\\:id]')?.getAttribute('wire:id');
+        window.Livewire?.find?.(id)?.$refresh?.();
+      },
       notifyInstalled() {
         const name = this.server?.name;
         try {
@@ -468,7 +519,7 @@
           const server = await wire.refresh();
           if (this.destroyed) return;
           // On the console page the live numbers win; the rest of the card follows the refresh.
-          if (this.onConsole && this.liveAt && !server.setup && !this.server.setup) this.server = { ...server, status: this.server.status };
+          if (this.onConsole && this.liveAt && !server.setup && !this.server.setup && ![server.status, this.server.status].includes('suspended')) this.server = { ...server, status: this.server.status };
           else this.take(server);
         } catch {}
       },
@@ -619,6 +670,8 @@
       /** "Paper 1.21.4", "Valheim" or "Not reported" for the line under the server name. */
       /** Software and version once: Paper reports "Paper 1.21.1" itself, and an add-on badge may already say the same. */
       softwareLabel() {
+        // An add-on that knows better than the egg's name, such as the modpack (Addon::serverSoftware).
+        if (this.server.software_label) return this.server.software_label;
         const software = this.server.software || '', version = this.server.reported_version || '';
         const named = software && [version, ...(this.server.badges || [])].find(text => text.toLowerCase().includes(software.toLowerCase()));
         return named || (version ? (software + ' ' + version).trim() : software) || t('dashboard.not_reported');
@@ -685,6 +738,18 @@
         try {
           await wire.deleteServer(name);
           this.toast(t('dashboard.server_deleted'), 'ok');
+        } catch {
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
+          this.busy = false;
+        }
+      },
+      /** Someone the server is shared with takes their own access away; the owner can invite them again. */
+      async leaveServer() {
+        if (this.busy) return;
+        if (!(await window.Simplify.confirm({ title: t('dashboard.leave_server_title', { name: this.server.name }), message: t('dashboard.leave_server_message'), confirmLabel: t('dashboard.leave_server'), tone: 'danger' }))) return;
+        this.busy = true;
+        try {
+          await wire.leaveServer();
         } catch {
           this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
           this.busy = false;

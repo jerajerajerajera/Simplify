@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Luo Cloudflaressa API-tunnus, jolla on vain Zone → DNS → Edit tälle verkkotunnukselle, liitä se tähän ja paina Testaa: Simplify tarkistaa tunnuksen ja löytää vyöhykkeen itse. Tunnus tallennetaan salattuna eikä sitä näytetä enää koskaan.',
-        'token_rules' => 'Käytätkö tilasivua omassa osoitteessaan (Settings › Website)? Anna tunnukselle myös Zone → Config Rules → Edit.',
+        'token_rules' => 'Käytätkö tilasivua omassa osoitteessaan (:page)? Anna tunnukselle myös Zone → Config Rules → Edit.',
         'api_token' => 'API-tunnus',
         'token_saved' => 'Tunnus on tallennettu. Jätä tyhjäksi säilyttääksesi sen.',
         'token_paste' => 'Liitä tunnus Cloudflaresta',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Anna ensin Cloudflaren API-tunnus.',
         'domain_first' => 'Anna ensin verkkotunnus.',
-        'refused' => 'Cloudflare hylkäsi tunnuksen: :error. Se tarvitsee oikeuden Zone → DNS → Edit tälle vyöhykkeelle.',
+        'refused' => 'Cloudflare ei hyväksy tätä tunnusta: :error. Kopioi koko tunnus uudelleen tai luo uusi, jossa on Zone → DNS → Edit tälle vyöhykkeelle.',
         'works' => 'Tunnus toimii. Löytyi vyöhyke: :zone.',
         'unreachable' => 'Cloudflareen ei saatu yhteyttä. Yritä hetken päästä uudelleen.',
         'cannot_see' => 'Tämä tunnus ei näe verkkotunnusta :domain. Anna sille pääsy siihen vyöhykkeeseen tai tarkista verkkotunnus.',

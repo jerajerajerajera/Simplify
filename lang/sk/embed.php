@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo panela',
         'page_logo_upload' => 'Nahrať',
         'page_logo_none' => 'Žiadne',
-        'page_logo_help' => 'Logo panela: to v Settings › Branding.',
+        'page_logo_help' => 'Logo panela: to v :page.',
         'page_logo_file' => 'Logo stránky',
         'page_intro' => 'Úvod',
         'page_intro_help' => 'Obyčajný text pod názvom, najviac 300 znakov. Zalomenia riadkov zostanú.',

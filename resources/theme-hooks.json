@@ -901,6 +901,10 @@
           "does": "The other add-on labels"
         },
         {
+          "class": "ps-card-part-links",
+          "does": "Labels that open a page, such as an update"
+        },
+        {
           "class": "ps-card-part-players",
           "does": "The player count"
         },
@@ -1146,6 +1150,18 @@
         }
       ],
       "since": 17,
+      "owner": "simplify"
+    },
+    {
+      "id": "ps-console-latest",
+      "name": "Back to latest",
+      "page": "server",
+      "class": "ps-console-latest",
+      "does": "The button in the console's bottom corner after you scroll up: new lines since, and back to the newest line",
+      "parts": [],
+      "states": [],
+      "vars": [],
+      "since": 18,
       "owner": "simplify"
     },
     {

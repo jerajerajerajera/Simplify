@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare でこのドメインに対して Zone → DNS → Edit だけを持つ API トークンを作成し、ここに貼り付けて「テスト」を押してください。Simplify がトークンを確認し、ゾーンを自動で見つけます。トークンは暗号化して保存され、二度と表示されません。',
-        'token_rules' => '独自アドレスのステータスページ (Settings › Website) を使う場合は、トークンに Zone → Config Rules → Edit も付けてください。',
+        'token_rules' => '独自アドレスのステータスページ (:page) を使う場合は、トークンに Zone → Config Rules → Edit も付けてください。',
         'api_token' => 'API トークン',
         'token_saved' => 'トークンが保存されています。そのままにするには空欄のままにしてください。',
         'token_paste' => 'Cloudflare のトークンを貼り付け',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '先に Cloudflare の API トークンを入力してください。',
         'domain_first' => '先にドメインを入力してください。',
-        'refused' => 'Cloudflare がトークンを拒否しました: :error。このゾーンには Zone → DNS → Edit が必要です。',
+        'refused' => 'Cloudflare がこのトークンを受け付けません: :error。トークン全体をもう一度コピーするか、このゾーンの Zone → DNS → Edit 権限で新しく作成してください。',
         'works' => 'トークンは有効です。ゾーン :zone が見つかりました。',
         'unreachable' => 'Cloudflare に接続できません。少ししてからもう一度お試しください。',
         'cannot_see' => 'このトークンでは :domain が見えません。そのゾーンへのアクセスを与えるか、ドメインを確認してください。',

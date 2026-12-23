@@ -31,6 +31,7 @@ use Simplify\Core\Mail\MailLook;
 use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\Brand;
 use Simplify\Core\Support\Maintenance;
+use Simplify\Core\Support\MenuPath;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\WebApp\WebApp;
 use Throwable;
@@ -281,7 +282,7 @@ final class SettingsFields
         // server is set up, so it is sent and the message says where it went (K-B132).
         $logged = Email::logsOnly((string) config('mail.default'));
         if (! $logged && ! Email::available()) {
-            Notification::make()->title(__('simplify::mail.test_no_mail'))->danger()->send();
+            Notification::make()->title(__('simplify::mail.test_no_mail', ['page' => MenuPath::to('settings', 'email')]))->danger()->send();
 
             return;
         }

@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Λογότυπο πίνακα',
         'page_logo_upload' => 'Μεταφόρτωση',
         'page_logo_none' => 'Κανένα',
-        'page_logo_help' => 'Λογότυπο πίνακα: αυτό στο Settings › Branding.',
+        'page_logo_help' => 'Λογότυπο πίνακα: αυτό στο :page.',
         'page_logo_file' => 'Λογότυπο για τη σελίδα',
         'page_intro' => 'Εισαγωγή',
         'page_intro_help' => 'Απλό κείμενο κάτω από τον τίτλο, έως 300 χαρακτήρες. Οι αλλαγές γραμμής μένουν.',

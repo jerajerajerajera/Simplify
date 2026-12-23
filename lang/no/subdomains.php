@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Opprett i Cloudflare et API-token med bare Zone → DNS → Edit for dette domenet, lim det inn her og trykk Test: Simplify sjekker tokenet og finner sonen selv. Tokenet lagres kryptert og vises aldri igjen.',
-        'token_rules' => 'Bruker du en statusside på egen adresse (Settings › Website)? Gi da også tokenet Zone → Config Rules → Edit.',
+        'token_rules' => 'Bruker du en statusside på egen adresse (:page)? Gi da også tokenet Zone → Config Rules → Edit.',
         'api_token' => 'API-token',
         'token_saved' => 'Et token er lagret. La feltet stå tomt for å beholde det.',
         'token_paste' => 'Lim inn tokenet fra Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Skriv først inn et Cloudflare API-token.',
         'domain_first' => 'Skriv først inn domenet.',
-        'refused' => 'Cloudflare avviste tokenet: :error. Det trenger Zone → DNS → Edit for denne sonen.',
+        'refused' => 'Cloudflare godtar ikke dette tokenet: :error. Kopier hele tokenet på nytt, eller lag et nytt med Zone → DNS → Edit for denne sonen.',
         'works' => 'Tokenet virker. Fant sonen :zone.',
         'unreachable' => 'Fikk ikke kontakt med Cloudflare. Prøv igjen om litt.',
         'cannot_see' => 'Dette tokenet ser ikke :domain. Gi det tilgang til den sonen, eller sjekk domenet.',

@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => '在 Cloudflare 中為此網域建立一個只具有 Zone → DNS → Edit 權限的 API 權杖，貼到這裡並點擊「測試」：Simplify 會檢查權杖並自動找到區域。權杖會加密儲存，且不會再次顯示。',
-        'token_rules' => '在獨立位址上使用狀態頁 (Settings › Website)？請同時為權杖授予 Zone → Config Rules → Edit。',
+        'token_rules' => '在獨立位址上使用狀態頁 (:page)？請同時為權杖授予 Zone → Config Rules → Edit。',
         'api_token' => 'API 權杖',
         'token_saved' => '已儲存一個權杖。留空即可保留。',
         'token_paste' => '貼上 Cloudflare 中的權杖',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '請先輸入 Cloudflare API 權杖。',
         'domain_first' => '請先輸入網域。',
-        'refused' => 'Cloudflare 拒絕了權杖：:error。此區域需要 Zone → DNS → Edit 權限。',
+        'refused' => 'Cloudflare 不接受此權杖：:error。請重新複製完整權杖，或為此區域建立一個具有 Zone → DNS → Edit 權限的新權杖。',
         'works' => '權杖可用。已找到區域 :zone。',
         'unreachable' => '無法連接 Cloudflare。請稍後再試。',
         'cannot_see' => '此權杖看不到 :domain。請授予它該區域的存取權限，或檢查網域。',

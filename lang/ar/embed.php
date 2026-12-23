@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'شعار اللوحة',
         'page_logo_upload' => 'رفع',
         'page_logo_none' => 'بلا',
-        'page_logo_help' => 'شعار اللوحة: الموجود في Settings › Branding.',
+        'page_logo_help' => 'شعار اللوحة: الموجود في :page.',
         'page_logo_file' => 'شعار للصفحة',
         'page_intro' => 'مقدمة',
         'page_intro_help' => 'نص عادي تحت العنوان، 300 حرف كحد أقصى. تبقى فواصل الأسطر.',

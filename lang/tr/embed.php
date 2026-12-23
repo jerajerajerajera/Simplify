@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Panel logosu',
         'page_logo_upload' => 'Yükle',
         'page_logo_none' => 'Yok',
-        'page_logo_help' => 'Panel logosu: Settings › Branding altındaki.',
+        'page_logo_help' => 'Panel logosu: :page altındaki.',
         'page_logo_file' => 'Sayfa için logo',
         'page_intro' => 'Giriş',
         'page_intro_help' => 'Başlığın altında düz metin, en fazla 300 karakter. Satır sonları korunur.',

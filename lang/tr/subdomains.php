@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare\'de bu alan adı için yalnızca Zone → DNS → Edit yetkisi olan bir API anahtarı oluştur, buraya yapıştır ve Test et\'e bas: Simplify anahtarı denetler ve bölgeyi kendisi bulur. Anahtar şifreli saklanır ve bir daha gösterilmez.',
-        'token_rules' => 'Kendi adresinde bir durum sayfası mı kullanıyorsunuz (Settings › Website)? Belirtece Zone → Config Rules → Edit iznini de verin.',
+        'token_rules' => 'Kendi adresinde bir durum sayfası mı kullanıyorsunuz (:page)? Belirtece Zone → Config Rules → Edit iznini de verin.',
         'api_token' => 'API anahtarı',
         'token_saved' => 'Kayıtlı bir anahtar var. Korumak için boş bırak.',
         'token_paste' => 'Cloudflare\'deki anahtarı yapıştır',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Önce bir Cloudflare API anahtarı gir.',
         'domain_first' => 'Önce alan adını gir.',
-        'refused' => 'Cloudflare anahtarı reddetti (:error). Bu bölge için Zone → DNS → Edit yetkisi gerekiyor.',
+        'refused' => 'Cloudflare bu tokenı kabul etmiyor: :error. Tokenın tamamını yeniden kopyalayın veya bu bölge için Zone → DNS → Edit yetkili yeni bir token oluşturun.',
         'works' => 'Anahtar çalışıyor. Bulunan bölge: :zone.',
         'unreachable' => 'Cloudflare\'e ulaşılamadı. Biraz sonra yeniden dene.',
         'cannot_see' => 'Bu anahtar şu alan adını göremiyor: :domain. Ona o bölgeye erişim ver ya da alan adını kontrol et.',

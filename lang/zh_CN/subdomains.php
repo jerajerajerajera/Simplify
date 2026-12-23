@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => '在 Cloudflare 中为此域名创建一个只具有 Zone → DNS → Edit 权限的 API 令牌，粘贴到这里并点击“测试”：Simplify 会检查令牌并自动找到区域。令牌会加密保存，且不会再次显示。',
-        'token_rules' => '在独立地址上使用状态页 (Settings › Website)？请同时为令牌授予 Zone → Config Rules → Edit。',
+        'token_rules' => '在独立地址上使用状态页 (:page)？请同时为令牌授予 Zone → Config Rules → Edit。',
         'api_token' => 'API 令牌',
         'token_saved' => '已保存一个令牌。留空即可保留。',
         'token_paste' => '粘贴 Cloudflare 中的令牌',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '请先输入 Cloudflare API 令牌。',
         'domain_first' => '请先输入域名。',
-        'refused' => 'Cloudflare 拒绝了令牌：:error。此区域需要 Zone → DNS → Edit 权限。',
+        'refused' => 'Cloudflare 不接受此令牌：:error。请重新复制完整令牌，或为此区域新建一个具有 Zone → DNS → Edit 权限的令牌。',
         'works' => '令牌可用。已找到区域 :zone。',
         'unreachable' => '无法连接 Cloudflare。请稍后再试。',
         'cannot_see' => '此令牌看不到 :domain。请授予它该区域的访问权限，或检查域名。',

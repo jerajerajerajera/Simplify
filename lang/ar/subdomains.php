@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'في Cloudflare، أنشئ رمز API بصلاحية Zone → DNS → Edit فقط لهذا النطاق، والصقه هنا واضغط اختبار: يتحقق Simplify من الرمز ويجد المنطقة بنفسه. يُخزَّن الرمز مشفرًا ولا يُعرض مرة أخرى أبدًا.',
-        'token_rules' => 'هل تستخدم صفحة حالة على عنوان خاص بها (Settings › Website)؟ امنح الرمز أيضًا Zone → Config Rules → Edit.',
+        'token_rules' => 'هل تستخدم صفحة حالة على عنوان خاص بها (:page)؟ امنح الرمز أيضًا Zone → Config Rules → Edit.',
         'api_token' => 'رمز API',
         'token_saved' => 'يوجد رمز محفوظ. اترك الحقل فارغًا للإبقاء عليه.',
         'token_paste' => 'الصق الرمز من Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'أدخل رمز API من Cloudflare أولًا.',
         'domain_first' => 'أدخل النطاق أولًا.',
-        'refused' => 'رفضت Cloudflare الرمز: :error. يحتاج إلى Zone → DNS → Edit لهذه المنطقة.',
+        'refused' => 'لا يقبل Cloudflare هذا الرمز: :error. انسخ الرمز كاملاً مرة أخرى أو أنشئ رمزاً جديداً بصلاحية Zone → DNS → Edit لهذه المنطقة.',
         'works' => 'الرمز يعمل. تم العثور على المنطقة :zone.',
         'unreachable' => 'تعذر الوصول إلى Cloudflare. حاول مرة أخرى بعد قليل.',
         'cannot_see' => 'لا يرى هذا الرمز :domain. امنحه صلاحية الوصول إلى تلك المنطقة، أو تحقق من النطاق.',

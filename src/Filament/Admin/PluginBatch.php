@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Bus;
+use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Push\PluginUpdates;
 use Throwable;
 
@@ -38,6 +39,43 @@ final class PluginBatch
         $table
             ->checkIfRecordIsSelectableUsing(fn (Plugin $record): bool => self::updatable($record))
             ->pushToolbarActions([self::updateAll(), self::updateSelected()]);
+    }
+
+    /**
+     * A gear on every add-on of Simplify that has settings, for who looks for them by name (V71), and the list of add-ons
+     * in the toolbar. Pelican's own gear is only for settings in a pop-up of its own. Once the page has built its table
+     * (SimplifyServiceProvider), as Pelican sets the row's buttons last.
+     */
+    public static function settings(object $component): void
+    {
+        if (! is_a($component, CategoryFilter::PAGE) || ! AdminTop::here() || ! Settings::canAccess()) {
+            return;
+        }
+        try {
+            $urls = [];
+            foreach (Settings::addonRows() as $row) {
+                $urls[$row['id']] = Settings::addonLeafUrl($row);
+            }
+            $gear = Action::make('simplify_settings')
+                ->label(fn () => __('simplify::settings.addons.open'))
+                ->hiddenLabel()
+                ->tooltip(fn () => __('simplify::settings.addons.open'))
+                ->icon('tabler-settings')
+                ->color('primary')
+                ->visible(fn (Plugin $record): bool => isset($urls[(string) $record->id]))
+                ->url(fn (Plugin $record): ?string => $urls[(string) $record->id] ?? null);
+            $table = $component->getTable();
+            $actions = $table->getRecordActions();
+            array_splice($actions, max(0, count($actions) - 1), 0, [$gear]);
+            $table->recordActions($actions);
+            $table->pushToolbarActions([
+                Action::make('simplify_addons')->button()->label(fn () => __('simplify::menu.addons'))->icon('tabler-puzzle')->color('gray')
+                    ->extraAttributes(['class' => 'ps-plugin-batch-button ps-plugin-addons'])->url(Settings::getUrl(['tab' => 'addons'], panel: 'admin')),
+            ]);
+        } catch (Throwable $error) {
+            // Another Pelican with another table: the list stays as Pelican made it.
+            report($error);
+        }
     }
 
     private static function updateAll(): Action

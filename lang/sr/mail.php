@@ -40,6 +40,6 @@ return [
     'test_help' => 'Šalje ti Pelicanov probni imejl sa onim što stranica sada prikazuje, i pre čuvanja.',
     'test_sent' => 'Probni imejl je na putu ka :email.',
     'test_failed' => 'Probni imejl nije mogao da se pošalje.',
-    'test_no_mail' => 'Prvo podesi poštu panela (Pelican › Mail).',
+    'test_no_mail' => 'Prvo podesi poštu panela (:page).',
     'test_logged' => 'Пошта још није подешена, па је пробни имејл уписан у дневник панела (storage/logs).',
 ];

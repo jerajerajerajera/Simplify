@@ -40,6 +40,6 @@ return [
     'test_help' => 'Ti invia l\'email di prova di Pelican con ciò che questa pagina mostra ora, anche prima di Salva.',
     'test_sent' => 'Un\'email di prova sta arrivando a :email.',
     'test_failed' => 'Impossibile inviare l\'email di prova.',
-    'test_no_mail' => 'Configura prima la posta del pannello (Pelican › Mail).',
+    'test_no_mail' => 'Configura prima la posta del pannello (:page).',
     'test_logged' => 'La posta non è ancora configurata, quindi l\'email di prova è stata scritta nel log del pannello (storage/logs).',
 ];

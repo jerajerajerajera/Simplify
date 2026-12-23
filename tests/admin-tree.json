@@ -1,27 +1,220 @@
-{"items":[
-{"key":"serverresource","label":"Servers","url":"/admin/servers","origin":""},
-{"key":"eggresource","label":"Eggs","url":"/admin/eggs","origin":""},
-{"key":"noderesource","label":"Nodes","url":"/admin/nodes","origin":""},
-{"key":"userresource","label":"Users","url":"/admin/users","origin":""},
-{"key":"roleresource","label":"Roles","url":"/admin/roles","origin":""},
-{"key":"apikeyresource","label":"API Keys","url":"/admin/api","origin":""},
-{"key":"settings","label":"Settings","url":"/admin/settings","origin":""},
-{"key":"pluginresource","label":"Plugins","url":"/admin/plugins","origin":""},
-{"key":"listlogs","label":"Logs","url":"/admin/logs","origin":""},
-{"key":"health","label":"Health","url":"/admin/health","origin":""},
-{"key":"backupresource","label":"Backups","url":"/admin/backups","origin":""},
-{"key":"activityresource","label":"Activity","url":"/admin/activities","origin":""},
-{"key":"announcementresource","label":"Announcements","url":"/admin/announcements","origin":"core"},
-{"key":"embedsettings","label":"Website","url":"/admin/embed","origin":"core"},
-{"key":"servermaker","label":"Server Maker","url":"/admin/maker","origin":"addon"},
-{"key":"eggupdates","label":"Egg Updates","url":"/admin/egg-updates","origin":"addon"},
-{"key":"hosting","label":"Hosting","url":"/admin/hosting","origin":"addon"},
-{"key":"sitedirectory","label":"Site directory","url":"/admin/site","origin":""}
-],
-"menu":[
-{"group":"panel","label":"General","url":"/admin/simplify?tab=general","key":"general"},
-{"group":"addons","label":"Add-ons","url":"/admin/simplify?tab=addons","key":"settings:addons"},
-{"group":"addons","label":"Server Maker","url":"/admin/maker-settings","key":"maker"},
-{"group":"addons","label":"Hosting","url":"/admin/hosting","key":"hosting"},
-{"group":"pelican","label":"Mail","url":"/admin/settings?tab=mail","key":"mail"}
-]}
+{
+  "items": [
+    {
+      "key": "serverresource",
+      "label": "Servers",
+      "url": "/admin/servers",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "eggresource",
+      "label": "Eggs",
+      "url": "/admin/eggs",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "noderesource",
+      "label": "Nodes",
+      "url": "/admin/nodes",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "userresource",
+      "label": "Users",
+      "url": "/admin/users",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "roleresource",
+      "label": "Roles",
+      "url": "/admin/roles",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "apikeyresource",
+      "label": "API Keys",
+      "url": "/admin/api",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "settings",
+      "label": "Settings",
+      "url": "/admin/settings",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "pluginresource",
+      "label": "Plugins",
+      "url": "/admin/plugins",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "listlogs",
+      "label": "Logs",
+      "url": "/admin/logs",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "health",
+      "label": "Health",
+      "url": "/admin/health",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "backupresource",
+      "label": "Backups",
+      "url": "/admin/backups",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "activityresource",
+      "label": "Activity",
+      "url": "/admin/activities",
+      "origin": "",
+      "class": ""
+    },
+    {
+      "key": "announcementresource",
+      "label": "Announcements",
+      "url": "/admin/announcements",
+      "origin": "core",
+      "class": ""
+    },
+    {
+      "key": "embedsettings",
+      "label": "Website",
+      "url": "/admin/embed",
+      "origin": "core",
+      "class": ""
+    },
+    {
+      "key": "servermaker",
+      "label": "Server Maker",
+      "url": "/admin/maker",
+      "origin": "addon",
+      "class": "Simplify\\ServerMaker\\Filament\\ServerMaker"
+    },
+    {
+      "key": "eggupdates",
+      "label": "Egg Updates",
+      "url": "/admin/egg-updates",
+      "origin": "addon",
+      "class": "Simplify\\EggUpdates\\Filament\\EggUpdates"
+    },
+    {
+      "key": "hosting",
+      "label": "Hosting",
+      "url": "/admin/hosting",
+      "origin": "addon",
+      "class": "Other\\Thing\\Hosting"
+    },
+    {
+      "key": "sitedirectory",
+      "label": "Site directory",
+      "url": "/admin/site",
+      "origin": "",
+      "class": ""
+    }
+  ],
+  "menu": [
+    {
+      "key": "settings:general",
+      "group": "settings",
+      "label": "Start",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=general"
+    },
+    {
+      "key": "settings:appearance",
+      "group": "look",
+      "label": "Name",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=appearance"
+    },
+    {
+      "key": "settings:app",
+      "group": "look",
+      "label": "App",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=app"
+    },
+    {
+      "key": "settings:emails",
+      "group": "settings",
+      "label": "Email",
+      "icon": "plugins",
+      "url": "/admin/settings?tab=mail"
+    },
+    {
+      "key": "settings:emails-design",
+      "under": "settings:emails",
+      "label": "",
+      "url": "/admin/simplify?tab=emails"
+    },
+    {
+      "key": "settings:addons",
+      "under": "pluginresource",
+      "label": "Add-ons",
+      "url": "/admin/simplify?tab=addons"
+    },
+    {
+      "key": "settings:pelican-oauth",
+      "group": "settings",
+      "label": "Sign-in",
+      "icon": "plugins",
+      "url": "/admin/settings?tab=oauth"
+    },
+    {
+      "key": "page:billing",
+      "group": "connections",
+      "label": "Billing",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=addons&page=billing"
+    },
+    {
+      "key": "page:game-sites",
+      "group": "connections",
+      "label": "CurseForge & Steam",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=addons&page=game-sites"
+    },
+    {
+      "key": "page:create-servers",
+      "group": "servers",
+      "label": "Who can create servers",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=addons&page=create-servers"
+    },
+    {
+      "key": "page:themes",
+      "group": "look",
+      "label": "Themes",
+      "icon": "plugins",
+      "url": "/admin/themes"
+    },
+    {
+      "key": "page:smoke",
+      "group": "nowhere",
+      "label": "Smoke",
+      "icon": "plugins",
+      "url": "/admin/smoke"
+    },
+    {
+      "key": "addon:simplify-eggupdates",
+      "under": "eggresource",
+      "label": "Egg Updates",
+      "url": "/admin/simplify?tab=addons&addon=simplify-eggupdates"
+    }
+  ]
+}

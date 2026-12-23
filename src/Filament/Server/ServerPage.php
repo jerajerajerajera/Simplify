@@ -11,6 +11,7 @@ use App\Repositories\Daemon\DaemonFileRepository;
 use App\Repositories\Daemon\DaemonServerRepository;
 use App\Services\Servers\ReinstallServerService;
 use App\Services\Servers\ServerDeletionService;
+use App\Services\Subusers\SubuserDeletionService;
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
@@ -69,7 +70,7 @@ final class ServerPage extends Component
         $server = Listing::one($this->user(), $this->server);
         if (LockedServer::locked($this->server)) {
             // A locked server shows no way in: no address, no SFTP, no links, nothing to change.
-            $server = ['locked' => true, 'can_edit' => false, 'can_delete' => false, 'address' => null, 'sftp' => null, 'links' => []] + $server;
+            $server = ['locked' => true, 'can_edit' => false, 'can_delete' => false, 'can_leave' => false, 'address' => null, 'address_url' => null, 'sftp' => null, 'links' => []] + $server;
         }
 
         return $server;
@@ -189,6 +190,16 @@ final class ServerPage extends Component
         // A stopped server, and one that cannot run: Wings does not know it, or its install failed.
         abort_unless(in_array(Listing::one($user, $this->server)['status'], ['offline', 'missing', 'install failed', 'suspended'], true), 409);
         app(ServerDeletionService::class)->handle($this->server);
+        $this->redirect(Overview::getUrl(panel: 'app'));
+    }
+
+    /** Someone the server is shared with leaves it, with Pelican's own steps: their access and open sessions end at once. */
+    public function leaveServer(): void
+    {
+        $this->notLocked();
+        $mine = $this->server->subusers()->where('user_id', $this->user()->id)->first();
+        abort_if($mine === null, 403);
+        app(SubuserDeletionService::class)->handle($mine, $this->server);
         $this->redirect(Overview::getUrl(panel: 'app'));
     }
 

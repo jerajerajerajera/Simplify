@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => '面板徽标',
         'page_logo_upload' => '上传',
         'page_logo_none' => '无',
-        'page_logo_help' => '面板徽标：Settings › Branding 中的那个。',
+        'page_logo_help' => '面板徽标：:page 中的那个。',
         'page_logo_file' => '页面徽标',
         'page_intro' => '简介',
         'page_intro_help' => '标题下的纯文本，最多 300 个字符。保留换行。',

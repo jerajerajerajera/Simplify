@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logo del panel',
         'page_logo_upload' => 'Subir',
         'page_logo_none' => 'Ninguno',
-        'page_logo_help' => 'Logo del panel: el de Settings › Branding.',
+        'page_logo_help' => 'Logo del panel: el de :page.',
         'page_logo_file' => 'Logo para la página',
         'page_intro' => 'Introducción',
         'page_intro_help' => 'Texto plano bajo el título, 300 caracteres como máximo. Los saltos de línea se mantienen.',

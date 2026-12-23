@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Логотип панели',
         'page_logo_upload' => 'Загрузить',
         'page_logo_none' => 'Нет',
-        'page_logo_help' => 'Логотип панели: тот, что в Settings › Branding.',
+        'page_logo_help' => 'Логотип панели: тот, что в :page.',
         'page_logo_file' => 'Логотип для страницы',
         'page_intro' => 'Вступление',
         'page_intro_help' => 'Простой текст под заголовком, не более 300 символов. Переносы строк сохраняются.',

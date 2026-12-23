@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'У Cloudflare-у направите API токен само са Zone → DNS → Edit за овај домен, налепите га овде и притисните Тестирај: Simplify проверава токен и сам налази зону. Токен се чува шифрован и више се никада не приказује.',
-        'token_rules' => 'Користите страницу статуса на сопственој адреси (Settings › Website)? Дајте токену и Zone → Config Rules → Edit.',
+        'token_rules' => 'Користите страницу статуса на сопственој адреси (:page)? Дајте токену и Zone → Config Rules → Edit.',
         'api_token' => 'API токен',
         'token_saved' => 'Токен је сачуван. Оставите празно да бисте га задржали.',
         'token_paste' => 'Налепите токен из Cloudflare-а',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Прво унесите Cloudflare API токен.',
         'domain_first' => 'Прво унесите домен.',
-        'refused' => 'Cloudflare је одбио токен: :error. Потребно му је Zone → DNS → Edit за ову зону.',
+        'refused' => 'Cloudflare не прихвата овај токен: :error. Копирајте поново цео токен или направите нови са Zone → DNS → Edit за ову зону.',
         'works' => 'Токен ради. Пронађена зона :zone.',
         'unreachable' => 'Cloudflare није доступан. Покушајте поново за тренутак.',
         'cannot_see' => 'Овај токен не види :domain. Дајте му приступ тој зони или проверите домен.',

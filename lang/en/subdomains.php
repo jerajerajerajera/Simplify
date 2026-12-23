@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'In Cloudflare, create an API token with only Zone → DNS → Edit for this domain, paste it here and press Test: Simplify checks the token and finds the zone itself. The token is stored encrypted and never shown again.',
-        'token_rules' => 'Using a status page on an address of its own (Settings › Website)? Also give the token Zone → Config Rules → Edit.',
+        'token_rules' => 'Using a status page on an address of its own (:page)? Also give the token Zone → Config Rules → Edit.',
         'api_token' => 'API token',
         'token_saved' => 'A token is saved. Leave empty to keep it.',
         'token_paste' => 'Paste the token from Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Enter a Cloudflare API token first.',
         'domain_first' => 'Enter the domain first.',
-        'refused' => 'Cloudflare refused the token: :error. It needs Zone → DNS → Edit for this zone.',
+        'refused' => 'Cloudflare does not accept this token: :error. Copy the whole token again, or make a new one with Zone → DNS → Edit for this zone.',
         'works' => 'Token works. Found the zone :zone.',
         'unreachable' => 'Could not reach Cloudflare. Try again in a moment.',
         'cannot_see' => 'This token cannot see :domain. Give it access to that zone, or check the domain.',

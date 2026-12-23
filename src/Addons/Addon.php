@@ -28,10 +28,10 @@ abstract class Addon
      * 3 since 1.3 (setupFields, setupState, saveSetup), 4 since 1.5.5 (accountPages), 5 since 1.5.6 (startUrl), 6 since
      * 2.0 (connections), 7 since 2.0 (serverSections gone), 8 since 2.0 (settingsForm), 9 since 2.0 (serverTabs,
      * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults), 13 since 2.0 (the theme tokens per part in tokens.css, ADDONS.md), 14 since 2.0 (PanelSettings::supportUrl), 15 since 2.0 (mailAccent), 16 since 2.0 (the
-     * server card's parts, ps-card-part-* and data-status, ADDONS.md), 17 since 2.0 (themeHooks, ThemeHooks::all, resources/theme-hooks.json), 18 since 2.0 (variables per block in theme-hooks.json). Raised
+     * server card's parts, ps-card-part-* and data-status, ADDONS.md), 17 since 2.0 (themeHooks, ThemeHooks::all, resources/theme-hooks.json), 18 since 2.0 (variables per block in theme-hooks.json), 19 since 2.0 (adminPages, serverSoftware, tileLinks, lookPages, a primary accountPages button). Raised
      * whenever a method is added or removed, or something add-ons build on.
      */
-    public const API = 18;
+    public const API = 19;
 
     /** The add-on's plugin id, for example "simplify-servermaker". */
     abstract public function id(): string;
@@ -77,6 +77,24 @@ abstract class Addon
     }
 
     /**
+     * Where the add-on's settings stand in the admin menu, by what an admin looks for instead of by the name of the
+     * add-on. Each entry is one line in a group (servers, nodes, people, look, website, connections, settings):
+     * - ['group' => 'connections', 'key' => 'billing', 'label' => 'Billing', 'part' => 'customers']: a page with this
+     *   part of settingsForm() (its public $part). Add-ons that use the same key share one page.
+     * - ['group' => 'people', 'key' => 'tickets', 'label' => 'Tickets', 'url' => '…']: a page of the add-on's own.
+     * - ['key' => 'eggs', 'under' => 'eggresource']: no line; the add-on's settings open from that page (a page of
+     *   Pelican, or 'page:tickets' for an add-on's own line), with 'part' and 'label' only that part of them.
+     * - ['group' => 'settings', 'key' => 'start', 'part' => 'admins']: no line; the part stands under Start page & maintenance.
+     * An add-on without entries keeps a line of its own under Simplify add-ons.
+     *
+     * @return list<array{group?: string, key: string, label?: string, part?: string, url?: string, under?: string}>
+     */
+    public function adminPages(): array
+    {
+        return [];
+    }
+
+    /**
      * Servers that Simplify leaves out of every list and count, by the start of their external id. For example
      * Egg Updates hides its temporary test servers with "simplify-egg-check-".
      *
@@ -95,6 +113,26 @@ abstract class Addon
     public function tileBadges(Server $server): array
     {
         return [];
+    }
+
+    /**
+     * Small coloured labels on the server's card that open a page, for something the person can do now, for example
+     * "Update to 1.8.4". Asked once per visit and per server, so answer from a cache.
+     *
+     * @return list<Button>
+     */
+    public function tileLinks(Server $server): array
+    {
+        return [];
+    }
+
+    /**
+     * What runs on the server in the words of its owner, for example "Cobblemon Official 1.8.2"; null shows the egg's
+     * name. Asked on every refresh of the server page, so answer from a cache.
+     */
+    public function serverSoftware(Server $server): ?string
+    {
+        return null;
     }
 
     /**
@@ -133,11 +171,23 @@ abstract class Addon
 
     /**
      * The add-on's own pages for every user, as buttons in Simplify's account menu, for example Server Maker's Steam
-     * account. Each opens inside Simplify, in the content area; a URL outside this panel is left out.
+     * account. Each opens inside Simplify, in the content area; a URL outside this panel is left out. A primary button is
+     * the panel's place for help: it takes the place of the Support link, so there is one line for help.
      *
      * @return list<Button>
      */
     public function accountPages(User $user): array
+    {
+        return [];
+    }
+
+    /**
+     * The add-on's own pages about how the panel looks for this person, as buttons under Customize › Theme instead of as
+     * lines of their own in the account menu, for example "My theme". A URL outside this panel is left out.
+     *
+     * @return list<Button>
+     */
+    public function lookPages(User $user): array
     {
         return [];
     }

@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'W Cloudflare utwórz token API tylko z Zone → DNS → Edit dla tej domeny, wklej go tutaj i kliknij Testuj: Simplify sprawdzi token i sam znajdzie strefę. Token jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie jest pokazywany.',
-        'token_rules' => 'Używasz strony statusu pod własnym adresem (Settings › Website)? Daj tokenowi także Zone → Config Rules → Edit.',
+        'token_rules' => 'Używasz strony statusu pod własnym adresem (:page)? Daj tokenowi także Zone → Config Rules → Edit.',
         'api_token' => 'Token API',
         'token_saved' => 'Token jest zapisany. Zostaw puste, aby go zachować.',
         'token_paste' => 'Wklej token z Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Najpierw wpisz token API Cloudflare.',
         'domain_first' => 'Najpierw wpisz domenę.',
-        'refused' => 'Cloudflare odrzucił token: :error. Potrzebuje Zone → DNS → Edit dla tej strefy.',
+        'refused' => 'Cloudflare nie przyjmuje tego tokenu: :error. Skopiuj ponownie cały token albo utwórz nowy z Zone → DNS → Edit dla tej strefy.',
         'works' => 'Token działa. Znaleziono strefę :zone.',
         'unreachable' => 'Nie można połączyć się z Cloudflare. Spróbuj ponownie za chwilę.',
         'cannot_see' => 'Ten token nie widzi :domain. Daj mu dostęp do tej strefy albo sprawdź domenę.',

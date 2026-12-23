@@ -40,6 +40,6 @@ return [
     'test_help' => 'Siunčia tau Pelican bandomąjį laišką su tuo, ką puslapis rodo dabar, net prieš Įrašant.',
     'test_sent' => 'Bandomasis laiškas keliauja į :email.',
     'test_failed' => 'Bandomojo laiško išsiųsti nepavyko.',
-    'test_no_mail' => 'Pirmiausia nustatyk skydelio paštą (Pelican › Mail).',
+    'test_no_mail' => 'Pirmiausia nustatyk skydelio paštą (:page).',
     'test_logged' => 'Paštas dar nesukonfigūruotas, todėl bandomasis laiškas įrašytas į skydelio žurnalą (storage/logs).',
 ];

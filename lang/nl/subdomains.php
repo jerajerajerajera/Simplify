@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Maak in Cloudflare een API-token met alleen Zone → DNS → Edit voor dit domein, plak het hier en druk op Testen: Simplify controleert het token en zoekt zelf de zone op. Het token wordt versleuteld bewaard en nooit meer getoond.',
-        'token_rules' => 'Gebruik je een statuspagina op een eigen adres (Settings › Website)? Geef het token dan ook Zone → Config Rules → Edit.',
+        'token_rules' => 'Gebruik je een statuspagina op een eigen adres (:page)? Geef het token dan ook Zone → Config Rules → Edit.',
         'api_token' => 'API-token',
         'token_saved' => 'Er is een token opgeslagen. Laat leeg om het te houden.',
         'token_paste' => 'Plak het token uit Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Vul eerst een Cloudflare API-token in.',
         'domain_first' => 'Vul eerst het domein in.',
-        'refused' => 'Cloudflare weigerde het token: :error. Het heeft Zone → DNS → Edit nodig voor deze zone.',
+        'refused' => 'Cloudflare accepteert dit token niet: :error. Kopieer het hele token opnieuw, of maak een nieuw token met Zone → DNS → Edit voor deze zone.',
         'works' => 'Token werkt. Zone :zone gevonden.',
         'unreachable' => 'Kan Cloudflare niet bereiken. Probeer het zo opnieuw.',
         'cannot_see' => 'Dit token kan :domain niet zien. Geef het toegang tot die zone, of controleer het domein.',

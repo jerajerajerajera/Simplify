@@ -31,6 +31,7 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
   // A small stand-in for Livewire: one component with a data property, its commit hook and navigate.
   const hooks = [];
   const component = { id: 'c1', snapshot: { memo: { errors: {} } } };
+  let canonical = null;
   const state = { data: { name: 'Lobby', max: 20, motd: null } };
   // An add-on's API key field (wire:model): what is typed goes into the component's data.
   const keyState = { data: { key: null, support: 'https://help.example' } };
@@ -43,13 +44,19 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
   window.Livewire = {
     hook: (name, fn) => name === 'commit' && hooks.push(fn),
     navigate: (url) => window.navigated.push(String(url)),
-    find: (id) => (id === 'c2' ? { id: 'c2', __instance: { ephemeral: keyState, canonical: { data: { key: null, support: 'https://help.example' } } }, $get: (name) => name.split('.').reduce((node, part) => node?.[part], JSON.parse(JSON.stringify(keyState))), call: () => {} } : id === 'c1' ? { id: 'c1', __instance: { ephemeral: state }, $get: (name) => JSON.parse(JSON.stringify(state[name])), call: (method) => commit([{ method, params: [] }]) } : null),
+    find: (id) => (id === 'c2' ? { id: 'c2', __instance: { ephemeral: keyState, canonical: { data: { key: null, support: 'https://help.example' } } }, $get: (name) => name.split('.').reduce((node, part) => node?.[part], JSON.parse(JSON.stringify(keyState))), call: () => {} } : id === 'c1' ? { id: 'c1', __instance: { ephemeral: state, canonical }, $get: (name) => JSON.parse(JSON.stringify(state[name])), call: (method) => commit([{ method, params: [] }]) } : null),
   };
   window.commit = (calls, errors = {}) => {
     const done = [];
     hooks.forEach((fn) => fn({ component, commit: { calls }, succeed: (cb) => done.push(cb), fail: () => {} }));
     component.snapshot.memo.errors = errors;
     setTimeout(() => done.forEach((cb) => cb()), 5);
+  };
+  // A request whose answer comes when the test says so: answer(what the server now holds).
+  window.slowCommit = (calls) => {
+    const done = [];
+    hooks.forEach((fn) => fn({ component, commit: { calls }, succeed: (cb) => done.push(cb), fail: () => {} }));
+    return (data) => { canonical = { data }; done.forEach((cb) => cb()); };
   };
 </script>
 <script>${script.replace(/<\/script/gi, '<\\/script')}</script>
@@ -175,12 +182,47 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
     const inDark = light(shownBar);
     document.documentElement.classList.remove('dark');
     ok('the bar is light in the light theme and dark in the dark theme', inLight === true && inDark === false, { inLight, inDark });
+    // K-B162: typing on while a save is on its way is a new change, also when a live field sends it in the meantime.
+    const lwname = document.getElementById('lwname');
+    const setMax = async (value) => { state.data.max = value; lwname.dispatchEvent(new Event('input', { bubbles: true })); await wait(100); };
+    await type(name, 'Lobby');
+    await setMax(60);
+    const answer = window.slowCommit([{ method: 'save', params: [] }]);
+    await setMax(61);
+    const live = window.slowCommit([]);
+    answer({ name: 'Lobby', max: 60, motd: null });
+    await wait(100);
+    ok('typing while a save is on its way stays a change (K-B162)', bar() === 'changes' && window.SimplifyUnsaved.dirty(), { bar: bar(), dirty: window.SimplifyUnsaved.dirty() });
+    live({ name: 'Lobby', max: 61, motd: null });
+    await wait(100);
+    ok('and a live field that was sent meanwhile is not saved either (K-B162)', bar() === 'changes', bar());
+    const early = window.slowCommit([{ method: 'save', params: [] }]);
+    const poll = window.slowCommit([{ method: '$refresh', params: [] }]);
+    poll({ name: 'Lobby', max: 61, motd: null });
+    await wait(100);
+    ok('a poll that answers first does not finish the save (K-B162)', bar() === 'changes', bar());
+    state.data.max = 62;
+    early({ name: 'Lobby', max: 62, motd: null });
+    await wait(100);
+    ok('a value the server tidied is saved, not a change (K-B162)', bar() === null, bar());
+    canonical = null;
     // K-B75: a menu click (wire:navigate) swaps the page's body and takes the bar with it; the next change shows it again.
     document.querySelector('.s-unsaved').remove();
     document.dispatchEvent(new Event('livewire:navigated'));
     await wait(50);
     await type(name, 'Lobby 4');
     ok('after a menu click swapped the page, a change shows the bar again (K-B75)', bar() === 'changes', { bar: bar(), dirty: window.SimplifyUnsaved.dirty() });
+    // V71: a form with a main button of its own (Create server) has no second blue button in a bar, but leaving still asks.
+    const plain = document.getElementById('plain');
+    plain.dataset.simplifyKeep = 'Keep draft';
+    await type(name, 'Lobby 5');
+    ok('a form that keeps a draft shows no bar while someone works', bar() === null && window.SimplifyUnsaved.dirty(), bar());
+    window.SimplifyUnsaved.guard(() => {});
+    await wait(50);
+    const asked = [...document.querySelectorAll('.s-unsaved-dialog button')].map((b) => b.textContent);
+    ok('and leaving asks with its own word', asked[asked.length - 1] === 'Keep draft', asked);
+    document.querySelector('.s-unsaved-dialog button').click();
+    delete plain.dataset.simplifyKeep;
     // K-B150: a page that is done with its changes (Server Maker after Create) leaves without a question.
     window.SimplifyUnsaved.done?.();
     ok('after done() nothing is unsaved and the bar is gone (K-B150)', typeof window.SimplifyUnsaved.done === 'function' && !window.SimplifyUnsaved.dirty() && bar() === null, { done: typeof window.SimplifyUnsaved.done, dirty: window.SimplifyUnsaved.dirty(), bar: bar() });

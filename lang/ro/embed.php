@@ -108,7 +108,7 @@ return [
         'page_logo_panel' => 'Logoul panoului',
         'page_logo_upload' => 'Încarcă',
         'page_logo_none' => 'Niciunul',
-        'page_logo_help' => 'Logoul panoului: cel din Settings › Branding.',
+        'page_logo_help' => 'Logoul panoului: cel din :page.',
         'page_logo_file' => 'Logo pentru pagină',
         'page_intro' => 'Introducere',
         'page_intro_help' => 'Text simplu sub titlu, cel mult 300 de caractere. Rândurile noi rămân.',

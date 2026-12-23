@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+- Changed: the Admin menu is ordered by what you look for: Servers, Nodes, People, Look, Website, Connections, Settings and System. Whether something belongs to Pelican, Simplify or an add-on no longer matters: every setting of an add-on stands at its subject, such as Billing under Connections, and it is also behind the gear of that add-on under Plugins & add-ons. Every old address still works.
+- Changed: a server's menu has Sharing (it was Users, under Advanced) and, on a server with a modpack, Modpack (with Simplify Toolkit). Address & website moved to Advanced; the pencil beside the address opens it.
+- New: a server's card shows "Update to 1.8.4" when an add-on knows of one, and the name and version of its modpack.
+- New: inviting someone starts with a choice: Start and stop, Help run it, Everything, or Choose yourself. An invitation without any right is no longer possible.
+- New: someone a server is shared with can leave it (⋯ › Leave server).
+- New: a new schedule asks what it should do (restart, backup, a command) and makes that task. Before, it did nothing until you added a task yourself.
+- New: a suspended server says on its page why it is off and what to do, with Pay invoice when there is a billing link.
+- Changed: a server whose machine does not answer says No connection instead of Missing, and Files says it cannot be reached instead of "No files".
+- Changed: the buttons that make something on a server's pages (New backup, Invite user, New file, Upload) have their name on them, and a button that is off says why, also on a phone.
+- Changed: without a database host, Databases says so instead of showing a form that cannot be saved. A server on 0.0.0.0 shows the machine's own name as its address.
+- Changed: someone with a role opens /admin on their own first page, such as Tickets, instead of Pelican's welcome page.
+- Changed: sending email (Pelican's page) and its design are one line, Email, with a switch between the two. The overview of someone without servers says what to do next, and a refused Cloudflare token gets a text of its own.
+- For developers: add-on API 19 adds `adminPages()` (where your settings stand in the Admin menu), `tileLinks()`, `serverSoftware()` and `lookPages()`, and `data-simplify-keep`; see ADDONS.md. An add-on that says nothing stays under Simplify add-ons.
+- Fixed: the help on a server's new webhook stood as a blue box over the edge of the page. It is a strip at the top of the page now.
+- Fixed: what you typed while a save was still on its way was lost without a warning. It now stays a change: the "Changes made" bar stays until you save it too. This covers every page with that bar, also in the add-ons.
+- Fixed: after changing the domain, the game address or the zone under Subdomains, existing subdomains stopped working while the panel showed the new addresses. They are now made again within five minutes; until then the server shows its normal address. The old records go only once Cloudflare shows the new ones, and records you made yourself are never touched.
+- Fixed: after Always dark or the theme changed, the next click in a menu could give a script error ("Identifier 'simplifyAlwaysDark' has already been declared"), and the page kept the old look until it was loaded again.
+- Fixed: on a slow phone the New button (+) in the bottom bar was grey for a moment when you opened the Admin page.
+- Fixed: on a suspended server the power buttons no longer look usable (Start only failed with "The power action could not be sent"), and its page says Suspended instead of Offline.
+- Fixed: the server menu no longer shows an empty Advanced to someone who may use nothing in it.
+- Fixed: after restoring a backup the server menu and the tabs of Backups & tasks come back by themselves, instead of after loading the page again.
+- Fixed: help texts under Subdomains, Website embed and Emails pointed to menus that have another name now.
+
+## 2.0.0-rc.8
+
+- Fixed: in another language than English, Settings › E-Mail (and other tabs of Pelican's settings, such as Misc) opened the General tab. The link to the mail settings under Announcements › Email had the same problem. Thanks to Markus.
+
+## 2.0.0-rc.7
+
+- New: after you scroll up in the console, a button in its bottom corner says how many lines came in since and takes you back to the newest line.
 - For developers: ADDONS.md says what a patch, a minor and a major version may change for add-ons, and marks `hostModeDefault()` as deprecated (it stays through 2.x). A check now fails when the parameters or the return type of a public add-on method change.
 - Embed: the website side of the list is now a promise for all of 2.x: the code to paste, its `data-*` attributes, the `::part()` names, the `--simplify-embed-*` variables, the fields of `servers.json`, and `/status` with its RSS feed (README, "Embed on your website: what stays"; `tests/embed.names`).
 - Fixed: admin › Health › Nodes lines up every column of a node (label and value, bar, Reserved or Used), Network included. Thanks to Londikk.

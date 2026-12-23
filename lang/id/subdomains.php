@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Di Cloudflare, buat token API yang hanya punya Zone → DNS → Edit untuk domain ini, tempel di sini, lalu tekan Uji: Simplify memeriksa token dan menemukan zonanya sendiri. Token disimpan terenkripsi dan tidak pernah ditampilkan lagi.',
-        'token_rules' => 'Memakai halaman status di alamatnya sendiri (Settings › Website)? Beri token juga Zone → Config Rules → Edit.',
+        'token_rules' => 'Memakai halaman status di alamatnya sendiri (:page)? Beri token juga Zone → Config Rules → Edit.',
         'api_token' => 'Token API',
         'token_saved' => 'Ada token tersimpan. Biarkan kosong untuk mempertahankannya.',
         'token_paste' => 'Tempel token dari Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Masukkan token API Cloudflare terlebih dahulu.',
         'domain_first' => 'Masukkan domain terlebih dahulu.',
-        'refused' => 'Cloudflare menolak token: :error. Token perlu Zone → DNS → Edit untuk zona ini.',
+        'refused' => 'Cloudflare tidak menerima token ini: :error. Salin seluruh token lagi, atau buat yang baru dengan Zone → DNS → Edit untuk zona ini.',
         'works' => 'Token berfungsi. Zona :zone ditemukan.',
         'unreachable' => 'Tidak dapat menghubungi Cloudflare. Coba lagi sebentar lagi.',
         'cannot_see' => 'Token ini tidak bisa melihat :domain. Beri akses ke zona itu, atau periksa domainnya.',

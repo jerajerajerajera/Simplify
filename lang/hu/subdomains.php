@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Hozz létre a Cloudflare-ben egy API-tokent, amely csak Zone → DNS → Edit joggal rendelkezik ehhez a domainhez, illeszd be ide, és nyomd meg a Teszt gombot: a Simplify ellenőrzi a tokent és maga megkeresi a zónát. A token titkosítva tárolódik, és soha többé nem jelenik meg.',
-        'token_rules' => 'Saját címen futó állapotoldalt használsz (Settings › Website)? Add meg a tokennek a Zone → Config Rules → Edit jogot is.',
+        'token_rules' => 'Saját címen futó állapotoldalt használsz (:page)? Add meg a tokennek a Zone → Config Rules → Edit jogot is.',
         'api_token' => 'API-token',
         'token_saved' => 'Van mentett token. Hagyd üresen a megtartásához.',
         'token_paste' => 'Illeszd be a tokent a Cloudflare-ből',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Először adj meg egy Cloudflare API-tokent.',
         'domain_first' => 'Először add meg a domaint.',
-        'refused' => 'A Cloudflare elutasította a tokent. Hiba: :error. Zone → DNS → Edit jog kell hozzá ennél a zónánál.',
+        'refused' => 'A Cloudflare nem fogadja el ezt a tokent: :error. Másold be újra a teljes tokent, vagy készíts újat Zone → DNS → Edit joggal ehhez a zónához.',
         'works' => 'A token működik. Megtalált zóna: :zone.',
         'unreachable' => 'A Cloudflare nem érhető el. Próbáld újra egy kicsit később.',
         'cannot_see' => 'Ez a token nem látja ezt a domaint: :domain. Adj neki hozzáférést a zónához, vagy ellenőrizd a domaint.',

@@ -14,6 +14,7 @@ use Simplify\Core\Addons\Button;
 use Simplify\Core\Embed\Services\PublicAddress;
 use Simplify\Core\Server\Installation;
 use Simplify\Core\Server\Looks;
+use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Subdomains\Services\Games;
 use Simplify\Core\Subdomains\Subdomains;
 use Simplify\Core\Support\Assets;
@@ -42,7 +43,10 @@ final class Listing
 
         return $servers->map(fn (Server $server) => [
             ...self::card($user, $server, $live[$server->uuid] ?? null, $looks[$server->id] ?? [], in_array($server->id, $mine, true), $open === null || in_array($server->id, $open, true)),
-            ...$badges ? ['badges' => self::badges($server, $subdomains[$server->uuid] ?? null)] : [],
+            ...$badges ? [
+                'badges' => self::badges($server, $subdomains[$server->uuid] ?? null),
+                'tile_links' => $open === null || in_array($server->id, $open, true) ? self::tileLinks($server) : [],
+            ] : [],
         ])->all();
     }
 
@@ -61,11 +65,15 @@ final class Listing
         return [
             ...self::card($user, $server, $live, Looks::for($server), true),
             'badges' => self::badges($server, null),
-            'address' => $subdomain ?? self::gameAddress($allocation?->alias, $allocation?->ip, (int) $allocation?->port),
+            'software_label' => self::software($server),
+            'address_url' => self::addressPage($server),
+            'address' => $subdomain ?? self::gameAddress(self::reachableIp($allocation?->alias, $server->node->fqdn), self::reachableIp($allocation?->ip, $server->node->fqdn), (int) $allocation?->port),
             'minecraft' => Games::minecraft($server),
             'can_edit' => Looks::canEdit($user, $server),
             ...Installation::info($server),
             'can_delete' => $user->isRootAdmin() || $server->owner_id === $user->id,
+            // Someone the server is shared with may leave it by themselves (ServerPage::leaveServer).
+            'can_leave' => $server->owner_id !== $user->id && $server->subusers()->where('user_id', $user->id)->exists(),
             'sftp' => self::sftp($user, $server),
             'can_console' => $user->can(SubuserPermission::ControlConsole, $server),
             'links' => array_map(fn (Button $link) => $link->toArray(), app(AddonRegistry::class)->collect(fn (Addon $addon) => $addon->serverLinks($server))),
@@ -79,6 +87,12 @@ final class Listing
     public static function gameAddress(?string $alias, ?string $ip, int $port): ?string
     {
         return PublicAddress::join($alias ?: $ip, $port);
+    }
+
+    /** "0.0.0.0" means every address of the machine and nobody can connect to it: the machine's own name then. */
+    public static function reachableIp(?string $ip, ?string $host): ?string
+    {
+        return in_array(trim((string) $ip, '[]'), ['0.0.0.0', '::', '0:0:0:0:0:0:0:0'], true) && (string) $host !== '' ? $host : $ip;
     }
 
     /**
@@ -111,6 +125,32 @@ final class Listing
     }
 
     /**
+     * The add-ons' labels on the card that open a page, such as "Update to 1.8.4".
+     *
+     * @return list<array{label: string, url: string, icon: ?string, primary: bool}>
+     */
+    private static function tileLinks(Server $server): array
+    {
+        return array_map(fn (Button $link) => $link->toArray(), app(AddonRegistry::class)->collect(fn (Addon $addon) => $addon->tileLinks($server)));
+    }
+
+    /** What runs on the server as the first add-on that knows names it, for example the modpack; null for the egg's name. */
+    private static function software(Server $server): ?string
+    {
+        return app(AddonRegistry::class)->collect(fn (Addon $addon) => array_filter([$addon->serverSoftware($server)]))[0] ?? null;
+    }
+
+    /** Where the person changes the server's address (Advanced › Address & website), null when they may not. */
+    private static function addressPage(Server $server): ?string
+    {
+        try {
+            return Filament::getTenant()?->is($server) && ServerSubdomain::canAccess() && Subdomains::ready() ? ServerSubdomain::getUrl(panel: 'server', tenant: $server) : null;
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /**
      * The subdomain address first, then what add-ons put on the tile.
      *
      * @return list<string>
@@ -135,6 +175,8 @@ final class Listing
             'restoring_backup' => 'restoring',
             default => $server->status->value,
         };
+        // Pelican refuses every power action then (Power::allowed), so no button offers one (K-B166).
+        $free = $status !== 'suspended' && ! $server->node->isUnderMaintenance();
         $minecraft = Games::minecraft($server);
         $info = in_array($status, ['offline', 'installing', 'install failed'], true) ? ['players' => 0] : self::info($server);
         $egg = $server->egg?->icon;
@@ -162,9 +204,9 @@ final class Listing
             'port' => $server->allocation?->port,
             'url' => $open ? Filament::getPanel('server')->getUrl($server) : null,
             'permissions' => [
-                'control.start' => $user->can(SubuserPermission::ControlStart, $server),
-                'control.stop' => $user->can(SubuserPermission::ControlStop, $server),
-                'control.restart' => $user->can(SubuserPermission::ControlRestart, $server),
+                'control.start' => $free && $user->can(SubuserPermission::ControlStart, $server),
+                'control.stop' => $free && $user->can(SubuserPermission::ControlStop, $server),
+                'control.restart' => $free && $user->can(SubuserPermission::ControlRestart, $server),
                 'settings.reinstall' => $user->can(SubuserPermission::SettingsReinstall, $server),
             ],
             'server_icon' => $info['icon'] ?? null,

@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Cloudflare sukurkite API raktą tik su Zone → DNS → Edit šiam domenui, įklijuokite jį čia ir spauskite Tikrinti: Simplify patikrins raktą ir pats suras zoną. Raktas saugomas užšifruotas ir daugiau niekada nerodomas.',
-        'token_rules' => 'Naudojate būsenos puslapį savo adresu (Settings › Website)? Suteikite žetonui ir Zone → Config Rules → Edit.',
+        'token_rules' => 'Naudojate būsenos puslapį savo adresu (:page)? Suteikite žetonui ir Zone → Config Rules → Edit.',
         'api_token' => 'API raktas',
         'token_saved' => 'Raktas išsaugotas. Palikite tuščią, kad jis liktų.',
         'token_paste' => 'Įklijuokite raktą iš Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Pirmiausia įveskite Cloudflare API raktą.',
         'domain_first' => 'Pirmiausia įveskite domeną.',
-        'refused' => 'Cloudflare atmetė raktą: :error. Jam reikia Zone → DNS → Edit šiai zonai.',
+        'refused' => 'Cloudflare nepriima šio prieigos rakto: :error. Nukopijuokite visą raktą dar kartą arba sukurkite naują su Zone → DNS → Edit šiai zonai.',
         'works' => 'Raktas veikia. Rasta zona :zone.',
         'unreachable' => 'Nepavyko pasiekti Cloudflare. Bandykite dar kartą po akimirkos.',
         'cannot_see' => 'Šis raktas nemato :domain. Suteikite jam prieigą prie tos zonos arba patikrinkite domeną.',

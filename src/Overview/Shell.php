@@ -78,12 +78,16 @@ trait Shell
             // On its first item of the Admin menu: without a tab the menu marked General over Appearance's fields (K-B77).
             'settings_url' => Settings::canAccess() ? Settings::getUrl(['tab' => 'general'], panel: 'admin') : null,
             'support_url' => $settings['support_url'],
+            // One line for help in the account menu: an add-on's own help page (Hosting's tickets) goes before the link.
+            'help_page' => app(AddonRegistry::class)->collect(fn (Addon $addon) => array_filter($addon->accountPages($user), fn (Button $page) => $page->primary)) !== [],
             // The add-ons' customer links that have an icon (such as Simplify Hosting's Client area), before Support.
             'account_links' => app(AddonRegistry::class)->collect(fn (Addon $addon) => array_values(array_map(
                 fn (Button $link) => ['label' => $link->label, 'url' => $link->url, 'icon' => svg((string) $link->icon)->toHtml()],
                 array_filter($addon->customerLinks($user), fn (Button $link) => $link->icon !== null),
             ))),
-            'account_pages' => self::accountPages($user),
+            'account_pages' => self::accountPages(fn (Addon $addon) => $addon->accountPages($user)),
+            // One line for the look: Customize, with the add-ons' pages about it (Themes' My theme) under its theme.
+            'look_pages' => self::accountPages(fn (Addon $addon) => $addon->lookPages($user)),
             // Connections (add-ons' outside accounts, such as Steam): in the account menu only while an add-on gives a row.
             'connections_url' => Connections::rows($user) === [] ? null : ConnectionsPage::getUrl(panel: 'app'),
             // Create server: an add-on's buttons (Server Maker) and Pelican's own form, in Simplify's popup on every page.
@@ -104,16 +108,17 @@ trait Shell
     /**
      * The add-ons' own pages in the account menu. Only pages of this panel: they open inside Simplify.
      *
+     * @param  \Closure(Addon): list<Button>  $read
      * @return list<array{key: string, label: string, url: string, icon: string}>
      */
-    private static function accountPages(User $user): array
+    private static function accountPages(\Closure $read): array
     {
         $root = rtrim(url('/'), '/').'/';
 
         // Inside collect(), so an add-on with a broken icon loses its own pages only.
         return app(AddonRegistry::class)->collect(fn (Addon $addon) => array_values(array_map(fn (Button $page) => [
             'key' => substr(md5($page->url), 0, 8), 'label' => $page->label, 'url' => $page->url, 'icon' => svg($page->icon ?? 'tabler-puzzle')->toHtml(),
-        ], array_filter($addon->accountPages($user), fn (Button $page) => str_starts_with($page->url, $root)))));
+        ], array_filter($read($addon), fn (Button $page) => str_starts_with($page->url, $root)))));
     }
 
     /** When the panel was set up (its first account), for its birthday among the seasonal touches; null when unknown. */

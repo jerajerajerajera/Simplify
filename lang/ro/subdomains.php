@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'În Cloudflare, creați un token API doar cu Zone → DNS → Edit pentru acest domeniu, lipiți-l aici și apăsați Testați: Simplify verifică tokenul și găsește singur zona. Tokenul este păstrat criptat și nu mai este afișat niciodată.',
-        'token_rules' => 'Folosești o pagină de stare pe o adresă proprie (Settings › Website)? Dă tokenului și Zone → Config Rules → Edit.',
+        'token_rules' => 'Folosești o pagină de stare pe o adresă proprie (:page)? Dă tokenului și Zone → Config Rules → Edit.',
         'api_token' => 'Token API',
         'token_saved' => 'Un token este salvat. Lăsați gol pentru a-l păstra.',
         'token_paste' => 'Lipiți tokenul din Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Introduceți mai întâi un token API Cloudflare.',
         'domain_first' => 'Introduceți mai întâi domeniul.',
-        'refused' => 'Cloudflare a refuzat tokenul: :error. Are nevoie de Zone → DNS → Edit pentru această zonă.',
+        'refused' => 'Cloudflare nu acceptă acest token: :error. Copiază din nou tokenul întreg sau creează unul cu Zone → DNS → Edit pentru această zonă.',
         'works' => 'Tokenul funcționează. Zona :zone a fost găsită.',
         'unreachable' => 'Cloudflare nu poate fi contactat. Încercați din nou peste puțin timp.',
         'cannot_see' => 'Acest token nu vede :domain. Dați-i acces la acea zonă sau verificați domeniul.',

@@ -21,7 +21,7 @@ return [
     ],
     'form' => [
         'token_help' => 'Trong Cloudflare, tạo một API token chỉ có quyền Zone → DNS → Edit cho tên miền này, dán vào đây rồi nhấn Kiểm tra: Simplify kiểm tra token và tự tìm vùng. Token được lưu mã hóa và không bao giờ hiện lại.',
-        'token_rules' => 'Bạn dùng trang trạng thái trên địa chỉ riêng (Settings › Website)? Hãy cấp thêm cho token quyền Zone → Config Rules → Edit.',
+        'token_rules' => 'Bạn dùng trang trạng thái trên địa chỉ riêng (:page)? Hãy cấp thêm cho token quyền Zone → Config Rules → Edit.',
         'api_token' => 'API token',
         'token_saved' => 'Đã lưu một token. Để trống để giữ nguyên.',
         'token_paste' => 'Dán token từ Cloudflare',
@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Hãy nhập API token của Cloudflare trước.',
         'domain_first' => 'Hãy nhập tên miền trước.',
-        'refused' => 'Cloudflare từ chối token: :error. Token cần quyền Zone → DNS → Edit cho vùng này.',
+        'refused' => 'Cloudflare không chấp nhận token này: :error. Hãy sao chép lại toàn bộ token hoặc tạo token mới với Zone → DNS → Edit cho vùng này.',
         'works' => 'Token hoạt động. Đã tìm thấy vùng :zone.',
         'unreachable' => 'Không kết nối được Cloudflare. Hãy thử lại sau giây lát.',
         'cannot_see' => 'Token này không thấy :domain. Hãy cấp quyền cho vùng đó hoặc kiểm tra lại tên miền.',
