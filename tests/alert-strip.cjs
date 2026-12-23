@@ -1,5 +1,6 @@
 // K-B170: Pelican's alert banner on a server's page (the help on a new webhook) stood as a blue box over the edge of the
-// page's card. It is a strip in that card: flush with the page, square, without a background or border of its own.
+// page's card, and the form's tabs under it were a box in that card too. The help is a strip in the card, flush with
+// the page and square, and the tabs have no box of their own.
 // Needs Chrome or Chromium.
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -20,14 +21,14 @@ if (!chrome) { console.error('FAIL no Chrome or Chromium found for tests/alert-s
 
 const css = path.join(__dirname, '..', 'resources', 'css');
 const page = `<!doctype html><html class="ps-fit"><head><meta charset="utf-8">
-<style>.fi-callout { padding: 16px; border-radius: 12px; background: rgb(20, 40, 60); box-shadow: 0 0 0 1px red; } .mt-3 { display: flex; margin-top: 12px; }</style>
+<style>.fi-callout { padding: 16px; border-radius: 12px; background: rgb(20, 40, 60); box-shadow: 0 0 0 1px red; } .fi-sc-tabs { border-radius: 12px; background: rgb(20, 40, 60); box-shadow: 0 0 0 1px red; } .mt-3 { display: flex; margin-top: 12px; }</style>
 <link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/dashboard.css"></head><body>
-<div class="ps ps-server-top"></div><div class="fi-main-ctn"><div class="fi-main"><div class="fi-page"><div class="mt-3"><div class="fi-callout" id="strip">Help</div></div></div></div></div>
+<div class="ps ps-server-top"></div><div class="fi-main-ctn"><div class="fi-main"><div class="fi-page"><div class="mt-3"><div class="fi-callout" id="strip">Help</div></div><div class="fi-page-content"><div class="fi-sc-tabs fi-contained" id="tabs">Name</div></div></div></div></div>
 <pre id="out" style="position:fixed;top:0;left:0;margin:0;width:0;height:0;overflow:hidden"></pre>
 <script>
   addEventListener('load', () => setTimeout(() => {
     const strip = document.getElementById('strip'), css = getComputedStyle(strip);
-    document.getElementById('out').textContent = JSON.stringify({ gap: strip.getBoundingClientRect().top - document.querySelector('.fi-page').getBoundingClientRect().top, radius: css.borderTopLeftRadius, background: css.backgroundColor, shadow: css.boxShadow, sides: [css.borderTopWidth, css.borderRightWidth, css.borderLeftWidth], line: css.borderBottomWidth });
+    document.getElementById('out').textContent = JSON.stringify({ gap: strip.getBoundingClientRect().top - document.querySelector('.fi-page').getBoundingClientRect().top, radius: css.borderTopLeftRadius, background: css.backgroundColor, shadow: css.boxShadow, sides: [css.borderTopWidth, css.borderRightWidth, css.borderLeftWidth], line: css.borderBottomWidth, tabs: ((t) => [t.borderTopLeftRadius, t.backgroundColor, t.boxShadow])(getComputedStyle(document.getElementById('tabs'))) });
   }, 300));
 </script></body></html>`;
 
@@ -45,6 +46,7 @@ if (!out) {
 } else {
   check('the strip starts at the top of the page, without a gap', Math.abs(out.gap) < 1, out);
   check('no box of its own: square, no background, no shadow, no sides', out.radius === '0px' && out.background === 'rgba(0, 0, 0, 0)' && out.shadow === 'none' && out.sides.every((side) => side === '0px'), out);
+  check('the tabs of the form are no box in the card', out.tabs.join() === '0px,rgba(0, 0, 0, 0),none', out);
   check('a line separates it from the page', out.line === '1px', out);
 }
 fs.rmSync(dir, { recursive: true, force: true });

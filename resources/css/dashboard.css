@@ -1538,6 +1538,7 @@ html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main .fi-sc > .fi-grid
 html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main :is(form > :not(.fi-sc), .fi-page-content > :not(.fi-sc, .fi-ta, .relative, form, div:empty)) { margin: 0; padding: 12px 24px; }
 /* Pelican's alert banner (such as the help on a new webhook) is a strip at the top of the page's card, not a box in it. */
 html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-page > div:has(> .fi-callout) { gap: 0; margin: 0; }
+html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main .fi-sc-tabs.fi-contained { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 html.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-page > div > .fi-callout { padding: 14px 24px; border: 0; border-bottom: 1px solid var(--ps-line); border-radius: 0; outline: 0; background: transparent; box-shadow: none; }
 html.ps-console-big .ps-server-menu { display: none; }
 html.ps-console-big body:has(.ps-server-top) .fi-main-ctn > .fi-main { grid-column: 1 / -1; }
