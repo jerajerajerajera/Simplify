@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Indiquez d’abord un jeton API Cloudflare.',
         'domain_first' => 'Indiquez d’abord le domaine.',
-        'refused' => 'Cloudflare a refusé le jeton : :error. Il lui faut Zone → DNS → Edit pour cette zone.',
+        'refused' => 'Cloudflare n\'accepte pas ce jeton : :error. Copiez à nouveau le jeton entier ou créez-en un avec Zone → DNS → Edit pour cette zone.',
         'works' => 'Le jeton fonctionne. Zone :zone trouvée.',
         'unreachable' => 'Impossible de joindre Cloudflare. Réessayez dans un instant.',
         'cannot_see' => 'Ce jeton ne voit pas :domain. Donnez-lui accès à cette zone, ou vérifiez le domaine.',

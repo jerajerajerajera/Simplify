@@ -45,7 +45,8 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
   sit in the ⋯ menu.
 - Number cards for CPU, RAM, disk and network with the last minute as bars, and the players online.
 - A short menu: the everyday pages on top, Backups, automatic backups and Schedules as one item with tabs, and Pelican's
-  rarely used pages under Advanced. A click loads only the page next to the menu.
+  rarely used pages under Advanced. Sharing invites a friend with ready choices (start and stop, help run it,
+  everything), and someone who was invited can leave again. A click loads only the page next to the menu.
 - Files shows its path above the page, each step a link back up. An SFTP link to open the files in your SFTP program.
 - While a server installs, a card shows the steps and how long it usually takes, with Notify me when ready and Try
   again. First start asks for the Minecraft EULA once, when it is still open.
@@ -60,9 +61,10 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 
 ### Admin
 
-- The Admin page for every admin: the menu on the left in a fixed order (Health, Servers, Nodes, People & roles,
-  Integrations, Simplify settings, Pelican settings, then Simplify add-ons and Pelican plugins), or your servers per
-  node. Health is the start page.
+- The Admin page for every admin: the menu on the left in a fixed order by subject (Servers, Nodes,
+  People, Look, Website, Connections, Settings, System, Health): a line is named after what you look for, and the
+  settings of Pelican, Simplify and its add-ons stand together there. Or your servers per node. Health is the start
+  page; an admin who may not open it starts on the first page they may.
 - Every Pelican list in one row style, with column titles; long text ends in "…" and shows whole when you point at it.
   Filter, group, sort and search above each list; on a phone the rows wrap.
 - A click in the menu answers at once; slow pages such as Servers and Nodes show first and fill in after.
@@ -73,7 +75,7 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 - Maintenance mode: everyone else sees a page with your message and an optional expected end with a countdown; root
   admins and roles with "Bypass maintenance" keep working, with a bar that reminds them.
 - Every email of the panel in one look (Pelican's, the sign-in emails, the add-ons' and announcements): the panel's
-  name and app icon, a button in its colour and one footer. Settings › Emails sets the name, picture, colour, footer
+  name and app icon, a button in its colour and one footer. Settings › Email sets the name, picture, colour, footer
   and a line of your own per kind of email, with an example email and a test email. The sign-in page is a Simplify card.
 - Update notices for Pelican, Wings and plugins for root admins, and a notice with the fix when compiled views or the
   cache belong to another user.
@@ -123,7 +125,8 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 
 - Nothing saves by itself: a change shows Changes made with Discard and Save, and leaving asks first.
 - The Connections page in the account menu, for the outside accounts that add-ons use (such as Steam and CurseForge).
-- Add-ons open inside Simplify and follow its look; their settings are under Simplify settings › Add-ons.
+- Add-ons open inside Simplify and follow its look; their settings are in the Admin menu at the subject they are
+  about, and all of one add-on together under System › Plugins & add-ons.
 - 32 languages, including right-to-left.
 - Uninstalling keeps your settings, announcements, subdomains and website details.
 - For developers: a public add-on API (see [ADDONS.md](ADDONS.md)).
@@ -147,7 +150,7 @@ it.
 
 ## Status page on its own address
 
-The status page always works at `https://<panel>/status`. Settings › Website › Status page can also give it an address
+The status page always works at `https://<panel>/status`. Website › Server list on your website › Status page can also give it an address
 of its own, such as `status.example.com`; on that address the panel shows only the server list at `/` (and
 `/simplify/embed?page=1` goes there), and every other path answers 404.
 
@@ -182,8 +185,8 @@ remember an old redirect; try a private window.
 
 ### The page's own look
 
-Settings › Website › Status page also sets how the page of its own looks: a title, a logo (the panel's logo from
-Settings › Branding, one uploaded for the page, or none), a short intro in plain text, a theme and an accent colour.
+Website › Server list on your website › Status page also sets how the page of its own looks: a title, a logo (the panel's logo from
+Look › Name, logo & colours, one uploaded for the page, or none), a short intro in plain text, a theme and an accent colour.
 These change only the page at `/status`, on its own address and at `/simplify/embed?page=1`; the list on other
 websites keeps following Look.
 
@@ -198,7 +201,7 @@ Content-Security-Policy, so nothing loads from elsewhere or runs except the list
 
 ### Pinned servers, incidents and alerts
 
-The pin next to a server in Settings › Website keeps it at the top of the list. On the status page, a pinned server that
+The pin next to a server in Website › Server list on your website keeps it at the top of the list. On the status page, a pinned server that
 is unreachable longer than the set minutes gets a banner above the list (`::part(banner)`) and a red card
 (`::part(card-down)`).
 
@@ -206,8 +209,8 @@ An incident opens by itself when a server on the website is unreachable for the 
 records the uptime every minute, and closes when the server is back. A minute without an answer from Wings counts as
 unknown, not as down, and a server that is down again within 5 minutes of coming back reopens the same incident. A
 Stop, Restart or Kill from the panel, a schedule's power task, or a server that installs or is suspended counts as
-Planned and sends no alert. The status page lists the incidents of the last 14 days (`::part(incidents)`); Settings ›
-Website lets you add a short note for visitors (plain text) or mark an incident as Planned. A list on another website
+Planned and sends no alert. The status page lists the incidents of the last 14 days (`::part(incidents)`); the server
+list on your website, under Website in the Admin menu, lets you add a short note for visitors (plain text) or mark an incident as Planned. A list on another website
 shows the banner and the log only with `data-incidents="on"`.
 
 Alerts for incidents that are not planned:
@@ -222,7 +225,7 @@ Alerts for incidents that are not planned:
 ### Embed on your website: what stays
 
 Websites build on the list, so its website side stays the same for all of Simplify 2.x: the code to paste from
-Settings › Website (`<div id="simplify-servers">` with `/simplify/embed.js`, or the iframe on `/simplify/embed`), its
+Website › Server list on your website (`<div id="simplify-servers">` with `/simplify/embed.js`, or the iframe on `/simplify/embed`), its
 `data-*` attributes (`style`, `accent`, `corners`, `players`, `modpack`, `join`, `uptime`, `server`, `servers`, `game`,
 `target`, `incidents`) and the iframe's query, the `::part()` names (`list`, `card`, `card-down`, `icon`, `name`,
 `state` and `state-<state>`, `join`, `uptime`, `banner`, `incidents`, `incident`, `upcoming`, `upcoming-item`), the
@@ -246,12 +249,12 @@ Simplify talks to your own panel and your Wings nodes, and to nothing else, exce
 - **App notifications.** When someone turns them on for a device, the panel sends their notifications to the push service of that browser: Google (`fcm.googleapis.com`), Mozilla (`push.services.mozilla.com`), Apple (`push.apple.com`) or Microsoft (`notify.windows.com`). The content is encrypted for that device only. Root admins can turn app notifications off for the whole panel in Simplify's settings.
 - **Subdomains** (when a root admin sets them up): Cloudflare's API (`api.cloudflare.com`), with the token the admin pasted, to make and remove the DNS records of each server's subdomain. A sync runs every five minutes through Pelican's scheduler (`simplify:subdomains`).
 - **The status page's own address** (when a root admin sets one, such as `status.example.com`): Cloudflare's API again, with the same token, for that address's DNS record and, when needed, a Config Rule that sets SSL to "Full" for it. On every save the panel checks the address as a visitor reaches it: it asks Cloudflare's public DNS (`cloudflare-dns.com`) where the name points and opens `https://<that address>/` once.
-- **Status page alerts** (when a root admin pastes a Discord webhook in Settings › Website): Discord (`discord.com`), with one message per incident (which server is unreachable and since when), edited when the incident closes. The webhook is stored encrypted.
+- **Status page alerts** (when a root admin pastes a Discord webhook in Website › Server list on your website): Discord (`discord.com`), with one message per incident (which server is unreachable and since when), edited when the incident closes. The webhook is stored encrypted.
 - **Announcement emails** (when an announcement has Email turned on): sent with the panel's own mail settings, to the people the announcement is for who did not turn these emails off.
 - **Admin › Plugins.** Pelican asks the update address of every installed plugin (for Simplify the Pelican Hub). Simplify asks the same addresses at the same time just before, so the page opens faster; the Hub key goes only to the Hub, as in Pelican.
 - Update notices for root admins use Pelican's own version check and Pelican's cached node information; Simplify makes no extra calls for them. They run hourly through Pelican's scheduler (`simplify:update-notices`).
 
-Open routes (no login): `/simplify/assets/{name}` serves Simplify's stylesheet and logo, and `/simplify/brand/{file}` serves the panel logo and app icon an admin uploaded in Simplify's settings. `/simplify/banners/{file}` serves server banners, only to people who are signed in. `/simplify/manifest.webmanifest`, `/simplify/favicon.png`, `/simplify/app-icon-180.png`, `/simplify/app-icon-192.png`, `/simplify/app-icon-512.png` and `/simplify-worker.js` let a browser install the panel as an app; the worker caches only a small offline page. `/status`, `/simplify/embed`, `/simplify/embed.js` and `/simplify/embed/servers.json` show the servers an owner or root admin put on a website: name, game, status, players, the public join address, and what the owner fills in on the server's Website page (description, image, client download, a second public address and the position on the list), nothing else. `/simplify/embed/banners/{file}` serves an uploaded image only while its server is on the website. `/simplify/embed/logos/{file}` serves a logo uploaded for an egg in Settings › Website. `/status/feed.xml` is the status page's RSS feed of its incidents. `/simplify/announcement-emails/{user}` is the link in each announcement email to stop those emails; it works only with the signature in that link. On the status page's own address (if one is set) only the list and these files answer.
+Open routes (no login): `/simplify/assets/{name}` serves Simplify's stylesheet and logo, and `/simplify/brand/{file}` serves the panel logo and app icon an admin uploaded in Simplify's settings. `/simplify/banners/{file}` serves server banners, only to people who are signed in. `/simplify/manifest.webmanifest`, `/simplify/favicon.png`, `/simplify/app-icon-180.png`, `/simplify/app-icon-192.png`, `/simplify/app-icon-512.png` and `/simplify-worker.js` let a browser install the panel as an app; the worker caches only a small offline page. `/status`, `/simplify/embed`, `/simplify/embed.js` and `/simplify/embed/servers.json` show the servers an owner or root admin put on a website: name, game, status, players, the public join address, and what the owner fills in on the server's Website page (description, image, client download, a second public address and the position on the list), nothing else. `/simplify/embed/banners/{file}` serves an uploaded image only while its server is on the website. `/simplify/embed/logos/{file}` serves a logo uploaded for an egg in Website › Server list on your website. `/status/feed.xml` is the status page's RSS feed of its incidents. `/simplify/announcement-emails/{user}` is the link in each announcement email to stop those emails; it works only with the signature in that link. On the status page's own address (if one is set) only the list and these files answer.
 
 Announcements are delivered every minute through Pelican's scheduler (`simplify:announcements`), to the bell, as app notifications and in game chats.
 

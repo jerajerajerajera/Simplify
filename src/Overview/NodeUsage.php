@@ -37,6 +37,14 @@ final class NodeUsage
         return $usage;
     }
 
+    /** Whether the server's node answers, from the same request the overview shares; null while the node is in maintenance. */
+    public static function reachable(Server $server): ?bool
+    {
+        $numbers = self::lists(collect([$server->node]))[$server->node_id] ?? null;
+
+        return $numbers === null ? null : $numbers !== false;
+    }
+
     /**
      * All traffic of a node's servers since they started, and per second since the last look; null when the node
      * does not answer.

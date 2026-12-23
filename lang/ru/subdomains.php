@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Сначала введите API-токен Cloudflare.',
         'domain_first' => 'Сначала введите домен.',
-        'refused' => 'Cloudflare отклонил токен: :error. Нужны права Zone → DNS → Edit для этой зоны.',
+        'refused' => 'Cloudflare не принимает этот токен: :error. Скопируйте весь токен ещё раз или создайте новый с Zone → DNS → Edit для этой зоны.',
         'works' => 'Токен работает. Найдена зона :zone.',
         'unreachable' => 'Не удалось связаться с Cloudflare. Попробуйте чуть позже.',
         'cannot_see' => 'Этот токен не видит :domain. Дайте ему доступ к этой зоне или проверьте домен.',

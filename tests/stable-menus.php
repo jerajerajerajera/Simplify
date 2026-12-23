@@ -6,7 +6,7 @@
 // - K-B148 Appearance offered an accent colour while a theme for everyone (Themes) sets the colours;
 // - K-B167 "Advanced" stood in the server menu without anything in it (someone with only the console, a suspended server);
 // - K-B168 texts pointed to menus that were renamed (Settings › Website, Settings › Branding, Pelican › Mail);
-// - K-B153 Settings › Add-ons and Simplify add-ons overlapped: every add-on with settings is now a leaf (Jeroen: A).
+// - K-B153 Settings › Add-ons and Simplify add-ons overlapped; since V71 an add-on's settings stand at their subject.
 declare(strict_types=1);
 
 $failures = [];
@@ -32,7 +32,7 @@ check(str_contains($fields, "MailLook::themeAccent() !== null ? 'appearance.acce
 
 $page = $read('src/Filament/Admin/Pages/Settings.php');
 $list = $read('resources/views/partials/addon-list.blade.php');
-check(str_contains($page, 'if ($url = self::addonLeafUrl($addon))') && ! str_contains($page, "! \$addon['form']"), 'every add-on with settings is a leaf under Simplify add-ons (K-B153)');
+check(str_contains($page, "if (\$row['pages'] === []) {") && str_contains($page, "'key' => 'addon:'.\$row['id'], 'group' => 'addons'"), 'an add-on that names no subject keeps a line under Simplify add-ons (K-B153, V71)');
 check(! str_contains($list, '<details') && substr_count($list, '@livewire(') === 1 && str_contains($list, "@livewire(\$one['form']"), 'the add-on list holds no settings forms; only one add-on\'s page does (K-B153)');
 
 $server = $read('resources/views/pages/server.blade.php');

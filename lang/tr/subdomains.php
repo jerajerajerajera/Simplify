@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Önce bir Cloudflare API anahtarı gir.',
         'domain_first' => 'Önce alan adını gir.',
-        'refused' => 'Cloudflare anahtarı reddetti (:error). Bu bölge için Zone → DNS → Edit yetkisi gerekiyor.',
+        'refused' => 'Cloudflare bu tokenı kabul etmiyor: :error. Tokenın tamamını yeniden kopyalayın veya bu bölge için Zone → DNS → Edit yetkili yeni bir token oluşturun.',
         'works' => 'Anahtar çalışıyor. Bulunan bölge: :zone.',
         'unreachable' => 'Cloudflare\'e ulaşılamadı. Biraz sonra yeniden dene.',
         'cannot_see' => 'Bu anahtar şu alan adını göremiyor: :domain. Ona o bölgeye erişim ver ya da alan adını kontrol et.',

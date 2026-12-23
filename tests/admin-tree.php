@@ -21,47 +21,55 @@ namespace {
 
     $data = json_decode((string) file_get_contents(__DIR__.'/admin-tree.json'), true);
     $shape = fn (array $tree) => json_encode(array_map(fn (array $s) => [$s['key'], array_map(fn (array $p) => $p['key'] ?? $p['label'], $s['pages'])], $tree));
-    // K-B149: Plugins, Panel logs and Activity are their own group System, not Pelican settings.
+    // V71: by subject. Pelican's pages, Simplify's settings and the add-ons' parts stand together, in the plan's order
+    // and not in the order they are given; K-B149: Plugins, Panel logs and Activity are the group System. K-B72: the
+    // pages Pelican added in rc.3 (Activity) and rc.4 (Backups) stand with Pelican's pages, not under plugins.
     $want = [
-        'settings' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource"]],["integrations",["apikeyresource"]],["panel",["general","announcementresource","embedsettings","settings:addons"]],["pelican",["mail"]],["system",["pluginresource","listlogs","activityresource"]],["addons",["maker","hosting","eggupdates"]],["health",["health"]],["extensions",["sitedirectory"]]]',
-        'none' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource"]],["integrations",["apikeyresource"]],["panel",["settings","pluginresource","listlogs","activityresource"]],["extensions",["announcementresource","embedsettings","servermaker","eggupdates","hosting","sitedirectory"]],["health",["health"]]]',
+        'settings' => '[["servers",["serverresource","page:create-servers","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource","announcementresource"]],["look",["settings:appearance","page:themes","settings:app"]],["website",["embedsettings"]],["connections",["page:game-sites","page:billing","apikeyresource"]],["settings",["settings:general","settings:emails","settings:pelican-oauth","page:smoke"]],["system",["pluginresource","listlogs","activityresource"]],["health",["health"]],["addons",["hosting"]],["extensions",["sitedirectory"]]]',
+        // Someone who may open Pelican's settings and not Simplify's: Pelican's page as one line.
+        'none' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource","announcementresource"]],["website",["embedsettings"]],["connections",["apikeyresource"]],["settings",["settings"]],["system",["pluginresource","listlogs","activityresource"]],["health",["health"]],["addons",["hosting"]],["extensions",["sitedirectory"]]]',
     ];
     $failures = [];
+    // Two add-ons place their pages themselves (adminPages): Pelican's menu items of theirs are not shown a second time.
+    $placed = ['Simplify\\ServerMaker\\', 'Simplify\\EggUpdates\\'];
     foreach (['settings' => $data['menu'], 'none' => []] as $name => $menu) {
-        $got = $shape(AdminTree::group($data['items'], $menu));
+        $got = $shape(AdminTree::group($data['items'], $menu, $placed));
         if ($got !== $want[$name]) {
             $failures[] = "with $name settings menu: $got";
         }
     }
-    // K-B72: the pages Pelican added in rc.3 (Activity) and rc.4 (Backups) stand with Pelican's pages, not under plugins.
-    // Simplify add-ons stand apart under the menu, Pelican plugins follow (Jeroen 3-11).
-    $tree = AdminTree::group($data['items'], $data['menu']);
-    $apart = array_column(array_filter($tree, fn (array $s) => $s['apart']), 'key');
-    if ($apart !== ['addons']) {
-        $failures[] = 'only Simplify add-ons starts the part apart: '.json_encode($apart);
+    $tree = AdminTree::group($data['items'], $data['menu'], $placed);
+    $section = fn (array $tree, string $key) => array_values(array_filter($tree, fn (array $s) => $s['key'] === $key))[0] ?? null;
+    if (array_column(array_filter($tree, fn (array $s) => $s['apart']), 'key') !== ['addons']) {
+        $failures[] = 'only Simplify add-ons starts the part apart';
     }
-    $none = AdminTree::group($data['items'], []);
-    if (array_column(array_filter($none, fn (array $s) => $s['apart']), 'key') !== ['extensions']) {
-        $failures[] = 'without the settings menu Pelican plugins stands apart';
+    // An address without a line of its own marks the line it belongs to.
+    $aliases = fn (string $key) => array_column($section($tree, $key)['aliases'] ?? [], 'key');
+    if ($aliases('system') !== ['settings:addons'] || $aliases('settings') !== ['settings:emails-design'] || $aliases('servers') !== ['addon:simplify-eggupdates']) {
+        $failures[] = 'an address without a line does not belong to its line: '.json_encode([$aliases('system'), $aliases('settings'), $aliases('servers')]);
     }
-    // V46: Simplify's People & roles is gone; Pelican's Users and Roles are the People group.
-    if ($shape([$tree[2]]) !== '[["people",["userresource","roleresource"]]]') {
-        $failures[] = 'the People group holds Pelican\'s Users and Roles: '.$shape([$tree[2]]);
-    }
-    // K-B97: one add-on with its own page (Themes) shows under its own name, not as "Simplify add-ons".
-    $one = array_values(array_filter($data['menu'], fn (array $tab) => ($tab['group'] ?? null) !== 'addons' || $tab['key'] === 'settings:addons'));
-    $one[] = ['key' => 'addon:themes', 'group' => 'addons', 'label' => 'Themes', 'icon' => 'plugins', 'url' => '/admin/themes'];
+    // Without any add-on that says nothing about its place, Pelican plugins start the part apart.
     $items = array_values(array_filter($data['items'], fn (array $item) => ($item['origin'] ?? '') !== 'addon'));
-    $addons = array_values(array_filter(AdminTree::group($items, $one), fn (array $s) => $s['key'] === 'addons'))[0] ?? null;
-    if ($addons === null || ($addons['single'] ?? true) || array_column($addons['pages'], 'label') !== ['Themes']) {
+    $plugins = AdminTree::group($items, $data['menu']);
+    if (array_column(array_filter($plugins, fn (array $s) => $s['apart']), 'key') !== ['extensions']) {
+        $failures[] = 'without loose add-ons Pelican plugins stands apart';
+    }
+    // K-B97: one add-on with its own page shows under its own name, not as "Simplify add-ons".
+    $addons = $section($tree, 'addons');
+    if ($addons === null || $addons['single'] || array_column($addons['pages'], 'key') !== ['hosting']) {
         $failures[] = 'one add-on page stands under its own name: '.json_encode($addons);
     }
-    if (! array_values(array_filter($tree, fn (array $s) => $s['key'] === 'health'))[0]['single'] ?? false) {
-        $failures[] = 'Health, one page, still opens under the group\'s name';
+    if (! ($section($tree, 'health')['single'] ?? false)) {
+        $failures[] = 'Health, one page, still opens as one line';
     }
-    $tabs = $tree[4]['pages'][0];
-    if (($tabs['settings'] ?? false) !== true) {
-        $failures[] = 'a settings tab is marked as one';
+    // V71: whoever has one page of a group reads that page's name, such as Tickets instead of People.
+    $only = AdminTree::group(array_values(array_filter($data['items'], fn (array $item) => $item['key'] === 'userresource')), []);
+    if (count($only) !== 1 || ! $only[0]['single'] || $only[0]['label'] !== $only[0]['pages'][0]['label'] || $only[0]['key'] !== 'people') {
+        $failures[] = 'a group with one page does not carry the name of that page: '.json_encode($only);
+    }
+    // V71: a line is named after what someone looks for; Plugins holds the add-ons too and says so.
+    if (($section($tree, 'system')['pages'][0]['label'] ?? '') !== 'simplify::menu.pages.plugins') {
+        $failures[] = 'Plugins does not say it holds the add-ons';
     }
     foreach ($failures as $failure) {
         echo "FAIL $failure\n";

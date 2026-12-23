@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Introduceți mai întâi un token API Cloudflare.',
         'domain_first' => 'Introduceți mai întâi domeniul.',
-        'refused' => 'Cloudflare a refuzat tokenul: :error. Are nevoie de Zone → DNS → Edit pentru această zonă.',
+        'refused' => 'Cloudflare nu acceptă acest token: :error. Copiază din nou tokenul întreg sau creează unul cu Zone → DNS → Edit pentru această zonă.',
         'works' => 'Tokenul funcționează. Zona :zone a fost găsită.',
         'unreachable' => 'Cloudflare nu poate fi contactat. Încercați din nou peste puțin timp.',
         'cannot_see' => 'Acest token nu vede :domain. Dați-i acces la acea zonă sau verificați domeniul.',

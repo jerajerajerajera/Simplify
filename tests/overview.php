@@ -27,6 +27,7 @@ function check(bool $ok, string $what): void
 check(Listing::gameAddress(null, '203.0.113.9', 25565) === '203.0.113.9:25565', 'an IPv4 address with its port');
 check(Listing::gameAddress(null, '2001:db8::1', 25565) === '[2001:db8::1]:25565', 'an IPv6 address in brackets: '.Listing::gameAddress(null, '2001:db8::1', 25565));
 check(Listing::gameAddress('play.example.com', '2001:db8::1', 25565) === 'play.example.com:25565', 'the alias wins over the IP');
+check(Listing::reachableIp('0.0.0.0', 'node.example.com') === 'node.example.com' && Listing::reachableIp('::', 'node.example.com') === 'node.example.com' && Listing::reachableIp('203.0.113.9', 'node.example.com') === '203.0.113.9' && Listing::reachableIp(null, 'node.example.com') === null, 'an address nobody can connect to gives the machine\'s own name');
 check(Listing::gameAddress('', '203.0.113.9', 0) === null, 'no port, no address');
 
 $running = Usage::fromWings('running', ['cpu_absolute' => 12.345, 'memory_bytes' => 1073741824, 'disk_bytes' => '2048', 'network' => ['rx_bytes' => 300, 'tx_bytes' => 400]]);

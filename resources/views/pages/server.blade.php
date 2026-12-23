@@ -67,6 +67,8 @@
                     <button type="button" class="ps-address ps-info-address" x-on:click="copyText(server.address)" :disabled="!server.address" data-tip="{{ $u('copy_server_address') }}">
                         <svg aria-hidden="true"><use href="#ps-link"/></svg><span x-text="server.address || @js($u('no_address_assigned'))"></span><svg aria-hidden="true"><use href="#ps-copy"/></svg>
                     </button>
+                    {{-- The address is set once, so its page is under Advanced (V71); this goes straight there. --}}
+                    <a class="ps-btn is-icon is-sm is-subtle ps-address-edit" x-show="server.address_url" x-cloak :href="server.address_url" @if (\Simplify\Core\Server\ServerMenu::navigates()) wire:navigate @endif data-tip="{{ $u('change_address') }}" aria-label="{{ $u('change_address') }}"><svg aria-hidden="true"><use href="#ps-edit"/></svg></a>
                 </div>
             </div>
             <div class="ps-motd-preview ps-motd-display ps-info-motd" x-show="server.motd" x-effect="server.motd; $nextTick(() => fitMotd($el))" aria-label="{{ $u('message_of_the_day') }}"><template x-for="(part, index) in motdPreview(server.motd || '')" :key="index"><span :style="part.style" x-text="part.text"></span></template></div>
@@ -83,10 +85,17 @@
                         <p class="ps-locked-notice"><svg aria-hidden="true"><use href="#ps-info"/></svg><span>{{ $locked['notice'] }}</span></p>
                     @endif
                 @else
+                {{-- Suspended by the hoster: why, and the add-ons' main links, such as Pay invoice; as on the server's card. --}}
+                <div class="ps-info-suspended" x-show="(server.suspended || []).length" x-cloak>
+                    <p>{{ $u('suspended_note') }}</p>
+                    <template x-for="link in server.suspended || []" :key="link.url">
+                        <a class="ps-btn is-primary" :href="safeLink(link.url)" target="_blank" rel="noopener noreferrer"><span x-text="link.label"></span><svg aria-hidden="true"><use href="#ps-external"/></svg></a>
+                    </template>
+                </div>
                 {{-- First start of a Minecraft server with its EULA still open: the person ticks the box themselves (with the EULA a click away), then First start writes eula.txt and starts. --}}
                 <label class="ps-eula-check" :class="{ 'is-pulse': eulaPulse }" x-show="firstStart() && eulaNeeded" x-cloak><input type="checkbox" x-model="eulaAccepted" :disabled="busy"><span>{{ $u('eula_check') }} · <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener noreferrer">{{ $u('read_the_minecraft_eula') }}</a></span></label>
-                <button type="button" class="ps-btn ps-power-main" x-show="!installView()" :class="{'is-primary': ['start', 'first'].includes(mainPower().action), 'is-danger': mainPower().action==='kill'}" x-on:click="power(mainPower().action)" :disabled="busy || !server.permissions[mainPower().permission] || (mainPower().action==='start' && !canRestart()) || (mainPower().action==='first' && eulaNeeded && !eulaAccepted)" :aria-label="Simplify.fill(@js($u('action_server')), { action: mainPower().label })"><svg aria-hidden="true"><use :href="'#ps-'+mainPower().icon"/></svg><span x-text="mainPower().label"></span></button>
-                <button type="button" class="ps-btn ps-power-restart" x-show="!firstStart() && !installView()" x-on:click="power('restart')" :disabled="busy || !server.permissions['control.restart'] || !canRestart()" aria-label="{{ $u('restart_server') }}"><svg aria-hidden="true"><use href="#ps-restart"/></svg><span>{{ $u('restart') }}</span></button>
+                <button type="button" class="ps-btn ps-power-main" x-show="!installView() && !(server.suspended || []).length" :class="{'is-primary': ['start', 'first'].includes(mainPower().action), 'is-danger': mainPower().action==='kill'}" x-on:click="power(mainPower().action)" :disabled="busy || !server.permissions[mainPower().permission] || (mainPower().action==='start' && !canRestart()) || (mainPower().action==='first' && eulaNeeded && !eulaAccepted)" :aria-label="Simplify.fill(@js($u('action_server')), { action: mainPower().label })"><svg aria-hidden="true"><use :href="'#ps-'+mainPower().icon"/></svg><span x-text="mainPower().label"></span></button>
+                <button type="button" class="ps-btn ps-power-restart" x-show="!firstStart() && !installView() && !(server.suspended || []).length" x-on:click="power('restart')" :disabled="busy || !server.permissions['control.restart'] || !canRestart()" aria-label="{{ $u('restart_server') }}"><svg aria-hidden="true"><use href="#ps-restart"/></svg><span>{{ $u('restart') }}</span></button>
                 <button type="button" class="ps-btn is-icon ps-info-more-button" aria-label="{{ $u('more_server_options') }}" aria-controls="ps-info-menu" :aria-expanded="infoMenu" x-on:click="infoMenu=!infoMenu; colorMenu=false; bannerMenu=false"><svg aria-hidden="true"><use href="#ps-dots"/></svg></button>
                 <div id="ps-info-menu" class="ps-dropdown is-end ps-info-menu" x-show="infoMenu" x-cloak x-transition:enter="ps-t-in" x-transition:enter-start="ps-t-from" x-transition:leave="ps-t-out" x-transition:leave-end="ps-t-from" role="menu">
                     <span class="ps-label ps-menu-heading" x-show="server.sftp">{{ $u('sftp') }}</span>
@@ -99,6 +108,7 @@
                     </template>
                     <hr>
                     <button type="button" class="ps-menu-item is-danger" role="menuitem" :disabled="busy || !server.permissions['control.stop'] || status==='offline'" x-on:click="infoMenu=false; power('kill')"><svg aria-hidden="true"><use href="#ps-kill"/></svg><span>{{ $u('force_stop') }}</span></button>
+                    <button type="button" class="ps-menu-item is-danger" role="menuitem" x-show="server.can_leave" x-cloak :disabled="busy" x-on:click="infoMenu=false; leaveServer()"><svg aria-hidden="true"><use href="#ps-logout"/></svg><span>{{ $u('leave_server') }}</span></button>
                     <button type="button" class="ps-menu-item is-danger" role="menuitem" x-show="server.can_delete" :disabled="busy || !canDelete()" :data-tip="canDelete() ? null : @js($u('stop_to_delete'))" x-on:click="infoMenu=false; deleteServer()"><svg aria-hidden="true"><use href="#ps-trash"/></svg><span>{{ $u('delete_server') }}</span></button>
                 </div>
                 {{-- Background: automatic, one of Simplify's scenes, a banner uploaded for another server of theirs, or a new upload. --}}
@@ -227,6 +237,7 @@
             <a class="ps-widget ps-side-menu-link" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif>
                 <span class="ps-widget-icon">@if ($item['icon'])<x-filament::icon :icon="$item['icon']" />@endif</span>
                 <span><strong class="ps-side-menu-label">{{ $item['label'] }}</strong></span>
+                @include('simplify::partials.menu-badge')
             </a>
         @endforeach
         {{-- Someone who only has the console (or a suspended server) has nothing under Advanced: no empty group (K-B167). --}}
@@ -253,7 +264,7 @@
             <div id="ps-phone-more-menu" class="ps-dropdown is-end ps-phone-more-menu" x-show="more" x-cloak x-transition:enter="ps-t-in" x-transition:enter-start="ps-t-from" x-transition:leave="ps-t-out" x-transition:leave-end="ps-t-from">
                 <strong class="ps-dropdown-title" x-text="server.name"></strong>
                 @foreach ($menu['main'] as $item)
-                    <a class="ps-menu-item" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif x-on:click="more=false">@if ($item['icon'])<x-filament::icon :icon="$item['icon']" />@endif<span>{{ $item['label'] }}</span></a>
+                    <a class="ps-menu-item" href="{{ $item['url'] }}" @if ($navigate && ! $item['new_tab']) wire:navigate @endif data-ps-match="{{ implode(' ', array_map(fn ($url) => parse_url($url, PHP_URL_PATH), $item['match'])) }}" @if ($item['active']) aria-current="page" @endif @if ($item['new_tab']) target="_blank" rel="noopener" @endif x-on:click="more=false">@if ($item['icon'])<x-filament::icon :icon="$item['icon']" />@endif<span>{{ $item['label'] }}</span>@include('simplify::partials.menu-badge')</a>
                 @endforeach
                 @if ($menu['advanced'] !== [])
                     <span class="ps-label ps-menu-heading">{{ $u('advanced') }}</span>

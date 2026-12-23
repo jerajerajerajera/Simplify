@@ -9,11 +9,15 @@ Addon::dashboardActions (): array
 Addon::settingsUrl (): ?string
 Addon::settingsForm (): ?string
 Addon::hiddenServerPrefixes (): array
+Addon::adminPages (): array
 Addon::tileBadges (Server $server): array
+Addon::tileLinks (Server $server): array
+Addon::serverSoftware (Server $server): ?string
 Addon::serverInfo (Server $server): array
 Addon::serverLinks (Server $server): array
 Addon::customerLinks (User $user): array
 Addon::accountPages (User $user): array
+Addon::lookPages (User $user): array
 Addon::connections (User $user): array
 Addon::hostModeDefault (): bool
 Addon::startUrl (User $user): ?string

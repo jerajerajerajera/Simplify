@@ -3,9 +3,14 @@
 // Loads Simplify inside a real Pelican panel and opens its pages. Run from the panel folder after
 // `php artisan p:plugin:install simplify`: php plugins/simplify/tests/panel/smoke.php
 use App\Enums\ContainerStatus;
+use App\Enums\CustomizationKey;
+use App\Filament\Admin\Pages\Dashboard;
 use App\Filament\Admin\Pages\Health;
 use App\Filament\Admin\Pages\ListLogs;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
+use App\Filament\Server\Resources\Schedules\Pages\CreateSchedule;
+use App\Filament\Server\Resources\Schedules\ScheduleResource;
+use App\Filament\Server\Resources\Subusers\Pages\ListSubusers;
 use App\Jobs\Plugin\UpdatePlugin;
 use App\Models\ActivityLog;
 use App\Models\Node;
@@ -13,12 +18,14 @@ use App\Models\Plugin;
 use App\Models\Role;
 use App\Models\Schedule;
 use App\Models\Server;
+use App\Models\Subuser;
 use App\Models\Task;
 use App\Models\User;
 use App\Notifications\MailTested;
 use App\Services\Helpers\HubCredentials;
 use Boquizo\FilamentLogViewer\Pages\ListLogs as LogViewerPage;
 use Carbon\CarbonImmutable;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Auth\Notifications\ResetPassword;
 use Filament\Navigation\NavigationManager;
@@ -104,6 +111,7 @@ use Simplify\Core\Push\Push;
 use Simplify\Core\Push\UpdateNotices;
 use Simplify\Core\Push\WebPush;
 use Simplify\Core\Server\Looks;
+use Simplify\Core\Server\ServerActions;
 use Simplify\Core\Server\ServerMenu;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Filament\ServerSubdomain;
@@ -397,6 +405,45 @@ final class FormAddon extends Addon
     }
 }
 
+final class PartsFormRow extends Component
+{
+    public ?string $part = null;
+
+    public function render(): string
+    {
+        return '<div data-simplify-unsaved data-simplify-save="save">Part: '.($this->part ?? 'everything').'</div>';
+    }
+}
+
+/** Says at which subject its settings stand (Addon::adminPages, API 19). */
+final class SubjectAddon extends Addon
+{
+    public function id(): string
+    {
+        return 'subject-addon';
+    }
+
+    public function name(): string
+    {
+        return 'Subject add-on';
+    }
+
+    public function settingsForm(): ?string
+    {
+        return PartsFormRow::class;
+    }
+
+    public function adminPages(): array
+    {
+        return [
+            ['group' => 'connections', 'key' => 'smoke-billing', 'label' => 'Smoke billing', 'part' => 'customers'],
+            ['group' => 'connections', 'key' => 'game-sites', 'label' => 'Not this name', 'part' => 'keys'],
+            ['group' => 'settings', 'key' => 'start', 'part' => 'admins'],
+            ['key' => 'smoke-gear', 'under' => 'page:smoke-billing', 'label' => 'Smoke gear', 'part' => 'gear'],
+        ];
+    }
+}
+
 final class LinkAddon extends Addon
 {
     public function id(): string
@@ -483,25 +530,25 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     $html = $response->getContent();
     auth()->setUser($admin);
     $menu = collect(Settings::menu())->keyBy('key');
-    if (! str_contains($html, 's-settings-tabs') || str_contains($html, 's-settings-nav') || ($menu['settings:appearance']['group'] ?? null) !== 'panel' || ($menu['settings:pelican-mail']['group'] ?? null) !== 'pelican') {
+    if (! str_contains($html, 's-settings-tabs') || str_contains($html, 's-settings-nav') || ($menu['settings:appearance']['group'] ?? null) !== 'look' || ($menu['settings:emails']['group'] ?? null) !== 'settings') {
         throw new RuntimeException('the settings menu is incomplete: '.json_encode($menu->pluck('group', 'key')));
     }
     // The header's create popup has a frame of its own, and so has the example email of Settings › Emails (a srcdoc
     // without scripts, never a page); nothing else on the page may be one.
-    if (preg_match('/<iframe(?![^>]*(?:ps-create-frame|s-mail-preview-frame))/', $html) || str_contains((string) ($menu['settings:pelican-mail']['url'] ?? ''), 'simplify_embed')) {
+    if (preg_match('/<iframe(?![^>]*(?:ps-create-frame|s-mail-preview-frame))/', $html) || str_contains((string) ($menu['settings:emails']['url'] ?? ''), 'simplify_embed')) {
         throw new RuntimeException('Pelican\'s settings are still in a frame');
     }
-    // The breadcrumb's switcher lists the group of the Admin menu: Simplify settings holds its tabs, Website and
-    // Announcements, and the add-on list last; no add-on of its own (Jeroen 29-11).
-    $group = collect(AdminTree::group(array_merge(...array_column(AdminMenu::items(), 'items')) ?: [], Settings::menu()))->firstWhere('key', 'panel');
-    $urls = collect($group['pages'] ?? [])->pluck('url')->map(fn ($url) => (string) $url);
-    foreach (['?tab=general', '?tab=appearance', '?tab=app', (string) parse_url(EmbedSettings::getUrl(panel: 'admin'), PHP_URL_PATH), '?tab=addons'] as $part) {
-        if (! $urls->contains(fn ($url) => str_contains($url, $part))) {
-            throw new RuntimeException("Simplify settings in the Admin menu have no $part: ".$urls->toJson());
-        }
+    // V71: every tab stands at its subject in the Admin menu, and the breadcrumb's switcher lists that group. Sending
+    // (Pelican's page) and the design (Simplify's) of the emails are one line, with a switch on both pages.
+    $tree = collect(AdminTree::group(array_merge(...array_column(AdminMenu::items(), 'items')) ?: [], Settings::menu(), Settings::namespaces()))->keyBy('key');
+    $lines = fn (string $group) => array_column($tree[$group]['pages'] ?? [], 'key');
+    if (array_slice($lines('look'), 0, 1) !== ['settings:appearance'] || ! in_array('settings:app', $lines('look'), true) || array_slice($lines('settings'), 0, 2) !== ['settings:general', 'settings:emails'] || ! in_array('embedsettings', $lines('website'), true)) {
+        throw new RuntimeException('the settings are not at their subject: '.$tree->map(fn ($section) => array_column($section['pages'], 'key'))->toJson());
     }
-    if (! str_contains((string) $urls->last(), '?tab=addons') || collect($group['pages'] ?? [])->contains(fn ($page) => str_starts_with((string) ($page['key'] ?? ''), 'addon:'))) {
-        throw new RuntimeException('Simplify settings hold an add-on, or the add-on list is not last: '.$urls->toJson());
+    foreach ([Settings::getUrl(['tab' => 'emails'], panel: 'admin'), $menu['settings:emails']['url']] as $email) {
+        if (! str_contains(visit($admin, $email)->getContent(), e(__('simplify::menu.email_design')))) {
+            throw new RuntimeException("no switch between sending and design on $email");
+        }
     }
     // No version line in the head (it is in the panel's footer) and Run setup again only on General, as a button in
     // its list (Jeroen 3-11); what Save does stays, small, under the settings.
@@ -559,6 +606,31 @@ step('Simplify add-ons: every add-on with settings is a leaf; Settings › Add-o
     $menu = collect(Settings::menu())->keyBy('key');
     if (($menu['addon:form-addon']['url'] ?? null) !== $url || ($menu['addon:form-addon']['group'] ?? null) !== 'addons' || ! $menu->has('addon:link-addon')) {
         throw new RuntimeException('an add-on with settings is not a leaf under Simplify add-ons: '.$menu->keys()->toJson());
+    }
+});
+step('an add-on puts its settings at their subject, a shared line once, and leaves Simplify add-ons (V71)', function ($app) use ($admin) {
+    $app->tag([SubjectAddon::class], AddonRegistry::TAG);
+    auth()->setUser($admin);
+    $menu = collect(Settings::menu())->keyBy('key');
+    if (($menu['page:smoke-billing']['group'] ?? null) !== 'connections' || ($menu['page:smoke-billing']['label'] ?? null) !== 'Smoke billing' || ($menu['page:game-sites']['label'] ?? null) !== __('simplify::menu.pages.game_sites')) {
+        throw new RuntimeException('the lines of the add-on are not in the menu: '.$menu->toJson());
+    }
+    if (isset($menu['addon:subject-addon']['group']) || ! isset($menu['addon:subject-addon']['under']) || ($menu['page:smoke-gear']['under'] ?? null) !== 'page:smoke-billing') {
+        throw new RuntimeException('the add-on still has a line of its own, or its gear has one: '.$menu->toJson());
+    }
+    $url = $menu['page:smoke-billing']['url'];
+    $response = visit($admin, $url);
+    expectOk($response, $url);
+    if (! str_contains($response->getContent(), 'Part: customers') || str_contains($response->getContent(), 'Part: keys')) {
+        throw new RuntimeException('the page does not show only its own part');
+    }
+    // Parts without a line stand at the end of Start page & maintenance.
+    if (! str_contains(visit($admin, Settings::getUrl(['tab' => 'general'], panel: 'admin'))->getContent(), 'Part: admins')) {
+        throw new RuntimeException('the part for Start page & maintenance is not there');
+    }
+    // The whole form of the add-on stays at its own address; an unknown page shows none.
+    if (! str_contains(visit($admin, Settings::addonUrl('subject-addon'))->getContent(), 'Part: everything') || str_contains(visit($admin, Settings::getUrl(['tab' => 'addons', 'page' => 'nope'], panel: 'admin'))->getContent(), 'Part: keys')) {
+        throw new RuntimeException('the add-on\'s own address does not show everything, or an unknown page shows a part');
     }
 });
 step('the stylesheet and logo are served with a long cache, styles and scripts gzipped', function () use ($admin) {
@@ -1019,6 +1091,70 @@ step('Connections: only with an add-on row, in the account menu and as a page wi
     }
     if (! $refused) {
         throw new RuntimeException('the browser can change which components the Connections page mounts');
+    }
+});
+step('a server someone was invited to: they can leave it, its owner cannot (V71)', function () use ($server) {
+    $friend = User::withoutEvents(fn () => User::factory()->create());
+    $subuser = Subuser::withoutEvents(fn () => Subuser::query()->create(['user_id' => $friend->id, 'server_id' => $server->id, 'permissions' => ['websocket.connect', 'control.console']]));
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
+    auth()->setUser($friend);
+    Filament\Facades\Filament::setTenant($server);
+    $page = Livewire\Livewire::actingAs($friend)->test(ServerPage::class, ['server' => $server]);
+    if (($page->instance()->initial()['server']['can_leave'] ?? null) !== true) {
+        throw new RuntimeException('someone who was invited is not offered to leave');
+    }
+    $page->call('leaveServer');
+    if (Subuser::query()->whereKey($subuser->id)->exists()) {
+        throw new RuntimeException('leaving did not take away the access');
+    }
+    $owner = Livewire\Livewire::actingAs($server->user)->test(ServerPage::class, ['server' => $server]);
+    if (($owner->instance()->initial()['server']['can_leave'] ?? null) !== false) {
+        throw new RuntimeException('the owner is offered to leave their own server');
+    }
+    User::withoutEvents(fn () => $friend->delete());
+});
+step('a new schedule asks what it should do and gets that task; an invitation starts from a ready-made choice (V71)', function () use ($admin, $server) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
+    auth()->setUser($admin);
+    Filament\Facades\Filament::setTenant($server);
+    $schedule = $server->schedules()->create(['name' => 'Smoke task', 'cron_minute' => '0', 'cron_hour' => '4', 'cron_day_of_month' => '*', 'cron_month' => '*', 'cron_day_of_week' => '*', 'is_active' => false, 'is_processing' => false, 'only_when_online' => false]);
+    try {
+        ServerActions::addTask($schedule, 'later');
+        if ($schedule->tasks()->exists()) {
+            throw new RuntimeException('"Something else" made a task');
+        }
+        ServerActions::addTask($schedule, 'command', ' say hi ');
+        // A second time changes nothing: the first task is there.
+        ServerActions::addTask($schedule, 'restart');
+        $task = $schedule->tasks()->get(['action', 'payload'])->toArray();
+        if (count($task) !== 1 || [$task[0]['action'], $task[0]['payload']] !== ['command', 'say hi']) {
+            throw new RuntimeException('the task is not the one that was picked: '.json_encode($task));
+        }
+        if (method_exists(ScheduleResource::class, 'modifyForm')) {
+            $page = CreateSchedule::getUrl(panel: 'server', tenant: $server);
+            $response = visit($admin, $page);
+            expectOk($response, $page);
+            if (! str_contains($response->getContent(), e(__('simplify::server.schedule_task')))) {
+                throw new RuntimeException('a new schedule does not ask what it should do');
+            }
+        }
+    } finally {
+        $schedule->tasks()->delete();
+        $schedule->delete();
+    }
+    // The button that makes something has its name on it, also for the icon buttons Pelican gives everyone.
+    if (class_exists(ListSubusers::class)) {
+        $admin->update(['customization' => [CustomizationKey::ButtonStyle->value => true]]);
+        Filament\Facades\Filament::setTenant($server);
+        foreach (Livewire\Livewire::actingAs($admin->fresh())->test(ListSubusers::class)->instance()->getTable()->getToolbarActions() as $action) {
+            if ($action instanceof Action && ($action->isIconButton() || $action->isLabelHidden())) {
+                throw new RuntimeException("the button {$action->getName()} is only an icon");
+            }
+        }
+    }
+    $play = ServerActions::preset('play', ['control' => ['console', 'start', 'stop', 'restart'], 'file' => ['read']]);
+    if ($play !== ['control' => ['console', 'start', 'stop', 'restart']]) {
+        throw new RuntimeException('"Start and stop" gives other rights: '.json_encode($play));
     }
 });
 step('add-ons give server links, customer links and host mode', function ($app) use ($admin, $server) {
@@ -1535,6 +1671,13 @@ step('the Health button knows when Pelican\'s health checks need attention', fun
         Once::flush();
         if ((Livewire\Livewire::actingAs($helper)->test(Overview::class)->instance()->initial()['health_attention'] ?? null) !== null) {
             throw new RuntimeException('an admin who is no root admin was told about the health checks');
+        }
+        // V71: /admin opens the first page this role has, not Pelican's welcome page, and one page has its own name.
+        Once::flush();
+        $dashboard = Dashboard::getUrl(panel: 'admin');
+        $first = visit($helper, $dashboard);
+        if (! $first->isRedirect() || ! str_contains((string) $first->headers->get('Location'), '/admin/servers')) {
+            throw new RuntimeException("$dashboard does not open the role's first page: HTTP ".$first->getStatusCode());
         }
     } finally {
         $helper->syncRoles([]);

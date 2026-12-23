@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => '請先輸入 Cloudflare API 權杖。',
         'domain_first' => '請先輸入網域。',
-        'refused' => 'Cloudflare 拒絕了權杖：:error。此區域需要 Zone → DNS → Edit 權限。',
+        'refused' => 'Cloudflare 不接受此權杖：:error。請重新複製完整權杖，或為此區域建立一個具有 Zone → DNS → Edit 權限的新權杖。',
         'works' => '權杖可用。已找到區域 :zone。',
         'unreachable' => '無法連接 Cloudflare。請稍後再試。',
         'cannot_see' => '此權杖看不到 :domain。請授予它該區域的存取權限，或檢查網域。',

@@ -56,6 +56,7 @@ node tests/seasons-load.cjs
 node tests/player-count.cjs
 node tests/notify-sheet-height.cjs
 node tests/tabbar-safe-area.cjs
+node tests/alert-strip.cjs
 node tests/console-touch-scroll.cjs
 node tests/console-latest.cjs
 node tests/health-popup-scroll.cjs

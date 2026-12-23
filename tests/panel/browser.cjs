@@ -353,6 +353,20 @@ async function run(viewport) {
   }
   // A page under the settings (Setup done) has no tabs of its own: no switcher in its breadcrumb, nothing of the tab row
   // hidden there, and it looks the same opened from a link as loaded fresh (the audit's overview-to-admin-look).
+  // Without a tab the settings open on Appearance, and the menu says so (another line of the same page came first, V71).
+  await goto('/admin/simplify');
+  const bare = await page.evaluate(() => ({ picks: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, lit: document.querySelector('.ps-host-leaf[aria-current="page"]')?.getAttribute('href') ?? null })).catch(() => null);
+  say('settings without a tab: the breadcrumb and the menu stand on Appearance', !!bare && !!bare.picks && /tab=appearance/.test(bare.lit || ''), bare);
+  // Sending or design: the switch stands under the title bar, so nothing covers it and Save keeps its place in that bar.
+  for (const [name, url] of [['sending', '/admin/settings?tab=mail::data::tab'], ['design', '/admin/simplify?tab=emails']]) {
+    await goto(url);
+    const mail = await page.evaluate(() => {
+      const nav = [...document.querySelectorAll('.ps-page-tabs')].find((e) => e.getClientRects().length), r = nav?.querySelector('a')?.getBoundingClientRect();
+      const crumb = document.querySelector('.ps-admin-crumb')?.getBoundingClientRect(), save = [...document.querySelectorAll('.fi-main .fi-header-actions-ctn button')].find((e) => e.getClientRects().length)?.getBoundingClientRect();
+      return { free: !!r && nav.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), row: !crumb || !save || innerWidth <= 600 || (save.top + save.height / 2 > crumb.top && save.top + save.height / 2 < crumb.bottom) };
+    }).catch(() => null);
+    say(`Email, ${name}: the switch is free and Save stands on the breadcrumb's row`, !!mail && mail.free && mail.row, mail);
+  }
   await goto('/admin/simplify/setup-done');
   const under = await page.evaluate(() => ({ pick: !!document.querySelector('.ps-admin-crumb-pick'), hides: document.documentElement.classList.contains('ps-crumb-tabs'), path: location.pathname })).catch(() => null);
   say('settings: a page under the settings has no page switcher in its breadcrumb', !!under && !under.pick && !under.hides, under);

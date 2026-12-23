@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Skriv først inn et Cloudflare API-token.',
         'domain_first' => 'Skriv først inn domenet.',
-        'refused' => 'Cloudflare avviste tokenet: :error. Det trenger Zone → DNS → Edit for denne sonen.',
+        'refused' => 'Cloudflare godtar ikke dette tokenet: :error. Kopier hele tokenet på nytt, eller lag et nytt med Zone → DNS → Edit for denne sonen.',
         'works' => 'Tokenet virker. Fant sonen :zone.',
         'unreachable' => 'Fikk ikke kontakt med Cloudflare. Prøv igjen om litt.',
         'cannot_see' => 'Dette tokenet ser ikke :domain. Gi det tilgang til den sonen, eller sjekk domenet.',

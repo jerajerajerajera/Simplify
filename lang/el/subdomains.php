@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Εισαγάγετε πρώτα ένα API token του Cloudflare.',
         'domain_first' => 'Εισαγάγετε πρώτα τον τομέα.',
-        'refused' => 'Το Cloudflare απέρριψε το token (:error). Χρειάζεται Zone → DNS → Edit για αυτή τη ζώνη.',
+        'refused' => 'Το Cloudflare δεν δέχεται αυτό το token: :error. Αντιγράψτε ξανά ολόκληρο το token ή φτιάξτε νέο με Zone → DNS → Edit για αυτή τη ζώνη.',
         'works' => 'Το token λειτουργεί. Βρέθηκε η ζώνη :zone.',
         'unreachable' => 'Δεν ήταν δυνατή η σύνδεση με το Cloudflare. Δοκιμάστε ξανά σε λίγο.',
         'cannot_see' => 'Αυτό το token δεν βλέπει το :domain. Δώστε του πρόσβαση σε εκείνη τη ζώνη ή ελέγξτε τον τομέα.',

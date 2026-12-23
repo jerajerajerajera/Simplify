@@ -485,7 +485,7 @@
        * before the card ever sees it, so this looks at the page itself. Drawn again once, with what is typed in it.
        */
       returnTabs() {
-        const here = document.querySelector('.ps-server-menu a[aria-current="page"][data-ps-match*=" "]');
+        const here = document.querySelector('.ps-server-menu > a[aria-current="page"][data-ps-match*=" "]');
         if (!here || document.querySelector('.ps-page-tabs')) return void (this.tabsAsked = null);
         if (this.tabsAsked === location.pathname) return;
         this.tabsAsked = location.pathname;
@@ -670,6 +670,8 @@
       /** "Paper 1.21.4", "Valheim" or "Not reported" for the line under the server name. */
       /** Software and version once: Paper reports "Paper 1.21.1" itself, and an add-on badge may already say the same. */
       softwareLabel() {
+        // An add-on that knows better than the egg's name, such as the modpack (Addon::serverSoftware).
+        if (this.server.software_label) return this.server.software_label;
         const software = this.server.software || '', version = this.server.reported_version || '';
         const named = software && [version, ...(this.server.badges || [])].find(text => text.toLowerCase().includes(software.toLowerCase()));
         return named || (version ? (software + ' ' + version).trim() : software) || t('dashboard.not_reported');
@@ -736,6 +738,18 @@
         try {
           await wire.deleteServer(name);
           this.toast(t('dashboard.server_deleted'), 'ok');
+        } catch {
+          this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
+          this.busy = false;
+        }
+      },
+      /** Someone the server is shared with takes their own access away; the owner can invite them again. */
+      async leaveServer() {
+        if (this.busy) return;
+        if (!(await window.Simplify.confirm({ title: t('dashboard.leave_server_title', { name: this.server.name }), message: t('dashboard.leave_server_message'), confirmLabel: t('dashboard.leave_server'), tone: 'danger' }))) return;
+        this.busy = true;
+        try {
+          await wire.leaveServer();
         } catch {
           this.failed('dashboard.the_action_could_not_be_completed', 'danger', this.server.uuid);
           this.busy = false;

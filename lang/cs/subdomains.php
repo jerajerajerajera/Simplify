@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Nejprve zadejte API token Cloudflare.',
         'domain_first' => 'Nejprve zadejte doménu.',
-        'refused' => 'Cloudflare token odmítl: :error. Potřebuje Zone → DNS → Edit pro tuto zónu.',
+        'refused' => 'Cloudflare tento token nepřijímá: :error. Zkopírujte znovu celý token, nebo vytvořte nový se Zone → DNS → Edit pro tuto zónu.',
         'works' => 'Token funguje. Nalezena zóna :zone.',
         'unreachable' => 'Cloudflare není dostupný. Zkuste to za chvíli znovu.',
         'cannot_see' => 'Tento token nevidí :domain. Dejte mu přístup k této zóně nebo zkontrolujte doménu.',

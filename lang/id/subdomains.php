@@ -34,7 +34,7 @@ return [
     'test' => [
         'token_first' => 'Masukkan token API Cloudflare terlebih dahulu.',
         'domain_first' => 'Masukkan domain terlebih dahulu.',
-        'refused' => 'Cloudflare menolak token: :error. Token perlu Zone → DNS → Edit untuk zona ini.',
+        'refused' => 'Cloudflare tidak menerima token ini: :error. Salin seluruh token lagi, atau buat yang baru dengan Zone → DNS → Edit untuk zona ini.',
         'works' => 'Token berfungsi. Zona :zone ditemukan.',
         'unreachable' => 'Tidak dapat menghubungi Cloudflare. Coba lagi sebentar lagi.',
         'cannot_see' => 'Token ini tidak bisa melihat :domain. Beri akses ke zona itu, atau periksa domainnya.',
