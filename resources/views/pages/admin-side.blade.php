@@ -62,7 +62,7 @@
         },
         // The panel's accent, as the header (AdminTop) has it, for New in the bottom bar and the menu.
         // At once, so New is never grey for a moment on a slow phone, and again when the header has a new colour (K-B165).
-        accent() { const copy = () => { const top = document.querySelector('.ps-admin-top'); if (!top) return; const css = getComputedStyle(top); for (const key of ['--ps-accent', '--ps-on-accent']) { const value = css.getPropertyValue(key).trim(); if (value) this.$root.style.setProperty(key, value); } }; copy(); this.$nextTick(copy); },
+        accent() { const take = () => { const top = document.querySelector('.ps-admin-top'); if (!top) return; const css = getComputedStyle(top); for (const key of ['--ps-accent', '--ps-on-accent']) { const value = css.getPropertyValue(key).trim(); if (value) this.$root.style.setProperty(key, value); } }; take(); this.$nextTick(take); },
         // A swipe from the left edge to the right brings the menu back (phones; the menu is beside the page elsewhere).
         swipe() {
             let start = null;
