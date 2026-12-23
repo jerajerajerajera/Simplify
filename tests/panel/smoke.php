@@ -3110,13 +3110,13 @@ Subdomains::$transport = function (string $method, string $path, ?array $body) u
         parse_str((string) parse_url($path, PHP_URL_QUERY), $query);
 
         return ['success' => true, 'result' => array_values(array_filter($records, fn ($r) => ($r['comment'] ?? '') === ($query['comment_exact'] ?? $r['comment'] ?? '')
-            && $r['name'] === ($query['name_exact'] ?? $r['name'])))];
+            && $r['name'] === ($query['name_exact'] ?? $r['name']) && $r['zone'] === explode('/', $path)[2]))];
     }
     $id = $method === 'POST' ? 'r'.count($calls) : basename($path);
     if ($method === 'DELETE') {
         unset($records[$id]);
     } else {
-        $records[$id] = $body + ['id' => $id];
+        $records[$id] = $body + ['id' => $id, 'zone' => explode('/', $path)[2]];
     }
 
     return ['success' => true];
@@ -3198,6 +3198,30 @@ step('subdomains: a subdomain reaches Cloudflare and shows on the server card', 
     }
     if (Artisan::call('simplify:subdomains') !== 0) {
         throw new RuntimeException('the sync command failed: '.Artisan::output());
+    }
+});
+step('subdomains: another domain or zone makes the records again, and then takes the old ones away (K-B163)', function () use ($server, &$records) {
+    $names = function () use (&$records): array {
+        return array_values(array_unique(array_map(fn (array $r) => $r['zone'][0].' '.substr($r['name'], (int) strpos($r['name'], 'smoke-oak')), $records)));
+    };
+    $save = ['target' => 'play.example.com', 'port_min' => 1, 'port_max' => 65535];
+    $records['manual'] = ['id' => 'manual', 'type' => 'CNAME', 'name' => 'by-hand.example.com', 'content' => 'x', 'comment' => '', 'zone' => str_repeat('a', 32)];
+    foreach ([['new.example', 'a'], ['new.example', 'b'], ['last.example', 'c']] as [$domain, $zone]) {
+        SubdomainSettings::save($save + ['domain' => $domain, 'zone_id' => str_repeat($zone, 32)]);
+        if (Subdomains::address($server) !== null) {
+            throw new RuntimeException("$domain shows as working before Cloudflare has it");
+        }
+        Subdomains::tick();
+        $manual = $records['manual'] ?? throw new RuntimeException('a record made by hand was removed');
+        unset($records['manual']);
+        if ($names() !== ["$zone smoke-oak.$domain"] || ! str_starts_with((string) Subdomains::address($server), "smoke-oak.$domain")) {
+            throw new RuntimeException("after $domain in zone $zone: ".json_encode([$names(), Subdomains::address($server)]));
+        }
+        $records['manual'] = $manual;
+    }
+    unset($records['manual']);
+    if (SubdomainSettings::changed() || SubdomainSettings::oldZones() !== []) {
+        throw new RuntimeException('the move is not finished');
     }
 });
 step('subdomains: forgetting a server removes its records', function () use ($server, &$records) {

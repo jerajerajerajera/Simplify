@@ -157,7 +157,16 @@ final class CloudflareDns
                 }
             }
             $base = '/zones/'.rawurlencode($this->zoneId).'/dns_records';
+            $checked = true;
             foreach (self::diff($wanted, $this->find(['comment.exact' => self::comment($uuid)])) as [$change, $record]) {
+                // The old records go last, and only once Cloudflare shows the new ones (K-B163).
+                if ($change === 'delete' && ! $checked) {
+                    if (($missing = $this->missing($uuid, $wanted)) !== null) {
+                        return __('simplify::subdomains.errors.refused', ['name' => $missing, 'error' => 'not found after saving']);
+                    }
+                    $checked = true;
+                }
+                $checked = $checked && $change === 'delete';
                 $body = array_diff_key($record, ['id' => true]);
                 $result = match ($change) {
                     'create' => ($this->send)('POST', $base, $body),
@@ -173,6 +182,24 @@ final class CloudflareDns
         } catch (Throwable $error) {
             return __('simplify::subdomains.errors.unreachable', ['error' => $error->getMessage()]);
         }
+    }
+
+    /**
+     * The name of the first wanted record Cloudflare does not show as this server's, or null when all are there.
+     *
+     * @param  list<array<string, mixed>>  $wanted
+     */
+    private function missing(string $uuid, array $wanted): ?string
+    {
+        foreach ($wanted as $record) {
+            $found = array_filter($this->find(['name.exact' => $record['name']]), fn (array $have) => ($have['type'] ?? '') === $record['type']
+                && ($have['comment'] ?? '') === self::comment($uuid) && self::same($record, $have));
+            if ($found === []) {
+                return (string) $record['name'];
+            }
+        }
+
+        return null;
     }
 
     /** Removes every record with this server's tag. Returns null when done. */
