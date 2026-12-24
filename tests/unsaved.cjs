@@ -74,7 +74,7 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
     await wait(100);
     ok('no bar while nothing changed', bar() === null, bar());
 
-    // K-B173: a form that starts after the page has its starting point before the first key in it.
+    // K-B175: a form that starts after the page has its starting point before the first key in it.
     const host = document.createElement('div');
     host.setAttribute('wire:id', 'c3');
     host.innerHTML = '<div data-simplify-unsaved="data" data-simplify-save="save"><input id="limit" value="5"></div>';

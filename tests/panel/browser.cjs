@@ -328,6 +328,30 @@ async function run(viewport) {
       say('settings: a page picked from the breadcrumb opens, and the breadcrumb names it', !!after && after.pick === label && !after.open, { label, after });
     }
   }
+  // K-B173: a click in a menu (wire:navigate) keeps the look of a refresh: the classes on <html> and the menu's font.
+  await goto('/admin/simplify?tab=general');
+  const chosen = await page.evaluate(() => { const was = window.SimplifyTheme.preference(); window.SimplifyTheme.set('oled'); window.__psMark = 2; return was; }).catch(() => null);
+  const look = () => page.evaluate(() => {
+    const root = document.documentElement, crumb = document.querySelector('.ps-admin-crumb');
+    return { path: location.pathname, marked: window.__psMark === 2, classes: ['dark', 'ps-oled', 'ps-panel-theme', 'ps-shell', 'ps-shell-menu'].filter((name) => root.classList.contains(name)).join(' '), font: crumb && getComputedStyle(crumb).fontFamily, bg: getComputedStyle(root).getPropertyValue('--ps-bg').trim() };
+  }).catch(() => null);
+  await page.evaluate(() => window.Livewire.navigate('/admin/servers')).catch(() => {});
+  await page.waitForURL((url) => url.pathname.endsWith('/admin/servers'), { timeout: 15000 }).catch(() => {});
+  await settle(1200);
+  const clicked = await look();
+  await page.reload().catch(() => {});
+  await settle(1200);
+  const refreshed = await look();
+  say('a click in the Admin menu keeps the look of a refresh', !!clicked && !!refreshed && clicked.marked && !refreshed.marked && clicked.classes.includes('ps-oled') && ['path', 'classes', 'font', 'bg'].every((key) => clicked[key] === refreshed[key]), { clicked, refreshed });
+  await page.evaluate((was) => window.SimplifyTheme.set(was || 'dark'), chosen).catch(() => {});
+  // K-B174: Simplify's parts have the font of the rest of the page, and that font is really there.
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const first = (el) => el && getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    const ours = first(document.querySelector('.ps-admin-crumb'));
+    return { ours, page: first(document.body), loaded: [...document.fonts].some((face) => face.family.replace(/["']/g, '') === ours && face.status === 'loaded') };
+  }).catch(() => null);
+  say('the Admin menu has the font of the page', !!fonts && fonts.ours === fonts.page && fonts.loaded, fonts);
   // K-B171: Pelican's help on a new webhook comes under the breadcrumb and the page's button, not behind them.
   await goto('/admin/webhooks/create');
   const help = await page.evaluate(() => {
@@ -367,7 +391,7 @@ async function run(viewport) {
   await goto('/admin/simplify');
   const bare = await page.evaluate(() => ({ picks: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, lit: document.querySelector('.ps-host-leaf[aria-current="page"]')?.getAttribute('href') ?? null })).catch(() => null);
   say('settings without a tab: the breadcrumb and the menu stand on Appearance', !!bare && !!bare.picks && /tab=appearance/.test(bare.lit || ''), bare);
-  // V72: a part of Pelican's settings on a page of Simplify saves with the same "Changes made", and stays on the page (K-B173).
+  // V72: a part of Pelican's settings on a page of Simplify saves with the same "Changes made", and stays on the page (K-B175).
   await goto('/admin/simplify?tab=emails');
   const from = page.locator('.s-pelican-part input[id*="MAIL_FROM_NAME"]').first();
   const lockedFrom = await from.isDisabled().catch(() => true);

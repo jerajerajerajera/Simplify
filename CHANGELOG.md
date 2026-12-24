@@ -10,6 +10,8 @@
 - Fixed: a change typed right after opening an add-on's settings could go without "Changes made".
 - Fixed: under Admin, Pelican's own notices (the help on a new webhook, safe mode on Plugins) lay behind the title row, and the page's buttons stood too low. The notice now comes under that row.
 - Fixed: with a light theme whose console follows the theme, the console's output was white on white. The text and its colours are dark there now, and change along when you switch between light and dark. A dark console looks as before.
+- Fixed: after a click in a menu the text changed to another font, and a theme's colours or OLED could go, until you loaded the page again. A click now keeps the look of a refresh.
+- Changed: without a theme, Simplify's menus and cards now have the same font as the rest of the panel (Inter) instead of your computer's own. A font chosen in Themes or for the panel name stays.
 
 ## 2.0.0-rc.9
 

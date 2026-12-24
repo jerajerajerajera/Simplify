@@ -21,39 +21,58 @@
 <script src="{{ \Simplify\Core\Support\Assets::url('row-actions.js') }}" defer></script>
 <script src="{{ \Simplify\Core\Support\Assets::url('list-columns.js') }}" defer></script>
 <script src="{{ \Simplify\Core\Support\Assets::url('admin-loading.js') }}" defer></script>
+{{-- What this page says about its look, for the script below. A meta tag, because wire:navigate always takes the next page's. --}}
+<meta name="simplify-look" content="{{ implode(' ', array_keys(array_filter(['panel-theme' => \Simplify\Core\Support\PanelTheme::active(), 'always-dark' => (bool) \Simplify\Core\Support\PanelSettings::get('always_dark')]))) }}">
 <script>
-    // Before paint on every page, so a page reached with wire:navigate has the same colours as the overview: a theme
-    // plugin's palette (tokens.css .ps-panel-theme) and OLED (core.js). Grey Admin pages and a black overview after
+    // Before paint on every page, so a page reached with wire:navigate has the same colours and font as after a refresh:
+    // a theme plugin's palette (tokens.css .ps-panel-theme) and OLED (core.js). Grey Admin pages and a black overview after
     // going back and forth came from the overview setting the theme class later (Jeroen 5-11).
-    document.documentElement.classList.toggle('ps-panel-theme', @js(\Simplify\Core\Support\PanelTheme::active()));
     // Always dark (Settings › Appearance): the dark look for everyone, OLED stays; the own choice is kept for when it is
     // turned off again, only Filament's keys follow (core.js hides the switches by html[data-ps-always-dark]).
-    // In a block of its own: wire:navigate runs this script again in the same window when the next page's differs (Always
-    // dark just changed, a theme for one part of the panel), and a second const outside it is an error (K-B164).
+    // In a block of its own: wire:navigate runs this script again in the same window when the next page's differs, and a
+    // second const outside it is an error (K-B164).
     {
-        const simplifyAlwaysDark = @js((bool) \Simplify\Core\Support\PanelSettings::get('always_dark'));
-        document.documentElement.toggleAttribute('data-ps-always-dark', simplifyAlwaysDark);
-        if (simplifyAlwaysDark) document.documentElement.classList.add('dark');
-        try {
-            let choice = localStorage.getItem('pelicanSimplify.theme');
-            if (simplifyAlwaysDark && choice !== 'oled') choice = 'dark';
-            document.documentElement.classList.toggle('ps-oled', choice === 'oled');
-            // Filament 5 sets the class dark from its own key when Alpine starts; Simplify's choice wins (K-B98).
-            if (['light', 'dark', 'oled', 'system'].includes(choice)) {
-                localStorage.setItem('filament:theme:mode', choice === 'oled' ? 'dark' : choice);
-                localStorage.setItem('theme', choice === 'oled' ? 'dark' : choice);
+        const simplifyLook = () => {
+            const root = document.documentElement;
+            const says = (document.querySelector('meta[name="simplify-look"]')?.content || '').split(' ');
+            const alwaysDark = says.includes('always-dark');
+            root.classList.toggle('ps-panel-theme', says.includes('panel-theme'));
+            root.toggleAttribute('data-ps-always-dark', alwaysDark);
+            if (alwaysDark) root.classList.add('dark');
+            try {
+                let choice = localStorage.getItem('pelicanSimplify.theme');
+                if (alwaysDark && choice !== 'oled') choice = 'dark';
+                root.classList.toggle('ps-oled', choice === 'oled');
+                // Filament 5 sets the class dark from its own key when Alpine starts; Simplify's choice wins (K-B98).
+                if (['light', 'dark', 'oled', 'system'].includes(choice)) {
+                    localStorage.setItem('filament:theme:mode', choice === 'oled' ? 'dark' : choice);
+                    localStorage.setItem('theme', choice === 'oled' ? 'dark' : choice);
+                }
+            } catch {}
+            if (window.SimplifyTheme) root.classList.toggle('dark', window.SimplifyTheme.dark());
+            // A page inside host mode's frame drops Pelican's own menus; it keeps that through every link it follows.
+            const frame = window.frameElement?.dataset;
+            if (frame?.psFrame) {
+                root.classList.add('ps-frame');
+                root.dataset.psFrame = frame.psFrame;
+                // Host mode lists the settings tabs in its tree, so the page leaves out its own tab menu.
+                if (frame.psTree) root.dataset.psTree = '1';
             }
-        } catch {}
+        };
+        simplifyLook();
+        // wire:navigate gives <html> the next page's own attributes, without the classes set here, and does not run a script
+        // it already ran: a click in the menu took the theme's font and colours away until a refresh (K-B173). Set again
+        // right after the swap, before paint, and once more when the page is ready.
+        if (!window.simplifyLookWatch) {
+            window.simplifyLookWatch = true;
+            document.addEventListener('livewire:navigating', (event) => event.detail?.onSwap?.(simplifyLook));
+            document.addEventListener('livewire:navigated', simplifyLook);
+        }
     }
 </script>
 <script>
-    // A page inside host mode's frame drops Pelican's own menus; it keeps that through every link it follows.
     try {
         if (window.frameElement?.dataset.psFrame) {
-            document.documentElement.classList.add('ps-frame');
-            document.documentElement.dataset.psFrame = window.frameElement.dataset.psFrame;
-            // Host mode lists the settings tabs in its tree, so the page leaves out its own tab menu.
-            if (window.frameElement.dataset.psTree) document.documentElement.dataset.psTree = '1';
             // A page's search and buttons (Save on the settings too) go into host mode's title bar (frame.js).
             if (window.frameElement.dataset.psFrame === 'native') document.head.append(Object.assign(document.createElement('script'), { src: @js(\Simplify\Core\Support\Assets::url('frame.js')), defer: true }));
             // A Pelican settings tab inside Simplify's settings grows with its form: one scrollbar for the whole page.
