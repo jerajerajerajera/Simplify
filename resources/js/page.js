@@ -95,20 +95,28 @@
       place.className = 'ps-page-tools';
       to().append(place);
     }
-    const state = JSON.stringify(sources.map((el) => [name(el), press(el).disabled, press(el).className, press(el).matches(MAIN)]));
+    const state = JSON.stringify(sources.map((el) => [name(el), press(el).disabled, press(el).className, press(el).matches(MAIN), press(el).getAttribute('href')]));
     if (place.psState === state) return;
     place.psState = state;
     place.replaceChildren(...sources.map((el) => {
       const source = press(el);
-      const copy = document.createElement('button');
-      copy.type = 'button';
+      // A link stays a link: it opens in a new tab, and Create server still opens as Simplify's popup (server.js).
+      const link = source.matches('a[href]');
+      const copy = document.createElement(link ? 'a' : 'button');
+      if (link) copy.href = source.href;
+      else copy.type = 'button';
+      if (link && source.target) copy.target = source.target;
       copy.className = 'fi-icon-btn' + (quiet(source) ? ' fi-color-danger' : '');
-      copy.disabled = source.disabled || source.getAttribute('aria-disabled') === 'true';
+      if (!link) copy.disabled = source.disabled || source.getAttribute('aria-disabled') === 'true';
       copy.setAttribute('aria-label', name(el));
       if (source.matches(MAIN)) copy.dataset.psMain = '';
       const icon = source.querySelector('svg:not(.fi-loading-indicator)');
       if (icon) copy.append(icon.cloneNode(true));
-      copy.addEventListener('click', () => source.click());
+      copy.addEventListener('click', (event) => {
+        if (link && (event.ctrlKey || event.metaKey || event.shiftKey)) return;
+        event.preventDefault();
+        source.click();
+      });
       return copy;
     }));
   };
