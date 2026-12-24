@@ -7,7 +7,7 @@
     @if ($one)
         <div class="s-addon-page" wire:key="addon-page-{{ $one['id'] }}">
             @if ($one['description'] !== '')
-                <p class="s-muted">{{ $one['description'] }}</p>
+                <div class="ps-about"><x-filament::icon icon="tabler-info-circle" /><div>{{ $one['description'] }}</div></div>
             @endif
             {{-- Enter in a field must not submit Simplify's own form around it. --}}
             <div class="s-addon-form" x-on:keydown.enter="$event.target.matches('input') && $event.preventDefault()">

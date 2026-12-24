@@ -8,7 +8,6 @@ return [
     'return' => 'Prejsť do panela Simplify',
     'saved' => 'Nastavenia uložené',
     'page_title' => 'Nastavenia Simplify',
-    'save_note' => 'Zmeny po uložení platia pre všetkých na tomto paneli.',
     'profile' => [
         'support' => 'Odkaz na podporu',
         'support_help' => 'Stránka pomoci alebo adresa mailto:, v ponuke účtu každého. Prázdne nič nezobrazí.',

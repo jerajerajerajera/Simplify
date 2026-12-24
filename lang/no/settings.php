@@ -8,7 +8,6 @@ return [
     'return' => 'Gå til Simplify-panelet',
     'saved' => 'Innstillinger lagret',
     'page_title' => 'Simplify-innstillinger',
-    'save_note' => 'Endringer gjelder for alle på dette panelet etter lagring.',
     'profile' => [
         'support' => 'Støttelenke',
         'support_help' => 'En hjelpeside eller mailto:-adresse, vist i alles kontomeny. Tomt viser ingenting.',

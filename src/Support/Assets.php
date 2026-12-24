@@ -14,6 +14,7 @@ final class Assets
 {
     public const FILES = [
         'simplify.css' => ['css/simplify.css', 'text/css; charset=utf-8'],
+        'page.css' => ['css/page.css', 'text/css; charset=utf-8'],
         'logo.svg' => ['img/logo.svg', 'image/svg+xml'],
         'favicon.svg' => ['img/favicon.svg', 'image/svg+xml'],
         'game-minecraft.svg' => ['img/game-minecraft.svg', 'image/svg+xml'],
@@ -47,6 +48,7 @@ final class Assets
         'unsaved.js' => ['js/unsaved.js', 'text/javascript; charset=utf-8'],
         'sort.js' => ['js/sort.js', 'text/javascript; charset=utf-8'],
         'row-actions.js' => ['js/row-actions.js', 'text/javascript; charset=utf-8'],
+        'page.js' => ['js/page.js', 'text/javascript; charset=utf-8'],
         'list-columns.js' => ['js/list-columns.js', 'text/javascript; charset=utf-8'],
         'admin-loading.js' => ['js/admin-loading.js', 'text/javascript; charset=utf-8'],
         'bg-valley.jpg' => ['img/bg-valley.jpg', 'image/jpeg'],

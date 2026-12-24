@@ -5,10 +5,12 @@
    row as it is. Only in Simplify's lists (the Admin page, a server's pages, host mode's frame).
    A row's Filament "Actions" group (Admin › Plugins: Enable, Disable, Uninstall…) is not one button: Filament 4 opens it
    on mousedown, under a trigger that is hidden here, so the sheet lists the group's own items instead, set apart by a
-   line (K-B114). */
+   line (K-B114).
+   The ⋯ beside a page's title and in a list's toolbar (page.js, V73) opens the same list: SimplifyRowActions.open(). On a
+   computer it is a menu under the button instead of a sheet. */
 (() => {
   if (window.SimplifyRowActions) return;
-  window.SimplifyRowActions = true;
+  window.SimplifyRowActions = { open: (buttons, more, title = '') => openSheet(buttons, more, title), label: (el) => label(el) };
   const phone = matchMedia('(max-width: 600px)');
   const MAIN = /\bfi-color-(success|warning|danger|info)\b/;
   const words = () => window.simplifyRowText || {};
@@ -38,15 +40,34 @@
     sheet.classList.add('ps-t-out', 'ps-t-from');
     setTimeout(() => layer.remove(), 220);
   };
-  const openSheet = (box, more) => {
+  const rowTitle = (box) => box.closest('.fi-ta-row')?.querySelector('.fi-ta-cell .fi-ta-text, .fi-ta-cell')?.textContent.replace(/\s+/g, ' ').trim() || '';
+  /** On a computer: under ⋯, inside the window, and gone with a click beside it. */
+  const place = (layer, sheet, more) => {
+    const at = more.getBoundingClientRect();
+    layer.classList.add('is-menu');
+    sheet.style.top = Math.max(8, Math.min(at.bottom + 6, innerHeight - sheet.offsetHeight - 8)) + 'px';
+    sheet.style.left = Math.max(8, Math.min(at.right - sheet.offsetWidth, innerWidth - sheet.offsetWidth - 8)) + 'px';
+    more.setAttribute('aria-expanded', 'true');
+    const beside = (event) => {
+      if (layer.isConnected && (layer.contains(event.target) || more.contains(event.target))) return;
+      closeSheet(layer);
+      more.removeAttribute('aria-expanded');
+      document.removeEventListener('pointerdown', beside, true);
+    };
+    document.addEventListener('pointerdown', beside, true);
+  };
+  const openSheet = (buttons, more, title) => {
+    const own = document.querySelector('.ps-row-sheet');
+    if (own && more.hasAttribute('aria-expanded')) {
+      more.removeAttribute('aria-expanded');
+      return closeSheet(own);
+    }
     document.querySelectorAll('.ps-row-sheet').forEach((old) => old.remove());
     const layer = document.createElement('div');
     layer.className = 'ps ps-row-sheet' + (document.documentElement.classList.contains('dark') ? ' dark' : '');
     const sheet = document.createElement('div');
     sheet.className = 'ps-dropdown ps-row-sheet-menu ps-t-in ps-t-from';
     sheet.setAttribute('role', 'menu');
-    const row = box.closest('.fi-ta-row');
-    const title = row?.querySelector('.fi-ta-cell .fi-ta-text, .fi-ta-cell')?.textContent.replace(/\s+/g, ' ').trim();
     if (title) {
       const head = document.createElement('strong');
       head.className = 'ps-dropdown-title';
@@ -59,7 +80,7 @@
       item.className = 'ps-menu-item' + (/\bfi-color-danger\b/.test(action.className) ? ' is-danger' : '');
       item.setAttribute('role', 'menuitem');
       item.disabled = action.disabled || action.getAttribute('aria-disabled') === 'true' || action.classList.contains('fi-disabled');
-      const icon = action.querySelector('svg');
+      const icon = action.querySelector('svg:not(.fi-loading-indicator)');
       if (icon) item.append(icon.cloneNode(true));
       const text = document.createElement('span');
       text.textContent = name;
@@ -75,7 +96,7 @@
     const line = () => {
       if (sheet.lastElementChild?.classList.contains('ps-menu-item')) sheet.append(document.createElement('hr'));
     };
-    for (const action of actions(box)) {
+    for (const action of buttons) {
       const lists = groupLists(action);
       if (!lists) {
         add(action, label(action));
@@ -96,6 +117,7 @@
     });
     layer.append(sheet);
     document.body.append(layer);
+    if (!phone.matches) place(layer, sheet, more);
     requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.remove('ps-t-from')));
     sheet.querySelector('.ps-menu-item')?.focus();
   };
@@ -110,7 +132,7 @@
     more.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      openSheet(box, more);
+      openSheet(actions(box), more, rowTitle(box));
     });
     return more;
   };

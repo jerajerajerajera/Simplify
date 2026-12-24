@@ -8,7 +8,6 @@ return [
     'return' => 'Go to Simplify Panel',
     'saved' => 'Settings saved',
     'page_title' => 'Simplify settings',
-    'save_note' => 'Changes apply to everyone on this panel after saving.',
     'profile' => [
         'support' => 'Support link',
         'support_help' => 'A help page or mailto: address, shown in everyone\'s account menu. Empty shows nothing.',

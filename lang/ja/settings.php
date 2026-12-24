@@ -8,7 +8,6 @@ return [
     'return' => 'Simplify Panel へ移動',
     'saved' => '設定を保存しました',
     'page_title' => 'Simplify 設定',
-    'save_note' => '保存すると、このパネルの全員に変更が適用されます。',
     'profile' => [
         'support' => 'サポートリンク',
         'support_help' => 'ヘルプページまたは mailto: アドレス。全員のアカウントメニューに表示されます。空欄なら何も表示しません。',

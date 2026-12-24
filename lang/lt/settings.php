@@ -8,7 +8,6 @@ return [
     'return' => 'Eiti į Simplify skydelį',
     'saved' => 'Nustatymai išsaugoti',
     'page_title' => 'Simplify nustatymai',
-    'save_note' => 'Išsaugoti pakeitimai galioja visiems šio skydelio naudotojams.',
     'profile' => [
         'support' => 'Pagalbos nuoroda',
         'support_help' => 'Pagalbos puslapis arba mailto: adresas, rodomas visų paskyros meniu. Tuščias nieko nerodo.',

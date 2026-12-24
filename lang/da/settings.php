@@ -8,7 +8,6 @@ return [
     'return' => 'Gå til Simplify-panelet',
     'saved' => 'Indstillinger gemt',
     'page_title' => 'Simplify-indstillinger',
-    'save_note' => 'Ændringer gælder for alle på dette panel, når de er gemt.',
     'profile' => [
         'support' => 'Supportlink',
         'support_help' => 'En hjælpeside eller mailto:-adresse, vist i alles kontomenu. Tom viser intet.',

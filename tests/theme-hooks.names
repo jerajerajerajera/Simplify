@@ -188,3 +188,5 @@ s-health-nodes
 s-health-row
 s-switch
 ps-console-latest
+ps-about
+.ps-about.is-warn

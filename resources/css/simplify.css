@@ -1381,14 +1381,6 @@ html.ps-shell-menu :is(.s-settings-tabs, .s-settings-tabs .fi-sc-tabs) > .fi-tab
   box-shadow: none !important;
 }
 
-/* Under the settings, small and quiet: what Save does. */
-.s-settings-note {
-  margin: var(--s-space-2) 0 0;
-  color: var(--s-muted);
-  font-size: var(--ps-text-sm);
-  text-align: end;
-}
-
 /* The form's own Save stays for Enter and host mode's title bar; on the page it is in the head (Settings.php). */
 .s-settings > .s-bar {
   display: none;

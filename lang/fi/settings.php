@@ -8,7 +8,6 @@ return [
     'return' => 'Siirry Simplify-paneeliin',
     'saved' => 'Asetukset tallennettu',
     'page_title' => 'Simplifyn asetukset',
-    'save_note' => 'Muutokset koskevat kaikkia tämän paneelin käyttäjiä tallennuksen jälkeen.',
     'profile' => [
         'support' => 'Tukilinkki',
         'support_help' => 'Ohjesivu tai mailto:-osoite, näytetään jokaisen tilivalikossa. Tyhjä ei näytä mitään.',

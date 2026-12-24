@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="{{ \Simplify\Core\Support\Assets::url('tokens.css') }}">
 <link rel="stylesheet" href="{{ \Simplify\Core\Support\Assets::url('simplify.css') }}">
+<link rel="stylesheet" href="{{ \Simplify\Core\Support\Assets::url('page.css') }}">
 <link rel="manifest" href="{{ route('simplify.manifest') }}">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ \Simplify\Core\WebApp\WebApp::LIGHT }}">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ \Simplify\Core\WebApp\WebApp::DARK }}">
@@ -20,6 +21,7 @@
 <script>window.simplifyRowText = @js(__('simplify::js.row'));</script>
 <script src="{{ \Simplify\Core\Support\Assets::url('row-actions.js') }}" defer></script>
 <script src="{{ \Simplify\Core\Support\Assets::url('list-columns.js') }}" defer></script>
+<script src="{{ \Simplify\Core\Support\Assets::url('page.js') }}" defer></script>
 <script src="{{ \Simplify\Core\Support\Assets::url('admin-loading.js') }}" defer></script>
 {{-- What this page says about its look, for the script below. A meta tag, because wire:navigate always takes the next page's. --}}
 <meta name="simplify-look" content="{{ implode(' ', array_keys(array_filter(['panel-theme' => \Simplify\Core\Support\PanelTheme::active(), 'always-dark' => (bool) \Simplify\Core\Support\PanelSettings::get('always_dark')]))) }}">
@@ -89,6 +91,9 @@
     // Not in Simplify's frame (the legacy panel, K-B33): nothing of the frame may hide Pelican's top bar and sidebar.
     if (!window.frameElement) document.documentElement.classList.remove('ps-shell', 'ps-shell-menu');
     @endif
+    // The page style (page.css, V73): every page inside Simplify's frame, a server's pages too; never the legacy panel,
+    // Simplify's own overview or a popup's frame.
+    document.documentElement.classList.toggle('ps-page', !window.frameElement && @js(\Simplify\Core\Filament\PageStyle::on()));
     // wire:navigate keeps <html> as it was: the page that came in says by its header and menu whether it is one.
     if (!window.simplifyShellWatch) {
         window.simplifyShellWatch = true;
@@ -97,6 +102,7 @@
             const root = document.documentElement;
             root.classList.toggle('ps-shell', !!document.querySelector('[x-persist="simplify-admin-top"]'));
             root.classList.toggle('ps-shell-menu', !!document.querySelector('[x-persist="simplify-admin-side"]'));
+            root.classList.toggle('ps-page', !!document.querySelector('[x-persist="simplify-admin-top"], [x-persist^="simplify-server-"]'));
         });
     }
     if ('serviceWorker' in navigator && window.isSecureContext) {
