@@ -224,6 +224,20 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
     early({ name: 'Lobby', max: 62, motd: null });
     await wait(100);
     ok('a value the server tidied is saved, not a change (K-B162)', bar() === null, bar());
+    // K-B180: the server opens something else in the form and, on a slow device, a check comes between that answer and
+    // the moment the form takes it as its starting point.
+    const opened = window.slowCommit([{ method: 'edit', params: [2] }]);
+    state.data = { name: 'Arena', max: 8, motd: null };
+    canonical = { data: { name: 'Arena', max: 8, motd: null } };
+    started.forEach((fn) => fn({ component: { id: 'c9' } }));
+    await wait(100);
+    const between = bar();
+    opened({ name: 'Arena', max: 8, motd: null });
+    await wait(100);
+    ok('what the server opened in a form is no change, however slow the device (K-B180)', between === null && bar() === null, { between, after: bar() });
+    await setMax(9);
+    ok('and a change in it still counts', bar() === 'changes', bar());
+    await setMax(8);
     canonical = null;
     // K-B75: a menu click (wire:navigate) swaps the page's body and takes the bar with it; the next change shows it again.
     document.querySelector('.s-unsaved').remove();

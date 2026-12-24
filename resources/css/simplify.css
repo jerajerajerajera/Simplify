@@ -1592,7 +1592,7 @@ html.ps-frame[data-ps-frame="native"] .s-health { border: 0; border-radius: 0; b
 .s-health-chevron { width: 16px; height: 16px; color: var(--s-muted); transition: transform .15s; }
 .s-health-system[open] .s-health-chevron { transform: rotate(90deg); }
 .s-health-system-body { display: grid; gap: var(--s-space-2); }
-@media (max-width: 640px) { .s-health-row:is(.is-bad, .is-warn) { flex-wrap: wrap; } .s-health-row:is(.is-bad, .is-warn) .s-health-text { flex-basis: calc(100% - 44px); } .s-health-fix { margin-inline-start: 44px; } .s-health-text + .s-health-actions { margin-inline-start: 44px; } }
+@media (max-width: 640px) { .s-health-row:is(.is-bad, .is-warn) { flex-wrap: wrap; } .s-health-row:is(.is-bad, .is-warn) .s-health-text { flex-basis: calc(100% - 44px); } .s-health-fix { margin-inline-start: 44px; } .s-health-text + .s-health-actions { margin-inline-start: 44px; } .s-health-row:is(.is-bad, .is-warn):not(:has(> .s-health-fix, > .s-health-actions > *)) > .s-health-pill { margin-inline-start: 44px; } }
 
 /* Settings → Appearance: a small picture of where each uploaded image ends up. */
 .s-preview { display: grid; gap: var(--s-space-2); max-width: 340px; }

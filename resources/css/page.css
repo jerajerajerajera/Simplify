@@ -156,6 +156,12 @@ html.ps-page {
     padding: 0;
   }
 
+  /* Without buttons nothing else keeps the breadcrumb's row free, and the subtitle would lie over it (K-B179). */
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header:has(.fi-header-subheading):not(:has(> .fi-header-actions-ctn)) {
+    flex-direction: row;
+    padding-top: 48px !important;
+  }
+
   /* The maintenance bar and Pelican's alert banner come under the title's row here too (K-B130, K-B171). */
   html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar, > #alert-banner-container > .fi-callout) {
     display: flex;
