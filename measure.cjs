@@ -140,8 +140,11 @@ const measure = (opts = {}) => {
     const own = cs.backgroundColor, tinted = alpha(own) > 0.03 && own !== behind && parseFloat(cs.borderRadius) >= 4;
     return border >= 3 || shadow || outline || tinted;
   };
+  // A card to choose from in a grid is no box in a box (V73): a closed group by its name (page.js), a theme, the Server
+  // Maker's Minecraft card. Only the card itself: a box inside it, or any other box in the page, still counts.
+  const choice = (el) => el.matches('.fi-grid-col[data-ps-tile] > .fi-sc-component > .fi-sc-section > .fi-section.fi-collapsible, .st-card, .smk-minecraft');
   if (simplifyPage) {
-    const boxes = all.filter((el) => !layer(el) && isBox(el));
+    const boxes = all.filter((el) => !layer(el) && !choice(el) && isBox(el));
     const nested = [];
     for (const outer of boxes) for (const inner of boxes) {
       if (inner === outer || !outer.contains(inner)) continue;
