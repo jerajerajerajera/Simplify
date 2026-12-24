@@ -30,6 +30,7 @@ return [
         'interface' => 'الواجهة',
         'app' => 'التطبيق',
         'website_servers' => 'قائمة الخوادم',
+        'website_share' => 'ما الذي تشاركه',
         'website_style' => 'النمط',
         'website_code' => 'الكود',
         'website_status' => 'صفحة الحالة',

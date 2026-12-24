@@ -30,6 +30,7 @@ return [
         'interface' => 'Interfață',
         'app' => 'Aplicație',
         'website_servers' => 'Listă de servere',
+        'website_share' => 'Ce partajezi',
         'website_style' => 'Stil',
         'website_code' => 'Cod',
         'website_status' => 'Pagină de stare',

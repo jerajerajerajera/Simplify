@@ -30,6 +30,7 @@ return [
         'interface' => 'Interface',
         'app' => 'App',
         'website_servers' => 'Lista de servidores',
+        'website_share' => 'O que você compartilha',
         'website_style' => 'Estilo',
         'website_code' => 'Código',
         'website_status' => 'Página de status',

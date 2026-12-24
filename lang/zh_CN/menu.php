@@ -30,6 +30,7 @@ return [
         'interface' => '界面',
         'app' => '应用',
         'website_servers' => '服务器列表',
+        'website_share' => '你分享的内容',
         'website_style' => '样式',
         'website_code' => '代码',
         'website_status' => '状态页',

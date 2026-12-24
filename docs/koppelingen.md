@@ -35,6 +35,7 @@ Plugins heten naar hun id: `simplify` (kern), `simplify-toolkit`, `simplify-serv
 | KP-78 | tag | `simplify.toolkit.player-counts` | simplify-toolkit | plugins van anderen met een eigen spelersteller (bijv. Universal Query Port) | niemand van ons; de methodes (`id`, `label`, `supports`, `count`) en het antwoord (`online`, `players`, `max`, `names`, `version`) liggen vast (Toolkit README, "For other plugins: player counters") |
 | KP-4 | event | `simplify.push` | simplify | simplify-hosting | Hosting (tickets) |
 | KP-5 | event | `simplify.embed.server` | simplify | simplify-toolkit | Toolkit (`EmbedDetails`), website-plugin |
+| KP-88 | event | `simplify.share.incident` | simplify | plugins van anderen met een eigen plek voor storingen | niemand van ons; de plek en de velden van het incident liggen vast (ADDONS.md, "What you share") |
 | KP-6 | hook | `simplify::problem.actions` | simplify-explain | simplify, simplify-toolkit, simplify-servermaker, simplify-eggupdates | elke plugin met foutmeldingen |
 | KP-7 | browser-event | `simplify:create` | simplify | simplify-servermaker | Server Maker (Create-knoppen in Admin) |
 | KP-79 | browser-event | `simplify-unsaved-done` + `window.SimplifyUnsaved.done()` | simplify (`unsaved.js`, `closeCreate()` in de Create-popup) | simplify-servermaker, simplify-toolkit, simplify-hosting | Server Maker (na Create/Delete draft); add-ons met eigen standalone-balk luisteren naar het event |
@@ -76,6 +77,8 @@ Een nieuwe methode: default + regel in ADDONS.md + `Addon::API` omhoog + een reg
 | KP-84 | addon | `tileLinks` | simplify | simplify-toolkit | Toolkit (Update to … op de kaart) |
 | KP-85 | addon | `serverSoftware` | simplify | simplify-toolkit | Toolkit (naam en versie van het modpack) |
 | KP-86 | addon | `lookPages` | simplify | simplify-themes | Themes (My theme onder Customize) |
+| KP-89 | addon | `shareItems` | simplify | plugins van anderen met een eigen gegeven in de lijst op de website | niemand van ons |
+| KP-90 | addon | `sharePlaces` | simplify | plugins van anderen met een eigen plek voor storingen | niemand van ons |
 
 ## Customize-keuzes (overzicht › Customize; `OVERVIEW_DEFAULTS` in `dashboard.js`)
 

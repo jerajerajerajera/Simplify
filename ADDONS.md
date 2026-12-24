@@ -103,6 +103,8 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `replacedServerPages(): list<class-string>` | `[]` | Pelican's server pages that a page of yours takes over, for example `Settings::class` and `Startup::class`: Simplify leaves them out of the server menu. Return them only while the current user can open your page (since 2.0, API 9) |
 | `lockedServer(Server $server): ?array{notice: string, actions: class-string<Livewire\Component>}` | `null` | a server only your add-on may work on, for example a temporary test server. Simplify locks its page for everyone: the console output keeps running, the rest is grey and cannot be used (power, ⋯, pencils, the command line, stats, quick commands, the menu), the address is hidden, every other page of the server goes back to the console and Simplify's own server actions answer 423. In place of the power buttons Simplify mounts `actions` with `['server' => uuid]`; that component draws your buttons and checks its own permissions. `notice` is one line under them that says why (since 2.0, API 10) |
 | `statusPageHead(): string`, `statusPageBody(): string` | `''` | HTML at the end of the head and of the body of the public status page (its own address, `/status` and the list as a page), never in the list inside another website. Styles may be inline; scripts only from the panel itself (the page's policy). While a head is given, the page follows the device for light and dark instead of its own fixed theme and accent, unless the address asks for one. The cards take `--simplify-embed-bg`, `-card`, `-ink`, `-muted`, `-line`, `-soft`, `-ok`, `-warn`, `-bad`, `-accent`, `-radius` and `-font` from the page around them (since 2.0, API 11) |
+| `shareItems(): list<array>` | `[]` | details of yours for the public server list, as rows of Website › What you share. See "What you share" below (since 2.0, API 21) |
+| `sharePlaces(): list<array>` | `[]` | places you send incidents to, such as another chat, as columns of the same page (since 2.0, API 21) |
 | `overviewDefaults(?User $user): array` | `[]` | the standard layout of the overview's Customize, for example a theme's: `fullWidth` (bool), `columns` (`'auto'`, 2–6), `cardWidth` (`'narrow'`, `'normal'`, `'wide'`) and the other Customize choices by their key. Unknown keys and values are left out. What someone chose in Customize stays theirs, Reset layout goes back to this, and with several add-ons a later one wins per key (since 2.0, API 12) |
 | `mailAccent(): ?string` | `null` | the colour (`#rrggbb`) of the buttons and links in every email of the panel while the root admin picks "Default theme" under Settings › System › Email, for example the accent of the theme everyone sees. The option shows only while an add-on gives a colour; with several add-ons a later one wins (since 2.0, API 15) |
 | `themeHooks(): array` | `[]` | your add-on's own stable classes and variables for themes and custom CSS, as blocks in the shape of `resources/theme-hooks.json` ("Stable classes and tokens"). Themes lists them next to Simplify's. What you list, you keep: rename or remove a name only with a deprecation, as Simplify does. Since API 17. |
@@ -167,7 +169,7 @@ without notice**, so a theme keeps working after an update.
 ## Rules
 
 - New methods are only ever added with a default, so an add-on keeps working when Simplify updates. A test in Simplify's CI fails when a method without a default is added.
-- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`), 18 since 2.0 (variables per block: `--ps-brand-logo-width`, `--ps-admin-menu-width`, `--ps-server-menu-width`, `--ps-server-card-pad`, `--ps-stat-value-size`), 19 since 2.0 (`adminPages()`, `tileLinks()`, `serverSoftware()`, `lookPages()`, a `primary` button in `accountPages()`, `data-simplify-keep`), 20 since 2.0 (every add-on's settings have a line of their own under Settings › Plugins; `adminPages()` gives the pages under Plugins). It goes up by one whenever something is added to this page; within 2.x nothing is removed from it (7 was the last removal, before 2.0.0).
+- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`), 18 since 2.0 (variables per block: `--ps-brand-logo-width`, `--ps-admin-menu-width`, `--ps-server-menu-width`, `--ps-server-card-pad`, `--ps-stat-value-size`), 19 since 2.0 (`adminPages()`, `tileLinks()`, `serverSoftware()`, `lookPages()`, a `primary` button in `accountPages()`, `data-simplify-keep`), 20 since 2.0 (every add-on's settings have a line of their own under Settings › Plugins; `adminPages()` gives the pages under Plugins), 21 since 2.0 (`shareItems()`, `sharePlaces()`, `Sharing::allowed()`, the event `simplify.share.incident`). It goes up by one whenever something is added to this page; within 2.x nothing is removed from it (7 was the last removal, before 2.0.0).
 - A newer add-on on an older Simplify just works: Simplify never calls the methods it does not know yet. Check `defined(Addon::class.'::API') ? Addon::API : 1` only when your add-on wants to show something different on an older core.
 - If your add-on throws, Simplify reports the error and leaves your add-on out. It never breaks a Simplify page.
 - Install other plugins only from the Pelican Hub, and list every outside service you call in your README.
@@ -326,6 +328,12 @@ it is newer than `Looks::save()`, so check `defined(Looks::class.'::COLORS')` fi
 
 **`Simplify\Core\Embed\Services\EmbedServers`**: `visible($server)` and `setVisible($server, $on)` read and set a
 server's "Show on the website" choice (the same as its Website page).
+
+**`Simplify\Core\Embed\Services\Sharing::allowed(string $item, string $place): bool`** says whether the admin shares a
+detail in a place (Website › What you share), for example `Sharing::allowed('players', 'web')`. Places are `web`,
+`status`, `feed` and `discord`; details are `players`, `version`, `modpack`, `join`, `uptime`, `about`, `motd`,
+`incidents`, `note`, `node` and `upcoming`. Ask it before your add-on shows one of these outside the panel (since 2.0,
+API 21; check `class_exists` first).
 
 **`Simplify\Core\Health\HostHealth::cached()`** returns the last shared host-health snapshot, or `[]` when none is
 kept, without running the checks (since 1.5.6).
@@ -546,12 +554,50 @@ account whether they get these messages; a `url` outside the panel is dropped.
 Simplify's public server list (Embed: the website list, the status page) asks this event for each server it
 publishes. A listener gets the `Server` and whether it runs, and returns an array with any of `game`, `software`,
 `version`, `players`, `max_players`, `motd`, `address`, `icon`, `download` and `modpack` (`name`, `version`, `url`,
-`icon`, `download`). What the owner fills in on the server's Website page comes first. Everything you return is
-public: never give ids, owners, nodes or private addresses.
+`icon`, `download`). What the owner fills in on the server's Website page comes first. Simplify sends on only what the
+admin shares (Website › What you share); still treat everything you return as public: never give ids, owners, nodes or
+private addresses.
 
 ```php
 Event::listen('simplify.embed.server', fn (Server $server, bool $running) => ['version' => '1.21.1']);
 ```
+
+### What you share: a detail or a place of your own
+
+Website › What you share is one table: what leaves the panel, and where. An add-on adds a row or a column. Both start
+unticked, so nothing of yours is shared until the admin chooses it.
+
+A detail, shown on the server's card in the list and given in `servers.json` as `extra` (`key`, `text`):
+
+```php
+public function shareItems(): array
+{
+    return [['key' => 'season', 'label' => 'Season', 'help' => 'Such as Season 4.', 'places' => ['web', 'status']]];
+}
+
+// In your service provider. The full key is "<plugin id>:<key>"; a value is plain text of at most 60 characters.
+Event::listen('simplify.embed.server', fn (Server $server, bool $running) => ['extra' => ['my-addon:season' => 'Season 4']]);
+```
+
+A place, such as another chat. `items` are those of `incidents`, `note` and `node` that you can show:
+
+```php
+public function sharePlaces(): array
+{
+    return [['key' => 'telegram', 'label' => 'Telegram', 'items' => ['incidents', 'note', 'node']]];
+}
+
+Event::listen('simplify.share.incident', function (string $place, array $incident) {
+    if ($place === 'my-addon:telegram') {
+        SendToTelegram::dispatch($incident['title'], $incident['body'], $incident['url']);
+    }
+});
+```
+
+The event comes when an incident opens and when it closes, only while Incidents is ticked for your place. `$incident`
+has `id`, `title`, `body`, `url`, `server`, `servers`, `name`, `node`, `started`, `ended` (null while it lasts),
+`planned` and `note`; what is not ticked for your place is null and not in the text. Send it from a queued job: the
+scheduler waits for your listener.
 
 ### `simplify:create`: open Create server in Simplify's popup
 

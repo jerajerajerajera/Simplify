@@ -30,6 +30,7 @@ return [
         'interface' => 'Gränssnitt',
         'app' => 'App',
         'website_servers' => 'Serverlista',
+        'website_share' => 'Det du delar',
         'website_style' => 'Stil',
         'website_code' => 'Kod',
         'website_status' => 'Statussida',

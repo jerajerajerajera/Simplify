@@ -185,6 +185,13 @@
       "url": "/admin/simplify-embed?part=servers"
     },
     {
+      "key": "website:share",
+      "group": "website",
+      "label": "share",
+      "icon": "plugins",
+      "url": "/admin/simplify-embed?part=share"
+    },
+    {
       "key": "website:style",
       "group": "website",
       "label": "style",

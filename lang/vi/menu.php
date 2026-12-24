@@ -30,6 +30,7 @@ return [
         'interface' => 'Giao diện chung',
         'app' => 'Ứng dụng',
         'website_servers' => 'Danh sách máy chủ',
+        'website_share' => 'Những gì bạn chia sẻ',
         'website_style' => 'Kiểu',
         'website_code' => 'Mã',
         'website_status' => 'Trang trạng thái',

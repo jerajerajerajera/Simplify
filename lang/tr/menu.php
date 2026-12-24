@@ -30,6 +30,7 @@ return [
         'interface' => 'Arayüz',
         'app' => 'Uygulama',
         'website_servers' => 'Sunucu listesi',
+        'website_share' => 'Paylaştıkların',
         'website_style' => 'Stil',
         'website_code' => 'Kod',
         'website_status' => 'Durum sayfası',

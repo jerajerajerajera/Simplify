@@ -32,6 +32,8 @@ Addon::statusPageBody (): string
 Addon::overviewDefaults (?User $user): array
 Addon::mailAccent (): ?string
 Addon::themeHooks (): array
+Addon::shareItems (): array
+Addon::sharePlaces (): array
 Button::__construct (string $label, string $url, ?string $icon = null, bool $primary = false)
 ThemeHooks::all (): array
 Subdomains::ready (): bool
@@ -51,6 +53,7 @@ PanelSettings::friendsMode (): bool
 PanelSettings::supportUrl (): ?string
 EmbedServers::visible (Server $server): bool
 EmbedServers::setVisible (Server $server, bool $visible): void
+Sharing::allowed (string $item, string $place): bool
 HostHealth::cached (): array
 Settings::addonUrl (string $id): string
 Addon::API>= 18
