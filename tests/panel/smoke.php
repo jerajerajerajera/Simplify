@@ -1212,6 +1212,7 @@ step('a new schedule asks what it should do and gets that task; an invitation st
         $schedule->delete();
     }
     // The button that makes something has its name on it, also for the icon buttons Pelican gives everyone.
+    $invitation = null;
     if (class_exists(ListSubusers::class)) {
         $admin->update(['customization' => [CustomizationKey::ButtonStyle->value => true]]);
         Filament\Facades\Filament::setTenant($server);
@@ -1219,6 +1220,15 @@ step('a new schedule asks what it should do and gets that task; an invitation st
             if ($action instanceof Action && ($action->isIconButton() || $action->isLabelHidden())) {
                 throw new RuntimeException("the button {$action->getName()} is only an icon");
             }
+            $invitation = $action instanceof Action && $action->getName() === 'invite' ? $action : $invitation;
+        }
+    }
+    // The invitation is one column. A part that still spans Pelican's own 4 or 5 columns squeezed the ready-made choices
+    // into a strip of one letter wide, under the list of rights (K-B182).
+    foreach ($invitation === null ? [] : (fn () => $this->schema)->call($invitation) as $part) {
+        $wide = array_filter((fn () => $this->columnSpan ?? [])->call($part), fn (mixed $span) => ! in_array($span, [1, 'full', null], true));
+        if ($wide !== []) {
+            throw new RuntimeException('a part of the invitation spans columns that are not there: '.json_encode($wide));
         }
     }
     $play = ServerActions::preset('play', ['control' => ['console', 'start', 'stop', 'restart'], 'file' => ['read']]);

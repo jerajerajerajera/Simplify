@@ -3,6 +3,7 @@
 // rows, and always on a phone), and what explains the page in a box of its own. Also K-B176: an open ⋯ hid the page's
 // title row and took the page's padding away.
 // And K-B177: between a phone and a tablet the Admin menu was invisible, with its empty column still there.
+// And K-B185: the band behind the title row leaves the scrollbar's side of the page free.
 // Needs Chrome or Chromium (GitHub's runners have Chrome).
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -81,6 +82,8 @@ ${grid('long', ['A name so long that two of them never fit beside each other in 
     document.querySelector('.fi-header').innerHTML = '<div><h1 class="fi-header-heading">Welcome</h1><p class="fi-header-subheading" data-ps-about="line">Version: 1.0.0</p></div>';
     await wait(300);
     r.under = Math.round(document.querySelector('.fi-header-subheading').getBoundingClientRect().top - document.querySelector('.fi-header').getBoundingClientRect().top);
+    const box = document.querySelector('.fi-main-ctn'), band = getComputedStyle(box, '::before');
+    r.band = band.position === 'sticky' ? box.clientWidth - parseFloat(band.width) : null;
     document.getElementById('out').textContent = JSON.stringify(r);
   })().catch((e) => (document.getElementById('out').textContent = JSON.stringify({ error: String(e) })));
 </script></body></html>`;
@@ -104,6 +107,7 @@ try {
   check('K-B176: an open ⋯ leaves the page and its title row as they were', wide.same === true, wide);
   check('⋯ presses the page\'s own button', wide.items === 'Delete' && wide.pressed === 'Delete', wide);
   check('a theme\'s own CSS on a plain class still wins (Themes › Developer)', wide.own === 'rgb(1, 2, 3) rgb(4, 5, 6) 3px rgb(1, 2, 3) rgb(1, 2, 3)', wide);
+  check('K-B185: the band behind the title row stays off the scrollbar, and off nothing but the page\'s empty side', wide.band >= 8 && wide.band <= 20, wide);
   const narrow = open('700,900');
   check('K-B177: beside a page of 601 to 760 px the Admin menu is there', narrow.phone === false && narrow.menu === 'static visible none', narrow);
   const phone = open('390,844');
