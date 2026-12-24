@@ -2,12 +2,15 @@
 
 ## Unreleased
 
+- New: the panel installed as an app asks once, on the server overview, whether it may send notifications, and says what you get. "Not now" and it does not ask again on that device. An idea of VoiceCrack93.
+- Changed: while notifications are off on a device, the line to turn them on stands on top in the bell instead of under every notification, and its button asks at once.
+- Fixed: with notifications blocked in the installed app, the bell sent you to the browser's site settings. On a phone it now names the phone's own settings, where the app's permission is.
 - Fixed: on a tablet or computer, the choices in Sharing › Invite user ("Start and stop", "Help run it") stood as single letters under each other, through the list of rights.
 - Fixed: someone without a server who may make one saw `simplify::dashboard.ui.create_server` on the button instead of "Create server".
 - Fixed: a long address on a server's card ran over the card's edge. It now ends in "…".
 - Fixed: on an iPad, the row with the title and Save under Admin lay over the page's scrollbar.
 
-Thanks to VoiceCrack93 for finding these four.
+Thanks to VoiceCrack93 for finding the last four.
 
 ## 2.0.0-rc.10
 

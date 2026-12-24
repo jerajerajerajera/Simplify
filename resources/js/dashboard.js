@@ -83,6 +83,7 @@
       incomingShown: false,
       incomingQueue: [],
       pushOffer: false,
+      pushAsk: false,
       notifyAll: false,
       push: { enabled: false, state: 'unsupported', busy: false, endpoint: null, key: null, messages: true, pelican: true, updates: null, scheduler: null, devices: [] },
       overviewCompact: false,
@@ -144,6 +145,7 @@
           history.replaceState(null, '', location.pathname + location.search);
           this.openAllNotifications();
         }
+        this.checkPushAsk();
         this.$nextTick(() => this.initOverviewDock());
         this.recordOverview(this.boot.servers);
         this.refreshTimer = setInterval(() => this.refreshOverview(), this.refreshSeconds);
@@ -284,6 +286,40 @@
           localStorage.setItem('pelicanSimplify.pushOffer', 'hidden');
         } catch {}
       },
+      /**
+       * The installed app asks once per device, on the overview, whether it may send notifications. The browser's own
+       * question only follows a tap on Turn on (Apple allows it no other way).
+       */
+      async checkPushAsk() {
+        try {
+          if (!window.SimplifyApp?.standalone() || !this.boot.notifications_url || localStorage.getItem('pelicanSimplify.pushAsk')) return;
+          if (!('PushManager' in window) || Notification.permission === 'denied') return;
+          // The first page the app opens still registers the worker: wait for it.
+          const registration = await navigator.serviceWorker.ready;
+          if (await registration.pushManager.getSubscription()) return;
+          // Never over a window the user opened meanwhile: then it asks the next time.
+          this.pushAsk = !this.destroyed && !this.notifyMenu && !document.querySelector('.ps-modal-layer[data-open="true"]');
+        } catch {}
+      },
+      answerPushAsk(on) {
+        this.pushAsk = false;
+        try {
+          localStorage.setItem('pelicanSimplify.pushAsk', 'answered');
+        } catch {}
+        if (on) this.pushStart();
+      },
+      /** Turn on, from the app's question or the bell. Refused or failed: the window says what to do about it. */
+      async pushStart() {
+        await this.pushOn();
+        if (this.push.state === 'on' || Notification.permission === 'default') return;
+        if (Notification.permission === 'denied') this.pushOffer = false;
+        this.openAllNotifications();
+      },
+      /** Blocked: a phone keeps the installed app's permission in its own settings, a browser with the site. */
+      pushBlocked() {
+        if (!window.SimplifyApp?.standalone()) return 'blocked';
+        return window.SimplifyApp.ios() ? 'blocked_ios' : /Android/.test(navigator.userAgent) ? 'blocked_android' : 'blocked';
+      },
       /** The window with every notification; above the list, what this account gets on its devices. */
       async openAllNotifications() {
         this.notifyMenu = false;
@@ -295,10 +331,9 @@
           const subscription = 'PushManager' in window ? await registration?.pushManager.getSubscription() : null;
           const settings = await wire.pushSettings(subscription?.endpoint || null);
           if (!settings) return (this.push.enabled = false);
-          const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
           const state = !registration || !('PushManager' in window)
-            ? (/iPhone|iPad/.test(navigator.userAgent) && !standalone ? 'install' : 'unsupported')
-            : Notification.permission === 'denied' ? 'blocked' : settings.current ? 'on' : 'off';
+            ? (window.SimplifyApp?.ios() && !window.SimplifyApp.standalone() ? 'install' : 'unsupported')
+            : Notification.permission === 'denied' ? this.pushBlocked() : settings.current ? 'on' : 'off';
           this.push = { ...this.push, ...settings, enabled: true, state, endpoint: subscription?.endpoint || null };
         } catch {
           this.push.enabled = false;
@@ -315,7 +350,10 @@
       async pushOn() {
         this.push.busy = true;
         try {
-          if (await Notification.requestPermission() !== 'granted') return (this.push.state = 'blocked');
+          // First, right after the tap: Safari refuses the question after a request to the panel.
+          const permission = await Notification.requestPermission();
+          if (permission !== 'granted') return (this.push.state = permission === 'denied' ? this.pushBlocked() : 'off');
+          this.push.key ||= (await wire.pushSettings(null))?.key;
           const registration = await navigator.serviceWorker.getRegistration();
           const bytes = Uint8Array.from(atob(this.push.key.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
           let subscription = await registration.pushManager.getSubscription();

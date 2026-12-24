@@ -495,6 +495,15 @@ label.ps-notify-setting { cursor: pointer; }
 .ps-notify-setting small { color: var(--ps-muted); font-size: var(--ps-text-sm); }
 .ps-notify-setting .ps-switch { flex: none; margin-inline-start: auto; }
 .ps-notify-setting-actions { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+/* The installed app's question about notifications (push-ask.blade.php): what you get, as plain rows. */
+.ps-push-ask .ps-modal { outline: none; }
+.ps-push-ask p { margin: 0; }
+.ps-push-ask ul { display: grid; gap: 14px; margin: 18px 0; padding: 0; list-style: none; }
+.ps-push-ask li { display: flex; gap: 12px; }
+.ps-push-ask li > svg { flex: none; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: var(--ps-muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ps-push-ask li > span { display: grid; min-width: 0; }
+.ps-push-ask strong { font-weight: 650; }
+.ps-push-ask :is(small, .ps-push-ask-later) { color: var(--ps-muted); font-size: calc(13px * var(--ps-text-scale, 1)); line-height: 1.45; }
 .ps-notify-setting.is-warn { border-color: color-mix(in srgb, var(--ps-danger) 45%, var(--ps-line)); }
 .ps-notify-setting.is-warn > svg { stroke: var(--ps-danger); }
 .ps-notify-setting code { font-size: calc(11.5px * var(--ps-text-scale, 1)); overflow-wrap: anywhere; }
