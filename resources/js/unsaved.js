@@ -138,7 +138,14 @@
   };
   const check = () => {
     scan();
-    for (const form of forms.values()) if (!form.saving) form.dirty = read(form.el) !== form.base;
+    for (const form of forms.values()) {
+      if (form.saving) continue;
+      const now = read(form.el);
+      // Something the server opened in the form (a theme) is no change. On a slow device a check can come after that
+      // answer and before the commit hook below took it as the new starting point (K-B180).
+      if (!form.dirty && now !== form.base && now === answered(form.el)) form.base = now;
+      form.dirty = now !== form.base;
+    }
     refreshBar();
   };
   let queued = 0;
