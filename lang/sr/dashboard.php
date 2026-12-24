@@ -55,7 +55,6 @@ return [
         'nothing_archived' => 'Ништа није архивирано.',
         'pinned' => 'Закачено',
         'you_are_all_caught_up' => 'Све сте прочитали.',
-        'get_announcements_as_notifications_on_this' => 'Примајте објаве као обавештења на овом уређају.',
         'turn_on' => 'Укључи',
         'not_now' => 'Не сада',
         'loading' => 'Учитавање…',
