@@ -30,7 +30,7 @@ return [
         'interface' => 'Felület',
         'app' => 'Alkalmazás',
         'website_servers' => 'Szerverlista',
-        'website_share' => 'Amit megosztasz',
+        'website_share' => 'Láthatóság',
         'website_style' => 'Stílus',
         'website_code' => 'Kód',
         'website_status' => 'Állapotoldal',

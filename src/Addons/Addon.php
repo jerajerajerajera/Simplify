@@ -322,7 +322,7 @@ abstract class Addon
     }
 
     /**
-     * Details of your add-on for the public server list, as rows of Settings › Website › What you share. The admin ticks
+     * Details of your add-on for the public server list, as rows of Settings › Website › Visibility. The admin ticks
      * where each is shown; until then it is shared nowhere. "places" are those of 'web' and 'status' that make sense.
      * The value comes from the event "simplify.embed.server", under "extra", with the full key "<plugin id>:<key>".
      *

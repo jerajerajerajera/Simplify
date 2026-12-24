@@ -312,7 +312,7 @@ final class EmbedSettings extends FormPage
     }
 
     /**
-     * The table of What you share: its rows and places with their names, and where else something leaves the panel.
+     * The table of Visibility: its rows and places with their names, and where else something leaves the panel.
      *
      * @return array{groups: list<array{label: string, rows: list<array{key: string, label: string, help: string, places: list<string>}>}>, places: array<string, array{label: string, help: string, url?: string}>, defaults: array<string, array<string, bool>>, also: list<array{text: string, url: string}>}
      */

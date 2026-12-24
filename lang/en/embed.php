@@ -162,7 +162,7 @@ return [
         'bell' => 'Bell for root admins',
         'bell_help' => 'Pelican\'s bell, and a notification on devices with Updates turned on under Notifications.',
     ],
-    // Website › What you share: a detail per row, a place per column (Sharing).
+    // Website › Visibility: a detail per row, a place per column (Sharing).
     'share' => [
         'intro' => 'Tick what people outside your panel may see, and where. What is not ticked is not sent, also not by the API.',
         'always' => 'Always shared, for a server on your website: its name, egg, short ID and whether it is online. You pick those servers under :page.',

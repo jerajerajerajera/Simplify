@@ -103,7 +103,7 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `replacedServerPages(): list<class-string>` | `[]` | Pelican's server pages that a page of yours takes over, for example `Settings::class` and `Startup::class`: Simplify leaves them out of the server menu. Return them only while the current user can open your page (since 2.0, API 9) |
 | `lockedServer(Server $server): ?array{notice: string, actions: class-string<Livewire\Component>}` | `null` | a server only your add-on may work on, for example a temporary test server. Simplify locks its page for everyone: the console output keeps running, the rest is grey and cannot be used (power, ⋯, pencils, the command line, stats, quick commands, the menu), the address is hidden, every other page of the server goes back to the console and Simplify's own server actions answer 423. In place of the power buttons Simplify mounts `actions` with `['server' => uuid]`; that component draws your buttons and checks its own permissions. `notice` is one line under them that says why (since 2.0, API 10) |
 | `statusPageHead(): string`, `statusPageBody(): string` | `''` | HTML at the end of the head and of the body of the public status page (its own address, `/status` and the list as a page), never in the list inside another website. Styles may be inline; scripts only from the panel itself (the page's policy). While a head is given, the page follows the device for light and dark instead of its own fixed theme and accent, unless the address asks for one. The cards take `--simplify-embed-bg`, `-card`, `-ink`, `-muted`, `-line`, `-soft`, `-ok`, `-warn`, `-bad`, `-accent`, `-radius` and `-font` from the page around them (since 2.0, API 11) |
-| `shareItems(): list<array>` | `[]` | details of yours for the public server list, as rows of Website › What you share. See "What you share" below (since 2.0, API 21) |
+| `shareItems(): list<array>` | `[]` | details of yours for the public server list, as rows of Website › Visibility. See "Visibility" below (since 2.0, API 21) |
 | `sharePlaces(): list<array>` | `[]` | places you send incidents to, such as another chat, as columns of the same page (since 2.0, API 21) |
 | `overviewDefaults(?User $user): array` | `[]` | the standard layout of the overview's Customize, for example a theme's: `fullWidth` (bool), `columns` (`'auto'`, 2–6), `cardWidth` (`'narrow'`, `'normal'`, `'wide'`) and the other Customize choices by their key. Unknown keys and values are left out. What someone chose in Customize stays theirs, Reset layout goes back to this, and with several add-ons a later one wins per key (since 2.0, API 12) |
 | `mailAccent(): ?string` | `null` | the colour (`#rrggbb`) of the buttons and links in every email of the panel while the root admin picks "Default theme" under Settings › System › Email, for example the accent of the theme everyone sees. The option shows only while an add-on gives a colour; with several add-ons a later one wins (since 2.0, API 15) |
@@ -330,7 +330,7 @@ it is newer than `Looks::save()`, so check `defined(Looks::class.'::COLORS')` fi
 server's "Show on the website" choice (the same as its Website page).
 
 **`Simplify\Core\Embed\Services\Sharing::allowed(string $item, string $place): bool`** says whether the admin shares a
-detail in a place (Website › What you share), for example `Sharing::allowed('players', 'web')`. Places are `web`,
+detail in a place (Website › Visibility), for example `Sharing::allowed('players', 'web')`. Places are `web`,
 `status`, `feed` and `discord`; details are `players`, `version`, `modpack`, `join`, `uptime`, `about`, `motd`,
 `incidents`, `note`, `node` and `upcoming`. Ask it before your add-on shows one of these outside the panel (since 2.0,
 API 21; check `class_exists` first).
@@ -555,16 +555,16 @@ Simplify's public server list (Embed: the website list, the status page) asks th
 publishes. A listener gets the `Server` and whether it runs, and returns an array with any of `game`, `software`,
 `version`, `players`, `max_players`, `motd`, `address`, `icon`, `download` and `modpack` (`name`, `version`, `url`,
 `icon`, `download`). What the owner fills in on the server's Website page comes first. Simplify sends on only what the
-admin shares (Website › What you share); still treat everything you return as public: never give ids, owners, nodes or
+admin shares (Website › Visibility); still treat everything you return as public: never give ids, owners, nodes or
 private addresses.
 
 ```php
 Event::listen('simplify.embed.server', fn (Server $server, bool $running) => ['version' => '1.21.1']);
 ```
 
-### What you share: a detail or a place of your own
+### Visibility: a detail or a place of your own
 
-Website › What you share is one table: what leaves the panel, and where. An add-on adds a row or a column. Both start
+Website › Visibility is one table: what leaves the panel, and where. An add-on adds a row or a column. Both start
 unticked, so nothing of yours is shared until the admin chooses it.
 
 A detail, shown on the server's card in the list and given in `servers.json` as `extra` (`key`, `text`):

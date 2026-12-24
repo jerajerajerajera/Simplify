@@ -324,7 +324,7 @@ Pelican-formulier. Zonder Server Maker opent Pelicans formulier in die popup.
 Het admin-menu heeft drie delen, in deze vaste volgorde (V72). Bovenaan waar je mee werkt: Health, Servers, Nodes, People,
 Logs. Dan **Settings**, alles wat je instelt: System, Appearance, Website en Plugins (één regel per add-on, met zijn eigen
 naam, op alfabet). Dan **Plugins**: plugins met een eigen pagina die je opent (Themes, Tickets), eerst die van Simplify,
-dan die van anderen. Namen zijn één of twee woorden (What you share is de uitzondering, V75). Wat Simplify maakte heeft rechts een klein grijs logo. Een instelling
+dan die van anderen. Namen zijn één of twee woorden. Wat Simplify maakte heeft rechts een klein grijs logo. Een instelling
 van een add-on staat altijd onder de naam van die add-on. Groepen klappen uit en blijven per browser open of dicht; een
 groep met één pagina draagt de naam van die pagina.
 *Bewaakt door:* audit `other-plugins`, `other-plugins-toggle`, `admin-menu-order`; `tests/admin-tree.php`.
@@ -466,7 +466,7 @@ opschoonronde als eigen PR op basis van die principes.
 #### P-36 Veiligheid voorop
 *Principe:* 1. Rechten altijd server-side, invoer valideren, uitvoer escapen, CSRF bij elke actie, geen open routes
 zonder controle (open routes staan in de README onder "What it sends where"). Bij twijfel niet bouwen maar vragen.
-Wat Simplify buiten het paneel laat zien, en waar, bepaalt één pagina: Website › What you share (V75). Elke plek vraagt het
+Wat Simplify buiten het paneel laat zien, en waar, bepaalt één pagina: Website › Visibility (V75). Elke plek vraagt het
 aan `Sharing` op de server; wat uit staat gaat er niet uit, ook niet in de API of de paginabron. Een nieuw gegeven of een
 nieuwe plek komt in die tabel, en van een add-on begint die uit.
 *Vervangt:* R63.

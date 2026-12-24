@@ -30,7 +30,7 @@ return [
         'interface' => 'Sąsaja',
         'app' => 'Programėlė',
         'website_servers' => 'Serverių sąrašas',
-        'website_share' => 'Kuo dalijiesi',
+        'website_share' => 'Matomumas',
         'website_style' => 'Stilius',
         'website_code' => 'Kodas',
         'website_status' => 'Būsenos puslapis',

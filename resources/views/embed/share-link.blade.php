@@ -1,4 +1,4 @@
-{{-- On every page that What you share touches: where the choice of what is shared stands (V75). Root admins only, as that page. --}}
+{{-- On every page that Visibility touches: where the choice of what is shared stands (V75). Root admins only, as that page. --}}
 @if (\Simplify\Core\Embed\Filament\EmbedSettings::canAccess())
     @php($page = \Simplify\Core\Support\MenuPath::to('website', 'website_share'))
     <div class="ps-about">
