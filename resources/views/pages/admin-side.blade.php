@@ -1,4 +1,4 @@
-@php($folding = array_values(array_diff(array_column($sections, 'key'), ['extensions'])))
+@php($folding = array_column(array_filter($sections, fn ($section) => ! $section['single']), 'key'))
 @php($u = fn (string $key, array $values = []) => __('simplify::dashboard.ui.'.$key, $values))
 {{-- The Admin page's menu (AdminSide, V52): the admin pages as a tree. It keeps its place while its links load the
      page next to it (wire:navigate), and its breadcrumb (All servers › group › page) is the page's title (Jeroen 3-11).
@@ -17,12 +17,12 @@
         // The page name in the breadcrumb opens the other pages of its group, for the groups that hold settings, in the
         // menu's own order; it took the place of the row of tabs over the settings (Jeroen 29-11).
         switcher: false,
-        siblings() { return this.crumb?.page && !this.crumb.sub && ['look', 'website', 'connections', 'settings'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4] && page[7] === null) : []; },
+        siblings() { return this.crumb?.page && !this.crumb.sub && ['system', 'appearance', 'website', 'addons'].includes(this.crumb.key) ? this.pages.filter((page) => page[0] === this.crumb.key && page[2] && page[4] && page[7] === null) : []; },
         go(url) { this.switcher = false; window.Livewire?.navigate ? Livewire.navigate(url) : (location.href = url); },
         {{-- [group, page, address, group name, page name, icon, colour, name under the page]: an alias is another address of a page. --}}
         pages: @js(collect($sections)->flatMap(fn ($section) => [
-            ...collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! ($section['single'] ?? false) ? $page['label'] : '', $section['icon'], $section['color'], null]),
-            ...collect($section['aliases'] ?? [])->map(fn ($alias) => [$section['key'], $alias['under'], $alias['url'], $section['label'], ! ($section['single'] ?? false) ? (string) (collect($section['pages'])->firstWhere('key', $alias['under'])['label'] ?? '') : '', $section['icon'], $section['color'], $alias['label']]),
+            ...collect($section['pages'])->map(fn ($page) => [$section['key'], $page['key'] ?? '', $page['url'] ?? '', $section['label'], ! $section['single'] ? $page['label'] : '', $section['icon'], $section['color'], null]),
+            ...collect($section['aliases'] ?? [])->map(fn ($alias) => [$section['key'], $alias['under'], $alias['url'], $section['label'], ! $section['single'] ? (string) (collect($section['pages'])->firstWhere('key', $alias['under'])['label'] ?? '') : '', $section['icon'], $section['color'], $alias['label']]),
         ])->values()),
         // Where you are; with `to`, where a click in the menu is taking you, so the menu and the breadcrumb answer at
         // once while that page loads (admin-loading.js shows the loading icon in the page's place).
@@ -106,32 +106,30 @@
     </nav>
     <aside id="ps-admin-side" class="ps-host-side ps-side-menu" aria-label="{{ $u('admin_sections') }}">
         <div class="ps-host-side-scroll" wire:navigate:scroll>
-            {{-- A section with one page opens it (AdminTree single); the others fold open and shut. Pelican plugins and Simplify add-ons stay a group, so a plugin shows its own name. --}}
+            {{-- Three parts (V72): what you work with, Settings, and Plugins with a page of their own. A section with one page
+                 opens it (AdminTree single); the others fold open and shut. A small grey logo marks what Simplify made. --}}
             <nav class="ps-host-tree" aria-label="{{ $u('admin_sections') }}">
-                @if (collect($sections)->contains(fn ($section) => ! ($section['single'] ?? false) && $section['key'] !== 'extensions'))
+                @if ($folding !== [])
                 <button type="button" class="ps-host-expand" x-on:click="toggleAll()" x-text="all() ? @js($u('collapse_all')) : @js($u('expand_all'))">{{ $u('expand_all') }}</button>
                 @endif
+                @php($part = '')
+                {{-- Past five plugins of others, Show more (Jeroen 5-11). --}}
+                @php($others = array_column(array_filter($sections, fn ($section) => $section['part'] === 'plugins' && ! $section['ours']), 'key'))
+                <div class="ps-host-parts" x-data="{ more: @js(count($others) <= 5) }">
                 @foreach ($sections as $section)
-                    <div @class(['ps-host-group', 'is-apart' => $section['apart'] ?? false]) wire:key="section-{{ $section['key'] }}" :class="{'is-open': branches[@js($section['key'])]}" style="--ps-tone: {{ $section['color'] }}">
-                        @if ($section['single'] ?? false)
+                    @if ($section['part'] !== $part)
+                        @php($part = $section['part'])
+                        <p class="ps-host-part" wire:key="part-{{ $part }}">{{ __('simplify::menu.areas.'.$part) }}</p>
+                    @endif
+                    @php($late = array_search($section['key'], $others, true) >= 5)
+                    <div class="ps-host-group" wire:key="section-{{ $section['key'] }}" :class="{'is-open': branches[@js($section['key'])]}" style="--ps-tone: {{ $section['color'] }}" @if ($late) x-show="more || here.startsWith(@js($section['key'].'/'))" x-cloak @endif>
+                        @if ($section['single'])
                             <a class="ps-host-group-head ps-side-menu-group" href="{{ $section['pages'][0]['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($section['pages'][0]['key'] ?? '')) ? 'page' : null">
                                 <svg class="ps-side-menu-icon" aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span class="ps-side-menu-label">{{ $section['label'] }}</span>
-                            </a>
-                        @elseif ($section['key'] === 'extensions')
-                            {{-- Pelican plugins: a heading with its plugins under it, never folded; past five, Show more (Jeroen 5-11). --}}
-                            <div class="ps-host-group-head ps-side-menu-group is-heading">
-                                <svg class="ps-side-menu-icon" aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span class="ps-side-menu-label">{{ $section['label'] }}</span>
-                            </div>
-                            <div class="ps-host-branch is-list" x-data="{ more: @js(count($section['pages']) <= 5) }">
-                                @foreach ($section['pages'] as $page)
-                                    <a class="ps-host-leaf ps-side-menu-link" href="{{ $page['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($page['key'] ?? '')) ? 'page' : null" @if ($loop->index >= 5) x-show="more || here === @js($section['key'].'/'.($page['key'] ?? ''))" x-cloak @endif>
-                                        <span class="ps-side-menu-label">{{ $page['label'] }}</span>
-                                    </a>
-                                @endforeach
-                                @if (count($section['pages']) > 5)
-                                    <button type="button" class="ps-host-more" x-show="!more" x-on:click="more = true">{{ $u('show_more') }}</button>
+                                @if ($section['ours'])
+                                    <img class="ps-host-ours" src="{{ $logo }}" alt="{{ __('simplify::menu.by_simplify') }}" title="{{ __('simplify::menu.by_simplify') }}">
                                 @endif
-                            </div>
+                            </a>
                         @else
                             <button type="button" class="ps-host-group-head ps-side-menu-group" :aria-expanded="!!branches[@js($section['key'])]" x-on:click="branches[@js($section['key'])] = !branches[@js($section['key'])]">
                                 <svg class="ps-side-menu-icon" aria-hidden="true"><use href="#ps-{{ $section['icon'] }}"/></svg><span class="ps-side-menu-label">{{ $section['label'] }}</span>
@@ -141,12 +139,19 @@
                                 @foreach ($section['pages'] as $page)
                                     <a class="ps-host-leaf ps-side-menu-link" href="{{ $page['url'] }}" wire:navigate :aria-current="here === @js($section['key'].'/'.($page['key'] ?? '')) ? 'page' : null">
                                         <span class="ps-side-menu-label">{{ $page['label'] }}</span>
+                                        @if ($page['ours'] ?? false)
+                                            <img class="ps-host-ours" src="{{ $logo }}" alt="{{ __('simplify::menu.by_simplify') }}" title="{{ __('simplify::menu.by_simplify') }}">
+                                        @endif
                                     </a>
                                 @endforeach
                             </div>
                         @endif
                     </div>
                 @endforeach
+                @if (count($others) > 5)
+                    <button type="button" class="ps-host-more" x-show="!more" x-on:click="more = true">{{ $u('show_more') }}</button>
+                @endif
+                </div>
             </nav>
         </div>
         {{-- Health at the bottom: state, CPU and RAM (root admins), and one mark per health check of Pelican. --}}

@@ -117,4 +117,8 @@
             </div>
         </details>
     </div>
+    {{-- A form, not part of how things are now: below the card of the health itself. --}}
+    @if (user()?->isRootAdmin())
+        @livewire('simplify-core-health-limits')
+    @endif
 </x-filament-panels::page>

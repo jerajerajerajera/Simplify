@@ -12,6 +12,7 @@ use Simplify\Core\Filament\App\Pages\Overview;
 use Simplify\Core\Health\HostHealth;
 use Simplify\Core\Overview\AdminMenu;
 use Simplify\Core\Overview\AdminTree;
+use Simplify\Core\Support\Assets;
 
 /**
  * The Admin page's menu (V52): beside every admin page, the admin pages as a tree. It stays in place while its links
@@ -28,8 +29,8 @@ final class AdminSide extends Component
         $sections = AdminTree::build();
 
         return view('simplify::pages.admin-side', [
-            // Health is the Admin page's start page: first in the tree (Jeroen 3-11).
-            'sections' => [...array_filter($sections, fn (array $section) => $section['key'] === 'health'), ...array_filter($sections, fn (array $section) => $section['key'] !== 'health')],
+            'sections' => $sections,
+            'logo' => Assets::url('logo.svg'),
             'healthUrl' => self::page($sections, 'health'),
             'health' => $health = $user->isRootAdmin() ? HostHealth::cached() : [],
             'healthWord' => HostHealth::word($health, $user->isRootAdmin() ? HostHealth::attention() : null),

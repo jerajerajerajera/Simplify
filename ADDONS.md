@@ -1,7 +1,7 @@
 # Building an add-on for Simplify
 
 An add-on is a normal Pelican plugin that works on its own. When Simplify is installed too, it can show up inside
-Simplify: on the dashboard, in Simplify settings › Add-ons, in the menus and on the server page. There is no hard
+Simplify: on the dashboard, under Settings › Plugins in the Admin menu, in the other menus and on the server page. There is no hard
 dependency. Anyone can build one: Simplify's own add-ons use exactly what this page describes.
 
 ## Quick start
@@ -12,7 +12,7 @@ dependency. Anyone can build one: Simplify's own add-ons use exactly what this p
 1. a normal Pelican plugin (`plugin.json` and a Filament plugin class) that needs nothing from Simplify;
 2. a service provider that tags its add-on class: `$this->app->tag([HelloAddon::class], 'simplify.addons');`
 3. `HelloAddon extends Simplify\Core\Addons\Addon` with `id()`, `name()`, `description()` and `icon()`;
-4. a settings form (`settingsForm()`) that Simplify shows as your leaf under Simplify add-ons and saves with its Save;
+4. a settings form (`settingsForm()`) that Simplify shows as your own line under Settings › Plugins and saves with its Save;
 5. a button in the overview's toolbar (`dashboardActions()`) and a badge on every server tile (`tileBadges()`);
 6. Explain's button after its own error message, only when Explain is installed (see "Errors").
 
@@ -81,9 +81,9 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `description(): string` | `''` | add-on list |
 | `icon(): string` | `'tabler-puzzle'` | add-on list (a Tabler icon name) |
 | `dashboardActions(): list<Button>` | `[]` | buttons in the dashboard toolbar |
-| `settingsUrl(): ?string` | `null` | "Settings" button in the add-on list, and a leaf under Simplify add-ons in the Admin menu, while `settingsForm()` gives no form |
-| `settingsForm(): ?class-string<Livewire\Component>` | `null` | your settings on your leaf under Simplify add-ons, under your `description()`. See "Settings" below (since 2.0, API 8) |
-| `adminPages(): list<array>` | `[]` | where your settings and pages stand in the Admin menu, by what an admin looks for. See "Admin menu" below. Without entries your add-on keeps one line under Simplify add-ons (since 2.0, API 19) |
+| `settingsUrl(): ?string` | `null` | your line under Settings › Plugins opens this address, while `settingsForm()` gives no form |
+| `settingsForm(): ?class-string<Livewire\Component>` | `null` | your settings on your own line under Settings › Plugins, under your `description()`. See "Settings" below (since 2.0, API 8) |
+| `adminPages(): list<array>` | `[]` | your own admin pages, such as an editor or a list, as lines of the part Plugins at the bottom of the Admin menu. See "Admin menu" below (since 2.0, API 20) |
 | `hiddenServerPrefixes(): list<string>` | `[]` | servers whose external id starts with one of these are left out of every Simplify list and count |
 | `tileBadges(Server $server): list<string>` | `[]` | short texts on a server tile, such as its address |
 | `tileLinks(Server $server): list<Button>` | `[]` | labels on a server's card that open a page of yours, such as "Update to 1.8.4" to the page that updates; asked for every card, so answer from the database or cache only (since 2.0, API 19) |
@@ -104,7 +104,7 @@ Only `id()` and `name()` are required. Everything else has a default.
 | `lockedServer(Server $server): ?array{notice: string, actions: class-string<Livewire\Component>}` | `null` | a server only your add-on may work on, for example a temporary test server. Simplify locks its page for everyone: the console output keeps running, the rest is grey and cannot be used (power, ⋯, pencils, the command line, stats, quick commands, the menu), the address is hidden, every other page of the server goes back to the console and Simplify's own server actions answer 423. In place of the power buttons Simplify mounts `actions` with `['server' => uuid]`; that component draws your buttons and checks its own permissions. `notice` is one line under them that says why (since 2.0, API 10) |
 | `statusPageHead(): string`, `statusPageBody(): string` | `''` | HTML at the end of the head and of the body of the public status page (its own address, `/status` and the list as a page), never in the list inside another website. Styles may be inline; scripts only from the panel itself (the page's policy). While a head is given, the page follows the device for light and dark instead of its own fixed theme and accent, unless the address asks for one. The cards take `--simplify-embed-bg`, `-card`, `-ink`, `-muted`, `-line`, `-soft`, `-ok`, `-warn`, `-bad`, `-accent`, `-radius` and `-font` from the page around them (since 2.0, API 11) |
 | `overviewDefaults(?User $user): array` | `[]` | the standard layout of the overview's Customize, for example a theme's: `fullWidth` (bool), `columns` (`'auto'`, 2–6), `cardWidth` (`'narrow'`, `'normal'`, `'wide'`) and the other Customize choices by their key. Unknown keys and values are left out. What someone chose in Customize stays theirs, Reset layout goes back to this, and with several add-ons a later one wins per key (since 2.0, API 12) |
-| `mailAccent(): ?string` | `null` | the colour (`#rrggbb`) of the buttons and links in every email of the panel while the root admin picks "Default theme" under Settings › Emails, for example the accent of the theme everyone sees. The option shows only while an add-on gives a colour; with several add-ons a later one wins (since 2.0, API 15) |
+| `mailAccent(): ?string` | `null` | the colour (`#rrggbb`) of the buttons and links in every email of the panel while the root admin picks "Default theme" under Settings › System › Email, for example the accent of the theme everyone sees. The option shows only while an add-on gives a colour; with several add-ons a later one wins (since 2.0, API 15) |
 | `themeHooks(): array` | `[]` | your add-on's own stable classes and variables for themes and custom CSS, as blocks in the shape of `resources/theme-hooks.json` ("Stable classes and tokens"). Themes lists them next to Simplify's. What you list, you keep: rename or remove a name only with a deprecation, as Simplify does. Since API 17. |
 
 **For themes: the server card.** Each server in the overview's listing has `background_place` (`{x, y, zoom}` in %, or `null` for the middle) and `logo` (a URL, or `null`), both set by the server's owner on the server page (pencil › Server background). Simplify draws the background with that place as `object-position`, `transform-origin` and `scale` on `img.ps-card-background`, so a theme that moves the background with `transform` keeps it. The logo is an `img.ps-card-logo` inside `.ps-card-title`, hidden by `display: none`; a theme may show it in place of the name. Both since 2.0 (API 12); on an older core neither is there.
@@ -167,57 +167,93 @@ without notice**, so a theme keeps working after an update.
 ## Rules
 
 - New methods are only ever added with a default, so an add-on keeps working when Simplify updates. A test in Simplify's CI fails when a method without a default is added.
-- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`), 18 since 2.0 (variables per block: `--ps-brand-logo-width`, `--ps-admin-menu-width`, `--ps-server-menu-width`, `--ps-server-card-pad`, `--ps-stat-value-size`), 19 since 2.0 (`adminPages()`, `tileLinks()`, `serverSoftware()`, `lookPages()`, a `primary` button in `accountPages()`, `data-simplify-keep`). It goes up by one whenever something is added to this page; within 2.x nothing is removed from it (7 was the last removal, before 2.0.0).
+- `Addon::API` is the contract version: 1 in Simplify 1.0, 2 since 1.1 (`serverInfo()`, `serverLinks()`, `customerLinks()`, `hostModeDefault()`), 3 since 1.3 (`setupFields()`, `setupState()`, `saveSetup()`), 4 since 1.5.5 (`accountPages()`), 5 since 1.5.6 (`startUrl()`), 6 since 2.0 (`connections()`), 7 since 2.0 (`serverSections()` gone), 8 since 2.0 (`settingsForm()`), 9 since 2.0 (`serverTabs()`, `replacedServerPages()`), 10 since 2.0 (`lockedServer()`), 11 since 2.0 (`statusPageHead()`, `statusPageBody()`), 12 since 2.0 (`overviewDefaults()`, the server card's background and logo), 13 since 2.0 (the theme tokens per part), 14 since 2.0 (`PanelSettings::supportUrl()`), 15 since 2.0 (`mailAccent()`), 16 since 2.0 (the server card's parts, `ps-card-part-*` and `data-status`), 17 since 2.0 (the stable classes and tokens in `resources/theme-hooks.json`, `themeHooks()`, `ThemeHooks::all()`), 18 since 2.0 (variables per block: `--ps-brand-logo-width`, `--ps-admin-menu-width`, `--ps-server-menu-width`, `--ps-server-card-pad`, `--ps-stat-value-size`), 19 since 2.0 (`adminPages()`, `tileLinks()`, `serverSoftware()`, `lookPages()`, a `primary` button in `accountPages()`, `data-simplify-keep`), 20 since 2.0 (every add-on's settings have a line of their own under Settings › Plugins; `adminPages()` gives the pages under Plugins). It goes up by one whenever something is added to this page; within 2.x nothing is removed from it (7 was the last removal, before 2.0.0).
 - A newer add-on on an older Simplify just works: Simplify never calls the methods it does not know yet. Check `defined(Addon::class.'::API') ? Addon::API : 1` only when your add-on wants to show something different on an older core.
 - If your add-on throws, Simplify reports the error and leaves your add-on out. It never breaks a Simplify page.
 - Install other plugins only from the Pelican Hub, and list every outside service you call in your README.
 
-## Settings
+## Settings: your own line under Settings › Plugins
 
-Give your settings as a Livewire component in `settingsForm()`. The core shows it in two ways: in parts, each at the
-subject it is about in the Admin menu (`adminPages()`, next section), and whole on a page of your add-on, opened from the
-list under System › Plugins & add-ons. An add-on without `adminPages()` has that page as its line under **Simplify
-add-ons**; without a form the line opens your `settingsUrl()`. With the core (`Addon::API >= 8`), hide your
-settings page from the menu and take the settings button off your other pages; without the core they stay where they
-are.
+Every add-on with settings gets a line of its own under **Settings › Plugins** in the Admin menu, with the name from
+`name()`, in the same list as Simplify's own add-ons. You do not register a menu item. Two steps are enough.
 
-- The component checks its user (root admin) and saves on its own. Its root element carries
-  `data-simplify-unsaved` and `data-simplify-save="save"` ("Unsaved changes" below), so Save in the page's title bar
-  saves it with the rest. Do not put a `<form>` in it: it sits inside Simplify's own form.
-- With parts, give the component `#[Locked] public ?string $part = null;`. The core mounts it with the `part` of the
-  line; show and save only that part then, and everything while it is `null`.
-- Use the same component on your own settings page, so both stay the same.
-- `Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)` links to your settings (check `method_exists` first).
+**1. Return your form.** In your `Addon` class:
 
 ```php
-public function settingsForm(): ?string { return ExplainSettingsForm::class; }
+public function settingsForm(): ?string
+{
+    return MyAddonSettingsForm::class;
+}
 ```
 
-## Admin menu
+**2. Make it a Livewire component** that checks its user and saves on its own:
 
-A line in the Admin menu is named after **what an admin looks for, never after the plugin that brings it**. Say with
-`adminPages()` (since 2.0, API 19) at which subject your settings and pages stand:
+```php
+final class MyAddonSettingsForm extends Component
+{
+    /** @var array<string, mixed> */
+    public array $data = [];
+
+    public function mount(): void
+    {
+        abort_unless(user()?->isRootAdmin(), 403);
+        $this->data = ['greeting' => (string) MySettings::get('greeting')];
+    }
+
+    public function save(): void
+    {
+        abort_unless(user()?->isRootAdmin(), 403);
+        MySettings::put('greeting', $this->validate(['data.greeting' => 'string|max:100'])['data']['greeting']);
+    }
+
+    public function render(): View
+    {
+        return view('my-addon::settings-form');
+    }
+}
+```
+
+```blade
+<div data-simplify-unsaved="data" data-simplify-save="save">
+    <input type="text" wire:model="data.greeting" maxlength="100">
+</div>
+```
+
+What you get (since 2.0, API 20; the form itself since API 8): your line in the menu, a page with your `name()` as title and Save in its title bar, "Changes made" while
+something is not saved, and a **Settings** link beside your plugin under System › All plugins.
+
+- The list is in alphabetical order. An add-on without settings has no line.
+- Do not put a `<form>` in it: it sits inside Simplify's own form.
+- Keep one page per add-on. Fold what people set once, so the page stays short.
+- An explanation that is no setting goes in a box of its own at the top of the page.
+- **Do you have a settings page of your own already?** Return its address in `settingsUrl()` instead of a form. The line
+  then opens that page. A form is better: it keeps the title bar and Save the same everywhere.
+- **Without Simplify** your own settings page has to stay in Pelican's menu. Use the same component on it, and hide the
+  page from the menu only while the core is there (`class_exists(Addon::class) && Addon::API >= 8`).
+- `Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)` links to your settings.
+
+[`examples/hello-addon`](examples/hello-addon) has all of this, ready to copy.
+
+## Admin menu: your own page under Plugins
+
+A page that people open to do something, such as an editor or a list, is not a setting. It stands in the part
+**Plugins** at the bottom of the Admin menu, not under Settings:
 
 ```php
 public function adminPages(): array
 {
     return [
-        // A line with one part of your settingsForm().
-        ['group' => 'connections', 'key' => 'billing', 'label' => __('my-addon::menu.billing'), 'part' => 'customers'],
-        // A line that opens a page of your own.
-        ['group' => 'people', 'key' => 'tickets', 'label' => __('my-addon::menu.tickets'), 'url' => Tickets::getUrl(panel: 'admin')],
-        // No line: opened from another page (a gear in its title bar), which then stays marked in the menu.
-        ['key' => 'ticket-settings', 'under' => 'page:tickets', 'label' => __('my-addon::menu.tickets'), 'part' => 'tickets'],
+        ['key' => 'reports', 'label' => __('my-addon::menu.reports'), 'url' => Reports::getUrl(panel: 'admin')],
     ];
 }
 ```
 
-- `group` is one of `servers`, `nodes`, `people`, `look`, `website`, `connections`, `settings`.
-- Add-ons that use the same `key` share one line, with their parts below each other. `new-servers` (Defaults for new
-  servers), `game-sites` (CurseForge & Steam) and `start` (the end of Start page & maintenance, no line of its own) have
-  a fixed name. Take one of those before you make a line.
-- `under` is the key of a line: `page:<key>` of an add-on's, or a Pelican page such as `eggresource`.
+- Name the line after the page, in one or two words.
 - Return only what the current user may open. With entries, your own items in Pelican's menu are left out of Simplify's.
+- Since 2.0, API 20. On API 19 an entry could also have `group`, `part` or `under`, for settings spread over the menu;
+  those are read without an error and do nothing any more, because your settings have your own line.
+- Simplify's own add-ons stand first and have a small grey logo. Every other plugin follows below them.
+- A Pelican plugin that knows nothing about Simplify stands here too, with the pages it registers itself.
 
 ### Without the core
 
@@ -294,8 +330,8 @@ server's "Show on the website" choice (the same as its Website page).
 **`Simplify\Core\Health\HostHealth::cached()`** returns the last shared host-health snapshot, or `[]` when none is
 kept, without running the checks (since 1.5.6).
 
-**`Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)`** links to an add-on's settings: its leaf under
-Simplify add-ons (since 2.0, API 8).
+**`Simplify\Core\Filament\Admin\Pages\Settings::addonUrl($id)`** links to an add-on's settings: its line under
+Settings › Plugins (since 2.0, API 8).
 
 ## Page head
 

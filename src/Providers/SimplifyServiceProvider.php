@@ -25,6 +25,8 @@ use Simplify\Core\Announcements\Tasks\AnnouncementTask;
 use Simplify\Core\Console\UpdateNoticesCommand;
 use Simplify\Core\Embed\Console\RecordUptime;
 use Simplify\Core\Embed\EmbedController;
+use Simplify\Core\Filament\Admin\HealthLimits;
+use Simplify\Core\Filament\Admin\PelicanPart;
 use Simplify\Core\Filament\Admin\PluginBatch;
 use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\Admin\SlowLists;
@@ -140,6 +142,8 @@ final class SimplifyServiceProvider extends ServiceProvider
         // "Bypass maintenance" in People › Roles: who may use the panel during maintenance mode.
         Maintenance::registerPermission();
         Livewire::component('simplify-core-announcement-bars', AnnouncementBars::class);
+        Livewire::component('simplify-core-pelican-part', PelicanPart::class);
+        Livewire::component('simplify-core-health-limits', HealthLimits::class);
         // Files: a file's Delete goes into its ⋯ menu, once Pelican's page has built its table (on its first load and on
         // every later request).
         \Livewire\after('mount', fn ($component) => FilesMenu::tidy($component));

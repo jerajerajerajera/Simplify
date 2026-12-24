@@ -274,6 +274,9 @@
   const hook = () => {
     if (!window.Livewire?.hook || hook.done) return;
     hook.done = true;
+    // A form inside a page (a part of Pelican's settings, an add-on's settings) starts after the page around it: what it
+    // starts from is read then, not at the first key someone presses in it (K-B175).
+    window.Livewire.hook('component.init', () => queue());
     window.Livewire.hook('commit', ({ component, commit, succeed, fail }) => {
       const mine = [...forms.values()].filter((form) => form.el.isConnected && livewire(form.el)?.id === component.id);
       if (!mine.length) return;

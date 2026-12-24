@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Passe de novo pelas perguntas da configuração, com suas configurações atuais já preenchidas. Nada muda até você clicar em Concluir a configuração.',
         'friends_mode' => 'Modo amigos',
         'friends_mode_help' => 'Mostrar todos os cartões de servidor para usuários conectados. Só donos, usuários atribuídos e administradores podem abrir ou gerenciar um servidor.',
-        'health' => 'Saúde',
+        'health' => 'Limites dos nodes',
         'health_help' => 'Quando CPU, RAM ou armazenamento de um nó conta como alto ou crítico. As barras de Saúde e o estado de cada nó seguem esses limites.',
         'load_warning' => 'Amarelo a partir de',
         'load_warning_help' => 'Carga alta. Padrão 85%.',

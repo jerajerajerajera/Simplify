@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Vuelve a recorrer las preguntas de la configuración, con tus ajustes actuales ya rellenados. Nada cambia hasta que pulses Terminar la configuración.',
         'friends_mode' => 'Modo amigos',
         'friends_mode_help' => 'Mostrar todas las tarjetas de servidor a los usuarios con sesión iniciada. Solo propietarios, usuarios asignados y administradores pueden abrir o gestionar un servidor.',
-        'health' => 'Salud',
+        'health' => 'Límites de los nodes',
         'health_help' => 'Cuándo la CPU, la RAM o el almacenamiento de un nodo cuenta como alto o crítico. Las barras de Salud y el estado de cada nodo siguen estos límites.',
         'load_warning' => 'Amarillo desde',
         'load_warning_help' => 'Carga alta. Por defecto 85 %.',

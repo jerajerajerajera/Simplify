@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Menj végig újra a beállítás kérdésein, a jelenlegi beállításaiddal kitöltve. Semmi sem változik, amíg meg nem nyomod a Beállítás befejezése gombot.',
         'friends_mode' => 'Baráti mód',
         'friends_mode_help' => 'Minden szerverkártya megjelenik a bejelentkezett felhasználóknak. Szervert csak a tulajdonosok, a hozzárendelt felhasználók és a rendszergazdák nyithatnak meg vagy kezelhetnek.',
-        'health' => 'Állapot',
+        'health' => 'Csomópontok határértékei',
         'health_help' => 'Mikor számít egy node CPU-, RAM- vagy tárhelyhasználata magasnak vagy kritikusnak. Az Állapot sávjai és minden node állapota ezeket a határokat követi.',
         'load_warning' => 'Sárga ettől',
         'load_warning_help' => 'Magas terhelés. Alapértelmezés 85%.',

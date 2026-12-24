@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Käy käyttöönoton kysymykset uudelleen läpi nykyiset asetuksesi valmiiksi täytettyinä. Mikään ei muutu ennen kuin painat Viimeistele käyttöönotto.',
         'friends_mode' => 'Kaveritila',
         'friends_mode_help' => 'Näytä kaikki palvelinkortit kirjautuneille käyttäjille. Vain omistajat, osoitetut käyttäjät ja ylläpitäjät voivat avata tai hallita palvelinta.',
-        'health' => 'Kunto',
+        'health' => 'Solmujen rajat',
         'health_help' => 'Milloin noden suoritin, RAM tai tallennustila lasketaan korkeaksi tai kriittiseksi. Kunto-näkymän palkit ja jokaisen noden tila seuraavat näitä rajoja.',
         'load_warning' => 'Keltainen alkaen',
         'load_warning_help' => 'Korkea kuormitus. Oletus 85 %.',

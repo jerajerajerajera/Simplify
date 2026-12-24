@@ -36,7 +36,7 @@ final class HelloAddon extends Addon
         return 'tabler-hand-stop';
     }
 
-    /** Your section in Simplify settings › Add-ons (API 8). The component checks its own user. */
+    /** Your settings: a line of your own under Settings › Plugins in the admin menu. The component checks its own user. */
     public function settingsForm(): ?string
     {
         return HelloSettings::class;

@@ -22,9 +22,9 @@
         <div>
             <strong>{{ __($t.'auto_title') }}</strong>
             <p>
-                {{ $cloudflare ? __($t.'auto_on', ['domain' => $domain !== '' ? $domain : 'Cloudflare', 'example' => 'mc.'.($domain !== '' ? $domain : 'example.com')]) : __($t.'auto_off') }}
+                {{ $cloudflare ? __($t.'auto_on', ['domain' => $domain !== '' ? $domain : 'Cloudflare', 'example' => 'mc.'.($domain !== '' ? $domain : 'example.com')]) : __($t.'auto_off', ['page' => \Simplify\Core\Support\MenuPath::to('website', 'domains')]) }}
                 @if ($subdomains !== '')
-                    <a href="{{ $subdomains }}" class="se-link">{{ __($t.'auto_link') }}</a>
+                    <a href="{{ $subdomains }}" class="se-link">{{ __($t.'auto_link', ['page' => __('simplify::menu.pages.domains')]) }}</a>
                 @endif
             </p>
         </div>

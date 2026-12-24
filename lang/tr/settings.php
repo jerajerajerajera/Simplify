@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Kurulum sorularını mevcut ayarlarınız doldurulmuş olarak yeniden gözden geçirin. Kurulumu bitir\'e basana kadar hiçbir şey değişmez.',
         'friends_mode' => 'Arkadaş modu',
         'friends_mode_help' => 'Tüm sunucu kartlarını giriş yapmış kullanıcılara göster. Bir sunucuyu yalnızca sahipler, atanmış kullanıcılar ve yöneticiler açabilir veya yönetebilir.',
-        'health' => 'Durum',
+        'health' => 'Node sınırları',
         'health_help' => 'Bir node’un CPU, RAM veya depolamasının ne zaman yüksek ya da kritik sayılacağı. Durum’taki çubuklar ve her node’un durumu bu sınırları izler.',
         'load_warning' => 'Sarı başlangıcı',
         'load_warning_help' => 'Yüksek yük. Varsayılan %85.',

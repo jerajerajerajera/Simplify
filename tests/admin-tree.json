@@ -131,36 +131,86 @@
     {
       "key": "settings:general",
       "group": "settings",
-      "label": "Start",
+      "label": "General",
       "icon": "plugins",
       "url": "/admin/simplify?tab=general"
     },
     {
-      "key": "settings:appearance",
-      "group": "look",
-      "label": "Name",
+      "key": "settings:maintenance",
+      "group": "settings",
+      "label": "Maintenance",
       "icon": "plugins",
-      "url": "/admin/simplify?tab=appearance"
-    },
-    {
-      "key": "settings:app",
-      "group": "look",
-      "label": "App",
-      "icon": "plugins",
-      "url": "/admin/simplify?tab=app"
+      "url": "/admin/simplify?tab=maintenance"
     },
     {
       "key": "settings:emails",
       "group": "settings",
       "label": "Email",
       "icon": "plugins",
-      "url": "/admin/settings?tab=mail"
+      "url": "/admin/simplify?tab=emails"
     },
     {
-      "key": "settings:emails-design",
-      "under": "settings:emails",
-      "label": "",
-      "url": "/admin/simplify?tab=emails"
+      "key": "settings:signin",
+      "group": "settings",
+      "label": "Sign-in",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=signin"
+    },
+    {
+      "key": "settings:advanced",
+      "group": "settings",
+      "label": "Advanced",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=advanced"
+    },
+    {
+      "key": "settings:appearance",
+      "group": "settings",
+      "label": "Interface",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=appearance"
+    },
+    {
+      "key": "settings:app",
+      "group": "settings",
+      "label": "App",
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=app"
+    },
+    {
+      "key": "website:servers",
+      "group": "website",
+      "label": "servers",
+      "icon": "plugins",
+      "url": "/admin/simplify-embed?part=servers"
+    },
+    {
+      "key": "website:style",
+      "group": "website",
+      "label": "style",
+      "icon": "plugins",
+      "url": "/admin/simplify-embed?part=style"
+    },
+    {
+      "key": "website:code",
+      "group": "website",
+      "label": "code",
+      "icon": "plugins",
+      "url": "/admin/simplify-embed?part=code"
+    },
+    {
+      "key": "website:status",
+      "group": "website",
+      "label": "status",
+      "icon": "plugins",
+      "url": "/admin/simplify-embed?part=status"
+    },
+    {
+      "key": "website:alerts",
+      "group": "website",
+      "label": "alerts",
+      "icon": "plugins",
+      "url": "/admin/simplify-embed?part=alerts"
     },
     {
       "key": "settings:addons",
@@ -169,52 +219,52 @@
       "url": "/admin/simplify?tab=addons"
     },
     {
-      "key": "settings:pelican-oauth",
-      "group": "settings",
-      "label": "Sign-in",
+      "key": "addon:simplify-toolkit",
+      "group": "addons",
+      "label": "Toolkit",
       "icon": "plugins",
-      "url": "/admin/settings?tab=oauth"
+      "url": "/admin/simplify?tab=addons&addon=simplify-toolkit",
+      "ours": true
     },
     {
-      "key": "page:billing",
-      "group": "connections",
-      "label": "Billing",
+      "key": "addon:hello-addon",
+      "group": "addons",
+      "label": "Hello",
       "icon": "plugins",
-      "url": "/admin/simplify?tab=addons&page=billing"
-    },
-    {
-      "key": "page:game-sites",
-      "group": "connections",
-      "label": "CurseForge & Steam",
-      "icon": "plugins",
-      "url": "/admin/simplify?tab=addons&page=game-sites"
-    },
-    {
-      "key": "page:create-servers",
-      "group": "servers",
-      "label": "Who can create servers",
-      "icon": "plugins",
-      "url": "/admin/simplify?tab=addons&page=create-servers"
-    },
-    {
-      "key": "page:themes",
-      "group": "look",
-      "label": "Themes",
-      "icon": "plugins",
-      "url": "/admin/themes"
-    },
-    {
-      "key": "page:smoke",
-      "group": "nowhere",
-      "label": "Smoke",
-      "icon": "plugins",
-      "url": "/admin/smoke"
+      "url": "/admin/simplify?tab=addons&addon=hello-addon",
+      "ours": false
     },
     {
       "key": "addon:simplify-eggupdates",
-      "under": "eggresource",
+      "group": "addons",
       "label": "Egg Updates",
-      "url": "/admin/simplify?tab=addons&addon=simplify-eggupdates"
+      "icon": "plugins",
+      "url": "/admin/simplify?tab=addons&addon=simplify-eggupdates",
+      "ours": true
+    },
+    {
+      "key": "page:reports",
+      "group": "plugins",
+      "label": "Aardvark reports",
+      "icon": "plugins",
+      "url": "/admin/reports",
+      "ours": false
+    },
+    {
+      "key": "page:tickets",
+      "group": "plugins",
+      "label": "Tickets",
+      "icon": "plugins",
+      "url": "/admin/tickets",
+      "ours": true
+    },
+    {
+      "key": "page:themes",
+      "group": "plugins",
+      "label": "Themes",
+      "icon": "plugins",
+      "url": "/admin/themes",
+      "ours": true
     }
   ]
 }

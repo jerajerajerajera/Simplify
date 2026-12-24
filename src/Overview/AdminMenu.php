@@ -70,7 +70,8 @@ final class AdminMenu
                     continue;
                 }
                 $items[] = [
-                    'key' => strtolower($name),
+                    // Another plugin's page with the name of one of Pelican's (Settings) is not that page.
+                    'key' => strtolower(isset(self::ICONS[$name]) && ! str_starts_with($class, 'App\\') && ! str_starts_with($class, 'Simplify\\Core\\') ? str_replace('\\', '-', $class) : $name),
                     'label' => (string) $class::getNavigationLabel(),
                     'url' => $resource ? $class::getUrl('index', panel: 'admin') : $class::getUrl(panel: 'admin'),
                     'icon' => self::ICONS[$name] ?? 'plugins',

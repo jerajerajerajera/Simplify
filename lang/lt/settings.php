@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Dar kartą pereikite sąrankos klausimus su jau užpildytais dabartiniais nustatymais. Niekas nepasikeis, kol nepaspausite Baigti sąranką.',
         'friends_mode' => 'Draugų režimas',
         'friends_mode_help' => 'Rodyti visas serverių korteles prisijungusiems naudotojams. Atidaryti ar valdyti serverį gali tik savininkai, priskirti naudotojai ir administratoriai.',
-        'health' => 'Būsena',
+        'health' => 'Nodes ribos',
         'health_help' => 'Kada mazgo CPU, RAM ar saugykla laikoma aukšta ar kritine. Būsenas juostos ir kiekvieno mazgo būsena seka šias ribas.',
         'load_warning' => 'Geltona nuo',
         'load_warning_help' => 'Didelė apkrova. Numatyta 85 %.',

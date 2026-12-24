@@ -15,7 +15,9 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ViewField;
+use Filament\Navigation\NavigationItem;
 use Filament\Notifications\Notification;
+use Filament\Pages\Enums\SubNavigationPosition;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -24,6 +26,7 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\Locked;
 use Simplify\Core\Embed\Services\EggLogo;
 use Simplify\Core\Embed\Services\EmbedDetails;
 use Simplify\Core\Embed\Services\EmbedOptions;
@@ -39,14 +42,16 @@ use Simplify\Core\Overview\ServerGroups;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Services\Settings as SubdomainSettings;
 use Simplify\Core\Support\Assets;
+use Simplify\Core\Support\Legacy;
 use Simplify\Core\Support\MenuPath;
 use Simplify\Core\Support\Preferences;
 use Simplify\Core\WebApp\WebApp;
 use Throwable;
 
 /**
- * Where a root admin picks the servers on the website and their order, how the list looks, the logo per egg, the
- * status page's own address, and copies the code for a website.
+ * What visitors see outside the panel, as five pages (?part=, lines of the admin menu under Website, V72): the servers on
+ * the website and their order, how the list and the status page look, the code for a website, the status page itself,
+ * and incidents with their alerts. Each page only holds and saves its own settings.
  */
 final class EmbedSettings extends FormPage
 {
@@ -56,9 +61,49 @@ final class EmbedSettings extends FormPage
 
     protected static ?string $slug = 'simplify-embed';
 
+    /** The pages, in the order of the menu; the address without one opens the first. */
+    public const PARTS = ['servers', 'style', 'code', 'status', 'alerts'];
+
+    #[Locked]
+    public string $part = 'servers';
+
+    /** The name of a page, as the admin menu shows it. */
+    public static function partLabel(string $part): string
+    {
+        return __('simplify::menu.pages.website_'.$part);
+    }
+
     public static function getNavigationLabel(): string
     {
-        return __('simplify::menu.pages.embed');
+        return __('simplify::menu.groups.website');
+    }
+
+    public function getTitle(): string
+    {
+        return self::partLabel($this->part);
+    }
+
+    /**
+     * The legacy panel has no Simplify menu, so there the pages stand in a row above the form.
+     *
+     * @return list<NavigationItem>
+     */
+    public function getSubNavigation(): array
+    {
+        return Legacy::on() ? array_map(fn (string $part) => NavigationItem::make(self::partLabel($part))
+            ->url(self::getUrl(['part' => $part], panel: 'admin'))
+            ->isActiveWhen(fn () => $this->part === $part), self::PARTS) : [];
+    }
+
+    public static function getSubNavigationPosition(): SubNavigationPosition
+    {
+        return SubNavigationPosition::Top;
+    }
+
+    /** The code for a website is copied, not saved. */
+    public function saves(): bool
+    {
+        return $this->part !== 'code';
     }
 
     /** In the Simplify group of Pelican's menu, with the other Simplify add-ons (Simplify's ADDONS.md, "Admin menu"). */
@@ -81,6 +126,8 @@ final class EmbedSettings extends FormPage
 
     public function mount(): void
     {
+        $asked = request()->query('part');
+        $this->part = in_array($asked, self::PARTS, true) ? $asked : 'servers';
         $options = EmbedOptions::all();
         $this->form->fill([
             // The page's theme picker names "the same as Look" instead of leaving it empty.
@@ -101,152 +148,164 @@ final class EmbedSettings extends FormPage
     {
         $t = fn (string $key) => __('simplify::embed.settings.'.$key);
 
-        return $schema->statePath('data')->components([
-            Section::make($t('servers'))->description($t('servers_help'))->schema([
-                ViewField::make('servers')->view('simplify::embed.order')->hiddenLabel()->helperText($t('order_help'))
-                    ->viewData(fn () => ['servers' => self::choices(), 'pinned' => 'data.options.pinned']),
-                Hidden::make('options.pinned'),
-                Toggle::make('options.online_first')->label($t('online_first'))->helperText($t('online_first_help')),
-                Toggle::make('options.owners')->label($t('owners'))->helperText(__('simplify::embed.settings.owners_help', ['page' => __('simplify::embed.server.title')])),
-            ]),
-            Section::make($t('look'))->description($t('look_help'))->columns(2)->schema([
-                Select::make('options.style')->label($t('style'))->selectablePlaceholder(false)->required()->options([
-                    'auto' => $t('style_auto'),
-                    'light' => $t('style_light'),
-                    'dark' => $t('style_dark'),
-                ]),
-                Select::make('options.corners')->label($t('corners'))->selectablePlaceholder(false)->required()->options([
-                    'round' => $t('corners_round'),
-                    'square' => $t('corners_square'),
-                ]),
-                ColorPicker::make('options.accent')
-                    ->label($t('accent'))
-                    ->regex('/^#[0-9a-fA-F]{6}$/')
-                    ->placeholder(EmbedOptions::ACCENT)
-                    ->helperText($t('accent_help')),
-                Grid::make(1)->schema([
-                    Toggle::make('options.players')->label($t('players')),
-                    Toggle::make('options.modpack')->label($t('modpack')),
-                    Toggle::make('options.join')->label($t('join'))->helperText($t('join_help')),
-                    Toggle::make('options.uptime')->label($t('uptime'))->helperText($t('uptime_help')),
-                ]),
-            ]),
-            Section::make($t('logos'))->description($t('logos_help'))
-                ->visible(fn () => self::eggs() !== [])
-                ->columns(['default' => 2, 'sm' => 3, 'lg' => 4])
-                ->schema(fn () => array_map(fn (array $egg) => self::logoField($egg), self::eggs())),
-            Section::make($t('status'))->description($t('status_help'))->schema([
-                Toggle::make('options.panel_status')->label($t('panel_status'))->helperText($t('panel_status_help')),
-                View::make('simplify::embed.status-intro')->viewData(fn () => self::statusData($this->statusChecked)),
-                TextInput::make('options.status_host')->label($t('status_host'))
-                    ->placeholder('status.example.com')
-                    ->helperText(fn () => self::safely(fn () => StatusAddress::cloudflare(), false) ? $t('status_host_help_auto') : $t('status_host_help'))
-                    ->maxLength(190)->extraInputAttributes(['class' => 'font-mono'])
-                    ->dehydrateStateUsing(fn (?string $state) => strtolower(trim((string) $state)))
-                    ->rule(fn () => function (string $attribute, mixed $value, Closure $fail) use ($t) {
-                        $host = strtolower(trim((string) $value));
-                        if ($host !== '' && ! StatusAddress::allowed($host)) {
-                            $fail($t('status_invalid'));
-                        }
-                    }),
-                View::make('simplify::embed.status')->viewData(fn () => self::statusData($this->statusChecked)),
-                // How the page of its own looks (/status and the own address); the list on other websites keeps Look.
-                TextInput::make('options.page_title')->label($t('page_title'))->helperText($t('page_title_help'))
-                    ->placeholder(fn () => __('simplify::embed-list.title', ['name' => WebApp::name()]))->maxLength(EmbedOptions::PAGE_TITLE),
-                Grid::make(['default' => 1, 'sm' => 2])->schema([
-                    Select::make('options.page_logo')->label($t('page_logo'))->live()->selectablePlaceholder(false)->required()->options([
-                        'panel' => $t('page_logo_panel'),
-                        'upload' => $t('page_logo_upload'),
-                        'none' => $t('page_logo_none'),
-                    ])->helperText(__('simplify::embed.settings.page_logo_help', ['page' => MenuPath::to('look', 'appearance')])),
-                    FileUpload::make('page_logo')->label($t('page_logo_file'))
-                        ->visible(fn (Get $get) => $get('options.page_logo') === 'upload')
-                        ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(512)
-                        ->disk('local')->directory(EggLogo::DIRECTORY)->visibility('private')
-                        ->panelLayout('integrated')->imagePreviewHeight('64'),
-                ]),
-                Textarea::make('options.page_intro')->label($t('page_intro'))->helperText($t('page_intro_help'))
-                    ->rows(3)->maxLength(EmbedOptions::PAGE_INTRO),
-                Grid::make(['default' => 1, 'sm' => 2])->schema([
-                    Select::make('options.page_style')->label($t('page_style'))->selectablePlaceholder(false)->options([
-                        'look' => $t('page_style_look'),
+        return $schema->statePath('data')->components(match ($this->part) {
+            'style' => [
+                Section::make(self::partLabel('servers'))->description($t('look_help'))->columns(2)->schema([
+                    Select::make('options.style')->label($t('style'))->selectablePlaceholder(false)->required()->options([
                         'auto' => $t('style_auto'),
                         'light' => $t('style_light'),
                         'dark' => $t('style_dark'),
                     ]),
-                    ColorPicker::make('options.page_accent')->label($t('page_accent'))->regex('/^#[0-9a-fA-F]{6}$/')
-                        ->helperText($t('page_accent_help')),
-                    Select::make('options.page_language')->label($t('page_language'))->helperText($t('page_language_help'))->selectablePlaceholder(false)
-                        ->options(['browser' => $t('page_language_browser'), ...VisitorLanguage::NAMES]),
+                    Select::make('options.corners')->label($t('corners'))->selectablePlaceholder(false)->required()->options([
+                        'round' => $t('corners_round'),
+                        'square' => $t('corners_square'),
+                    ]),
+                    ColorPicker::make('options.accent')
+                        ->label($t('accent'))
+                        ->regex('/^#[0-9a-fA-F]{6}$/')
+                        ->placeholder(EmbedOptions::ACCENT)
+                        ->helperText($t('accent_help')),
+                    Grid::make(1)->schema([
+                        Toggle::make('options.players')->label($t('players')),
+                        Toggle::make('options.modpack')->label($t('modpack')),
+                        Toggle::make('options.join')->label($t('join'))->helperText($t('join_help')),
+                        Toggle::make('options.uptime')->label($t('uptime'))->helperText($t('uptime_help')),
+                    ]),
                 ]),
-                Toggle::make('css_open')->label($t('page_css_open'))->live()->dehydrated(false),
-                Textarea::make('options.page_css')->label($t('page_css'))->helperText($t('page_css_help'))
-                    ->visible(fn (Get $get) => (bool) $get('css_open'))
-                    ->rows(8)->maxLength(StatusCss::MAX)->extraInputAttributes(['class' => 'font-mono', 'spellcheck' => 'false']),
-            ]),
-            Section::make($t('incidents'))->description($t('incidents_help'))->schema([
-                Grid::make(['default' => 1, 'sm' => 2])->schema([
-                    TextInput::make('options.incident_after')->label($t('incident_after'))->helperText($t('incident_after_help'))
-                        ->integer()->minValue(1)->maxValue(60)->required()->suffix($t('minutes')),
-                    TextInput::make('options.banner_after')->label($t('banner_after'))->helperText($t('banner_after_help'))
-                        ->integer()->minValue(0)->maxValue(1440)->required()->suffix($t('minutes')),
+                Section::make($t('logos'))->description($t('logos_help'))
+                    ->visible(fn () => self::eggs() !== [])
+                    ->columns(['default' => 2, 'sm' => 3, 'lg' => 4])
+                    ->schema(fn () => array_map(fn (array $egg) => self::logoField($egg), self::eggs())),
+                Section::make($t('status'))->schema([
+                    Grid::make(['default' => 1, 'sm' => 2])->schema([
+                        Select::make('options.page_style')->label($t('page_style'))->selectablePlaceholder(false)->options([
+                            'look' => __('simplify::embed.settings.page_style_look', ['list' => self::partLabel('servers')]),
+                            'auto' => $t('style_auto'),
+                            'light' => $t('style_light'),
+                            'dark' => $t('style_dark'),
+                        ]),
+                        ColorPicker::make('options.page_accent')->label($t('page_accent'))->regex('/^#[0-9a-fA-F]{6}$/')
+                            ->helperText(__('simplify::embed.settings.page_accent_help', ['list' => self::partLabel('servers')])),
+                        Select::make('options.page_language')->label($t('page_language'))->helperText($t('page_language_help'))->selectablePlaceholder(false)
+                            ->options(['browser' => $t('page_language_browser'), ...VisitorLanguage::NAMES]),
+                    ]),
+                    Toggle::make('css_open')->label($t('page_css_open'))->live()->dehydrated(false),
+                    Textarea::make('options.page_css')->label($t('page_css'))->helperText($t('page_css_help'))
+                        ->visible(fn (Get $get) => (bool) $get('css_open'))
+                        ->rows(8)->maxLength(StatusCss::MAX)->extraInputAttributes(['class' => 'font-mono', 'spellcheck' => 'false']),
                 ]),
-                Toggle::make('options.planned_stops')->label($t('planned_stops'))->helperText($t('planned_stops_help')),
-                Toggle::make('options.incidents')->label($t('incidents_show'))->helperText($t('incidents_show_help')),
-                Toggle::make('options.upcoming')->label($t('upcoming'))->helperText($t('upcoming_help')),
-                ViewField::make('incidents')->view('simplify::embed.incidents')->label($t('incidents_recent'))->helperText($t('incidents_recent_help'))
-                    ->viewData(fn () => ['incidents' => self::safely(fn () => Incidents::recent(time(), 20), [])]),
-            ]),
-            Section::make($t('alerts'))->description($t('alerts_help'))->schema([
-                TextInput::make('webhook')->label($t('webhook'))->helperText($t('webhook_help'))
-                    ->password()->autocomplete('new-password')->maxLength(250)
-                    ->placeholder(fn () => ($saved = self::safely(fn () => Incidents::webhook(), '')) !== '' ? IncidentRules::hidden($saved).' · '.$t('webhook_saved') : 'https://discord.com/api/webhooks/…')
-                    ->rule(fn () => function (string $attribute, mixed $value, Closure $fail) use ($t) {
-                        $url = trim((string) $value);
-                        if ($url !== '' && ! IncidentRules::validWebhook($url)) {
-                            $fail($t('webhook_invalid'));
-                        }
-                    }),
-                Toggle::make('remove_webhook')->label($t('webhook_remove'))
-                    ->visible(fn () => self::safely(fn () => Incidents::webhook(), '') !== ''),
-                Actions::make([
-                    Action::make('testWebhook')->label($t('webhook_test'))->icon('tabler-brand-discord')->color('gray')
-                        ->action(fn () => $this->testWebhook()),
+            ],
+            'code' => [
+                Section::make($t('code'))->description($t('code_help'))->columns(2)->schema([
+                    Select::make('code.show')->label($t('show'))->live()->selectablePlaceholder(false)->afterStateUpdated(fn (Set $set, Get $get) => $this->pickFirst($set, $get))->options([
+                        'all' => $t('show_all'),
+                        'server' => $t('show_server'),
+                        'game' => $t('show_game'),
+                        ...self::groups() === [] ? [] : ['group' => $t('show_group')],
+                    ]),
+                    Select::make('code.server')
+                        ->label($t('server'))
+                        ->live()
+                        ->placeholder($t('pick_server'))
+                        ->helperText($t('server_help'))
+                        ->options(fn () => self::servers())
+                        ->visible(fn (Get $get) => $get('code.show') === 'server'),
+                    Select::make('code.game')
+                        ->label($t('game'))
+                        ->live()
+                        ->placeholder($t('pick_game'))
+                        ->options(fn () => array_combine(ServerList::games(), ServerList::games()))
+                        ->visible(fn (Get $get) => $get('code.show') === 'game'),
+                    Select::make('code.group')
+                        ->label($t('group'))
+                        ->live()
+                        ->placeholder($t('pick_group'))
+                        ->helperText($t('group_help'))
+                        ->options(fn () => array_map(fn (array $group) => $group['name'], self::groups()))
+                        ->visible(fn (Get $get) => $get('code.show') === 'group'),
+                    View::make('simplify::embed.code')->columnSpanFull()->viewData(fn (Get $get) => $this->codeFor($get)),
                 ]),
-                Toggle::make('options.feed')->label($t('feed'))
-                    ->helperText(fn () => __('simplify::embed.settings.feed_help', ['url' => StatusAddress::pageUrl('feed.xml')])),
-                Toggle::make('options.bell')->label($t('bell'))->helperText($t('bell_help')),
-            ]),
-            Section::make($t('code'))->description($t('code_help'))->columns(2)->schema([
-                Select::make('code.show')->label($t('show'))->live()->selectablePlaceholder(false)->afterStateUpdated(fn (Set $set, Get $get) => $this->pickFirst($set, $get))->options([
-                    'all' => $t('show_all'),
-                    'server' => $t('show_server'),
-                    'game' => $t('show_game'),
-                    ...self::groups() === [] ? [] : ['group' => $t('show_group')],
+            ],
+            'status' => [
+                Section::make($t('status'))->description($t('status_help'))->schema([
+                    Toggle::make('options.panel_status')->label($t('panel_status'))->helperText($t('panel_status_help')),
+                    View::make('simplify::embed.status-intro')->viewData(fn () => self::statusData($this->statusChecked)),
+                    TextInput::make('options.status_host')->label($t('status_host'))
+                        ->placeholder('status.example.com')
+                        ->helperText(fn () => self::safely(fn () => StatusAddress::cloudflare(), false) ? $t('status_host_help_auto') : $t('status_host_help'))
+                        ->maxLength(190)->extraInputAttributes(['class' => 'font-mono'])
+                        ->dehydrateStateUsing(fn (?string $state) => strtolower(trim((string) $state)))
+                        ->rule(fn () => function (string $attribute, mixed $value, Closure $fail) use ($t) {
+                            $host = strtolower(trim((string) $value));
+                            if ($host !== '' && ! StatusAddress::allowed($host)) {
+                                $fail($t('status_invalid'));
+                            }
+                        }),
+                    View::make('simplify::embed.status')->viewData(fn () => self::statusData($this->statusChecked)),
+                    // How the page of its own looks (/status and the own address); the list on other websites keeps Look.
+                    TextInput::make('options.page_title')->label($t('page_title'))->helperText($t('page_title_help'))
+                        ->placeholder(fn () => __('simplify::embed-list.title', ['name' => WebApp::name()]))->maxLength(EmbedOptions::PAGE_TITLE),
+                    Grid::make(['default' => 1, 'sm' => 2])->schema([
+                        Select::make('options.page_logo')->label($t('page_logo'))->live()->selectablePlaceholder(false)->required()->options([
+                            'panel' => $t('page_logo_panel'),
+                            'upload' => $t('page_logo_upload'),
+                            'none' => $t('page_logo_none'),
+                        ])->helperText(__('simplify::embed.settings.page_logo_help', ['page' => MenuPath::to('appearance', 'interface')])),
+                        FileUpload::make('page_logo')->label($t('page_logo_file'))
+                            ->visible(fn (Get $get) => $get('options.page_logo') === 'upload')
+                            ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(512)
+                            ->disk('local')->directory(EggLogo::DIRECTORY)->visibility('private')
+                            ->panelLayout('integrated')->imagePreviewHeight('64'),
+                    ]),
+                    Textarea::make('options.page_intro')->label($t('page_intro'))->helperText($t('page_intro_help'))
+                        ->rows(3)->maxLength(EmbedOptions::PAGE_INTRO),
                 ]),
-                Select::make('code.server')
-                    ->label($t('server'))
-                    ->live()
-                    ->placeholder($t('pick_server'))
-                    ->helperText($t('server_help'))
-                    ->options(fn () => self::servers())
-                    ->visible(fn (Get $get) => $get('code.show') === 'server'),
-                Select::make('code.game')
-                    ->label($t('game'))
-                    ->live()
-                    ->placeholder($t('pick_game'))
-                    ->options(fn () => array_combine(ServerList::games(), ServerList::games()))
-                    ->visible(fn (Get $get) => $get('code.show') === 'game'),
-                Select::make('code.group')
-                    ->label($t('group'))
-                    ->live()
-                    ->placeholder($t('pick_group'))
-                    ->helperText($t('group_help'))
-                    ->options(fn () => array_map(fn (array $group) => $group['name'], self::groups()))
-                    ->visible(fn (Get $get) => $get('code.show') === 'group'),
-                View::make('simplify::embed.code')->columnSpanFull()->viewData(fn (Get $get) => $this->codeFor($get)),
-            ]),
-        ]);
+            ],
+            'alerts' => [
+                Section::make($t('incidents'))->description($t('incidents_help'))->schema([
+                    Grid::make(['default' => 1, 'sm' => 2])->schema([
+                        TextInput::make('options.incident_after')->label($t('incident_after'))->helperText($t('incident_after_help'))
+                            ->integer()->minValue(1)->maxValue(60)->required()->suffix($t('minutes')),
+                        TextInput::make('options.banner_after')->label($t('banner_after'))->helperText($t('banner_after_help'))
+                            ->integer()->minValue(0)->maxValue(1440)->required()->suffix($t('minutes')),
+                    ]),
+                    Toggle::make('options.planned_stops')->label($t('planned_stops'))->helperText($t('planned_stops_help')),
+                    Toggle::make('options.incidents')->label($t('incidents_show'))->helperText($t('incidents_show_help')),
+                    Toggle::make('options.upcoming')->label($t('upcoming'))->helperText($t('upcoming_help')),
+                    ViewField::make('incidents')->view('simplify::embed.incidents')->label($t('incidents_recent'))->helperText($t('incidents_recent_help'))
+                        ->viewData(fn () => ['incidents' => self::safely(fn () => Incidents::recent(time(), 20), [])]),
+                ]),
+                Section::make($t('alerts'))->description($t('alerts_help'))->schema([
+                    TextInput::make('webhook')->label($t('webhook'))->helperText($t('webhook_help'))
+                        ->password()->autocomplete('new-password')->maxLength(250)
+                        ->placeholder(fn () => ($saved = self::safely(fn () => Incidents::webhook(), '')) !== '' ? IncidentRules::hidden($saved).' · '.$t('webhook_saved') : 'https://discord.com/api/webhooks/…')
+                        ->rule(fn () => function (string $attribute, mixed $value, Closure $fail) use ($t) {
+                            $url = trim((string) $value);
+                            if ($url !== '' && ! IncidentRules::validWebhook($url)) {
+                                $fail($t('webhook_invalid'));
+                            }
+                        }),
+                    Toggle::make('remove_webhook')->label($t('webhook_remove'))
+                        ->visible(fn () => self::safely(fn () => Incidents::webhook(), '') !== ''),
+                    Actions::make([
+                        Action::make('testWebhook')->label($t('webhook_test'))->icon('tabler-brand-discord')->color('gray')
+                            ->action(fn () => $this->testWebhook()),
+                    ]),
+                    Toggle::make('options.feed')->label($t('feed'))
+                        ->helperText(fn () => __('simplify::embed.settings.feed_help', ['url' => StatusAddress::pageUrl('feed.xml')])),
+                    Toggle::make('options.bell')->label($t('bell'))->helperText($t('bell_help')),
+                ]),
+            ],
+            default => [
+                Section::make($t('servers'))->description($t('servers_help'))->schema([
+                    ViewField::make('servers')->view('simplify::embed.order')->hiddenLabel()->helperText($t('order_help'))
+                        ->viewData(fn () => ['servers' => self::choices(), 'pinned' => 'data.options.pinned']),
+                    Hidden::make('options.pinned'),
+                    Toggle::make('options.online_first')->label($t('online_first'))->helperText($t('online_first_help')),
+                    Toggle::make('options.owners')->label($t('owners'))->helperText(__('simplify::embed.settings.owners_help', ['page' => __('simplify::embed.server.title')])),
+                ]),
+            ],
+        });
     }
 
     /**
@@ -446,31 +505,41 @@ final class EmbedSettings extends FormPage
         abort_unless(self::canAccess(), 403);
         $state = $this->form->getState();
         $before = EmbedOptions::all();
-        $logos = $this->logos($before['logos'], (array) ($state['logos'] ?? []));
-        $options = [...(array) ($state['options'] ?? []), 'logos' => $logos, 'page_logo_file' => $this->pageLogo($before['page_logo_file'], $state['page_logo'] ?? null)];
-        // Own CSS: what was not allowed is said once, then saved without it.
-        $css = StatusCss::clean((string) ($options['page_css'] ?? ''));
-        $options['page_css'] = $css['css'];
-        data_set($this->data, 'options.page_css', $css['css']);
+        // Only what this page holds; everything else stays as it is saved.
+        $options = [...$before, ...(array) ($state['options'] ?? [])];
+        if ($this->part === 'style') {
+            $options['logos'] = $this->logos($before['logos'], (array) ($state['logos'] ?? []));
+            // Own CSS: switched off is empty; what was not allowed is said once, then saved without it.
+            $css = StatusCss::clean((string) ($state['options']['page_css'] ?? ''));
+            $options['page_css'] = $css['css'];
+            data_set($this->data, 'options.page_css', $css['css']);
+            if ($css['removed'] !== []) {
+                Notification::make()->title(__('simplify::embed.settings.page_css_removed'))->warning()
+                    ->body(implode(' ', array_map(fn (string $kind) => __('simplify::embed.settings.page_css_'.$kind), $css['removed'])))->send();
+            }
+        }
+        if ($this->part === 'status') {
+            $options['page_logo_file'] = $this->pageLogo($before['page_logo_file'], $state['page_logo'] ?? null);
+        }
         EmbedOptions::save($options);
-        if ($css['removed'] !== []) {
-            Notification::make()->title(__('simplify::embed.settings.page_css_removed'))->warning()
-                ->body(implode(' ', array_map(fn (string $kind) => __('simplify::embed.settings.page_css_'.$kind), $css['removed'])))->send();
+        if ($this->part === 'servers') {
+            $ids = array_values(array_unique(array_map('intval', array_values((array) ($state['servers'] ?? [])))));
+            EmbedServers::replace($ids);
+            EmbedDetails::order($ids);
         }
-        $ids = array_values(array_unique(array_map('intval', array_values((array) ($state['servers'] ?? [])))));
-        self::safely(fn () => Incidents::edit((array) ($state['incidents'] ?? [])), null);
-        $webhook = trim((string) ($state['webhook'] ?? ''));
-        if ($webhook !== '' || ! empty($state['remove_webhook'])) {
-            Incidents::saveWebhook($webhook);
+        if ($this->part === 'status') {
+            $this->status($before['status_host'], EmbedOptions::all()['status_host']);
         }
-        data_set($this->data, 'webhook', '');
-        data_set($this->data, 'remove_webhook', false);
-        data_set($this->data, 'incidents', self::incidentEdits());
-        EmbedServers::replace($ids);
-        EmbedDetails::order($ids);
-        $this->status($before['status_host'], EmbedOptions::all()['status_host']);
-        // The code below follows the new list straight away.
-        $this->pickFirst(fn (string $key, mixed $value) => data_set($this->data, $key, $value), fn (string $key) => data_get($this->data, $key));
+        if ($this->part === 'alerts') {
+            self::safely(fn () => Incidents::edit((array) ($state['incidents'] ?? [])), null);
+            $webhook = trim((string) ($state['webhook'] ?? ''));
+            if ($webhook !== '' || ! empty($state['remove_webhook'])) {
+                Incidents::saveWebhook($webhook);
+            }
+            data_set($this->data, 'webhook', '');
+            data_set($this->data, 'remove_webhook', false);
+            data_set($this->data, 'incidents', self::incidentEdits());
+        }
         Notification::make()->title(__('simplify::embed.saved'))->success()->send();
     }
 

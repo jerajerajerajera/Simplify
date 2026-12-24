@@ -61,9 +61,9 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 
 ### Admin
 
-- The Admin page for every admin: the menu on the left in a fixed order by subject (Servers, Nodes,
-  People, Look, Website, Connections, Settings, System, Health): a line is named after what you look for, and the
-  settings of Pelican, Simplify and its add-ons stand together there. Or your servers per node. Health is the start
+- The Admin page for every admin, with a menu in three parts. On top what you work with: Health, Servers, Nodes, People
+  and Logs. Then Settings, with everything you set: System, Appearance, Website and Plugins, where every add-on has a
+  line by its name. Then Plugins, the plugins with a page of their own, such as Themes. Or your servers per node. Health is the start
   page; an admin who may not open it starts on the first page they may.
 - Every Pelican list in one row style, with column titles; long text ends in "…" and shows whole when you point at it.
   Filter, group, sort and search above each list; on a phone the rows wrap.
@@ -75,7 +75,7 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 - Maintenance mode: everyone else sees a page with your message and an optional expected end with a countdown; root
   admins and roles with "Bypass maintenance" keep working, with a bar that reminds them.
 - Every email of the panel in one look (Pelican's, the sign-in emails, the add-ons' and announcements): the panel's
-  name and app icon, a button in its colour and one footer. Settings › Email sets the name, picture, colour, footer
+  name and app icon, a button in its colour and one footer. Settings › System › Email sets the name, picture, colour, footer
   and a line of your own per kind of email, with an example email and a test email. The sign-in page is a Simplify card.
 - Update notices for Pelican, Wings and plugins for root admins, and a notice with the fix when compiled views or the
   cache belong to another user.
@@ -125,8 +125,8 @@ Simplify is a rebuild from the ground up. The earlier PelicanSimplify lives in
 
 - Nothing saves by itself: a change shows Changes made with Discard and Save, and leaving asks first.
 - The Connections page in the account menu, for the outside accounts that add-ons use (such as Steam and CurseForge).
-- Add-ons open inside Simplify and follow its look; their settings are in the Admin menu at the subject they are
-  about, and all of one add-on together under System › Plugins & add-ons.
+- Add-ons open inside Simplify and follow its look; the settings of each stand under Settings › Plugins,
+  by its name.
 - 32 languages, including right-to-left.
 - Uninstalling keeps your settings, announcements, subdomains and website details.
 - For developers: a public add-on API (see [ADDONS.md](ADDONS.md)).
@@ -154,7 +154,7 @@ The status page always works at `https://<panel>/status`. Website › Server lis
 of its own, such as `status.example.com`; on that address the panel shows only the server list at `/` (and
 `/simplify/embed?page=1` goes there), and every other path answers 404.
 
-**With Cloudflare connected under Subdomains, Simplify sets it all up.** Type the address and press Save. Simplify:
+**With Cloudflare connected under Domains, Simplify sets it all up.** Type the address and press Save. Simplify:
 
 - makes a proxied CNAME from the address to the panel's address, so Cloudflare gives it a certificate;
 - checks the address the way a visitor reaches it (public DNS, no redirects followed) and says Live, or what is wrong
@@ -185,10 +185,10 @@ remember an old redirect; try a private window.
 
 ### The page's own look
 
-Website › Server list on your website › Status page also sets how the page of its own looks: a title, a logo (the panel's logo from
-Look › Name, logo & colours, one uploaded for the page, or none), a short intro in plain text, a theme and an accent colour.
+Website › Status page sets a title, a logo (the panel's logo from Appearance › Interface, one uploaded for the page, or
+none) and a short intro in plain text. Website › Style sets its theme, its accent colour and your own CSS.
 These change only the page at `/status`, on its own address and at `/simplify/embed?page=1`; the list on other
-websites keeps following Look.
+websites keeps the style of the server list.
 
 **Own CSS (advanced)** goes into that page only, at most 10 KB. The page runs on the panel's own address, so no HTML or
 scripts are allowed, and Save cleans the CSS: `@import`, `url()` other than a small `data:` image (PNG, JPEG, GIF or

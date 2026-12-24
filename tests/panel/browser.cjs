@@ -293,8 +293,8 @@ async function run(viewport) {
   await shot('admin');
   await axe('admin');
   // Jeroen 29-11: no row of tabs over the settings; the page name in the breadcrumb opens the other pages of its group,
-  // in the Admin menu's order and without the add-ons' own pages. The same for Pelican's settings, whose own row hides.
-  for (const [name, url] of [['settings', '/admin/simplify?tab=general'], ['pelican-settings', '/admin/settings?tab=mail::data::tab']]) {
+  // in the Admin menu's order. Pelican's own settings are parts of these pages (V72): Advanced has one.
+  for (const [name, url] of [['settings', '/admin/simplify?tab=general'], ['pelican-settings', '/admin/simplify?tab=advanced']]) {
     await goto(url);
     const pick = page.locator('.ps-admin-crumb-pick >> visible=true').first();
     await pick.click().catch(() => {});
@@ -391,15 +391,23 @@ async function run(viewport) {
   await goto('/admin/simplify');
   const bare = await page.evaluate(() => ({ picks: document.querySelector('.ps-admin-crumb-pick')?.textContent.trim() ?? null, lit: document.querySelector('.ps-host-leaf[aria-current="page"]')?.getAttribute('href') ?? null })).catch(() => null);
   say('settings without a tab: the breadcrumb and the menu stand on Appearance', !!bare && !!bare.picks && /tab=appearance/.test(bare.lit || ''), bare);
-  // Sending or design: the switch stands under the title bar, so nothing covers it and Save keeps its place in that bar.
-  for (const [name, url] of [['sending', '/admin/settings?tab=mail::data::tab'], ['design', '/admin/simplify?tab=emails']]) {
-    await goto(url);
-    const mail = await page.evaluate(() => {
-      const nav = [...document.querySelectorAll('.ps-page-tabs')].find((e) => e.getClientRects().length), r = nav?.querySelector('a')?.getBoundingClientRect();
-      const crumb = document.querySelector('.ps-admin-crumb')?.getBoundingClientRect(), save = [...document.querySelectorAll('.fi-main .fi-header-actions-ctn button')].find((e) => e.getClientRects().length)?.getBoundingClientRect();
-      return { free: !!r && nav.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), row: !crumb || !save || innerWidth <= 600 || (save.top + save.height / 2 > crumb.top && save.top + save.height / 2 < crumb.bottom) };
-    }).catch(() => null);
-    say(`Email, ${name}: the switch is free and Save stands on the breadcrumb's row`, !!mail && mail.free && mail.row, mail);
+  // V72: a part of Pelican's settings on a page of Simplify saves with the same "Changes made", and stays on the page (K-B175).
+  await goto('/admin/simplify?tab=emails');
+  const from = page.locator('.s-pelican-part input[id*="MAIL_FROM_NAME"]').first();
+  const lockedFrom = await from.isDisabled().catch(() => true);
+  if (!lockedFrom) {
+    const old = await from.inputValue();
+    await from.fill('Smoke sender');
+    await sleep(400);
+    const asked = await visible('.s-unsaved-btn.is-primary');
+    await page.locator('.s-unsaved-btn.is-primary').click().catch(() => {});
+    await settle(2500);
+    const kept = { asked, value: await from.inputValue().catch(() => null), url: page.url(), bar: await visible('.s-unsaved') };
+    say('Email: Pelican\'s own field shows Changes made, saves and stays', asked && kept.value === 'Smoke sender' && /tab=emails/.test(kept.url) && !kept.bar, kept);
+    await from.fill(old).catch(() => {});
+    await sleep(400);
+    await page.locator('.s-unsaved-btn.is-primary').click().catch(() => {});
+    await settle(1500);
   }
   await goto('/admin/simplify/setup-done');
   const under = await page.evaluate(() => ({ pick: !!document.querySelector('.ps-admin-crumb-pick'), hides: document.documentElement.classList.contains('ps-crumb-tabs'), path: location.pathname })).catch(() => null);

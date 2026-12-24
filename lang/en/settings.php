@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Go through the setup questions again, with your current settings filled in. Nothing changes until you press Finish setup.',
         'friends_mode' => 'Friends mode',
         'friends_mode_help' => 'Show all server cards to signed-in users. Only owners, assigned users and administrators can open or manage a server.',
-        'health' => 'Health',
+        'health' => 'Node limits',
         'health_help' => 'When CPU, RAM or storage of a node counts as high or critical. The bars on Health and the state of each node follow these limits.',
         'load_warning' => 'Yellow from',
         'load_warning_help' => 'High load. Default 85%.',

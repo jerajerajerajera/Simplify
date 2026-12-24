@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Changed: the Admin menu has three parts. On top what you work with: Health, Servers, Nodes, People and Logs. Under Settings everything you set: System, Appearance, Website and Plugins, with one line per add-on by its name. Under Plugins the plugins with a page of their own, such as Themes. Names are one or two words, and a small grey logo marks what Simplify made. Every old address still works.
+- Changed: long settings pages are split. The website has Server list, Style, Code, Status page and Alerts, each with its own Save. Maintenance is a page of its own.
+- Changed: Pelican's own settings stand with the subject they belong to: Email, Sign-in (2FA, OAuth, captcha), Interface (name, logo and icon), the API limits under API keys, the age of webhook logs under Webhooks, and the rest under Advanced. They save together with the rest of the page.
+- Changed: the limits from which a node counts as high or critical are at the bottom of Health.
+- New for add-on developers: every add-on with settings, also yours, gets its own line under Settings › Plugins; ADDONS.md shows how in two steps (API 20).
+- Fixed: a change typed right after opening an add-on's settings could go without "Changes made".
 - Fixed: under Admin, Pelican's own notices (the help on a new webhook, safe mode on Plugins) lay behind the title row, and the page's buttons stood too low. The notice now comes under that row.
 - Fixed: with a light theme whose console follows the theme, the console's output was white on white. The text and its colours are dark there now, and change along when you switch between light and dark. A dark console looks as before.
 - Fixed: after a click in a menu the text changed to another font, and a theme's colours or OLED could go, until you loaded the page again. A click now keeps the look of a refresh.

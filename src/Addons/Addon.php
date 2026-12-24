@@ -28,10 +28,11 @@ abstract class Addon
      * 3 since 1.3 (setupFields, setupState, saveSetup), 4 since 1.5.5 (accountPages), 5 since 1.5.6 (startUrl), 6 since
      * 2.0 (connections), 7 since 2.0 (serverSections gone), 8 since 2.0 (settingsForm), 9 since 2.0 (serverTabs,
      * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults), 13 since 2.0 (the theme tokens per part in tokens.css, ADDONS.md), 14 since 2.0 (PanelSettings::supportUrl), 15 since 2.0 (mailAccent), 16 since 2.0 (the
-     * server card's parts, ps-card-part-* and data-status, ADDONS.md), 17 since 2.0 (themeHooks, ThemeHooks::all, resources/theme-hooks.json), 18 since 2.0 (variables per block in theme-hooks.json), 19 since 2.0 (adminPages, serverSoftware, tileLinks, lookPages, a primary accountPages button). Raised
+     * server card's parts, ps-card-part-* and data-status, ADDONS.md), 17 since 2.0 (themeHooks, ThemeHooks::all, resources/theme-hooks.json), 18 since 2.0 (variables per block in theme-hooks.json), 19 since 2.0 (adminPages, serverSoftware, tileLinks, lookPages, a primary accountPages button), 20 since 2.0
+     * (settings on a line of their own under Settings › Plugins, adminPages for the pages under Plugins). Raised
      * whenever a method is added or removed, or something add-ons build on.
      */
-    public const API = 19;
+    public const API = 20;
 
     /** The add-on's plugin id, for example "simplify-servermaker". */
     abstract public function id(): string;
@@ -59,15 +60,15 @@ abstract class Addon
         return [];
     }
 
-    /** The add-on's own settings page, shown in Simplify's add-on list. Not used while settingsForm() gives a form. */
+    /** The add-on's own settings page: its line under Settings › Plugins opens it. Not used while settingsForm() gives a form. */
     public function settingsUrl(): ?string
     {
         return null;
     }
 
     /**
-     * The add-on's settings as a Livewire component, shown under its explanation in Simplify settings › Add-ons. The
-     * component saves on its own (ADDONS.md, "Settings"). Null: the add-on list links to settingsUrl() instead.
+     * The add-on's settings as a Livewire component, on a line of the add-on's own under Settings › Plugins, by its name.
+     * The component saves on its own (ADDONS.md, "Settings"). Null: the line opens settingsUrl() instead.
      *
      * @return class-string<\Livewire\Component>|null
      */
@@ -77,17 +78,13 @@ abstract class Addon
     }
 
     /**
-     * Where the add-on's settings stand in the admin menu, by what an admin looks for instead of by the name of the
-     * add-on. Each entry is one line in a group (servers, nodes, people, look, website, connections, settings):
-     * - ['group' => 'connections', 'key' => 'billing', 'label' => 'Billing', 'part' => 'customers']: a page with this
-     *   part of settingsForm() (its public $part). Add-ons that use the same key share one page.
-     * - ['group' => 'people', 'key' => 'tickets', 'label' => 'Tickets', 'url' => '…']: a page of the add-on's own.
-     * - ['key' => 'eggs', 'under' => 'eggresource']: no line; the add-on's settings open from that page (a page of
-     *   Pelican, or 'page:tickets' for an add-on's own line), with 'part' and 'label' only that part of them.
-     * - ['group' => 'settings', 'key' => 'start', 'part' => 'admins']: no line; the part stands under Start page & maintenance.
-     * An add-on without entries keeps a line of its own under Simplify add-ons.
+     * The add-on's own admin pages that are no settings, such as an editor or a list: lines of the part Plugins at the
+     * bottom of the admin menu (its settings have a line under Settings › Plugins by themselves). Only pages the current
+     * user may open: ['key' => 'reports', 'label' => 'Reports', 'url' => '…'].
      *
-     * @return list<array{group?: string, key: string, label?: string, part?: string, url?: string, under?: string}>
+     * An entry without "url" is from API 19, which spread settings over the menu; it is read and does nothing.
+     *
+     * @return list<array{key: string, label?: string, url?: string, group?: string, part?: string, under?: string}>
      */
     public function adminPages(): array
     {

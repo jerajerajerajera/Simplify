@@ -49,8 +49,9 @@ const side = fs.readFileSync(path.join(root, 'resources/views/pages/admin-side.b
 check('the Health bar in the admin menu colours its CPU and RAM the same way', /class="ps-meter \{\{[^}]*HostHealth::loadState\(\$percent\)/.test(side), side.match(/class="ps-meter[^"]*"/));
 const fields = fs.readFileSync(path.join(root, 'src/Filament/Admin/SettingsFields.php'), 'utf8');
 const page = fs.readFileSync(path.join(root, 'src/Filament/Admin/Pages/Settings.php'), 'utf8');
-check('Settings › General has Health with yellow and red, red above yellow', /SettingsFields::visibility\(\),\s*SettingsFields::health\(\),/.test(page) && /\$percent\('load_critical', 2, 100\)->gt\('load_warning'\)/.test(fields), 'Settings.php / SettingsFields.php');
-check('a save with new limits drops the shared snapshot, so the states change at once', /HostHealth::forget\(\)/.test(page), 'Settings.php');
+const limits = fs.readFileSync(path.join(root, 'src/Filament/Admin/HealthLimits.php'), 'utf8');
+check('the Health page has the limits, yellow and red, red above yellow (V72)', /SettingsFields::health\(\)/.test(limits) && /simplify-core-health-limits/.test(fs.readFileSync(path.join(root, 'resources/overrides/filament/pages/health.blade.php'), 'utf8')) && /\$percent\('load_critical', 2, 100\)->gt\('load_warning'\)/.test(fields), 'Settings.php / SettingsFields.php');
+check('a save with new limits drops the shared snapshot, so the states change at once', /HostHealth::forget\(\)/.test(page) && /HostHealth::forget\(\)/.test(limits), 'Settings.php / HealthLimits.php');
 const css = fs.readFileSync(path.join(root, 'resources/css/dashboard.css'), 'utf8');
 check('green, yellow and red come from the theme tokens', /\.ps-meter\.healthy > span \{ background: var\(--ps-ok\)/.test(css) && /\.ps-meter\.warning > span \{ background: var\(--ps-warn\)/.test(css) && /\.ps-meter\.critical > span \{ background: var\(--ps-danger\)/.test(css), 'dashboard.css');
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

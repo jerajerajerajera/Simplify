@@ -1,7 +1,7 @@
 # Hello Add-on (example)
 
 The smallest add-on for [Simplify](../../ADDONS.md). It is a normal Pelican plugin: without Simplify it loads and does
-nothing; with Simplify it has a section in Simplify settings › Add-ons with one field, a button in the overview's
+nothing; with Simplify it has a line of its own under Settings › Plugins with one field, a button in the overview's
 toolbar for root admins, and that field's text as a badge on every server tile. When the save fails, the error
 gets Explain's button if [Simplify Explain](https://github.com/jerajerajerajera/Simplify-Explain) is installed.
 

@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Xem lại các câu hỏi thiết lập, với cài đặt hiện tại đã được điền sẵn. Không có gì thay đổi cho đến khi bạn bấm Hoàn tất thiết lập.',
         'friends_mode' => 'Chế độ bạn bè',
         'friends_mode_help' => 'Hiện mọi thẻ máy chủ cho người dùng đã đăng nhập. Chỉ chủ sở hữu, người dùng được giao và quản trị viên mới mở hoặc quản lý được máy chủ.',
-        'health' => 'Tình trạng',
+        'health' => 'Giới hạn node',
         'health_help' => 'Khi nào CPU, RAM hoặc dung lượng của một node được xem là cao hoặc nguy cấp. Các thanh trong Tình trạng và trạng thái mỗi node theo các ngưỡng này.',
         'load_warning' => 'Vàng từ',
         'load_warning_help' => 'Tải cao. Mặc định 85%.',

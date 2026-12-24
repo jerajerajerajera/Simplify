@@ -21,6 +21,8 @@ use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
+use Simplify\Core\Addons\Catalog;
+use Simplify\Core\Embed\Filament\EmbedSettings;
 use Simplify\Core\Filament\Admin\SettingsFields;
 use Simplify\Core\Health\HostHealth;
 use Simplify\Core\Server\Looks;
@@ -28,16 +30,16 @@ use Simplify\Core\Support\Assets;
 use Simplify\Core\Support\PanelSettings;
 
 /**
- * Simplify's settings for the whole panel. Each tab is a line of the admin menu, by subject (AdminTree, V71), and so is
- * every part of the add-ons' settings (?page=<key>, Addon::adminPages). All settings of one add-on together
- * (?addon=<id>) open from the list of add-ons, for who looks by name.
+ * Simplify's settings for the whole panel. Each tab is a line of the admin menu under Settings (AdminTree, V72), with
+ * Pelican's own settings about the same thing on the same page (PelicanPart). Every add-on with settings has a line of
+ * its own under Settings › Plugins (?addon=<id>).
  */
 final class Settings extends Page implements HasForms
 {
     use InteractsWithForms;
 
     /** The tabs of this page, in the order of the form (form()). */
-    public const TABS = ['appearance', 'general', 'app', 'emails', 'addons'];
+    public const TABS = ['appearance', 'general', 'maintenance', 'emails', 'signin', 'advanced', 'app', 'addons'];
 
     protected static ?string $slug = 'simplify';
 
@@ -54,15 +56,9 @@ final class Settings extends Page implements HasForms
     #[Locked]
     public ?string $addon = null;
 
-    /** The line of the admin menu whose parts of the add-ons' settings this page shows (?page=<key>, Addon::adminPages). */
+    /** The tab in the address: Pelican's part of a page is only built on that page. */
     #[Locked]
-    public ?string $page = null;
-
-    /** Lines that more than one add-on fills carry Simplify's own name, so it never depends on who is installed. */
-    private const SHARED = ['new-servers' => 'new_servers', 'game-sites' => 'game_sites'];
-
-    /** Parts without a line of their own stand at the end of Start page & maintenance. */
-    private const START = 'start';
+    public string $open = 'appearance';
 
     public static function canAccess(): bool
     {
@@ -93,10 +89,6 @@ final class Settings extends Page implements HasForms
     /** The name of the line, or of the add-on, whose settings this page shows. */
     private function pageName(): ?string
     {
-        if ($this->page !== null) {
-            return collect(self::addonPages())->firstWhere('key', 'page:'.$this->page)['label'] ?? null;
-        }
-
         return $this->addon === null ? null : collect(self::addonRows())->firstWhere('id', $this->addon)['name'] ?? null;
     }
 
@@ -118,9 +110,9 @@ final class Settings extends Page implements HasForms
 
             return;
         }
-        // A line of the menu with parts of the add-ons' settings, or all settings of one add-on: only what is installed.
-        $asked = request()->query('page');
-        $this->page = is_string($asked) && $asked !== self::START && self::parts($asked) !== [] ? $asked : null;
+        $asked = request()->query('tab');
+        $this->open = in_array($asked, self::TABS, true) ? $asked : 'appearance';
+        // All settings of one add-on: only of an add-on that is installed.
         $asked = request()->query('addon');
         $this->addon = is_string($asked) && collect(self::addonRows())->contains(fn (array $row) => $row['id'] === $asked && $row['form']) ? $asked : null;
         $this->form->fill(PanelSettings::all());
@@ -142,123 +134,106 @@ final class Settings extends Page implements HasForms
         // 29-11, admin-side.blade.php). These tabs' own row stays hidden. Settings that left the screen keep their saved values.
         return $schema->statePath('data')->components([
             Tabs::make()->persistTabInQueryString()->columnSpanFull()->extraAttributes(['class' => 's-settings-tabs'])->tabs([
-                Tab::make(__('simplify::settings.appearance.tab'))->key('appearance')->icon('tabler-palette')->schema([
+                Tab::make(__('simplify::menu.pages.interface'))->key('appearance')->icon('tabler-palette')->schema([
                     SettingsFields::look(),
+                    ...$this->pelican('appearance', 'interface'),
+                    SettingsFields::banners(),
                 ]),
-                Tab::make(__('simplify::settings.general.tab'))->key('general')->icon('tabler-adjustments')->schema([
+                Tab::make(__('simplify::menu.pages.general'))->key('general')->icon('tabler-adjustments')->schema([
                     // The setup's start page, so nothing it sets is out of reach afterwards (V68).
                     SettingsFields::startPage(),
-                    // High up, so "Turn off" on the maintenance bar lands near the switch (VoiceCrack93's request, Jeroen 30-11).
-                    SettingsFields::maintenance(),
-                    SettingsFields::support(),
                     SettingsFields::visibility(),
-                    SettingsFields::health(),
-                    SettingsFields::banners(),
-                    View::make('simplify::partials.addon-parts')->viewData(['parts' => self::parts(self::START)])->visible(fn () => self::parts(self::START) !== []),
+                    SettingsFields::support(),
                     // Only here, not in the head of every tab (Jeroen 3-11), as a section of its own (Jeroen 5-11).
                     SettingsFields::setupAgain(),
                 ]),
-                Tab::make(__('simplify::settings.appearance.app'))->key('app')->icon('tabler-device-mobile')->schema([
+                // A page of its own: who looks for it is in a hurry, and "Turn off" on the maintenance bar lands here.
+                Tab::make(__('simplify::menu.pages.maintenance'))->key('maintenance')->icon('tabler-barrier-block')->schema([
+                    SettingsFields::maintenance(),
+                ]),
+                // First that email works (Pelican), then how it looks (Simplify).
+                Tab::make(__('simplify::menu.pages.email'))->key('emails')->icon('tabler-mail')->schema([
+                    ...$this->pelican('emails', 'email'),
+                    SettingsFields::emails(),
+                    SettingsFields::emailTexts(),
+                ]),
+                Tab::make(__('simplify::menu.pages.signin'))->key('signin')->icon('tabler-key')->schema($this->pelican('signin', 'signin')),
+                Tab::make(__('simplify::menu.pages.advanced'))->key('advanced')->icon('tabler-tool')->schema($this->pelican('advanced', 'advanced')),
+                Tab::make(__('simplify::menu.pages.app'))->key('app')->icon('tabler-device-mobile')->schema([
                     SettingsFields::app(),
                 ]),
-                Tab::make(__('simplify::mail.tab'))->key('emails')->icon('tabler-mail')->schema([
-                    View::make('simplify::partials.email-tabs')->viewData(['sending' => false]),
-                    SettingsFields::emails(),
-                ]),
                 Tab::make(__('simplify::settings.addons.heading'))->key('addons')->icon('tabler-puzzle')->schema([
-                    $this->page !== null
-                        ? View::make('simplify::partials.addon-parts')->viewData(['parts' => self::parts($this->page)])
-                        : View::make('simplify::partials.addon-list')->viewData(['only' => $this->addon]),
+                    View::make('simplify::partials.addon-list')->viewData(['only' => $this->addon]),
                 ]),
             ]),
         ]);
     }
 
     /**
-     * The settings as lines of the admin menu (AdminTree), each with its group: Simplify's tabs, Pelican's tabs and the
-     * add-ons' pages. An entry with "under" is no line: its address belongs to that line.
+     * Pelican's own settings that belong on this tab (PelicanPart), only while that tab is open: its form reads Pelican's
+     * whole configuration.
      *
-     * @return list<array{key: string, label: string, url: string, group?: string, icon?: string, under?: string}>
+     * @return list<View>
      */
-    public static function menu(): array
+    private function pelican(string $tab, string $part): array
     {
-        $line = fn (string $key, string $group, string $label, string $icon, string $url) => ['key' => 'settings:'.$key, 'group' => $group, 'label' => __('simplify::menu.pages.'.$label), 'icon' => $icon, 'url' => $url];
-        $tab = fn (string $key) => self::getUrl(['tab' => $key], panel: 'admin');
-        $pelican = array_column(self::pelicanTabs(), 'url', 'key');
-        $items = [
-            $line('general', 'settings', 'start', 'settings', $tab('general')),
-            $line('appearance', 'look', 'appearance', 'palette', $tab('appearance')),
-            $line('app', 'look', 'app', 'image', $tab('app')),
-            // Sending is Pelican's page and the design Simplify's: one line, with a switch on both (email-tabs).
-            $line('emails', 'settings', 'email', 'mail', $pelican['pelican-mail'] ?? $tab('emails')),
-            ['key' => 'settings:emails-design', 'under' => 'settings:emails', 'label' => '', 'url' => $tab('emails')],
-            ['key' => 'settings:addons', 'under' => 'pluginresource', 'label' => __('simplify::settings.addons.heading'), 'url' => $tab('addons')],
-        ];
-        foreach (['oauth' => 'key', 'captcha' => 'shield', 'backup' => 'backups', 'general' => 'home', 'misc' => 'tool'] as $key => $icon) {
-            if (isset($pelican['pelican-'.$key])) {
-                $items[] = $line('pelican-'.$key, 'settings', 'pelican_'.$key, $icon, $pelican['pelican-'.$key]);
-            }
-        }
-
-        return [...$items, ...self::addonPages()];
+        return $this->open === $tab && PelicanSettings::canAccess()
+            ? [View::make('simplify::partials.pelican-part')->viewData(['part' => $part])]
+            : [];
     }
 
     /**
-     * The add-ons' lines (Addon::adminPages), one per key: add-ons that use the same key share the page. Every add-on
-     * with a settings form also keeps its own address (?addon=<id>); without lines that is its line under Simplify
-     * add-ons. Someone who may not open the settings gets only the add-ons' own pages.
+     * The settings as lines of the admin menu (AdminTree): Simplify's tabs, the parts of the website and the add-ons.
      *
-     * @return list<array{key: string, label: string, url: string, group?: string, icon?: string, under?: string}>
+     * @return list<array{key: string, label: string, url: string, group?: string, icon?: string, under?: string, ours?: bool}>
+     */
+    public static function menu(): array
+    {
+        $line = fn (string $key, string $label, string $tab, string $icon) => ['key' => 'settings:'.$key, 'group' => 'settings', 'label' => __('simplify::menu.pages.'.$label), 'icon' => $icon, 'url' => self::getUrl(['tab' => $tab], panel: 'admin')];
+        $pelican = PelicanSettings::canAccess();
+        $website = array_map(
+            fn (string $part) => ['key' => 'website:'.$part, 'group' => 'website', 'label' => EmbedSettings::partLabel($part), 'icon' => 'web', 'url' => EmbedSettings::getUrl(['part' => $part], panel: 'admin')],
+            EmbedSettings::PARTS,
+        );
+
+        return [
+            $line('general', 'general', 'general', 'settings'),
+            $line('maintenance', 'maintenance', 'maintenance', 'tool'),
+            $line('emails', 'email', 'emails', 'mail'),
+            ...$pelican ? [$line('signin', 'signin', 'signin', 'key'), $line('advanced', 'advanced', 'advanced', 'tool')] : [],
+            $line('appearance', 'interface', 'appearance', 'palette'),
+            $line('app', 'app', 'app', 'image'),
+            ...$website,
+            // The add-ons not installed yet: an address, not a line.
+            ['key' => 'settings:addons', 'under' => 'pluginresource', 'label' => __('simplify::settings.addons.heading'), 'url' => self::getUrl(['tab' => 'addons'], panel: 'admin')],
+            ...self::addonPages(),
+        ];
+    }
+
+    /**
+     * The add-ons' lines: every add-on with settings one line under Settings › Plugins, by its name, and every page it
+     * opens for itself (Addon::adminPages with a "url") under Plugins. Someone who may not open the settings gets only
+     * those pages.
+     *
+     * @return list<array{key: string, label: string, url: string, group: string, icon: string, ours: bool}>
      */
     public static function addonPages(bool $settings = true): array
     {
         $pages = [];
         foreach (self::addonRows() as $row) {
+            $ours = isset(Catalog::ADDONS[$row['id']]);
             $url = $settings ? self::addonLeafUrl($row) : null;
-            if ($row['pages'] === []) {
-                $pages[] = $url === null ? null : ['key' => 'addon:'.$row['id'], 'group' => 'addons', 'label' => $row['name'], 'icon' => 'plugins', 'url' => $url];
-
-                continue;
+            $own = array_values(array_filter($row['pages'], fn (array $page) => is_string($page['url'] ?? null) && $page['url'] !== ''));
+            // An add-on whose settings address is a page it already has under Plugins stands there once.
+            if ($url !== null && ! in_array($url, array_column($own, 'url'), true)) {
+                $pages[] = ['key' => 'addon:'.$row['id'], 'group' => 'addons', 'label' => $row['name'], 'icon' => 'plugins', 'url' => $url, 'ours' => $ours];
             }
-            $under = 'pluginresource';
-            foreach ($row['pages'] as $page) {
-                $under = $page['under'] ?? $under;
-                $link = $page['url'] ?? ($settings && $row['form'] && isset($page['part']) ? self::getUrl(['tab' => 'addons', 'page' => $page['key']], panel: 'admin') : null);
-                if (isset($page['under']) && isset($page['part']) && $link !== null) {
-                    // A part that opens from another page (a gear there) belongs to that line.
-                    $pages[] = ['key' => 'page:'.$page['key'], 'under' => $page['under'], 'label' => (string) ($page['label'] ?? $row['name']), 'url' => $link];
-                }
-                if (isset($page['under']) || $page['key'] === self::START || $link === null) {
-                    continue;
-                }
-                $label = isset(self::SHARED[$page['key']]) ? __('simplify::menu.pages.'.self::SHARED[$page['key']]) : (string) ($page['label'] ?? $row['name']);
-                $pages['page:'.$page['key']] ??= ['key' => 'page:'.$page['key'], 'group' => (string) ($page['group'] ?? 'settings'), 'label' => $label, 'icon' => 'plugins', 'url' => $link];
-            }
-            if ($url !== null && $row['form']) {
-                $pages[] = ['key' => 'addon:'.$row['id'], 'under' => $under, 'label' => $row['name'], 'url' => $url];
+            foreach ($own as $page) {
+                $pages['page:'.$page['key']] ??= ['key' => 'page:'.$page['key'], 'group' => 'plugins', 'label' => trim((string) ($page['label'] ?? '')) ?: $row['name'], 'icon' => 'plugins', 'url' => $page['url'], 'ours' => $ours];
             }
         }
 
-        return array_values(array_filter($pages));
-    }
-
-    /**
-     * The settings forms on one line, one per part, in the order of the add-ons.
-     *
-     * @return list<array{id: string, name: string, form: string, part: string}>
-     */
-    public static function parts(string $key): array
-    {
-        $parts = [];
-        foreach (self::addonRows() as $row) {
-            foreach ($row['pages'] as $page) {
-                if ($page['key'] === $key && isset($page['part']) && $row['form'] && property_exists($row['form'], 'part')) {
-                    $parts[] = ['id' => $row['id'], 'name' => $row['name'], 'form' => $row['form'], 'part' => (string) $page['part']];
-                }
-            }
-        }
-
-        return $parts;
+        return array_values($pages);
     }
 
     /** @return list<string> the namespaces of the add-ons that place their pages in the admin menu themselves */
@@ -267,26 +242,6 @@ final class Settings extends Page implements HasForms
         return array_values(array_unique(app(AddonRegistry::class)->collect(
             fn (Addon $addon) => $addon->adminPages() === [] ? [] : [implode('\\', array_slice(explode('\\', $addon::class), 0, 2)).'\\'],
         )));
-    }
-
-    /**
-     * Pelican's own settings, one per tab of its page.
-     *
-     * @return list<array{key: string, label: string, icon: string, url: string}>
-     */
-    public static function pelicanTabs(): array
-    {
-        if (! PelicanSettings::canAccess()) {
-            return [];
-        }
-        $icons = ['general' => 'home', 'captcha' => 'shield', 'mail' => 'mail', 'backup' => 'box', 'oauth' => 'brand-oauth', 'misc' => 'tool'];
-
-        return array_map(fn (string $key, string $icon) => [
-            'key' => 'pelican-'.$key,
-            'label' => (string) __('admin/setting.navigation.'.$key),
-            'icon' => 'tabler-'.$icon,
-            'url' => self::pelicanTabUrl($key),
-        ], array_keys($icons), $icons);
     }
 
     /**
@@ -330,8 +285,8 @@ final class Settings extends Page implements HasForms
     }
 
     /**
-     * Every add-on as a section of the list: its explanation, and its settings form or a link to its settings page. One
-     * that throws is reported and left out, so the page still opens.
+     * Every add-on with its explanation, its settings form or the address of its settings page, and its own pages. One that
+     * throws is reported and left out, so the page still opens.
      *
      * @return list<array{id: string, name: string, description: string, icon: string, url: ?string, form: ?string, pages: list<array<string, mixed>>}>
      */

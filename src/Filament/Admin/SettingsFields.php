@@ -102,7 +102,7 @@ final class SettingsFields
         $percent = fn (string $key, int $min, int $max) => TextInput::make($key)->label(__(self::T.'general.'.$key))
             ->helperText(__(self::T.'general.'.$key.'_help'))->integer()->minValue($min)->maxValue($max)->suffix('%')->required();
 
-        return Section::make(__(self::T.'general.health'))->description(__(self::T.'general.health_help'))->columns(['sm' => 2])->schema([
+        return Section::make(__(self::T.'general.health'))->description(__(self::T.'general.health_help'))->collapsible()->collapsed()->columns(['sm' => 2])->schema([
             $percent('load_warning', 1, 99),
             $percent('load_critical', 2, 100)->gt('load_warning'),
             View::make('simplify::partials.load-limits')->columnSpanFull(),
@@ -201,8 +201,8 @@ final class SettingsFields
     }
 
     /**
-     * Settings › Emails: how every email of the panel looks (MailLook), beside an example that follows the fields. A
-     * line of one's own per kind of email sits under "Own text per email"; Pelican's own sentences stay Pelican's.
+     * Email: how every email of the panel looks (MailLook), beside an example that follows the fields; Pelican's own
+     * sentences stay Pelican's.
      */
     public static function emails(): Section
     {
@@ -229,15 +229,6 @@ final class SettingsFields
                 Textarea::make('mail_footer')->label(__($m.'footer_label'))->helperText(__($m.'footer_help'))->maxLength(300)->rows(2)->autosize()
                     ->placeholder(fn () => __($m.'footer', ['panel' => WebApp::name(), 'host' => (string) parse_url(url('/'), PHP_URL_HOST)]))
                     ->live(onBlur: true),
-                // A heading, not a box of its own: no box in a box (P-8).
-                View::make('simplify::partials.look-heading')->viewData(['label' => __($m.'own_text')]),
-                View::make('simplify::partials.mail-help')->viewData(['text' => __($m.'own_text_help')]),
-                ...array_map(
-                    fn (string $kind, string $label) => Textarea::make('mail_extra.'.$kind)->label($label)->maxLength(PanelSettings::MAIL_LINE)
-                        ->rows(1)->autosize()->live(onBlur: true),
-                    array_keys(MailLook::kinds()),
-                    MailLook::kinds(),
-                ),
                 Actions::make([
                     Action::make('simplifyMailTest')->label(__($m.'test'))->icon('tabler-send')->color('gray')
                         ->action(fn ($livewire) => self::sendTestMail((array) ($livewire->data ?? []))),
@@ -251,6 +242,17 @@ final class SettingsFields
                 ]),
             ]),
         ]);
+    }
+
+    /** A line of one's own per kind of email: long and seldom needed, so folded under the rest (V72). */
+    public static function emailTexts(): Section
+    {
+        return Section::make(__('simplify::mail.own_text'))->description(__('simplify::mail.own_text_help'))->collapsible()->collapsed()->schema(array_map(
+            fn (string $kind, string $label) => Textarea::make('mail_extra.'.$kind)->label($label)->maxLength(PanelSettings::MAIL_LINE)
+                ->rows(1)->autosize()->live(onBlur: true),
+            array_keys(MailLook::kinds()),
+            MailLook::kinds(),
+        ));
     }
 
     /** The example email beside the fields: Pelican's "Added to a server" with what the fields say now, not saved yet. */
@@ -282,7 +284,7 @@ final class SettingsFields
         // server is set up, so it is sent and the message says where it went (K-B132).
         $logged = Email::logsOnly((string) config('mail.default'));
         if (! $logged && ! Email::available()) {
-            Notification::make()->title(__('simplify::mail.test_no_mail', ['page' => MenuPath::to('settings', 'email')]))->danger()->send();
+            Notification::make()->title(__('simplify::mail.test_no_mail', ['page' => MenuPath::to('system', 'email')]))->danger()->send();
 
             return;
         }
@@ -319,7 +321,7 @@ final class SettingsFields
     /** The banners people uploaded for their servers, to remove one that should not be there. Settings page only. */
     public static function banners(): Section
     {
-        return Section::make(__(self::T.'appearance.banners'))->description(__(self::T.'appearance.banners_help'))->schema([
+        return Section::make(__(self::T.'appearance.banners'))->description(__(self::T.'appearance.banners_help'))->collapsible()->collapsed()->schema([
             View::make('simplify::partials.server-banners'),
         ]);
     }
