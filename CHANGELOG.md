@@ -3,6 +3,12 @@
 ## Unreleased
 
 - Fixed: the icon in the browser tab changed back to Pelican's when you opened a page of Pelican, such as Servers. Every page has the same icon now: the one you set under Appearance, else the one set in Pelican, else Simplify's.
+- Fixed: on a tablet or computer, the choices in Sharing › Invite user ("Start and stop", "Help run it") stood as single letters under each other, through the list of rights.
+- Fixed: someone without a server who may make one saw `simplify::dashboard.ui.create_server` on the button instead of "Create server".
+- Fixed: a long address on a server's card ran over the card's edge. It now ends in "…".
+- Fixed: on an iPad, the row with the title and Save under Admin lay over the page's scrollbar.
+
+Thanks to VoiceCrack93 for finding the last four.
 
 ## 2.0.0-rc.10
 

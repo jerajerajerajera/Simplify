@@ -231,7 +231,8 @@ final class ServerActions
                 return;
             }
             $action->fillForm(['simplify_rights' => 'play', ...$chosen('play')])->schema([
-                $email->inlineLabel(false)->label(__('simplify::server.invite_email')),
+                // One column here; the field's own span is for the 5 or 6 columns of Pelican's form (K-B182).
+                $email->columnSpan(array_fill_keys(array_keys($email->getColumnSpan()), 1))->inlineLabel(false)->label(__('simplify::server.invite_email')),
                 ToggleButtons::make('simplify_rights')
                     ->label(__('simplify::server.invite_rights'))
                     ->options([
