@@ -252,6 +252,8 @@ body:has(.ps) [data-ps-copyright-line] > * { display: inline; }
 .ps-card-bottom svg { flex: none; width: 17px; height: 17px; margin-inline-start: auto; }
 .ps-card-extras { display: flex; gap: 4px; min-width: 0; margin-top: 8px; overflow: hidden; }
 .ps-card-extras .ps-badge { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* A label wider than the corner (a long address) ends in "…" inside its pill, not over the card's edge (K-B184). */
+.ps-card-badges > .ps-card-part-badge:not(.ps-season-cake) { display: block; flex: none; overflow: hidden; line-height: 16px; text-overflow: ellipsis; }
 /* A third shown badge needs room under the head. The birthday cake counts only on the server's birthday (x-show hides it otherwise). */
 .ps-server-open:has(.ps-card-badges > .ps-badge:is(:nth-of-type(3), :nth-of-type(4)):not([style*="display: none"])) .ps-card-head { margin-bottom: 26px; }
 .ps-server-grid.is-compact .ps-card-extras { display: none !important; }
