@@ -2008,6 +2008,11 @@ step('settings: an own browser tab icon is on every page and the status page, as
     if (! function_exists('imagecreatetruecolor')) {
         return;
     }
+    $icons = function (string $html): array {
+        preg_match_all('/<link\b[^>]*\brel="icon"[^>]*>/', $html, $links);
+
+        return array_map(fn (string $link): string => preg_match('/\bhref="([^"]*)"/', $link, $href) ? html_entity_decode($href[1]) : '', $links[0]);
+    };
     $image = imagecreatetruecolor(200, 120);
     imagefill($image, 0, 0, imagecolorallocate($image, 200, 40, 40));
     ob_start();
@@ -2025,14 +2030,41 @@ step('settings: an own browser tab icon is on every page and the status page, as
         throw new RuntimeException('the favicon is not a square PNG of '.WebApp::FAVICON.' pixels');
     }
     $page = (string) visit($admin, Settings::getUrl(panel: 'admin'))->getContent();
-    if (! str_contains($page, 'data-simplify-favicon') || ! str_contains($page, e($url))) {
-        throw new RuntimeException('the settings page has no own favicon');
+    if ($icons($page) !== [$url]) {
+        throw new RuntimeException('the settings page has another icon than the own favicon: '.json_encode($icons($page)));
     }
     $status = visit($admin, '/status');
     if (! str_contains((string) $status->getContent(), '<link rel="icon" href="'.e($url).'">')) {
         throw new RuntimeException('the status page has no favicon');
     }
+    // K-B181: one icon link on every page, the same on Simplify's pages and on Pelican's, with an own icon and without.
+    $everywhere = function () use ($admin, $icons): array {
+        $found = [];
+        foreach ([Overview::getUrl(panel: 'app'), '/admin/servers', '/admin/users', Settings::getUrl(panel: 'admin')] as $address) {
+            boot(); // Pages of two panels in one step: each its own application, see boot().
+            $response = visit($admin, $address);
+            expectOk($response, $address);
+            $found[$address] = $icons((string) $response->getContent());
+        }
+
+        return $found;
+    };
+    foreach ($everywhere() as $address => $found) {
+        if ($found !== [$url]) {
+            throw new RuntimeException($address.' does not have just the own favicon: '.json_encode($found));
+        }
+    }
     PanelSettings::save(['app_favicon' => null]);
+    if (! PanelSettings::get('app_icon')) {
+        foreach ($everywhere() as $address => $found) {
+            if ($found !== [Assets::url('favicon.svg')]) {
+                throw new RuntimeException($address.' does not have just Simplify\'s favicon: '.json_encode($found));
+            }
+        }
+        if (WebApp::tabIcon('/my-own.ico') !== '/my-own.ico') {
+            throw new RuntimeException('an icon set in Pelican does not stay');
+        }
+    }
     if (WebApp::favicon() !== null && ! PanelSettings::get('app_icon')) {
         throw new RuntimeException('without an own favicon or app icon the panel keeps its own favicon');
     }

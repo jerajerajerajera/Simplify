@@ -176,13 +176,11 @@
         this.noticeHistory = window.Simplify?.history?.() || [];
         this.noticeListener = (event) => (this.noticeHistory = [event.detail, ...this.noticeHistory].slice(0, 20));
         window.addEventListener('simplify:notice', this.noticeListener);
-        this.applyFavicon();
         this.enhanceCopyright();
       },
       destroy() {
         this.destroyed = true;
         this.overviewDockObserver?.disconnect();
-        this.restoreFavicon();
         clearInterval(this.refreshTimer);
         clearInterval(this.seasonTimer);
         window.removeEventListener('simplify:theme', this.themeListener);
@@ -820,23 +818,6 @@
           line.append(credit);
         }
         window.SimplifyEnv?.show();
-      },
-      applyFavicon() {
-        if (!this.boot.favicon_url || !document.head) return;
-        this.previousFavicons = [...document.head.querySelectorAll('link[rel~="icon"]')];
-        this.previousFavicons.forEach((el) => el.remove());
-        this.favicon = document.createElement('link');
-        this.favicon.rel = 'icon';
-        // The admin's own browser tab icon is a PNG (Settings › Look), Simplify's an SVG.
-        if (/\.svg(\?|$)/.test(this.boot.favicon_url)) this.favicon.type = 'image/svg+xml';
-        this.favicon.href = this.boot.favicon_url;
-        document.head.append(this.favicon);
-      },
-      restoreFavicon() {
-        if (!this.favicon) return;
-        this.favicon.remove();
-        this.previousFavicons?.forEach((el) => document.head.append(el));
-        this.favicon = null;
       },
       // Nothing for an offline server: its status badge already says Offline, and "0 / 0" read as a broken count (K-B108).
       playerCount(s) {

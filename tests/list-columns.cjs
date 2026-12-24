@@ -41,11 +41,18 @@ ${server('Never started', 'Palworld Island', 'Home', 'Palworld', 'mo', '10.0.0.4
 const egg = (name, count) => `<tr class="fi-ta-row">${picture}${text('name', name)}${text('servers', count)}${buttons}</tr>`;
 const eggs = `<table class="fi-ta-table" id="eggs"><thead><tr>${title('icon', '', false)}${title('name', 'Name')}${title('servers', 'Servers')}<th class="fi-ta-actions-header-cell fi-ta-empty-header-cell"></th></tr></thead>
 <tbody class="fi-ta-records">${egg('Paper', '12')}${egg('Generic Python with a long name', '1')}</tbody></table>`;
+// A choice in a row (Pelican's "Primary allocation", K-B188 and K-B189), drawn as Filament's select.js does. The first
+// row's list is open, over the rows under it.
+const choice = (value, open = false) => `<td class="fi-ta-cell" data-col="address"><div class="fi-ta-col"><div class="fi-ta-select"><div class="fi-input-wrp"><div class="fi-select-input"><div class="fi-select-input-ctn"><button type="button" class="fi-select-input-btn" aria-expanded="${open}"><div class="fi-select-input-value-ctn"><span class="fi-select-input-value-label">${value}</span></div></button><span class="fi-sr-only">${value}</span><div class="fi-dropdown-panel" style="${open ? '' : 'display: none'}"><div class="fi-select-input-option">10.0.0.4:8211</div><div class="fi-select-input-option">10.0.0.4:8212</div></div></div></div></div></div></div></td>`;
+const chosen = (id, addresses) => `<table class="fi-ta-table" id="${id}"><thead><tr>${title('condition', 'Condition', false)}${title('name', 'Name')}${title('egg', 'Egg')}${title('owner', 'Username')}${title('address', 'Primary allocation')}<th class="fi-ta-actions-header-cell fi-ta-empty-header-cell"></th></tr></thead>
+<tbody class="fi-ta-records">${addresses.map((address, index) => `<tr class="fi-ta-row">${badge('condition', 'Running')}${text('name', 'Server ' + index)}${text('egg', 'Vanilla Minecraft')}${text('owner', 'jeroen')}${choice(address, index === 0)}${buttons}</tr>`).join('')}</tbody></table>`;
+const choices = chosen('choices', ['play.example.com:25565', 'play.somelonghost.example:25574', 'test-modswars-season-three.eu-west.voicenation-example.net:25567', 'None']);
+const plainChoices = chosen('short', ['10.0.0.4:8211', 'play.somehost.example:25574']);
 const page = (frame) => `<!doctype html><html class="${frame ? 'ps-frame' : 'ps-shell ps-shell-menu'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="file://${css}/tokens.css"><link rel="stylesheet" href="file://${css}/simplify.css">
-<style>/* What Filament's own sheet gives these parts, as far as the layout goes. */ .fi-ta-col { display: flex; width: 100%; } .fi-ta-text { width: 100%; } button { margin: 0; padding: 0; border: 0; background: none; }
+<style>/* What Filament's own sheet gives these parts, as far as the layout goes. */ .fi-ta-col { display: flex; width: 100%; } .fi-ta-text { width: 100%; } .fi-ta-select { width: 100%; min-width: 192px; } .fi-input-wrp { border: 1px solid; } .fi-select-input-ctn { position: relative; } .fi-select-input-btn { display: flex; box-sizing: border-box; width: 100%; min-height: 36px; padding: 6px 32px 6px 12px !important; font: 14px/24px sans-serif; text-align: start; } .fi-select-input-value-ctn { display: flex; width: 100%; align-items: center; text-wrap: wrap; word-break: break-word; } .fi-select-input-value-label { flex: 1; } .fi-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; } .fi-dropdown-panel { position: absolute; z-index: 20; top: 40px; left: 0; width: 100%; background: Canvas; } .fi-select-input-option { padding: 8px; } button { margin: 0; padding: 0; border: 0; background: none; }
 body { margin: 0; font: 14px sans-serif; } .fi-main { margin: 0 ${frame ? '12px' : '36px 0 312px'}; } table { border-collapse: collapse; } @media (max-width: 600px) { .fi-main { margin: 0 12px; } }</style></head><body><div class="ps ps-admin-top"></div>
-<main class="fi-main"><div class="fi-ta-ctn"><div class="fi-ta-content-ctn">${servers}${eggs}</div></div></main>
+<main class="fi-main"><div class="fi-ta-ctn"><div class="fi-ta-content-ctn">${servers}${eggs}${choices}${plainChoices}</div></div></main>
 <pre id="out" style="position:fixed;top:0;left:0;margin:0;width:0;height:0;overflow:hidden"></pre>
 <script>${fs.readFileSync(path.join(__dirname, '..', 'resources', 'js', 'list-columns.js'), 'utf8')}</script>
 <script>
@@ -76,6 +83,12 @@ body { margin: 0; font: 14px sans-serif; } .fi-main { margin: 0 ${frame ? '12px'
       tips,
       servers: measure('servers', ['name', 'condition', 'node', 'egg', 'owner', 'address', 'actions']),
       eggs: measure('eggs', ['icon', 'name', 'servers', 'actions']),
+      choices: measure('choices', ['name', 'condition', 'egg', 'owner', 'address', 'actions']),
+      choice: (() => {
+        const list = document.querySelector('#choices .fi-dropdown-panel'), option = list.lastElementChild.getBoundingClientRect();
+        const field = (wrp) => { const box = wrp.querySelector('.fi-select-input-value-ctn'), label = box.firstElementChild, range = document.createRange(); range.selectNodeContents(label); const clip = wrp.closest('.fi-ta-cell'), c = clip.getBoundingClientRect(), w = wrp.getBoundingClientRect(); return { width: Math.round(w.width), lines: Math.round(label.getBoundingClientRect().height / 24), cut: label.scrollWidth > label.clientWidth + 1, end: getComputedStyle(box, '::after').content, whole: getComputedStyle(clip).overflow === 'visible' || (w.top >= c.top && w.bottom <= c.bottom), tip: hover(clip) }; };
+        return { fields: [...document.querySelectorAll('#choices .fi-input-wrp')].map(field), short: [...document.querySelectorAll('#short .fi-input-wrp')].map(field), list: list.contains(document.elementFromPoint(option.left + 20, option.top + option.height / 2)), padding: getComputedStyle(list.lastElementChild).paddingTop };
+      })(),
       sideways: document.documentElement.scrollWidth > innerWidth,
     });
   }, 300));
@@ -108,7 +121,16 @@ for (const [frame, size, columns] of [[false, '1440,900', true], [false, '1101,9
     check(`${where}, ${list}: a row is one line, the group's heading a full line, the checkbox takes its click`, data.lines === 1 && data.group && data.box, { lines: data.lines, group: data.group, box: data.box });
     check(`${where}, ${list}: the name comes first and the row's buttons end the row`, data.order.filter((name) => name !== 'icon')[0] === 'name' && data.order[data.order.length - 1] === 'actions' && data.buttonsEnd, { order: data.order, buttonsEnd: data.buttonsEnd });
   }
+  // K-B188, K-B189: an address in a choice is one line; a long one keeps its port and shows whole on hover.
+  const [first, second, long, none] = out.choice.fields;
+  check(`${where}: an address in a choice stands on one line`, [...out.choice.fields, ...out.choice.short].every((field) => field.lines === 1), out.choice);
+  // The narrow frame has no room for more than the smallest field; there an address ends in … with its port sooner.
+  if (!frame) check(`${where}: an address of a usual length shows whole`, !first.cut && !second.cut && !none.cut && out.choice.short.every((field) => !field.cut && field.end === 'none' && field.tip === null), out.choice);
+  check(`${where}: a long address ends in … with its port, and hovering gives all of it`, long.cut && long.end === '":25567"' && long.tip === 'test-modswars-season-three.eu-west.voicenation-example.net:25567' && long.width <= 22 * 16, long);
+  check(`${where}: the choice's field and its open list are not cut off by the row`, out.choice.fields.every((field) => field.whole) && out.choice.list && out.choice.padding === '8px', { list: out.choice.list, padding: out.choice.padding, fields: out.choice.fields });
+  check(`${where}: the list with choices stays inside the page`, out.choices.inside, out.choices.columns);
   if (columns) {
+    check(`${where}: the choices are one column, as wide as their text needs`, new Set(out.choice.fields.map((field) => field.width)).size === 1 && out.choices.columns.address.rows.length === 1 && out.choices.columns.address.title === out.choices.columns.address.rows[0] && out.choice.short[0].width === out.choice.short[1].width && out.choice.short[0].width <= first.width, out.choice);
     // 16rem is the widest a column gets (--ps-list-cap); the long address is cut inside it.
     check(`${where}: a long text is cut inside its column, not wider than the limit`, out.servers.columns.address.cut && out.servers.columns.address.width <= 16 * 16 + 1, out.servers.columns.address);
     check(`${where}: hovering a cut-off text gives the whole text, a text that fits gives none`, out.tips.long === 'a-very-long-address-for-this-one-server.play.example.com:25567' && out.tips.short === null, out.tips);

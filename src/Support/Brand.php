@@ -8,6 +8,7 @@ use Filament\Panel;
 use Filament\Support\Colors\Color;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
+use Simplify\Core\WebApp\WebApp;
 
 /**
  * The panel's own name, logo and accent colour from Simplify's settings, applied to every Filament panel.
@@ -109,6 +110,9 @@ final class Brand
     public static function apply(Panel $panel): void
     {
         $settings = PanelSettings::all();
+        // One browser tab icon for every page, from the server (K-B181).
+        $favicon = $panel->getFavicon();
+        $panel->favicon(fn (): string => WebApp::tabIcon($favicon));
         if ($settings['accent'] !== null) {
             $panel->colors(['primary' => Color::hex($settings['accent'])]);
         }

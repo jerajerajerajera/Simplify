@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+- Fixed: the icon in the browser tab changed back to Pelican's when you opened a page of Pelican, such as Servers. Every page has the same icon now: the one you set under Appearance, else the one set in Pelican, else Simplify's.
 - New: the panel installed as an app asks once, on the server overview, whether it may send notifications, and says what you get. "Not now" and it does not ask again on that device. An idea of VoiceCrack93.
 - Changed: while notifications are off on a device, the line to turn them on stands on top in the bell instead of under every notification, and its button asks at once.
 - Fixed: with notifications blocked in the installed app, the bell sent you to the browser's site settings. On a phone it now names the phone's own settings, where the app's permission is.
+- Fixed: in the list of servers under Admin, an address broke off in the middle of its port. The column is now as wide as the address needs, up to a limit. A longer address ends in "…" with its port behind it, and shows whole when you point at it.
+- Fixed: in that list, the addresses to choose from stayed hidden when you opened the field of a server with more than one.
 - Fixed: on a tablet or computer, the choices in Sharing › Invite user ("Start and stop", "Help run it") stood as single letters under each other, through the list of rights.
 - Fixed: someone without a server who may make one saw `simplify::dashboard.ui.create_server` on the button instead of "Create server".
 - Fixed: a long address on a server's card ran over the card's edge. It now ends in "…".

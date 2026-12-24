@@ -1,8 +1,9 @@
 /* Lists in columns (V67, simplify.css "Columns in line"): where a row of a list is one line, the whole list shares one
-   set of columns and Pelican's column titles stand over them. Two things CSS cannot do are done here.
+   set of columns and Pelican's column titles stand over them. Three things CSS cannot do are done here.
    1. A row puts its picture and its name first, whatever their place in Pelican's table. A title has no picture or
       badge to tell those columns by, so the first row tells which they are and their titles are marked.
    2. A text that is cut off in its column shows whole on hover (Simplify's own tooltip, core.js).
+   3. An address that is cut off in a row's choice (a server's primary allocation) keeps its port in sight behind the ….
    Only in Simplify's lists (the Admin page, a server's pages, host mode's frame). */
 (() => {
   if (window.SimplifyListColumns) return;
@@ -13,8 +14,19 @@
   /** The same test as simplify.css has for a row's name: the first column with plain text. */
   const plain = (cell) => !cell.classList.contains('fi-ta-selection-cell') && !buttons(cell) && !cell.querySelector('img, .fi-badge, select, .fi-ta-icon');
 
+  const CHOICE = '.fi-ta-table .fi-ta-select .fi-select-input-value-ctn';
+  /** Whether a choice's text is longer than its field; the port behind it (simplify.css) takes room from the text only. */
+  const cutChoice = (box) => { const label = box.querySelector('.fi-select-input-value-label'); return !!label && label.scrollWidth > box.clientWidth + 1; };
+  const markChoice = (box) => {
+    const port = cutChoice(box) ? box.textContent.trim().match(/:\d{1,5}$/)?.[0] : null;
+    if (port) box.setAttribute('data-ps-end', port);
+    else box.removeAttribute('data-ps-end');
+  };
+  const sizes = new ResizeObserver((entries) => entries.forEach(({ target }) => markChoice(target)));
+
   const mark = () => {
     if (!ours()) return;
+    for (const box of document.querySelectorAll(CHOICE)) { sizes.observe(box); markChoice(box); }
     for (const table of document.querySelectorAll('.fi-ta-table')) {
       const titles = table.querySelector(':scope > thead > tr:last-child');
       const row = table.querySelector(ROW);
@@ -35,9 +47,11 @@
   document.addEventListener('pointerover', (event) => {
     const cell = event.target instanceof Element ? event.target.closest('.fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell, .fi-ta-table > thead > tr > th') : null;
     if (!cell || !ours() || buttons(cell)) return;
-    const cut = [cell, ...cell.querySelectorAll('.fi-ta-text-item')].some((el) => el.scrollWidth > el.clientWidth + 1);
+    // Of a choice only the text in its field counts, not the list under it, and an open one needs no tooltip over it.
+    const choice = cell.querySelector('.fi-ta-select .fi-select-input-value-ctn');
+    const cut = choice ? cutChoice(choice) && !cell.querySelector('[aria-expanded="true"]') : [cell, ...cell.querySelectorAll('.fi-ta-text-item')].some((el) => el.scrollWidth > el.clientWidth + 1);
     if (cut) {
-      cell.setAttribute('data-tip', cell.textContent.replace(/\s+/g, ' ').trim());
+      cell.setAttribute('data-tip', (choice ?? cell).textContent.replace(/\s+/g, ' ').trim());
       cell.setAttribute('data-ps-cut', '');
     } else if (cell.hasAttribute('data-ps-cut')) {
       cell.removeAttribute('data-tip');
