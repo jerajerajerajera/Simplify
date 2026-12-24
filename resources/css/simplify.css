@@ -2303,7 +2303,7 @@ html.ps-frame .s-done {
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row { display: var(--ps-list-row, flex); flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 10px 14px; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell { display: block; order: 4; flex: 0 1 auto; min-width: 0; max-width: 100%; width: auto !important; padding: 0 !important; overflow: hidden; color: var(--s-muted, inherit); font-size: var(--ps-text-sm); text-overflow: ellipsis; white-space: nowrap; }
-:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell :not(button, .fi-icon-btn, .fi-icon-btn *) { padding-block: 0 !important; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell :not(button, .fi-icon-btn, .fi-icon-btn *, :where(.fi-ta-select .fi-dropdown-panel, .fi-ta-select .fi-dropdown-panel *)) { padding-block: 0 !important; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell > * { padding-inline: 0 !important; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell:not(:is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)), :has(img)) * { min-width: 0; max-width: 100%; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell :is(.fi-ta-text, .fi-ta-text-item, .fi-ta-text-item-label, .fi-ta-placeholder):not(.fi-badge, .fi-badge *) { font-size: inherit !important; line-height: 1.4; }
@@ -2316,6 +2316,15 @@ html.ps-frame .s-done {
    left of the first line; the row's buttons end that line. */
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > .fi-ta-cell:nth-child(1 of .fi-ta-cell:not(.fi-ta-selection-cell, :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)), :has(img, .fi-badge, select, .fi-ta-icon))) { order: 1; flex: 1 1 0; color: inherit; font-size: var(--ps-text); font-weight: 600; }
 :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row > :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)) { order: 2; flex: none; margin-inline-start: auto; overflow: visible; }
+/* A choice in a row (a server's primary allocation): as wide as its text up to a limit, on one line. A longer address
+   ends in … with its port behind it (list-columns.js), and hovering shows it whole. Not clipped by its cell, which cut
+   the field's own top and bottom line and hid the list it opens (K-B188, K-B189). */
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-select) { max-width: min(100%, 22rem); overflow: visible; }
+/* Its open list lies over the rows under it. */
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-select [aria-expanded="true"]) { position: relative; z-index: 10; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row .fi-ta-select .fi-select-input-value-ctn { min-width: 0; white-space: nowrap; word-break: normal; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row .fi-ta-select .fi-select-input-value-label { flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; }
+:is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table .fi-ta-row .fi-ta-select .fi-select-input-value-ctn[data-ps-end]::after { content: attr(data-ps-end); flex: none; }
 /* Phones leave out the checkboxes; wider screens keep them at the start of the row, for the bulk actions, and put each
    row on one line. */
 @media (max-width: 600px) {
@@ -2349,6 +2358,8 @@ html.ps-frame .s-done {
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row, :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > thead > tr:last-child, :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tfoot { grid-column: 1 / -1; grid-template-columns: subgrid; }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell { margin-inline-end: var(--ps-list-gap, 0px); }
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > :is(.fi-ta-actions-cell, .fi-ta-cell:has(.fi-ta-actions)) { margin-inline-end: 0; }
+  /* A choice asks for the width of its whole text, more than --ps-list-cap gives, and fills its column. */
+  :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-select) { width: max-content !important; min-width: calc(100% - var(--ps-list-gap, 0px)); max-width: clamp(12rem, 24vw, 22rem); }
   /* A text that is longer than its column ends in … (Filament's own text block would only be clipped). */
   :is(html.ps-frame body, body:has(.ps-server-top, .ps-admin-top)) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell .fi-ta-text-item:not(.fi-ta-text-has-badges) { overflow: hidden; text-overflow: ellipsis; }
   /* A group's heading, a summary and a search row are no columns: one full line each, as before. */
@@ -2388,6 +2399,7 @@ html.ps-frame .s-done {
   html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table .fi-ta-row:has(> .fi-ta-selection-cell):has(> .fi-ta-cell img) { padding-inline-start: 94px; }
   html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table .fi-ta-row:has(> .fi-ta-selection-cell):has(> .fi-ta-cell img) > .fi-ta-selection-cell { margin-inline-start: -76px; }
   html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table .fi-ta-row:not(:has(> .fi-ta-selection-cell)) > .fi-ta-cell:has(img) { margin-inline-start: -46px; }
+  html:not(.ps-frame) body:has(.ps-server-top, .ps-admin-top) .fi-ta-table > tbody > .fi-ta-row > .fi-ta-cell:has(.fi-ta-select) { width: auto !important; min-width: 0; max-width: min(100%, 22rem); }
 }
 
 /* Unsaved changes (P-38, unsaved.js): a bar at the bottom says "Changes made" with Discard and Save; leaving the

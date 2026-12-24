@@ -357,6 +357,25 @@ async function run(viewport) {
   await settle(1200);
   const iconRefreshed = await icons();
   say('a page of Pelican keeps the browser tab icon, after a click and after a refresh', !!onOverview && !!iconClicked && !!iconRefreshed && iconClicked.marked && !iconRefreshed.marked && iconClicked.path.endsWith('/admin/servers') && onOverview.icons.length === 1 && [iconClicked, iconRefreshed].every((at) => JSON.stringify(at.icons) === JSON.stringify(onOverview.icons)), { onOverview, iconClicked, iconRefreshed });
+  // K-B188, K-B189: the primary allocation in the list of servers is one line, and the list it opens is not cut off.
+  const address = await page.evaluate(() => [...document.querySelectorAll('.fi-ta-row .fi-ta-select')].map((el) => {
+    const label = el.querySelector('.fi-select-input-value-label'), wrp = el.querySelector('.fi-input-wrp');
+    return { text: label?.textContent ?? null, height: Math.round(wrp?.getBoundingClientRect().height ?? 0), clipped: getComputedStyle(el.closest('.fi-ta-cell')).overflowY !== 'visible' };
+  })).catch(() => null);
+  await shot('admin-servers-address');
+  say('the address in the list of servers is one line, in a whole field', !!address && address.length > 0 && address.every((field) => field.height > 0 && field.height <= 44 && !field.clipped), address);
+  const opener = page.locator('.fi-ta-row .fi-ta-select .fi-select-input-btn:not([disabled]) >> visible=true').first();
+  if (await opener.count()) {
+    await opener.click().catch(() => {});
+    await sleep(500);
+    const opened = await page.evaluate(() => {
+      const list = [...document.querySelectorAll('.fi-ta-row .fi-ta-select .fi-dropdown-panel')].find((el) => el.getClientRects().length), option = list?.querySelector('.fi-select-input-option'), r = option?.getBoundingClientRect();
+      return { found: !!option, seen: !!r && list.contains(document.elementFromPoint(r.left + 20, r.top + r.height / 2)) };
+    }).catch(() => null);
+    await shot('admin-servers-address-open');
+    say('the addresses to choose from show over the rows', !!opened && opened.found && opened.seen, opened);
+    await page.keyboard.press('Escape').catch(() => {});
+  }
   // K-B174: Simplify's parts have the font of the rest of the page, and that font is really there.
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready;
