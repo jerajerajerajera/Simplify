@@ -21,10 +21,10 @@ if (!chrome) { console.error('FAIL no Chrome or Chromium found for tests/theme-a
 
 const root = path.join(__dirname, '..');
 const core = fs.readFileSync(path.join(root, 'resources/js/core.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-// The script part of head.blade.php, with its Blade values filled in as a panel without a theme plugin has them.
+// The script part of head.blade.php, which reads the page's own values from meta[name=simplify-look].
 const headBlade = fs.readFileSync(path.join(root, 'resources/views/head.blade.php'), 'utf8');
 const headScript = ([...headBlade.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((code) => code.includes('ps-panel-theme')) || '');
-const headWith = (alwaysDark) => headScript.replace(/@js\(\(bool\)[^;]*?always_dark'\)\)/g, String(alwaysDark)).replace(/@js\([^;]*?\)\)/g, 'false');
+const says = (alwaysDark) => `<meta name="simplify-look" content="${alwaysDark ? 'always-dark' : ''}">`;
 
 const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="theme-color" content="#fff"></head>
 <body><pre id="out"></pre>
@@ -40,7 +40,8 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="theme
   localStorage.setItem('filament:theme:mode', 'light');
   localStorage.setItem('pelicanSimplify.theme', 'light');
 </script>
-<script id="head">${headWith(true)}</script>
+${says(true)}
+<script id="head">${headScript}</script>
 <script>${core}</script>
 <script>
   const out = {};
@@ -62,7 +63,8 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="theme
   addEventListener('error', (event) => { out.error = event.message; });
 </script>
 <!-- K-B164: Always dark is turned off and someone clicks a menu link. wire:navigate runs the next page's script in this window. -->
-<script>${headWith(false)}</script>
+<script>document.querySelector('meta[name="simplify-look"]').outerHTML = ${JSON.stringify(says(false))};</script>
+<script>${headScript}</script>
 <script>
   out.attributeAfterNavigate = document.documentElement.hasAttribute('data-ps-always-dark');
   document.getElementById('out').textContent = JSON.stringify(out);

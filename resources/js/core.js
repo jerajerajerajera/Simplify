@@ -451,13 +451,15 @@
   if (window.top === window) {
     // Installed: the app draws up to the screen edges and keeps clear of the notch and home bar itself.
     if (webApp.standalone()) {
-      root.classList.add('ps-standalone');
       const cover = () => {
+        root.classList.add('ps-standalone');
         const viewport = document.querySelector('meta[name="viewport"]');
         if (viewport && !/viewport-fit/.test(viewport.content)) viewport.content += ', viewport-fit=cover';
       };
       cover();
-      // A click in a menu (wire:navigate) brings the next page's head, whose viewport has no cover (K-B10).
+      // A click in a menu (wire:navigate) brings the next page's head, whose viewport has no cover (K-B10), and its <html>,
+      // without this class (K-B173).
+      document.addEventListener('livewire:navigating', (event) => event.detail?.onSwap?.(cover));
       document.addEventListener('livewire:navigated', cover);
     }
     window.addEventListener('beforeinstallprompt', (event) => {
