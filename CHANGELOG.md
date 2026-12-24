@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.10
+
 - Changed: the Admin menu has three parts. On top what you work with: Health, Servers, Nodes, People and Logs. Under Settings everything you set: System, Appearance, Website and Plugins, with one line per add-on by its name. Under Plugins the plugins with a page of their own, such as Themes. Names are one or two words, and a small grey logo marks what Simplify made. Every old address still works.
 - Changed: long settings pages are split. The website has Server list, Style, Code, Status page and Alerts, each with its own Save. Maintenance is a page of its own.
 - Changed: Pelican's own settings stand with the subject they belong to: Email, Sign-in (2FA, OAuth, captcha), Interface (name, logo and icon), the API limits under API keys, the age of webhook logs under Webhooks, and the rest under Advanced. They save together with the rest of the page.
