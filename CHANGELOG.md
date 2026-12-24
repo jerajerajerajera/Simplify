@@ -2,14 +2,15 @@
 
 ## Unreleased
 
-- New: a node that does not answer is an incident too. It opens after the same minutes as for a server, shows on the status page with the servers on it, and goes to Discord, the RSS feed and the bell: one message for the whole node, not one per server, and it turns green when the node is back. Before, nobody was told. A node in maintenance tells nobody.
-- The name of the node is only in the bell and in Settings. The status page, the feed and Discord say "A machine is unreachable" with the servers on it, because anyone may read those. A server that stays off after its node came back gets an incident of its own.
 - Fixed: on a tablet or computer, the choices in Sharing › Invite user ("Start and stop", "Help run it") stood as single letters under each other, through the list of rights.
 - Fixed: someone without a server who may make one saw `simplify::dashboard.ui.create_server` on the button instead of "Create server".
 - Fixed: a long address on a server's card ran over the card's edge. It now ends in "…".
 - Fixed: on an iPad, the row with the title and Save under Admin lay over the page's scrollbar.
 
 Thanks to VoiceCrack93 for finding these four.
+
+- New: a node that does not answer is an incident too. It opens after the same minutes as for a server, shows on the status page with the servers on it, and goes to Discord, the RSS feed and the bell: one message for the whole node, not one per server, and it turns green when the node is back. Before, nobody was told. A node in maintenance tells nobody.
+- The name of the node is only in the bell and in Settings. The status page, the feed and Discord say "A machine is unreachable" with the servers on it, because anyone may read those. A server that stays off after its node came back gets an incident of its own.
 
 ## 2.0.0-rc.10
 

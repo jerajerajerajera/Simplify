@@ -3246,6 +3246,7 @@ step('embed: a node that does not answer is one incident and one alert for all i
         Incidents::saveWebhook('https://discord.com/api/webhooks/123456789012345678/'.str_repeat('k', 40));
         $bell = fn () => DB::table('notifications')->where('notifiable_id', $admin->id)->count();
         $told = $bell();
+        $earlier = DB::table('notifications')->where('notifiable_id', $admin->id)->pluck('id')->all();
 
         // Away when Simplify first looks at it: when and why is unknown, so nobody is told (as K-B109).
         $wings = 'away';
@@ -3277,7 +3278,7 @@ step('embed: a node that does not answer is one incident and one alert for all i
         if (count($posts) !== 1 || $posts[0]['method'] !== 'POST' || ! str_contains($said, $server->name) || ! str_contains($said, 'Third server')) {
             throw new RuntimeException('Discord was not told once with the servers: '.json_encode($posts));
         }
-        $note = (string) DB::table('notifications')->where('notifiable_id', $admin->id)->orderByDesc('created_at')->value('data');
+        $note = (string) DB::table('notifications')->where('notifiable_id', $admin->id)->whereNotIn('id', $earlier)->value('data');
         if ($bell() !== $told + 1 || ! str_contains($note, 'Secret-Falcon-7') || ! str_contains($note, 'Third server')) {
             throw new RuntimeException('the bell does not name the node once: '.($bell() - $told).' '.$note);
         }
