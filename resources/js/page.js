@@ -53,7 +53,9 @@
   /** Marks the main button, and folds away what has no place: `room` in pixels for all of them, at most `most` by name. */
   const arrange = (box, room, most, title) => {
     const list = all(box);
-    const main = list.findLast((el) => press(el).matches(MAIN) || el.dataset.psMain !== undefined);
+    // Without a Save or a New the page's own blue button is the main one (Go to the panel, after the setup).
+    const blue = list.filter((el) => press(el).matches('.fi-btn.fi-color-primary'));
+    const main = list.findLast((el) => press(el).matches(MAIN) || el.dataset.psMain !== undefined) || (blue.length === 1 ? blue[0] : undefined);
     const gap = parseFloat(getComputedStyle(box).columnGap) || 8;
     const others = list.filter((el) => el !== main);
     const fixed = [...box.children].filter((el) => !list.includes(el) && !el.matches('.ps-page-more, .ps-page-tools') && shown(el));
