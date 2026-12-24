@@ -897,6 +897,10 @@ step('the Admin page: an admin page has Simplify\'s header and the Admin menu, t
     if (! str_contains($plain->getContent(), 's-return') || ! str_contains($plain->getContent(), 'simplify_legacy=0')) {
         throw new RuntimeException('the legacy panel has no Back to Simplify button');
     }
+    // Without Simplify's menu the pages of Website stand in a row above the form (V72).
+    if (! str_contains($client->get(EmbedSettings::getUrl(panel: 'admin'))->getContent(), 'part=alerts')) {
+        throw new RuntimeException('the legacy panel has no way to the other pages of Website');
+    }
     $client->get($url.'?simplify_legacy=0');
     if (! str_contains($client->get($url)->getContent(), '<div x-persist="simplify-admin-side"')) {
         throw new RuntimeException('Back to Simplify does not bring the Admin page back');

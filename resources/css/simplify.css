@@ -1359,6 +1359,13 @@ html.ps-shell-menu :is(.s-settings-tabs, .s-settings-tabs .fi-sc-tabs) > .fi-tab
   display: none !important;
 }
 
+/* In the legacy panel on a computer the row wraps instead of scrolling sideways: more of them since V72. */
+@media (min-width: 768px) {
+  html:not(.ps-shell-menu) .s-settings-tabs:not(.fi-vertical) > .fi-tabs {
+    flex-wrap: wrap;
+  }
+}
+
 .s-settings-tabs {
   border: 0 !important;
   background: none !important;

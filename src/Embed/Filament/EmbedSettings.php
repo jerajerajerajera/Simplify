@@ -15,7 +15,9 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ViewField;
+use Filament\Navigation\NavigationItem;
 use Filament\Notifications\Notification;
+use Filament\Pages\Enums\SubNavigationPosition;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -40,6 +42,7 @@ use Simplify\Core\Overview\ServerGroups;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Services\Settings as SubdomainSettings;
 use Simplify\Core\Support\Assets;
+use Simplify\Core\Support\Legacy;
 use Simplify\Core\Support\MenuPath;
 use Simplify\Core\Support\Preferences;
 use Simplify\Core\WebApp\WebApp;
@@ -78,6 +81,23 @@ final class EmbedSettings extends FormPage
     public function getTitle(): string
     {
         return self::partLabel($this->part);
+    }
+
+    /**
+     * The legacy panel has no Simplify menu, so there the pages stand in a row above the form.
+     *
+     * @return list<NavigationItem>
+     */
+    public function getSubNavigation(): array
+    {
+        return Legacy::on() ? array_map(fn (string $part) => NavigationItem::make(self::partLabel($part))
+            ->url(self::getUrl(['part' => $part], panel: 'admin'))
+            ->isActiveWhen(fn () => $this->part === $part), self::PARTS) : [];
+    }
+
+    public static function getSubNavigationPosition(): SubNavigationPosition
+    {
+        return SubNavigationPosition::Top;
     }
 
     /** The code for a website is copied, not saved. */
