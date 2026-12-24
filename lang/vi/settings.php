@@ -8,7 +8,6 @@ return [
     'return' => 'Đến Simplify Panel',
     'saved' => 'Đã lưu cài đặt',
     'page_title' => 'Cài đặt Simplify',
-    'save_note' => 'Thay đổi áp dụng cho mọi người trên panel này sau khi lưu.',
     'profile' => [
         'support' => 'Liên kết hỗ trợ',
         'support_help' => 'Trang trợ giúp hoặc địa chỉ mailto:, hiện trong menu tài khoản của mọi người. Để trống thì không hiện gì.',

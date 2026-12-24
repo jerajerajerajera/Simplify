@@ -51,6 +51,7 @@ final class AutomaticSubdomains extends FormPage
         return $schema->statePath('data')->components([
             Section::make(__('simplify::subdomains.setup.title'))
                 ->description(fn () => __('simplify::subdomains.setup.intro', ['domain' => Settings::domain() ?: 'example.com']))
+                ->extraAttributes(['class' => 'ps-about'])
                 ->collapsible()
                 ->collapsed(fn () => Subdomains::ready())
                 ->schema([Text::make(fn () => self::steps())]),
@@ -106,10 +107,10 @@ final class AutomaticSubdomains extends FormPage
         ]);
     }
 
-    /** What is still missing, under the title, so it shows before the form. */
-    public function getSubheading(): string
+    /** What is still missing, under the title, so it shows before the form: in a box of its own (V73). */
+    public function getSubheading(): string|HtmlString
     {
-        return $this->readiness();
+        return Settings::missing() === [] ? $this->readiness() : new HtmlString('<span class="ps-about is-warn">'.svg('tabler-alert-triangle')->toHtml().'<span>'.e($this->readiness()).'</span></span>');
     }
 
     public function save(): void

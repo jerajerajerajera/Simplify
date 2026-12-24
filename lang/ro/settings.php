@@ -8,7 +8,6 @@ return [
     'return' => 'Mergeți la panoul Simplify',
     'saved' => 'Setări salvate',
     'page_title' => 'Setări Simplify',
-    'save_note' => 'Modificările se aplică tuturor celor de pe acest panou după salvare.',
     'profile' => [
         'support' => 'Link de asistență',
         'support_help' => 'O pagină de ajutor sau o adresă mailto:, afișată în meniul de cont al tuturor. Gol nu afișează nimic.',

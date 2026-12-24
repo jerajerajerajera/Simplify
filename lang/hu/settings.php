@@ -8,7 +8,6 @@ return [
     'return' => 'Ugrás a Simplify-panelre',
     'saved' => 'Beállítások mentve',
     'page_title' => 'Simplify-beállítások',
-    'save_note' => 'A módosítások mentés után a panel minden felhasználójára érvényesek.',
     'profile' => [
         'support' => 'Támogatási hivatkozás',
         'support_help' => 'Súgóoldal vagy mailto: cím, mindenki fiókmenüjében. Üresen semmi sem jelenik meg.',

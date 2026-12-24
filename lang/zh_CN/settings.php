@@ -8,7 +8,6 @@ return [
     'return' => '前往 Simplify 面板',
     'saved' => '设置已保存',
     'page_title' => 'Simplify 设置',
-    'save_note' => '保存后，更改将对此面板上的所有人生效。',
     'profile' => [
         'support' => '支持链接',
         'support_help' => '帮助页面或 mailto: 地址，显示在每个人的账户菜单中。留空则不显示。',

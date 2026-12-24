@@ -8,7 +8,6 @@ return [
     'return' => 'Aller au panel Simplify',
     'saved' => 'Paramètres enregistrés',
     'page_title' => 'Paramètres de Simplify',
-    'save_note' => 'Les modifications s’appliquent à tout le monde sur ce panel après l’enregistrement.',
     'profile' => [
         'support' => 'Lien d\'aide',
         'support_help' => 'Une page d\'aide ou une adresse mailto:, dans le menu du compte de chacun. Vide n\'affiche rien.',

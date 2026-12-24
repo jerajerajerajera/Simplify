@@ -8,7 +8,6 @@ return [
     'return' => 'Ke Panel Simplify',
     'saved' => 'Pengaturan disimpan',
     'page_title' => 'Pengaturan Simplify',
-    'save_note' => 'Perubahan berlaku untuk semua orang di panel ini setelah disimpan.',
     'profile' => [
         'support' => 'Tautan bantuan',
         'support_help' => 'Halaman bantuan atau alamat mailto:, ditampilkan di menu akun semua orang. Kosong tidak menampilkan apa pun.',

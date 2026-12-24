@@ -8,7 +8,6 @@ return [
     'return' => 'Zum Simplify-Panel',
     'saved' => 'Einstellungen gespeichert',
     'page_title' => 'Simplify-Einstellungen',
-    'save_note' => 'Änderungen gelten nach dem Speichern für alle auf diesem Panel.',
     'profile' => [
         'support' => 'Hilfelink',
         'support_help' => 'Eine Hilfeseite oder mailto:-Adresse, im Kontomenü aller. Leer zeigt nichts.',

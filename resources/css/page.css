@@ -1,0 +1,1241 @@
+/* One page style (V73, Jeroen 24-12): every page inside Simplify's frame looks the same, whether Pelican, Simplify, an
+   add-on or another plugin made it. html.ps-page (head.blade.php) is every admin, account and server page; the overview,
+   the legacy panel and popups keep their own. It only changes how a page looks: what stands where in a form is its
+   maker's choice. page.js marks what CSS cannot tell (data-ps-tool, data-ps-tile, data-ps-column, data-ps-room). */
+html.ps-page {
+  --ps-page-main: var(--primary-600, var(--ps-info));
+  --ps-page-pad: var(--ps-space-5);
+  --ps-page-label: calc(13.5px * var(--ps-text-scale, 1));
+  --ps-page-help: calc(12.5px * var(--ps-text-scale, 1));
+}
+
+/* ---------- The frame: menu and page are two cards beside each other ---------- */
+@media (min-width: 601px) {
+  html.ps-page.ps-shell:not(.ps-frame) {
+    --ps-page-foot: 64px;
+  }
+
+  html.ps-page.ps-shell:not(.ps-frame) body .fi-layout {
+    padding-bottom: var(--ps-page-foot);
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) body .fi-layout {
+    column-gap: 14px;
+  }
+
+  html.ps-page.ps-shell-menu .ps-admin-side > .ps-host-side {
+    box-sizing: border-box;
+    border: 1px solid var(--ps-line);
+    background: var(--ps-surface);
+  }
+
+  html.ps-page.ps-shell-menu .ps-admin-side .ps-host-side-scroll {
+    padding: 10px;
+  }
+
+  html.ps-page.ps-shell:not(.ps-frame) .fi-layout > .fi-main-ctn {
+    border-width: 1px;
+    border-style: solid;
+    background: var(--ps-surface) !important;
+  }
+
+  /* Everything that takes the page's background over scrolling content (the title's row) is the card's colour here. */
+  html.ps-page.ps-shell:not(.ps-frame) .fi-layout > .fi-main-ctn,
+  html.ps-page.ps-shell:not(.ps-frame) .fi-main .fi-header {
+    --s-bg: var(--ps-surface);
+  }
+
+  html.ps-page.ps-shell:not(.ps-frame) .fi-layout > .fi-main-ctn > .fi-main {
+    padding-inline: var(--ps-page-pad) !important;
+  }
+
+  html.ps-page.ps-shell:not(.ps-shell-menu, .ps-frame) .fi-layout > .fi-main-ctn > .fi-main {
+    padding-top: var(--ps-space-3) !important;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-layout > .fi-main-ctn > .fi-main {
+    padding-top: 60px !important;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-layout > .fi-main-ctn::before {
+    height: 60px;
+    margin-bottom: -60px;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header {
+    min-height: 60px;
+    margin-top: -60px !important;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header > .fi-header-actions-ctn {
+    min-height: 60px;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header:not(:has(.fi-header-actions-ctn :is(button, a)))::before {
+    height: 60px;
+  }
+
+  html.ps-page .ps-admin-side > .ps-admin-crumb {
+    max-width: var(--ps-crumb-max, 60%);
+    height: 60px;
+    margin-inline-start: calc(var(--ps-page-pad) - 5px);
+  }
+
+  /* Pelican's copyright line stands under the two cards, as it does on a server's pages. */
+  html.ps-page.ps-shell:not(.ps-frame) .fi-layout > .fi-main-ctn > :is(footer, [data-ps-footer]) {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 6px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 !important;
+  }
+}
+
+/* Phones: no cards, the page has the whole width. The main button and ⋯ stand on the breadcrumb's row. */
+@media (max-width: 600px) {
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-layout > :not([x-persist]) {
+    grid-row: 2 / 4;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-layout:not(:has(.ps-admin-side.menu-open)) > [x-persist="simplify-admin-side"] {
+    z-index: 12;
+    pointer-events: none;
+  }
+
+  html.ps-page.ps-shell-menu .ps-admin-side > * {
+    pointer-events: auto;
+  }
+
+  html.ps-page.ps-shell-menu .ps-admin-side > .ps-admin-crumb {
+    align-self: flex-start;
+    box-sizing: border-box;
+    max-width: var(--ps-crumb-max, 100%);
+    height: 48px;
+    padding-block: 0;
+  }
+
+  html.ps-page .ps-admin-crumb button {
+    max-width: none;
+  }
+
+  html.ps-page .fi-main .fi-ta-header-toolbar > .fi-ta-actions > [data-ps-tool="main"] {
+    order: -1 !important;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-layout > .fi-main-ctn > .fi-main {
+    padding-top: 48px !important;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header {
+    position: sticky;
+    top: 0;
+    z-index: 11;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 48px;
+    margin-top: -48px !important;
+    gap: 0;
+    background: var(--s-bg);
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header > div:first-child:not(.fi-header-actions-ctn) {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header > .fi-header-actions-ctn {
+    align-self: flex-start;
+    justify-content: flex-end;
+    width: auto;
+    min-height: 48px;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 0;
+  }
+
+  /* The maintenance bar and Pelican's alert banner come under the title's row here too (K-B130, K-B171). */
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar, > #alert-banner-container > .fi-callout) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar, > #alert-banner-container > .fi-callout) > .fi-page-header-main-ctn {
+    display: contents;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-page:has(> .ps-maintenance-bar, > #alert-banner-container > .fi-callout) .fi-header {
+    order: -2;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-page > :is(.ps-maintenance-bar, #alert-banner-container) {
+    order: -1;
+    margin-block: 0 !important;
+  }
+
+  /* An account page has its title and its buttons on one row, and so has a page of a server. */
+  html.ps-page.ps-page.ps-page body:not(:has(.ps-admin-crumb, .ps-server-top.is-console)) .fi-main .fi-header:not(:has(.fi-breadcrumbs-item + .fi-breadcrumbs-item)) {
+    position: static !important;
+    display: flex !important;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    min-height: 48px;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+  }
+
+  html.ps-page body:not(:has(.ps-admin-crumb, .ps-server-top.is-console)) .fi-main :is(.fi-page-header-main-ctn, .fi-page-content) {
+    row-gap: 8px;
+  }
+
+  html.ps-page body:has(.ps-server-top) .fi-main .fi-ta-ctn:not(.fi-modal *) {
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  html.ps-page body:has(.ps-server-top) .fi-main .fi-ta-header-toolbar {
+    padding-inline: 0;
+  }
+
+  html.ps-page body:not(:has(.ps-admin-crumb)) .fi-main .fi-header > .fi-header-actions-ctn {
+    width: auto;
+    margin: 0;
+    margin-inline-start: auto;
+  }
+
+  html.ps-page.ps-page.ps-page body:has(.ps-server-top) .fi-main .fi-header .fi-header-heading {
+    display: block !important;
+    font: 650 var(--ps-text-lg)/1.3 var(--ps-font);
+  }
+
+  html.ps-page.ps-page.ps-page body:has(.ps-server-top) .fi-main .fi-page-content .fi-section > .fi-section-header {
+    padding-inline-end: 0 !important;
+  }
+
+  html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header > .fi-header-actions-ctn .fi-ac {
+    flex-wrap: nowrap;
+  }
+}
+
+/* The breadcrumb gives way in steps when there is little room beside the buttons (page.js). */
+html.ps-page .ps-admin-crumb[data-ps-room] > .ps-admin-crumb-group:not(.is-last) > span,
+html.ps-page .ps-admin-crumb[data-ps-room="last"] > .ps-admin-crumb-part:not(:last-of-type) {
+  display: none;
+}
+
+/* A small arrow in the menu at the page that is open. */
+@media (min-width: 601px) {
+  html.ps-page :is(.ps-server-menu, .ps-admin-side) :is(.ps-widget, .ps-host-leaf, .ps-host-group-head)[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 7px);
+    inset-inline-end: 3px;
+    width: 14px;
+    height: 14px;
+    background: var(--ps-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  html.ps-page :is(.ps-server-menu, .ps-admin-side) :is(.ps-widget, .ps-host-leaf, .ps-host-group-head)[aria-current="page"] {
+    position: relative;
+  }
+
+  html.ps-page :is(.ps-server-menu, .ps-admin-side) [aria-current="page"] > :is(.ps-menu-count, .ps-menu-dot, .ps-host-ours) {
+    margin-inline-end: 10px;
+  }
+
+  html.ps-page[dir="rtl"] :is(.ps-server-menu, .ps-admin-side) [aria-current="page"]::after {
+    scale: -1 1;
+  }
+
+  html.ps-page .ps-admin-side :is(.ps-host-leaf, .ps-host-group-head)[aria-current="page"] {
+    background: var(--ps-raised);
+    font-weight: 600;
+  }
+}
+
+/* ---------- Buttons: by name, one main button, the rest quiet ---------- */
+html.ps-page .fi-main :is(.fi-header .fi-ac, .fi-ta-header-toolbar > .fi-ta-actions) {
+  gap: var(--ps-space-2) !important;
+}
+
+html.ps-page .fi-main .ps-page-tools {
+  display: contents;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) :is(.fi-icon-btn, .fi-btn):not(.fi-dropdown-panel *, .fi-modal *, .ps-page-more) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto !important;
+  height: 36px !important;
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0 13px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  outline: 0;
+  box-shadow: none !important;
+  font: 550 var(--ps-page-label)/1.2 var(--ps-font);
+  white-space: nowrap;
+}
+
+/* The name of a button that Pelican shows as an icon only (its aria-label). A dropdown keeps its icon. */
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) :is(.fi-icon-btn, .fi-btn)[aria-label]:not(.fi-dropdown *, .fi-modal *, .ps-page-more)::after {
+  content: attr(aria-label);
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) .fi-dropdown-trigger .fi-icon-btn {
+  width: 36px !important;
+  padding: 0 !important;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) .fi-icon-btn:has(+ .fi-btn[class*="fi-labeled-from-"]) {
+  display: none !important;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) .fi-btn[class*="fi-labeled-from-"] {
+  display: inline-flex !important;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) :is(.fi-icon-btn, .fi-btn):not(.fi-dropdown-panel *, .fi-modal *) :is(svg, .fi-icon) {
+  flex: none;
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--ps-muted) !important;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) :is(.fi-icon-btn, .fi-btn):not(:disabled, .fi-dropdown-panel *, .fi-modal *, [data-ps-tool="main"]):hover {
+  border-color: var(--ps-line-strong) !important;
+  background: var(--ps-raised) !important;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) .fi-icon-btn:not(.fi-dropdown-panel *, .fi-modal *, .ps-page-more, :hover, [data-ps-tool="main"]) {
+  border-color: var(--ps-line) !important;
+  background: var(--ps-field) !important;
+  color: var(--ps-ink) !important;
+}
+
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) .fi-icon-btn:not(.fi-dropdown-panel *, .fi-modal *, .ps-page-more) {
+  border-radius: var(--ps-radius-btn) !important;
+}
+
+/* The main button: Save, Create, New … (page.js marks it; until then the same buttons are read from what they do). */
+html.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) :is(.fi-icon-btn, .fi-btn):is([data-ps-tool="main"], [data-ps-tool="main"] > *, [wire\:click="save"]:not([data-ps-tool]), [wire\:click="create"]:not([data-ps-tool]), .s-save-button:not([data-ps-tool])):not(.fi-dropdown-panel *, .fi-modal *) {
+  order: 9;
+}
+
+html.ps-page.ps-page .fi-main :is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) .fi-icon-btn:is([data-ps-tool="main"], [data-ps-tool="main"] > *, [wire\:click="save"]:not([data-ps-tool]), [wire\:click="create"]:not([data-ps-tool]), .s-save-button:not([data-ps-tool])):not(.fi-dropdown-panel *, .fi-modal *) {
+  border-color: transparent !important;
+  background: var(--ps-page-main) !important;
+  color: #fff !important;
+}
+
+html.ps-page.ps-page.ps-page .fi-main .fi-page [data-ps-tool="main"] :is(svg, .fi-icon):not(.fi-modal *) {
+  color: inherit !important;
+}
+
+html.ps-page .fi-main :is([data-ps-tool="main"], [data-ps-tool="main"] > *):is([wire\:click="save"], [wire\:click="create"], .s-save-button) > :is(svg, .fi-icon):not(.fi-loading-indicator) {
+  display: none;
+}
+
+html.ps-page .fi-main [data-ps-tool="main"]:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Folded away behind ⋯: out of sight and out of reach, but still there to press and to measure. */
+html.ps-page .fi-main [data-ps-tool="folded"] {
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted] > :is(a, button, div):not(.fi-dropdown, .fi-modal, .ps-page-more, [x-show="getSelectedRecordsCount()"]) {
+  display: none !important;
+}
+
+html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted]:not(:has(> .fi-dropdown, > [x-show="getSelectedRecordsCount()"])),
+html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted] > .ps-page-more {
+  display: none !important;
+}
+
+html.ps-page .fi-main .ps-page-more {
+  display: inline-grid;
+  flex: none;
+  order: 8;
+  place-items: center;
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ps-line) !important;
+  border-radius: var(--ps-radius-btn) !important;
+  background: var(--ps-field) !important;
+  color: var(--ps-muted) !important;
+  cursor: pointer;
+}
+
+html.ps-page .fi-main .ps-page-more:hover {
+  background: var(--ps-raised) !important;
+  color: var(--ps-ink) !important;
+}
+
+html.ps-page .ps-page-more svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* Buttons inside a page (Test, Add …) are quiet too: the one colour is for the main button. */
+html.ps-page .fi-main .fi-page-content .fi-btn:not(.fi-fo-toggle-buttons *, .fi-ta-header-toolbar *, .fi-ta-row *, .fi-modal *, .fi-dropdown-panel *, .fi-sc-wizard-footer *, .ps *) {
+  border-width: 1px;
+  border-style: solid;
+  outline: 0;
+  box-shadow: none;
+}
+
+/* A button under a field that Pelican shows as an icon only (Test, Send test mail) says what it does. */
+html.ps-page .fi-main .fi-page-content .fi-sc-actions .fi-icon-btn[aria-label]:not(.fi-modal *, .fi-dropdown *, .fi-fo-field-label-ctn *, .fi-input-wrp *, .fi-section-header *, .fi-ta *, .ps *) {
+  display: inline-flex;
+  gap: 7px;
+  width: auto;
+  height: 36px;
+  margin: 0;
+  padding: 0 13px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-btn);
+  background: var(--ps-field);
+  color: var(--ps-ink);
+  font: 550 var(--ps-page-label)/1.2 var(--ps-font);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-sc-actions .fi-icon-btn[aria-label]:not(.fi-modal *, .fi-dropdown *, .fi-fo-field-label-ctn *, .fi-input-wrp *, .fi-section-header *, .fi-ta *, .ps *)::after {
+  content: attr(aria-label);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-sc-actions .fi-icon-btn .fi-icon {
+  width: 16px;
+  height: 16px;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-btn:not(.fi-modal *, .ps *) > :is(svg, .fi-icon) {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Tabs: words on one line ---------- */
+html.ps-page .fi-main :is(.fi-tabs:not(.fi-modal *), .ps-page-tabs) {
+  display: flex;
+  justify-content: flex-start;
+  gap: 22px;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 18px;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 0;
+  border-bottom: 1px solid var(--ps-line);
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.ps-page .fi-main :is(.fi-tabs:not(.fi-modal *) .fi-tabs-item, .ps-page-tabs > a) {
+  flex: none;
+  width: auto;
+  min-height: 0;
+  height: 38px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ps-muted);
+  font: 500 var(--ps-text)/1.2 var(--ps-font);
+}
+
+html.ps-page .fi-main .fi-sc-tabs-tablist:not(.fi-modal *) {
+  gap: 22px;
+}
+
+html.ps-page .fi-main .fi-tabs-item:not(.fi-modal *) :is(.fi-tabs-item-label, .fi-badge) {
+  color: inherit;
+}
+
+html.ps-page .fi-main .fi-tabs-item:not(.fi-modal *) > :is(svg, .fi-icon) {
+  display: none;
+}
+
+html.ps-page .fi-main :is(.fi-tabs-item:not(.fi-modal *):hover, .ps-page-tabs > a:hover) {
+  color: var(--ps-ink);
+}
+
+html.ps-page .fi-main :is(.fi-tabs-item.fi-active:not(.fi-modal *), .ps-page-tabs > a[aria-current="page"]) {
+  border-bottom-color: var(--ps-ink);
+  background: none;
+  box-shadow: none;
+  color: var(--ps-ink);
+}
+
+html.ps-page .fi-main :is(.fi-sc-tabs, .fi-sc-tabs-tab):not(.fi-modal *) {
+  padding: 0 !important;
+}
+
+/* ---------- Groups: a heading with a thin line, no box in a box ---------- */
+html.ps-page .fi-main .fi-page-content .fi-section:not(.fi-modal *, .fi-wi *, .ps *) {
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section:not(.fi-modal *, .fi-wi *, .ps *) > .fi-section-header {
+  align-items: center;
+  min-height: 0;
+  padding: 0 0 10px !important;
+  border: 0;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section:not(.fi-modal *, .fi-wi *, .ps *) > .fi-section-header > .fi-icon {
+  display: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section-header-heading:not(.fi-modal *, .fi-wi *) {
+  font: 600 var(--ps-text-md)/1.35 var(--ps-font);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section-header-description:not(.fi-modal *, .fi-wi *) {
+  max-width: 92ch;
+  margin-top: 2px;
+  color: var(--ps-muted);
+  font-size: calc(13px * var(--ps-text-scale, 1));
+  line-height: 1.4;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section:not(.fi-modal *, .fi-wi *, .ps *) > .fi-section-content-ctn {
+  border: 0;
+  border-top: 1px solid var(--ps-line);
+  border-radius: 0;
+  background: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section:not(.fi-modal *, .fi-wi *, .ps *) > .fi-section-content-ctn > .fi-section-content {
+  padding: var(--ps-space-4) 0 0 !important;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section:not(:has(> .fi-section-header)) > .fi-section-content-ctn {
+  border-top: 0;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fieldset:not(.fi-modal *) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fieldset:not(.fi-modal *) > legend {
+  float: inline-start;
+  width: 100%;
+  margin: 0 0 var(--ps-space-4);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--ps-line);
+  font: 600 var(--ps-text-md)/1.35 var(--ps-font);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fieldset:not(.fi-modal *) > legend + * {
+  clear: both;
+}
+
+/* ---------- Groups that are only a name: tiles while there is room for two, else one list (page.js) ---------- */
+html.ps-page .fi-main [data-ps-tiles] {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-auto-flow: row dense;
+  gap: 0 10px;
+}
+
+html.ps-page .fi-main [data-ps-tiles] > * {
+  grid-column: 1 / -1 !important;
+  min-width: 0;
+  margin-bottom: var(--ps-page-pad);
+}
+
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile] {
+  margin-bottom: 10px;
+}
+
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile="4"] { grid-column: span 3 !important; }
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile="3"] { grid-column: span 4 !important; }
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile="2"] { grid-column: span 6 !important; }
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile]:not([data-ps-tile^="list"]):has(.fi-section.fi-collapsible:not(.fi-collapsed)) { grid-column: 1 / -1 !important; }
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile^="list"] { margin-bottom: 0; }
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile$="last"] { margin-bottom: var(--ps-page-pad); }
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile]:not([data-ps-tile^="list"]) > .fi-sc-component,
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile]:not([data-ps-tile^="list"]) > .fi-sc-component > .fi-sc-section,
+html.ps-page .fi-main [data-ps-tiles] > [data-ps-tile]:not([data-ps-tile^="list"]) > .fi-sc-component > .fi-sc-section > .fi-section { height: 100%; }
+
+html.ps-page.ps-page .fi-main .fi-page-content [data-ps-tile] > .fi-sc-component > .fi-sc-section > .fi-section.fi-collapsible {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--ps-line) !important;
+  border-radius: var(--ps-radius-card) !important;
+  background: var(--ps-field) !important;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content [data-ps-tile^="list"] > .fi-sc-component > .fi-sc-section > .fi-section.fi-collapsible {
+  border-top-width: 0 !important;
+  border-radius: 0 !important;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content [data-ps-tile*="first"] > .fi-sc-component > .fi-sc-section > .fi-section.fi-collapsible {
+  border-top-width: 1px !important;
+  border-start-start-radius: var(--ps-radius-card) !important;
+  border-start-end-radius: var(--ps-radius-card) !important;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content [data-ps-tile$="last"] > .fi-sc-component > .fi-sc-section > .fi-section.fi-collapsible {
+  border-end-start-radius: var(--ps-radius-card) !important;
+  border-end-end-radius: var(--ps-radius-card) !important;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content :is([data-ps-tile] > .fi-sc-component > .fi-sc-section > .fi-section > .fi-section-header, .ps-page-measure) {
+  flex-wrap: nowrap;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 12px 16px !important;
+  cursor: pointer;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content :is([data-ps-tile] > .fi-sc-component > .fi-sc-section > .fi-section > .fi-section-header, .ps-page-measure) > .fi-icon {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ps-ink);
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content :is([data-ps-tile] > .fi-sc-component > .fi-sc-section > .fi-section > .fi-section-header, .ps-page-measure) .fi-section-header-heading {
+  font: 550 var(--ps-text)/1.35 var(--ps-font);
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content [data-ps-tile] > .fi-sc-component > .fi-sc-section > .fi-section > .fi-section-content-ctn > .fi-section-content {
+  padding: 14px 16px 16px !important;
+}
+
+html.ps-page .fi-main .fi-section-header.ps-page-measure {
+  position: absolute !important;
+  visibility: hidden;
+  width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap;
+}
+
+html.ps-page .fi-main .ps-page-measure * {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+
+/* A count beside a group's name is a quiet number. */
+html.ps-page .fi-main .fi-page-content .fi-section-header .fi-badge:not(.fi-modal *) {
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ps-muted);
+}
+
+/* ---------- Fields: the name above, the help under it, quiet icons ---------- */
+html.ps-page .fi-main .fi-page-content .fi-fo-field-label-content:not(.fi-modal *) {
+  font-size: var(--ps-page-label);
+  font-weight: 550;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-field:not(.fi-modal *, .ps *) :is(.fi-sc-text, .fi-fo-field-content-col > .fi-sc p) {
+  color: var(--ps-muted);
+  font-size: var(--ps-page-help);
+  line-height: 1.45;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-field-label-ctn:not(.fi-modal *) {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 10px;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-field-label-ctn:not(.fi-modal *) > .fi-sc {
+  flex: none;
+  width: auto;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-field-label-ctn:not(.fi-modal *) :is(.fi-link, .fi-ac-link-action) {
+  color: var(--ps-muted);
+  font-size: var(--ps-page-help);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-field-label-ctn:not(.fi-modal *) .fi-link > .fi-icon {
+  width: 15px;
+  height: 15px;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-field-label-required-mark:not(.fi-modal *) {
+  color: var(--ps-muted);
+}
+
+html.ps-page .fi-main .fi-page-content :is(.fi-fo-field-label-ctn, .fi-input-wrp, .fi-sc-actions) :is(.fi-icon, .fi-icon-btn):not(.fi-modal *, .fi-toggle *, .ps *) {
+  color: var(--ps-muted);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-input-wrp:not(.fi-modal *, .fi-ta-row *, .ps *) {
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--ps-line);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-input-wrp:not(.fi-modal *, .fi-ta-row *, .ps *, .fi-invalid):focus-within {
+  box-shadow: 0 0 0 2px var(--ps-page-main);
+}
+
+/* Under each other in one column, a short value does not need the whole width. */
+html.ps-page .fi-main [data-ps-column] .fi-fo-field:not(.fi-fo-repeater *, .fi-ta *, .fi-modal *) :is(.fi-input-wrp:not(.fi-fo-textarea), .fi-fo-tags-input):not(.fi-ta *) {
+  max-width: 560px;
+}
+
+/* A choice out of a few words: one neutral bar, the chosen word lifted. */
+html.ps-page .fi-main .fi-page-content .fi-fo-toggle-buttons:not(.fi-modal *, .fi-fo-toggle-buttons-btn-ctn *) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: start;
+  justify-self: start;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-field);
+  background: var(--ps-field);
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-toggle-buttons:not(.fi-modal *) .fi-btn {
+  min-height: 0;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--ps-radius-field) - 3px);
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ps-muted);
+  font-size: calc(13px * var(--ps-text-scale, 1));
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-toggle-buttons:not(.fi-modal *) .fi-btn .fi-icon {
+  display: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-fo-toggle-buttons:not(.fi-modal *) input:checked + .fi-btn {
+  border-color: var(--ps-line-strong);
+  background: var(--ps-raised);
+  color: var(--ps-ink);
+}
+
+html.ps-page .fi-main .fi-toggle:not(.fi-modal *).fi-toggle-off {
+  background: var(--ps-line-strong);
+}
+
+html.ps-page .fi-main .fi-toggle:not(.fi-modal *).fi-toggle-on {
+  background: var(--ps-page-main);
+}
+
+html.ps-page .fi-main .fi-toggle:not(.fi-modal *) .fi-icon {
+  display: none;
+}
+
+html.ps-page .fi-main .s-chips .s-chip:has(input:checked) {
+  border-color: var(--ps-line-strong);
+  background: var(--ps-raised);
+  box-shadow: none;
+  color: var(--ps-ink);
+}
+
+/* ---------- Lists: tools, column titles, quiet lines ---------- */
+/* In Admin the search starts the row and the sorting ends it; the list's buttons stand beside the title. On a server's
+   page the buttons start the row, the main one first, and the search ends it. */
+@media (min-width: 601px) {
+  html.ps-page.ps-shell .fi-main .fi-ta:not(.fi-modal *) :is(.fi-ta-header-toolbar, .fi-ta-header) {
+    padding-inline: 0 !important;
+  }
+
+  html.ps-page.ps-shell .fi-main .fi-ta:not(.fi-modal *) .fi-ta-header-toolbar {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  html.ps-page.ps-shell:not(.ps-frame) .fi-main .fi-ta:not(.fi-modal *) .fi-ta-header-toolbar > :has(.fi-ta-search-field) {
+    flex: 1 1 0;
+    flex-direction: row-reverse;
+    order: -1;
+    justify-content: flex-end;
+    margin-inline-start: 0;
+  }
+
+  html.ps-page.ps-shell .fi-main .fi-ta:not(.fi-modal *) .fi-ta-search-field {
+    flex: 0 1 260px;
+  }
+
+  html.ps-page.ps-shell .fi-main .fi-ta:not(.fi-modal *) .fi-ta-header-toolbar > .s-sort {
+    order: 5;
+    margin-inline-start: auto;
+  }
+
+  html.ps-page:not(.ps-shell) .fi-main .fi-ta-header-toolbar > .fi-ta-actions > [data-ps-tool="main"] {
+    order: -1 !important;
+  }
+}
+
+html.ps-page .fi-main .fi-ta-row .fi-ta-icon .fi-icon {
+  color: var(--ps-muted);
+}
+
+html.ps-page .fi-main .fi-ta :is(thead, thead tr) {
+  background: none !important;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-badge:not(.fi-modal *, .ps *, .fi-tabs *, .fi-section-header *, .fi-icon-btn *) {
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  font-size: calc(13px * var(--ps-text-scale, 1));
+  font-weight: 450;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-badge:not(.fi-modal *, .ps *) > .fi-icon {
+  display: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-badge.fi-color:not(.fi-modal *, .ps *, .fi-tabs *, .fi-section-header *, .fi-icon-btn *)::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ps-page-dot, var(--ps-info));
+}
+
+html.ps-page .fi-main .fi-badge.fi-color-success { --ps-page-dot: var(--ps-ok); }
+html.ps-page .fi-main .fi-badge.fi-color-warning { --ps-page-dot: var(--ps-warn); }
+html.ps-page .fi-main .fi-badge.fi-color-danger { --ps-page-dot: var(--ps-danger); }
+html.ps-page .fi-main .fi-badge.fi-color-gray { --ps-page-dot: var(--ps-muted); }
+
+html.ps-page .fi-main .fi-ta-row .fi-ta-actions .fi-icon-btn:not(:hover, .ps-row-main) {
+  color: var(--ps-muted) !important;
+}
+
+html.ps-page .fi-main .fi-ta-group-header {
+  padding-block: 4px;
+  background: none;
+}
+
+/* An empty list says so; column titles over nothing go. */
+html.ps-page.ps-page body .fi-main .fi-ta:has(.fi-ta-empty-state) .fi-ta-table {
+  display: none;
+}
+
+html.ps-page .fi-main .fi-ta-empty-state-icon-bg {
+  background: none;
+}
+
+html.ps-page .fi-main .fi-ta-empty-state-heading {
+  font: 550 var(--ps-text)/1.4 var(--ps-font);
+}
+
+html.ps-page .fi-main .fi-ta-filter-indicators {
+  padding-inline: 0;
+  background: none;
+}
+
+/* The filter says what it is. */
+html.ps-page .fi-main .fi-ta-filters-dropdown > .fi-dropdown-trigger > .fi-icon-btn {
+  display: inline-flex;
+  gap: 7px;
+  width: auto !important;
+  padding: 0 13px !important;
+  font: 550 var(--ps-page-label)/1.2 var(--ps-font);
+}
+
+html.ps-page .fi-main .fi-ta-filters-dropdown > .fi-dropdown-trigger > .fi-icon-btn::after {
+  content: attr(aria-label);
+}
+
+html.ps-page .fi-main .fi-ta-filters-dropdown > .fi-dropdown-trigger .fi-icon-btn-badge-ctn {
+  display: none;
+}
+
+/* ---------- What explains the page is no setting: a box of its own at the top, with an i ---------- */
+html.ps-page .fi-main :is(.ps-about, .fi-page > div > .fi-callout:not(.ps *)) {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 var(--ps-page-pad);
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--ps-radius-card);
+  outline: 0;
+  background: color-mix(in srgb, var(--ps-about, var(--ps-info)) 10%, transparent);
+  box-shadow: none;
+  color: var(--ps-ink);
+  font: 400 calc(13px * var(--ps-text-scale, 1))/1.55 var(--ps-font);
+}
+
+.ps-about > svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--ps-about, var(--ps-info)); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ps-about > :is(div, span) { min-width: 0; max-width: 88ch; }
+.ps-about.is-warn { --ps-about: var(--ps-warn); }
+.ps-about :is(p, ol, ul) { margin: 0; }
+.ps-about p + p { margin-top: var(--ps-space-2); }
+.ps-about :is(ol, ul) { margin-top: var(--ps-space-1); padding-inline-start: 18px; list-style: decimal; }
+.ps-about li + li { margin-top: var(--ps-space-1); }
+.ps-about a { color: inherit; text-decoration: underline; }
+.ps-about summary { cursor: pointer; font-weight: 600; }
+
+/* A group that only explains (How to set it up) is that box too, and opens in it. */
+html.ps-page.ps-page.ps-page .fi-main .fi-page-content .fi-sc-section.ps-about {
+  display: block;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content .ps-about > .fi-section > .fi-section-header {
+  padding: 0 !important;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content .ps-about > .fi-section > .fi-section-content-ctn {
+  border-top: 0;
+}
+
+html.ps-page.ps-page .fi-main .fi-page-content .ps-about > .fi-section > .fi-section-content-ctn > .fi-section-content {
+  padding-top: 10px !important;
+}
+
+html.ps-page .fi-main .fi-header-subheading:has(> .ps-about) {
+  max-width: none;
+}
+
+html.ps-page .fi-main .fi-header-subheading > .ps-about {
+  margin: 0;
+}
+
+/* The same box for a sentence that Pelican, an add-on or another plugin puts over its page (page.js, data-ps-about). */
+html.ps-page .fi-main [data-ps-about="box"]:is(.fi-ta-header, .fi-header-subheading),
+html.ps-page .fi-main .fi-section[data-ps-about="box"] > .fi-section-header {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: none;
+  margin: 0 0 var(--ps-page-pad) !important;
+  padding: 12px 16px !important;
+  border: 0;
+  border-radius: var(--ps-radius-card);
+  background: color-mix(in srgb, var(--ps-info) 10%, transparent) !important;
+  color: var(--ps-ink);
+  font: 400 calc(13px * var(--ps-text-scale, 1))/1.55 var(--ps-font);
+}
+
+html.ps-page .fi-main [data-ps-about="box"]:is(.fi-ta-header, .fi-header-subheading)::before,
+html.ps-page .fi-main .fi-section[data-ps-about="box"] > .fi-section-header::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--ps-info);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 8h.01M11 12h1v4h1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.ps-page .fi-main [data-ps-about="box"] :is(.fi-ta-header-description, .fi-section-header-description) {
+  max-width: 88ch;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+html.ps-page .fi-main .fi-section[data-ps-about] > .fi-section-header .fi-section-header-heading,
+html.ps-page .fi-main .fi-section[data-ps-about="none"] > .fi-section-header:not(:has(button, a)) {
+  display: none;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section[data-ps-about]:not(.fi-modal *) > .fi-section-content-ctn {
+  border-top: 0 !important;
+}
+
+html.ps-page .fi-main .fi-page-content .fi-section[data-ps-about]:not(.fi-modal *) > .fi-section-content-ctn > .fi-section-content {
+  padding-top: 0 !important;
+}
+
+@media (min-width: 601px) {
+  /* Under the title's row, from the page's edge: the row itself keeps the breadcrumb's width free. */
+  html.ps-page.ps-shell-menu .fi-main .fi-header > div:has(> .fi-header-subheading[data-ps-about]) {
+    flex: none;
+    width: calc(100% + var(--ps-crumb-w, 0px) + 16px);
+    max-width: none;
+    margin-inline-start: calc(-1 * (var(--ps-crumb-w, 0px) + 16px));
+  }
+}
+
+html.ps-page.ps-shell:not(.ps-shell-menu) .fi-main .fi-header > div:has(> .fi-header-subheading[data-ps-about]) {
+  flex: 1 1 0;
+  max-width: none;
+}
+
+html.ps-page .fi-main [data-ps-about="line"]:is(.fi-ta-header, .fi-header-subheading) {
+  margin: 0;
+  padding: 0 0 12px !important;
+  border: 0;
+  color: var(--ps-muted);
+  font: 400 calc(13px * var(--ps-text-scale, 1))/1.5 var(--ps-font);
+}
+
+/* ---------- A server's pages: one card, its bar on top, lines from edge to edge ---------- */
+@media (min-width: 601px) {
+  html.ps-page.ps-fit body:has(.ps-server-top) .fi-page {
+    position: relative;
+  }
+
+  html.ps-page.ps-fit body:has(.ps-server-top) .fi-page > .ps-page-tabs {
+    box-sizing: border-box;
+    flex: none;
+    margin: 0;
+    padding: 12px 18px 0;
+  }
+
+  /* The page's buttons: in the row of its tabs, else on the first line of the page. */
+  html.ps-page.ps-page.ps-fit body:has(.ps-server-top) .fi-main .fi-page .fi-page-header-main-ctn > .fi-header:not(:has(.fi-breadcrumbs-item + .fi-breadcrumbs-item)) {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 18px;
+    z-index: 3;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    background: var(--ps-surface);
+  }
+
+  html.ps-page.ps-page.ps-fit body:has(.ps-server-top) .fi-main .fi-page-header-main-ctn {
+    position: static;
+  }
+
+  html.ps-page.ps-page.ps-fit body:has(.ps-server-top) .fi-main .fi-page:not(:has(> .ps-page-tabs)) .fi-header:not(:has([data-ps-lifted])) ~ .fi-page-main .fi-page-content .fi-section:not(.fi-section .fi-section):not(.fi-grid-col ~ .fi-grid-col *) > .fi-section-header {
+    padding-inline-end: calc(var(--ps-head-w, 0px) + 16px) !important;
+  }
+
+  html.ps-page.ps-page.ps-fit body:has(.ps-server-top) .fi-main .fi-resource-list-records-page .fi-ta-header-toolbar {
+    padding-inline: 18px !important;
+  }
+
+  html.ps-page.ps-page.ps-fit body:has(.ps-server-top) .fi-main .fi-ta-header[data-ps-about="box"] {
+    margin: 14px 18px 4px !important;
+  }
+}
+
+@media (min-width: 601px) { html.ps-page.ps-page.ps-page body .fi-main .fi-header:has([data-ps-lifted]):not(:has(.fi-breadcrumbs-item + .fi-breadcrumbs-item)) {
+  display: none !important;
+} }
+
+html.ps-page.ps-fit body:has(.ps-server-top:not(.is-console)) .fi-main .fi-page-content:not(:has(> .fi-ta, > .relative > .fi-ta, > .fi-sc > .fi-grid-col > .fi-sc-component > .fi-ta)) {
+  padding: var(--ps-space-4) 18px;
+}
+
+/* ---------- Health: one quiet list, colour only where something is wrong ---------- */
+/* The card has no box of its own, so its lines start where the page's other groups start. */
+html.ps-page.ps-page .fi-main .fi-page-content .s-card.s-health {
+  padding-inline: 0;
+}
+
+html.ps-page .s-health .s-health-list:has(> .s-health-row) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+html.ps-page .s-health .s-health-list > .s-health-row {
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--ps-line);
+  background: none;
+}
+
+html.ps-page .s-health .s-health-row .s-health-icon {
+  border: 0;
+  background: none;
+}
+
+html.ps-page .s-health .s-health-row:not(.is-warn, .is-bad) .s-health-icon {
+  color: var(--ps-muted);
+}
+
+html.ps-page .s-health .s-health-pill {
+  padding: 0;
+}
+
+/* The ⋯ menu under a button needs no title: it hangs from the page or the list it belongs to. */
+.ps-row-sheet.is-menu .ps-dropdown { position: fixed; }
+.ps-row-sheet.is-menu .ps-dropdown-title { display: none; }
+
+/* Phones: the search has its row to itself, from edge to edge. */
+@media (max-width: 600px) {
+  html.ps-page .fi-main .fi-ta-header-toolbar:not(.fi-modal *) > :has(> .fi-ta-search-field) {
+    flex: 1 1 auto;
+  }
+
+  html.ps-page .fi-main .fi-ta-header-toolbar:not(.fi-modal *) .fi-ta-search-field {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Several forms or groups of add-ons under each other keep the same room between them as the groups of one form. */
+html.ps-page .fi-main .s-addons > * + *,
+html.ps-page .fi-main .s-connections > :has(.fi-section) + * {
+  margin-top: 28px;
+}
+
+/* Account pages have no breadcrumb: their name is as large as a breadcrumb's, on one line with the buttons. */
+@media (min-width: 601px) {
+  html.ps-page.ps-shell:not(.ps-shell-menu, .ps-frame) .fi-main .fi-page-header-main-ctn {
+    row-gap: var(--ps-space-4);
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  html.ps-page.ps-shell:not(.ps-shell-menu) .fi-main .fi-page-header-main-ctn {
+    padding-top: 4px;
+  }
+
+  html.ps-page.ps-page.ps-page.ps-shell:not(.ps-shell-menu) body:not(:has(.ps-server-top)) .fi-main .fi-header.fi-header {
+    position: relative !important;
+  }
+}
+
+html.ps-page.ps-shell:not(.ps-shell-menu) .fi-main .fi-header {
+  position: relative;
+  min-height: 36px;
+}
+
+html.ps-page.ps-shell:not(.ps-shell-menu) .fi-main .fi-header .fi-header-heading {
+  font-size: calc(18px * var(--ps-text-scale, 1));
+  line-height: 36px;
+}
+
+html.ps-page.ps-shell:not(.ps-shell-menu) .fi-main .fi-header:has(.fi-header-subheading) .fi-header-heading {
+  margin-bottom: 10px;
+}
+
+html.ps-page.ps-shell:not(.ps-shell-menu) .fi-main .fi-header:has(.fi-header-subheading) > .fi-header-actions-ctn {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  min-height: 0;
+}
+
+/* ---------- Colours and corners that a theme's own CSS may set by the plain class ---------- */
+/* :where() keeps these as light as one class, so `.fi-btn { border-radius: 0 }` in Themes › Developer still wins (its
+   CSS comes after this file); Filament's own rules are in a layer and lose either way. */
+:where(html.ps-page.ps-shell:not(.ps-frame) .fi-layout) > .fi-main-ctn {
+  border-color: var(--ps-line);
+}
+
+@media (min-width: 601px) {
+  :where(html.ps-page.ps-shell:not(.ps-frame) .fi-layout) > .fi-main-ctn {
+    border-radius: var(--ps-radius-card);
+  }
+
+  :where(html.ps-page.ps-shell-menu .ps-admin-side) > .ps-host-side {
+    border-radius: var(--ps-radius-card);
+  }
+}
+
+:where(html.ps-page .fi-main) :is(.fi-icon-btn, .fi-btn):where(:is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) *):where(:not(.fi-dropdown-panel *, .fi-modal *)),
+:where(html.ps-page .fi-main .fi-page-content) .fi-btn:where(:not(.fi-fo-toggle-buttons *, .fi-ta-header-toolbar *, .fi-ta-row *, .fi-modal *, .fi-dropdown-panel *, .fi-sc-wizard-footer *, .ps *)) {
+  border-color: var(--ps-line);
+  border-radius: var(--ps-radius-btn);
+  background: var(--ps-field);
+  color: var(--ps-ink);
+}
+
+:where(html.ps-page .fi-main .fi-page-content) .fi-btn:where(.fi-color-danger):where(:not(.fi-fo-toggle-buttons *, .fi-ta-header-toolbar *, .fi-ta-row *, .fi-modal *, .fi-dropdown-panel *, .fi-sc-wizard-footer *, .ps *)) {
+  color: var(--ps-danger);
+}
+
+:where(html.ps-page .fi-main) .fi-btn:where(:not(.fi-fo-toggle-buttons *, .fi-ta-header-toolbar *, .fi-ta-row *, .fi-modal *, .fi-dropdown-panel *, .fi-sc-wizard-footer *, .ps *)):where(:hover:not(:disabled)) {
+  background: var(--ps-raised);
+}
+
+:where(html.ps-page .fi-main) :is(.fi-icon-btn, .fi-btn):where(:is(.fi-header .fi-header-actions-ctn, .fi-ta-header-toolbar > .fi-ta-actions) *):where(:is([data-ps-tool="main"], [data-ps-tool="main"] > *, [wire\:click="save"]:not([data-ps-tool]), [wire\:click="create"]:not([data-ps-tool]), .s-save-button:not([data-ps-tool]))):where(:not(.fi-dropdown-panel *, .fi-modal *)) {
+  border-color: transparent;
+  background: var(--ps-page-main);
+  color: #fff;
+}
+
+:where(html.ps-page .fi-main .fi-page-content) .fi-input-wrp:where(:not(.fi-modal *, .fi-ta-row *, .ps *)) {
+  background: var(--ps-field);
+}
+
+:where(html.ps-page .fi-main) .fi-ta-row {
+  border-color: var(--ps-line);
+}
+
+:where(html.ps-page .fi-main .fi-page-content) .fi-badge:where(:not(.fi-modal *, .ps *, .fi-tabs *, .fi-section-header *, .fi-icon-btn *)) {
+  background: none;
+  color: var(--ps-ink);
+}
+
+:where(html.ps-page .s-health .s-health-list) > .s-health-row {
+  border-radius: 0;
+}
+
+:where(html.ps-page .s-health) .s-health-pill {
+  border-width: 0;
+  background: none;
+}
+
+/* Narrow windows beside the menu: the title and the buttons stay on one row, and a name in a list breaks between words,
+   not letters. */
+@media (min-width: 601px) and (max-width: 760px) {
+  html.ps-page.ps-shell .fi-main .fi-header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  html.ps-page.ps-shell .fi-main .fi-header > .fi-header-actions-ctn {
+    margin-inline-start: auto;
+  }
+
+  html.ps-page .fi-main .fi-ta-row :is(.fi-ta-cell, .fi-ta-text, .fi-ta-text-item) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  html.ps-page.ps-page .fi-main .fi-ta-row > .fi-ta-cell:has(.fi-ta-text) {
+    min-width: 88px !important;
+  }
+}

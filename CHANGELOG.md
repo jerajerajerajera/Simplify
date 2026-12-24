@@ -8,6 +8,12 @@
 - Changed: the limits from which a node counts as high or critical are at the bottom of Health.
 - New for add-on developers: every add-on with settings, also yours, gets its own line under Settings › Plugins; ADDONS.md shows how in two steps (API 20).
 - Fixed: a change typed right after opening an add-on's settings could go without "Changes made".
+- Changed: every page looks the same now, whether Pelican, Simplify or an add-on made it. The menu and the page are two cards beside each other, groups have a heading with a thin line instead of a box in a box, and the page's buttons have their name on them: one is the main button, the others are quiet, and what you rarely need is behind ⋯. A form keeps the order its maker gave it. The server overview, a server's console and its top part stay as they were.
+- Changed: groups that are only a name (sign-in providers, a role's permissions) stand in a grid as wide as the names and the page allow. Without room for two beside each other, and always on a phone, they are one list with straight rows.
+- Changed: a sentence that explains a page and has no setting in it stands in a box of its own at the top, so nobody takes it for a setting.
+- For developers: `ps-about` (with `is-warn`) is a stable class for such a box; `html.ps-page` marks the pages with this style. Every class and `--ps-*` token from before stays.
+- Fixed: in a window between 601 and 760 px wide the Admin menu was invisible and left an empty column.
+- Fixed: on a phone, the title row of a page disappeared while the menu behind ⋯ of a list's row was open.
 - Fixed: under Admin, Pelican's own notices (the help on a new webhook, safe mode on Plugins) lay behind the title row, and the page's buttons stood too low. The notice now comes under that row.
 - Fixed: with a light theme whose console follows the theme, the console's output was white on white. The text and its colours are dark there now, and change along when you switch between light and dark. A dark console looks as before.
 - Fixed: after a click in a menu the text changed to another font, and a theme's colours or OLED could go, until you loaded the page again. A click now keeps the look of a refresh.

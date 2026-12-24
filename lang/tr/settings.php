@@ -8,7 +8,6 @@ return [
     'return' => 'Simplify Paneline git',
     'saved' => 'Ayarlar kaydedildi',
     'page_title' => 'Simplify ayarları',
-    'save_note' => 'Değişiklikler kaydettikten sonra bu paneldeki herkes için geçerli olur.',
     'profile' => [
         'support' => 'Destek bağlantısı',
         'support_help' => 'Bir yardım sayfası veya mailto: adresi; herkesin hesap menüsünde gösterilir. Boş bırakılırsa hiçbir şey görünmez.',

@@ -8,7 +8,6 @@ return [
     'return' => 'Ir al panel de Simplify',
     'saved' => 'Ajustes guardados',
     'page_title' => 'Ajustes de Simplify',
-    'save_note' => 'Los cambios se aplican a todos en este panel al guardar.',
     'profile' => [
         'support' => 'Enlace de ayuda',
         'support_help' => 'Una página de ayuda o una dirección mailto:, en el menú de cuenta de todos. Vacío no muestra nada.',

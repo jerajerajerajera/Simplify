@@ -344,6 +344,15 @@ buttons sit in its title bar, and there is no box inside a box. The head has thr
 3. **Actions on the right**: Save comes last, as a text button "Save" with the `tabler-device-floppy` icon. Any other
    buttons go before it. Dangerous actions go in a ⋯ group, never as a large red button.
 
+Simplify gives every page inside it the same look (`html.ps-page`, `resources/css/page.css`): you do nothing for it. A
+section becomes a heading with a thin line, the main button is blue, the others show their name, and what does not fit
+goes behind ⋯. What stands where in a form stays your choice. Two things to know:
+
+- **Text that only explains** has no setting in it. Put a sentence about the whole page in the subtitle: it stands in a
+  box with an i at the top. For anything longer, or for "Still missing: …", use the class `ps-about` (with `is-warn` when
+  something is missing) on a block or on a section, so nobody takes it for a setting.
+- **Several collapsible sections in a row** that start closed become a grid of names, or one list when there is no room.
+
 On a server page, the first `Section` of your form holds the title (`heading`) and the subtitle (`description`), and
 `getHeaderActions()` gives the actions. With the core, the page's own Filament heading is hidden and the actions sit
 at the right of that section's head. On an admin page, the breadcrumb in the Admin page's title bar is the title, and

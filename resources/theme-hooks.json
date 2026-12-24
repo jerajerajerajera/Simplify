@@ -1165,6 +1165,23 @@
       "owner": "simplify"
     },
     {
+      "id": "ps-about",
+      "name": "Explanation",
+      "page": "everywhere",
+      "class": "ps-about",
+      "does": "The box at the top of a page that explains it and has no setting in it",
+      "parts": [],
+      "states": [
+        {
+          "selector": ".ps-about.is-warn",
+          "does": "Something is still missing"
+        }
+      ],
+      "vars": [],
+      "since": 19,
+      "owner": "simplify"
+    },
+    {
       "id": "ps-admin-crumb",
       "name": "Admin page title",
       "page": "admin",

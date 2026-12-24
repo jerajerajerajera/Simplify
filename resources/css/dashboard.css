@@ -6,8 +6,8 @@ html:has(.ps), body:has(.ps) { margin: 0; padding: 0; min-height: 100%; backgrou
 body:has(.ps) :is(.fi-sidebar, .fi-topbar, .fi-breadcrumbs, .fi-layout-sidebar-toggle-btn-ctn, .fi-sidebar-close-overlay) { display: none !important; }
 /* The overview fills the page itself; on a server page, and on the Admin page and the account pages (.ps-admin-top,
    .ps-admin-side), Pelican's page keeps its own layout. */
-body:has(.ps:not(.ps-server-top, .ps-admin-top, .ps-admin-side)) .fi-header { display: none !important; }
-body:has(.ps:not(.ps-server-top, .ps-admin-top, .ps-admin-side)) :is(.fi-layout, .fi-main-ctn, .fi-main, .fi-page, .fi-page-header-main-ctn, .fi-page-main, .fi-page-content) {
+body:has(.ps:not(.ps-server-top, .ps-admin-top, .ps-admin-side, .ps-row-sheet)) .fi-header { display: none !important; }
+body:has(.ps:not(.ps-server-top, .ps-admin-top, .ps-admin-side, .ps-row-sheet)) :is(.fi-layout, .fi-main-ctn, .fi-main, .fi-page, .fi-page-header-main-ctn, .fi-page-main, .fi-page-content) {
   display: flex !important;
   flex-direction: column;
   flex: 1 0 auto;
@@ -1386,6 +1386,11 @@ button.ps-statusbar-item:hover { color: var(--ps-ink); }
 .ps.ps-admin-side { display: flex; flex: 1; min-width: 0; min-height: 0; overflow: visible; }
 .ps-admin-side .ps-host-side { flex: 1; overflow: hidden; border: 0; background: transparent; }
 .ps-admin-side .ps-host-side-scroll { padding: 0 8px 8px 0; }
+/* Between a phone and a tablet the menu stands beside the page too; only host mode's own menu is a drawer there (K-B177). */
+@media (min-width: 601px) and (max-width: 760px) {
+  .ps.ps-admin-side .ps-host-side { position: static; max-height: none; box-shadow: none; transform: none; visibility: visible; transition: none; }
+  html.ps-shell-menu { --ps-admin-menu-width: 204px; }
+}
 .ps-admin-side .ps-host-backdrop, .ps-admin-side .ps-host-health-bar { display: none; }
 .ps-admin-crumb { position: relative; z-index: 12; display: flex; align-items: center; gap: 2px; align-self: start; min-width: 0; max-width: 60%; height: 52px; color: var(--ps-ink); font: 700 calc(16px * var(--ps-text-scale, 1))/1.25 var(--ps-font); }
 .ps-admin-crumb :is(a, button) { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; min-width: 0; min-height: 34px; padding: 0 6px; border: 0; border-radius: var(--ps-radius-sm); background: none; color: var(--ps-muted); font: 500 var(--ps-text-md)/1.2 var(--ps-font); text-decoration: none; cursor: pointer; }

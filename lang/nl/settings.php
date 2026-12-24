@@ -8,7 +8,6 @@ return [
     'return' => 'Naar het Simplify-paneel',
     'saved' => 'Instellingen opgeslagen',
     'page_title' => 'Simplify-instellingen',
-    'save_note' => 'Wijzigingen gelden na opslaan voor iedereen op dit paneel.',
     'profile' => [
         'support' => 'Hulplink',
         'support_help' => 'Een hulppagina of mailto:-adres, in ieders accountmenu. Leeg toont niets.',

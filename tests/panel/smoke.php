@@ -540,8 +540,8 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
         throw new RuntimeException('the settings are not in their groups: '.$tree->map(fn ($section) => array_column($section['pages'], 'key'))->toJson());
     }
     // No version line in the head (it is in the panel's footer) and Run setup again only on General, as a button in
-    // its list (Jeroen 3-11); what Save does stays, small, under the settings.
-    if (str_contains($html, 'fi-header-subheading') || ! str_contains($html, 's-settings-setup') || ! str_contains($html, 's-settings-note')) {
+    // its list (Jeroen 3-11). No line under it that says what Save does (V73).
+    if (str_contains($html, 'fi-header-subheading') || ! str_contains($html, 's-settings-setup') || str_contains($html, 's-settings-note')) {
         throw new RuntimeException('the settings head still has the version line or Run setup again');
     }
     // Run setup again is a section of its own: a title, what it does and a button with its name, not an icon only (Jeroen 5-11).

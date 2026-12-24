@@ -8,7 +8,6 @@ return [
     'return' => 'Ir para o painel do Simplify',
     'saved' => 'Configurações salvas',
     'page_title' => 'Configurações do Simplify',
-    'save_note' => 'As alterações valem para todos neste painel depois de salvar.',
     'profile' => [
         'support' => 'Link de suporte',
         'support_help' => 'Uma página de ajuda ou endereço mailto:, no menu da conta de todos. Vazio não mostra nada.',
