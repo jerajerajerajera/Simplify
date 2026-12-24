@@ -94,10 +94,10 @@
             @foreach (['web', 'status'] as $place)
                 <div class="se-share-out" x-show="tab === @js($place)" @if ($place !== 'status') x-cloak @endif>
                     @if ($place === 'status')
-                        <div class="se-share-box is-bad" x-show="on('incidents', 'status')"><b x-text="title('status')"></b><span x-text="text('status')"></span></div>
+                        <div class="se-share-sample is-bad" x-show="on('incidents', 'status')"><b x-text="title('status')"></b><span x-text="text('status')"></span></div>
                     @endif
                     @foreach (['Survival' => false, 'Lobby' => true] as $name => $online)
-                        <div class="se-share-box">
+                        <div class="se-share-sample">
                             <div class="se-share-line"><b>{{ $name }}</b><span class="{{ $online ? 'is-up' : 'is-down' }}">{{ __($list.($online ? 'online' : 'offline')) }}</span></div>
                             <span x-text="detail(@js($place), @js($online))"></span>
                             <span x-show="on('modpack', @js($place))">Example Pack 1.8.4</span>
@@ -106,14 +106,14 @@
                         </div>
                     @endforeach
                     @if ($place === 'status')
-                        <div class="se-share-box" x-show="on('upcoming', 'status')"><b>{{ __($list.'upcoming') }}</b><span>{{ __($list.'restart') }} · Lobby · 04:00</span></div>
+                        <div class="se-share-sample" x-show="on('upcoming', 'status')"><b>{{ __($list.'upcoming') }}</b><span>{{ __($list.'restart') }} · Lobby · 04:00</span></div>
                     @endif
                 </div>
             @endforeach
             <pre class="se-share-out" x-show="tab === 'api'" x-cloak x-text="api()"></pre>
             @foreach (array_diff(array_keys($places), ['web', 'status']) as $place)
                 <div class="se-share-out" x-show="tab === @js($place)" x-cloak>
-                    <div class="se-share-box is-bad" x-show="on('incidents', @js($place))"><b x-text="title(@js($place))"></b><span x-text="text(@js($place))"></span></div>
+                    <div class="se-share-sample is-bad" x-show="on('incidents', @js($place))"><b x-text="title(@js($place))"></b><span x-text="text(@js($place))"></span></div>
                     <p class="se-muted" x-show="! on('incidents', @js($place))">{{ __($t.'nothing') }}</p>
                 </div>
             @endforeach
@@ -152,16 +152,16 @@
     .se-share-example h3 { margin: 0; padding-bottom: 6px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--s-line); }
     .se-share-example ul { display: grid; gap: 4px; margin: 0; padding-inline-start: 18px; list-style: disc; font-size: 14px; }
     .se-share-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .se-share-tabs .is-on { background: var(--s-accent); color: var(--ps-on-accent, #fff); border-color: transparent; }
-    .se-share-out { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .se-share-box { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--s-line); border-radius: 10px; font-size: 13px; overflow-wrap: anywhere; }
-    .se-share-box b { font-size: 14px; font-weight: 600; }
-    .se-share-box.is-bad { border-color: var(--ps-danger, #dc2626); }
-    .se-share-box.is-bad b, .se-share-box .is-down { color: var(--ps-danger, #dc2626); }
-    .se-share-box .is-up { color: var(--ps-ok, #15803d); }
-    .se-share-box .is-up, .se-share-box .is-down { font-weight: 600; }
+    .se-share-tabs .is-on { background: color-mix(in srgb, var(--s-accent) 14%, var(--s-surface)); border-color: var(--s-accent); }
+    .se-share .se-link { text-decoration: underline; }
+    .se-share-out { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .se-share-sample { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--s-line); font-size: 13px; overflow-wrap: anywhere; }
+    .se-share-sample b { font-size: 14px; font-weight: 600; }
+    .se-share-sample.is-bad b, .se-share-sample .is-down { color: var(--ps-danger, #dc2626); }
+    .se-share-sample .is-up { color: var(--ps-ok, #15803d); }
+    .se-share-sample .is-up, .se-share-sample .is-down { font-weight: 600; }
     .se-share-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-    pre.se-share-out { margin: 0; padding: 10px 14px; border: 1px solid var(--s-line); border-radius: 10px; font: 12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre.se-share-out { margin: 0; padding: 10px 0; font: 12.5px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
     .se-share [x-cloak] { display: none; }
     @media (max-width: 700px) {
         .se-share-table, .se-share-table tbody, .se-share-group, .se-share-group th, .se-share-row th { display: block; }
