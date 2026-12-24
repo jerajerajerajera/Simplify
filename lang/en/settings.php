@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'General',
-        'visibility' => 'Visibility',
+        'visibility' => 'Server cards',
         'setup' => 'Setup',
         'setup_help' => 'Go through the setup questions again, with your current settings filled in. Nothing changes until you press Finish setup.',
         'friends_mode' => 'Friends mode',

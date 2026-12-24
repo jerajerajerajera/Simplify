@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Chung',
-        'visibility' => 'Hiển thị',
+        'visibility' => 'Thẻ máy chủ',
         'setup' => 'Thiết lập',
         'setup_help' => 'Xem lại các câu hỏi thiết lập, với cài đặt hiện tại đã được điền sẵn. Không có gì thay đổi cho đến khi bạn bấm Hoàn tất thiết lập.',
         'friends_mode' => 'Chế độ bạn bè',

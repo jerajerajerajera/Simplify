@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Algemeen',
-        'visibility' => 'Zichtbaarheid',
+        'visibility' => 'Serverkaarten',
         'setup' => 'Instellen',
         'setup_help' => 'Doorloop de vragen van het instellen opnieuw, met je huidige instellingen al ingevuld. Er verandert niets tot je op Instellen afronden drukt.',
         'friends_mode' => 'Vriendenmodus',

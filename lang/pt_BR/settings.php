@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Geral',
-        'visibility' => 'Visibilidade',
+        'visibility' => 'Cartões de servidor',
         'setup' => 'Configuração',
         'setup_help' => 'Passe de novo pelas perguntas da configuração, com suas configurações atuais já preenchidas. Nada muda até você clicar em Concluir a configuração.',
         'friends_mode' => 'Modo amigos',

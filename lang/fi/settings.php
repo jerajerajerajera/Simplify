@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Yleiset',
-        'visibility' => 'Näkyvyys',
+        'visibility' => 'Palvelinkortit',
         'setup' => 'Käyttöönotto',
         'setup_help' => 'Käy käyttöönoton kysymykset uudelleen läpi nykyiset asetuksesi valmiiksi täytettyinä. Mikään ei muutu ennen kuin painat Viimeistele käyttöönotto.',
         'friends_mode' => 'Kaveritila',
