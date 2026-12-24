@@ -55,7 +55,6 @@ return [
         'nothing_archived' => '보관된 항목이 없습니다.',
         'pinned' => '고정됨',
         'you_are_all_caught_up' => '새 알림이 없습니다.',
-        'get_announcements_as_notifications_on_this' => '이 기기에서 공지를 알림으로 받습니다.',
         'turn_on' => '켜기',
         'not_now' => '나중에',
         'loading' => '불러오는 중…',

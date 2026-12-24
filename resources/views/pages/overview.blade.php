@@ -13,6 +13,7 @@
     <main class="ps-main">
         @include('simplify::dashboard.header', ['notes' => 'host'])
         @include('simplify::dashboard.overview')
+        @include('simplify::dashboard.push-ask')
     </main>
     @include('simplify::dashboard.tabbar')
 </div>

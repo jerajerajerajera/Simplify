@@ -55,7 +55,6 @@ return [
         'nothing_archived' => 'Δεν υπάρχει τίποτα αρχειοθετημένο.',
         'pinned' => 'Καρφιτσωμένο',
         'you_are_all_caught_up' => 'Είστε πλήρως ενημερωμένοι.',
-        'get_announcements_as_notifications_on_this' => 'Λάβετε τις ανακοινώσεις ως ειδοποιήσεις σε αυτή τη συσκευή.',
         'turn_on' => 'Ενεργοποίηση',
         'not_now' => 'Όχι τώρα',
         'loading' => 'Φόρτωση…',

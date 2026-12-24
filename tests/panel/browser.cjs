@@ -597,11 +597,95 @@ async function holidays() {
   fs.writeFileSync(path.join(out, 'holidays.json'), JSON.stringify(measured, null, 2));
 }
 
+// The installed app asks once per device for notifications (checkPushAsk in dashboard.js), never in a browser tab, and
+// the bell keeps a line on top. The app window, the browser's own question and its subscription are stand-ins: a test
+// browser has none of them. The subscription is stored in the panel for real, and removed again.
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+async function pushAsk() {
+  stand = 'push390';
+  const first = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  page = await first.newPage();
+  await login();
+  const storageState = await first.storageState();
+  storageState.origins = [];
+  await first.close();
+  const open = async ({ app = true, answer = 'granted', width = 390, height = 844, userAgent }) => {
+    const context = await browser.newContext({ viewport: { width, height }, storageState, ...(userAgent ? { userAgent } : {}) });
+    page = await context.newPage();
+    await page.addInitScript(({ app, answer }) => {
+      const media = window.matchMedia.bind(window);
+      window.matchMedia = (query) => (/display-mode: standalone/.test(query) ? { matches: app, media: query, addEventListener() {}, removeEventListener() {} } : media(query));
+      let permission = 'default', subscription = null;
+      window.__psAsked = 0;
+      Object.defineProperty(Notification, 'permission', { get: () => permission });
+      Notification.requestPermission = async () => { window.__psAsked++; return (permission = answer); };
+      PushManager.prototype.getSubscription = async () => subscription;
+      PushManager.prototype.subscribe = async () => {
+        const text = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+        const keys = { p256dh: text(await crypto.subtle.exportKey('raw', pair.publicKey)), auth: text(crypto.getRandomValues(new Uint8Array(16))) };
+        const endpoint = 'https://fcm.googleapis.com/fcm/send/browser-test';
+        return (subscription = { endpoint, toJSON: () => ({ endpoint, keys }), unsubscribe: async () => { subscription = null; return true; } });
+      };
+    }, { app, answer });
+    await goto('/');
+    await sleep(1200);
+    return context;
+  };
+  const ask = '.ps-push-ask', line = '.ps-notify-menu .ps-push-offer';
+  const bell = async () => { await page.locator('[aria-controls="ps-notify-menu"]').first().click(); await sleep(900); };
+  const asked = () => page.evaluate(() => window.__psAsked);
+
+  let context = await open({ app: false });
+  say('a browser tab does not ask for notifications', !(await visible(ask)));
+  await context.close();
+
+  context = await open({});
+  say('the installed app asks for notifications, before the phone does', await visible(ask) && (await asked()) === 0);
+  await shot('ask');
+  await axe('push-ask');
+  await page.locator(`${ask} .ps-modal-foot .ps-btn`).first().click(); await sleep(600);
+  const closed = !(await visible(ask));
+  await goto('/'); await sleep(1200);
+  say('after Not now the app does not ask again, and the phone never did', closed && !(await visible(ask)) && (await asked()) === 0);
+  await bell();
+  const place = await page.evaluate(([offer]) => {
+    const at = document.querySelector(offer)?.getBoundingClientRect(), list = document.querySelector('.ps-notify-menu .ps-notify-list')?.getBoundingClientRect();
+    return at && list ? { offer: Math.round(at.bottom), list: Math.round(list.top), height: at.height } : null;
+  }, [line]);
+  say('after Not now the bell has the line to turn them on above its notifications', !!place && place.height > 0 && place.offer <= place.list, place);
+  await shot('bell');
+  await page.locator(`${line} .ps-btn`).first().click(); await sleep(2000);
+  say('Turn on in the bell asks the phone and turns them on', (await asked()) === 1 && !(await visible(line)) && !(await visible('.ps-notify-all')));
+  await context.close();
+
+  context = await open({});
+  await page.locator(`${ask} .ps-btn.is-primary`).click(); await sleep(2000);
+  await shot('on');
+  const on = await page.evaluate(() => { const at = Alpine.$data(document.querySelector('.ps')); return { state: at.push.state, line: at.pushOffer, ask: at.pushAsk }; });
+  say('Turn on in the question turns them on', on.state === 'on' && !on.line && !on.ask, on);
+  await page.evaluate(() => Alpine.$data(document.querySelector('.ps')).pushOff()); await sleep(800);
+  await context.close();
+
+  context = await open({ answer: 'denied', userAgent: IPHONE });
+  await page.locator(`${ask} .ps-btn.is-primary`).click(); await sleep(2000);
+  const device = await page.evaluate(() => { const row = [...document.querySelectorAll('.ps-notify-all .ps-notify-setting')].find((x) => x.querySelector('use[href="#ps-monitor"]') && x.getClientRects().length); return row ? { text: row.querySelector('small').textContent, buttons: [...row.querySelectorAll('button')].filter((b) => b.getClientRects().length).length } : null; });
+  say('refused on an iPhone: the window says where its settings are, without a button that cannot work', !!device && /iPhone/.test(device.text) && device.buttons === 0, device);
+  await shot('blocked');
+  await context.close();
+
+  context = await open({ width: 1440, height: 900 });
+  say('the installed app on a computer asks too', await visible(ask));
+  await shot('desktop');
+  await context.close();
+}
+
 (async () => {
   browser = await chromium.launch({ args: ['--no-sandbox'] });
   for (const viewport of [{ name: 'd1440', width: 1440, height: 900 }, { name: 'phone390', width: 390, height: 844 }]) {
     try { await run(viewport); } catch (e) { say('setup', false, { error: String(e.message).slice(0, 300) }); }
   }
+  try { await pushAsk(); } catch (e) { stand = 'push390'; say('setup', false, { error: String(e.message).slice(0, 300) }); }
   try { await holidays(); } catch (e) { stand = 'holiday412'; say('setup', false, { error: String(e.message).slice(0, 300) }); }
   await browser.close();
   fs.writeFileSync(path.join(out, 'axe.json'), JSON.stringify(axeReport, null, 2));
