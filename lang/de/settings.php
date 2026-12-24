@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Allgemein',
-        'visibility' => 'Sichtbarkeit',
+        'visibility' => 'Serverkarten',
         'setup' => 'Einrichtung',
         'setup_help' => 'Gehe die Fragen der Einrichtung erneut durch, mit deinen aktuellen Einstellungen bereits ausgefüllt. Nichts ändert sich, bis du auf Einrichtung abschließen drückst.',
         'friends_mode' => 'Freundesmodus',

@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'General',
-        'visibility' => 'Vizibilitate',
+        'visibility' => 'Cardurile serverelor',
         'setup' => 'Configurare',
         'setup_help' => 'Parcurgeți din nou întrebările configurării, cu setările actuale deja completate. Nimic nu se schimbă până nu apăsați Finalizați configurarea.',
         'friends_mode' => 'Modul prieteni',

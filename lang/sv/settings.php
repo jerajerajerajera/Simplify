@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Allmänt',
-        'visibility' => 'Synlighet',
+        'visibility' => 'Serverkort',
         'setup' => 'Konfiguration',
         'setup_help' => 'Gå igenom konfigurationens frågor igen, med dina nuvarande inställningar ifyllda. Inget ändras förrän du trycker på Slutför konfigurationen.',
         'friends_mode' => 'Vänläge',

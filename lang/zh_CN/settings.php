@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => '常规',
-        'visibility' => '可见性',
+        'visibility' => '服务器卡片',
         'setup' => '设置',
         'setup_help' => '再次完成设置中的问题，当前设置已预先填好。在点击“完成设置”之前不会有任何改动。',
         'friends_mode' => '朋友模式',

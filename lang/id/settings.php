@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Umum',
-        'visibility' => 'Visibilitas',
+        'visibility' => 'Kartu server',
         'setup' => 'Penyiapan',
         'setup_help' => 'Telusuri lagi pertanyaan penyiapan, dengan pengaturan saat ini sudah terisi. Tidak ada yang berubah sampai Anda menekan Selesaikan penyiapan.',
         'friends_mode' => 'Mode teman',

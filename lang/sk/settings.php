@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Všeobecné',
-        'visibility' => 'Viditeľnosť',
+        'visibility' => 'Karty serverov',
         'setup' => 'Nastavenie',
         'setup_help' => 'Prejdite znova otázky nastavenia, s vyplneným súčasným nastavením. Nič sa nezmení, kým nestlačíte Dokončiť nastavenie.',
         'friends_mode' => 'Režim priateľov',

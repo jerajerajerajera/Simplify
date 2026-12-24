@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed: the group with Friends mode under Settings › System › General is called Server cards, because Visibility is now a page under Website.
+
 ## 2.0.0-rc.11
 
 - New: the panel installed as an app asks once, on the server overview, whether it may send notifications, and says what you get. "Not now" and it does not ask again on that device. An idea of VoiceCrack93.

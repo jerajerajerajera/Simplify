@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Általános',
-        'visibility' => 'Láthatóság',
+        'visibility' => 'Szerverkártyák',
         'setup' => 'Beállítás',
         'setup_help' => 'Menj végig újra a beállítás kérdésein, a jelenlegi beállításaiddal kitöltve. Semmi sem változik, amíg meg nem nyomod a Beállítás befejezése gombot.',
         'friends_mode' => 'Baráti mód',

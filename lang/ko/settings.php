@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => '일반',
-        'visibility' => '공개 범위',
+        'visibility' => '서버 카드',
         'setup' => '설정',
         'setup_help' => '현재 설정이 채워진 상태로 설정 질문을 다시 진행합니다. 설정 완료를 누르기 전에는 아무것도 바뀌지 않습니다.',
         'friends_mode' => '친구 모드',

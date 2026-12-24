@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Generale',
-        'visibility' => 'Visibilità',
+        'visibility' => 'Schede dei server',
         'setup' => 'Configurazione',
         'setup_help' => 'Ripercorri le domande della configurazione, con le impostazioni attuali già compilate. Non cambia nulla finché non premi Termina la configurazione.',
         'friends_mode' => 'Modalità amici',

@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Genel',
-        'visibility' => 'Görünürlük',
+        'visibility' => 'Sunucu kartları',
         'setup' => 'Kurulum',
         'setup_help' => 'Kurulum sorularını mevcut ayarlarınız doldurulmuş olarak yeniden gözden geçirin. Kurulumu bitir\'e basana kadar hiçbir şey değişmez.',
         'friends_mode' => 'Arkadaş modu',

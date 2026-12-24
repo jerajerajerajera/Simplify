@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => 'Bendra',
-        'visibility' => 'Matomumas',
+        'visibility' => 'Serverių kortelės',
         'setup' => 'Sąranka',
         'setup_help' => 'Dar kartą pereikite sąrankos klausimus su jau užpildytais dabartiniais nustatymais. Niekas nepasikeis, kol nepaspausite Baigti sąranką.',
         'friends_mode' => 'Draugų režimas',

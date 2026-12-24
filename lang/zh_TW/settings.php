@@ -21,7 +21,7 @@ return [
     ],
     'general' => [
         'tab' => '一般',
-        'visibility' => '可見性',
+        'visibility' => '伺服器卡片',
         'setup' => '設定',
         'setup_help' => '再次完成設定中的問題，目前的設定已預先填好。在按下「完成設定」之前不會有任何變更。',
         'friends_mode' => '朋友模式',
