@@ -22,9 +22,9 @@ if (!chrome) { console.error('FAIL no Chrome or Chromium found for tests/theme-f
 
 const root = path.join(__dirname, '..');
 const core = fs.readFileSync(path.join(root, 'resources/js/core.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-// The script part of head.blade.php, with its Blade values filled in as a panel without a theme plugin has them.
+// The script part of head.blade.php, on a panel without a theme plugin (no meta[name=simplify-look] here).
 const headBlade = fs.readFileSync(path.join(root, 'resources/views/head.blade.php'), 'utf8');
-const headScript = ([...headBlade.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((code) => code.includes('ps-panel-theme')) || '').replace(/@js\([^;]*?\)\)/g, 'false');
+const headScript = ([...headBlade.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((code) => code.includes('ps-panel-theme')) || '');
 
 const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="theme-color" content="#fff"></head>
 <body><pre id="out"></pre>

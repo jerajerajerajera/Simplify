@@ -31,6 +31,8 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
   document.querySelector('meta[name="viewport"]').remove();
   const fresh = document.createElement('meta'); fresh.name = 'viewport'; fresh.content = 'width=device-width, initial-scale=1';
   document.head.append(fresh);
+  // And <html> gets the next page's attributes, without the class core.js set (K-B173).
+  document.documentElement.removeAttribute('class');
   document.dispatchEvent(new CustomEvent('livewire:navigated'));
   setTimeout(() => { document.getElementById('out').textContent = JSON.stringify({ first, navigated: content(), standalone: document.documentElement.classList.contains('ps-standalone') }); }, 50);
 </script></body></html>`;
@@ -45,4 +47,5 @@ const check = (name, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ?
 check('the installed app is recognised', !!r && r.standalone);
 check('the installed app draws up to the screen edges on its first page', !!r && /viewport-fit=cover/.test(r.first));
 check('it still does after a click in a menu (wire:navigate)', !!r && /viewport-fit=cover/.test(r.navigated));
+check('and it is still recognised as the installed app (K-B173)', !!r && r.standalone === true);
 if (failures) process.exit(1);
