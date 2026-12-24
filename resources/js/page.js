@@ -28,8 +28,8 @@
   const BULK = '[x-show="getSelectedRecordsCount()"]';
   // Red in a list's bar is a button that cannot be used now (no room for another backup), not one that deletes.
   const quiet = (el) => el.matches(REORDER) || (el.classList.contains('fi-color-danger') && !el.closest('.fi-ta-header-toolbar > .fi-ta-actions > :not(.ps-page-tools)'));
-  /** The buttons in a row of them: a wrapped one (Upload) by its wrapper; no dropdowns, no bulk actions. */
-  const tools = (box) => [...box.children].filter((el) => !el.matches('.ps-page-more, .ps-page-tools, .fi-modal, .fi-dropdown, template, ' + BULK)
+  /** The buttons in a row of them: a wrapped one (Upload) by its wrapper; no dropdowns, no filter with a menu of its own, no bulk actions. */
+  const tools = (box) => [...box.children].filter((el) => !el.matches('.ps-page-more, .ps-page-tools, .ps-filter, .fi-modal, .fi-dropdown, template, ' + BULK)
     && !el.matches('.fi-icon-btn:has(+ .fi-btn[class*="fi-labeled-from-"])') && (el.matches('a, button') || el.querySelector(':scope > :is(a, button)')));
   const press = (el) => (el.matches('a, button') ? el : el.querySelector(':scope > .fi-dropdown-trigger :is(a, button)') || el.querySelector(':scope > :is(a, button)'));
   const name = (el) => window.SimplifyRowActions?.label(press(el)) || '';

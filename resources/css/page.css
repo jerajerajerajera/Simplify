@@ -357,11 +357,11 @@ html.ps-page .fi-main [data-ps-tool="folded"] {
   pointer-events: none;
 }
 
-html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted] > :is(a, button, div):not(.fi-dropdown, .fi-modal, .ps-page-more, [x-show="getSelectedRecordsCount()"]) {
+html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted] > :is(a, button, div):not(.fi-dropdown, .ps-filter, .fi-modal, .ps-page-more, [x-show="getSelectedRecordsCount()"]) {
   display: none !important;
 }
 
-html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted]:not(:has(> .fi-dropdown, > [x-show="getSelectedRecordsCount()"])),
+html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted]:not(:has(> .fi-dropdown, > .ps-filter, > [x-show="getSelectedRecordsCount()"])),
 html.ps-page .fi-main :is(.fi-ta-actions, .fi-ac)[data-ps-lifted] > .ps-page-more {
   display: none !important;
 }
