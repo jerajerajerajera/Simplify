@@ -344,6 +344,19 @@ async function run(viewport) {
   const refreshed = await look();
   say('a click in the Admin menu keeps the look of a refresh', !!clicked && !!refreshed && clicked.marked && !refreshed.marked && clicked.classes.includes('ps-oled') && ['path', 'classes', 'font', 'bg'].every((key) => clicked[key] === refreshed[key]), { clicked, refreshed });
   await page.evaluate((was) => window.SimplifyTheme.set(was || 'dark'), chosen).catch(() => {});
+  // K-B181: the browser tab icon stays the same from the overview to a page of Pelican, by a click and after a refresh.
+  const icons = () => page.evaluate(() => ({ path: location.pathname, marked: window.__psMark === 3, icons: [...document.head.querySelectorAll('link[rel~="icon"]')].map((link) => link.href) })).catch(() => null);
+  await goto('/');
+  await page.evaluate(() => { window.__psMark = 3; }).catch(() => {});
+  const onOverview = await icons();
+  await page.evaluate(() => window.Livewire.navigate('/admin/servers')).catch(() => {});
+  await page.waitForURL((url) => url.pathname.endsWith('/admin/servers'), { timeout: 15000 }).catch(() => {});
+  await settle(1200);
+  const iconClicked = await icons();
+  await page.reload().catch(() => {});
+  await settle(1200);
+  const iconRefreshed = await icons();
+  say('a page of Pelican keeps the browser tab icon, after a click and after a refresh', !!onOverview && !!iconClicked && !!iconRefreshed && iconClicked.marked && !iconRefreshed.marked && iconClicked.path.endsWith('/admin/servers') && onOverview.icons.length === 1 && [iconClicked, iconRefreshed].every((at) => JSON.stringify(at.icons) === JSON.stringify(onOverview.icons)), { onOverview, iconClicked, iconRefreshed });
   // K-B174: Simplify's parts have the font of the rest of the page, and that font is really there.
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready;

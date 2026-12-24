@@ -23,6 +23,9 @@ final class WebApp
     /** The browser tab icon is served this many pixels square: sharp on a high-density screen. */
     public const FAVICON = 64;
 
+    /** Pelican's standard icon (its config/app.php): nobody chose it. */
+    private const PELICAN_FAVICON = '/pelican.ico';
+
     public static function name(): string
     {
         $name = trim((string) PanelSettings::get('brand_name'));
@@ -53,7 +56,7 @@ final class WebApp
     }
 
     /**
-     * The browser tab icon: the admin's own, else their app icon. Null without either, so the panel keeps its own.
+     * The browser tab icon: the admin's own, else their app icon. Null without either (see tabIcon()).
      */
     public static function favicon(): ?string
     {
@@ -63,6 +66,17 @@ final class WebApp
         }
 
         return function_exists('imagecreatefromstring') ? url('/simplify/favicon.png').'?v='.substr(md5($own), 0, 8) : url('/simplify/brand/'.$own);
+    }
+
+    /**
+     * The icon in the browser tab on every page of the panel, Pelican's pages and Simplify's alike: the admin's own
+     * (favicon()), else the one set in Pelican ($pelican), else Simplify's when Pelican still has its standard icon.
+     */
+    public static function tabIcon(?string $pelican): string
+    {
+        $chosen = ! in_array(trim((string) $pelican), ['', self::PELICAN_FAVICON], true);
+
+        return self::favicon() ?? ($chosen ? $pelican : Assets::url('favicon.svg'));
     }
 
     /** The browser tab icon as a square PNG, or null without an own favicon or app icon. */

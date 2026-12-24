@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: the icon in the browser tab changed back to Pelican's when you opened a page of Pelican, such as Servers. Every page has the same icon now: the one you set under Appearance, else the one set in Pelican, else Simplify's.
+
 ## 2.0.0-rc.10
 
 - Changed: the Admin menu has three parts. On top what you work with: Health, Servers, Nodes, People and Logs. Under Settings everything you set: System, Appearance, Website and Plugins, with one line per add-on by its name. Under Plugins the plugins with a page of their own, such as Themes. Names are one or two words, and a small grey logo marks what Simplify made. Every old address still works.
