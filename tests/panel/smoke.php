@@ -2030,7 +2030,7 @@ step('settings: an own browser tab icon is on every page and the status page, as
     // K-B181: one icon link on every page, the same on Simplify's pages and on Pelican's, with an own icon and without.
     $everywhere = function () use ($admin, $icons): array {
         $found = [];
-        foreach (['/', '/admin/servers', '/admin/users', Settings::getUrl(panel: 'admin')] as $address) {
+        foreach ([Overview::getUrl(panel: 'app'), '/admin/servers', '/admin/users', Settings::getUrl(panel: 'admin')] as $address) {
             $found[$address] = $icons((string) visit($admin, $address)->getContent());
         }
 
