@@ -27,6 +27,8 @@ use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Locked;
+use Simplify\Core\Addons\AddonRegistry;
+use Simplify\Core\Announcements\Filament\AnnouncementResource;
 use Simplify\Core\Embed\Services\EggLogo;
 use Simplify\Core\Embed\Services\EmbedDetails;
 use Simplify\Core\Embed\Services\EmbedOptions;
@@ -34,9 +36,11 @@ use Simplify\Core\Embed\Services\EmbedServers;
 use Simplify\Core\Embed\Services\IncidentRules;
 use Simplify\Core\Embed\Services\Incidents;
 use Simplify\Core\Embed\Services\ServerList;
+use Simplify\Core\Embed\Services\Sharing;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
 use Simplify\Core\Embed\Services\VisitorLanguage;
+use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\FormPage;
 use Simplify\Core\Overview\ServerGroups;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
@@ -49,8 +53,8 @@ use Simplify\Core\WebApp\WebApp;
 use Throwable;
 
 /**
- * What visitors see outside the panel, as five pages (?part=, lines of the admin menu under Website, V72): the servers on
- * the website and their order, how the list and the status page look, the code for a website, the status page itself,
+ * What visitors see outside the panel, as six pages (?part=, lines of the admin menu under Website, V72): the servers on
+ * the website and their order, what is shared and where, how the list and the status page look, the code for a website, the status page itself,
  * and incidents with their alerts. Each page only holds and saves its own settings.
  */
 final class EmbedSettings extends FormPage
@@ -62,7 +66,7 @@ final class EmbedSettings extends FormPage
     protected static ?string $slug = 'simplify-embed';
 
     /** The pages, in the order of the menu; the address without one opens the first. */
-    public const PARTS = ['servers', 'style', 'code', 'status', 'alerts'];
+    public const PARTS = ['servers', 'share', 'style', 'code', 'status', 'alerts'];
 
     #[Locked]
     public string $part = 'servers';
@@ -131,7 +135,7 @@ final class EmbedSettings extends FormPage
         $options = EmbedOptions::all();
         $this->form->fill([
             // The page's theme picker names "the same as Look" instead of leaving it empty.
-            'options' => [...$options, 'page_style' => $options['page_style'] === '' ? 'look' : $options['page_style'],
+            'options' => [...$options, 'share' => Sharing::filled($options['share']), 'page_style' => $options['page_style'] === '' ? 'look' : $options['page_style'],
                 'page_language' => $options['page_language'] === '' ? 'browser' : $options['page_language']],
             'servers' => self::ordered(),
             'logos' => $options['logos'],
@@ -148,7 +152,15 @@ final class EmbedSettings extends FormPage
     {
         $t = fn (string $key) => __('simplify::embed.settings.'.$key);
 
-        return $schema->statePath('data')->components(match ($this->part) {
+        // What decides about sharing stands on one page; every page it touches says so (V75).
+        $link = $this->part === 'share' ? [] : [View::make('simplify::embed.share-link')];
+
+        return $schema->statePath('data')->components([...$link, ...match ($this->part) {
+            'share' => [
+                Section::make()->schema([
+                    ViewField::make('options.share')->view('simplify::embed.share')->hiddenLabel()->viewData(fn () => self::shareData()),
+                ]),
+            ],
             'style' => [
                 Section::make(self::partLabel('servers'))->description($t('look_help'))->columns(2)->schema([
                     Select::make('options.style')->label($t('style'))->selectablePlaceholder(false)->required()->options([
@@ -165,12 +177,6 @@ final class EmbedSettings extends FormPage
                         ->regex('/^#[0-9a-fA-F]{6}$/')
                         ->placeholder(EmbedOptions::ACCENT)
                         ->helperText($t('accent_help')),
-                    Grid::make(1)->schema([
-                        Toggle::make('options.players')->label($t('players')),
-                        Toggle::make('options.modpack')->label($t('modpack')),
-                        Toggle::make('options.join')->label($t('join'))->helperText($t('join_help')),
-                        Toggle::make('options.uptime')->label($t('uptime'))->helperText($t('uptime_help')),
-                    ]),
                 ]),
                 Section::make($t('logos'))->description($t('logos_help'))
                     ->visible(fn () => self::eggs() !== [])
@@ -270,8 +276,6 @@ final class EmbedSettings extends FormPage
                             ->integer()->minValue(0)->maxValue(1440)->required()->suffix($t('minutes')),
                     ]),
                     Toggle::make('options.planned_stops')->label($t('planned_stops'))->helperText($t('planned_stops_help')),
-                    Toggle::make('options.incidents')->label($t('incidents_show'))->helperText($t('incidents_show_help')),
-                    Toggle::make('options.upcoming')->label($t('upcoming'))->helperText($t('upcoming_help')),
                     ViewField::make('incidents')->view('simplify::embed.incidents')->label($t('incidents_recent'))->helperText($t('incidents_recent_help'))
                         ->viewData(fn () => ['incidents' => self::safely(fn () => Incidents::recent(time(), 20), [])]),
                 ]),
@@ -291,8 +295,7 @@ final class EmbedSettings extends FormPage
                         Action::make('testWebhook')->label($t('webhook_test'))->icon('tabler-brand-discord')->color('gray')
                             ->action(fn () => $this->testWebhook()),
                     ]),
-                    Toggle::make('options.feed')->label($t('feed'))
-                        ->helperText(fn () => __('simplify::embed.settings.feed_help', ['url' => StatusAddress::pageUrl('feed.xml')])),
+                    View::make('simplify::embed.feed')->visible(fn () => EmbedOptions::all()['feed']),
                     Toggle::make('options.bell')->label($t('bell'))->helperText($t('bell_help')),
                 ]),
             ],
@@ -305,7 +308,44 @@ final class EmbedSettings extends FormPage
                     Toggle::make('options.owners')->label($t('owners'))->helperText(__('simplify::embed.settings.owners_help', ['page' => __('simplify::embed.server.title')])),
                 ]),
             ],
-        });
+        }]);
+    }
+
+    /**
+     * The table of What you share: its rows and places with their names, and where else something leaves the panel.
+     *
+     * @return array{groups: list<array{label: string, rows: list<array{key: string, label: string, help: string, places: list<string>}>}>, places: array<string, array{label: string, help: string, url?: string}>, defaults: array<string, array<string, bool>>, also: list<array{text: string, url: string}>}
+     */
+    private static function shareData(): array
+    {
+        $t = fn (string $key, array $replace = []) => __('simplify::embed.share.'.$key, $replace);
+        $help = ['join' => __('simplify::embed.settings.join_help'), 'uptime' => __('simplify::embed.settings.uptime_help'), 'about' => $t('own_help'), 'motd' => $t('own_help'),
+            'incidents' => $t('incidents_help'), 'node' => $t('node_help', ['text' => __('simplify::embed-list.machine_down')]), 'upcoming' => __('simplify::embed.settings.upcoming_help')];
+        $groups = [];
+        foreach (Sharing::rows() as $row) {
+            $core = $row['addon'] === '';
+            $group = $core ? (in_array($row['key'], Sharing::INCIDENTS, true) ? __('simplify::embed.settings.incidents') : __('simplify::menu.groups.servers')) : $row['addon'];
+            $groups[$group]['label'] = $group;
+            $groups[$group]['rows'][] = ['key' => $row['key'], 'label' => $core ? ($row['key'] === 'incidents' ? __('simplify::embed.settings.incidents') : $t($row['key'])) : $row['label'], 'help' => $core ? ($help[$row['key']] ?? '') : $row['help'], 'places' => $row['places']];
+        }
+        $webhook = self::safely(fn () => Incidents::webhook(), '') !== '';
+        $places = [
+            Sharing::WEB => ['label' => __('simplify::menu.groups.website'), 'help' => $t('web_help')],
+            Sharing::STATUS => ['label' => __('simplify::embed.settings.status'), 'help' => ''],
+            Sharing::FEED => ['label' => __('simplify::embed.settings.feed'), 'help' => ''],
+            Sharing::DISCORD => ['label' => 'Discord', 'help' => $t($webhook ? 'discord_help' : 'discord_none'), ...$webhook ? [] : ['url' => self::getUrl(['part' => 'alerts'], panel: 'admin')]],
+        ];
+        foreach (Sharing::addonPlaces() as $key => $place) {
+            $places[$key] = ['label' => $place['label'], 'help' => $place['help'] !== '' ? $place['help'] : $place['addon']];
+        }
+        $also = [
+            ['text' => $t('also_push'), 'url' => Settings::getUrl(['tab' => 'app'], panel: 'admin')],
+            ['text' => $t('also_email'), 'url' => self::safely(fn () => AnnouncementResource::getUrl(panel: 'admin'), '')],
+            ['text' => $t('also_dns'), 'url' => self::safely(fn () => AutomaticSubdomains::getUrl(panel: 'admin'), '')],
+            ...app(AddonRegistry::class)->find('simplify-explain') === null ? [] : [['text' => $t('also_explain'), 'url' => Settings::addonUrl('simplify-explain')]],
+        ];
+
+        return ['groups' => array_values($groups), 'places' => $places, 'defaults' => Sharing::filled(Sharing::DEFAULTS), 'also' => $also];
     }
 
     /**

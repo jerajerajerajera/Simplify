@@ -23,7 +23,7 @@ final class AdminTree
         // "settings" is Pelican's settings page as one line, for an admin who may open that and not Simplify's.
         'system' => ['settings', 'gear', '#94a3b8', ['settings:general', 'pluginresource', 'settings:maintenance', 'settings:emails', 'settings:signin', 'apikeyresource', 'webhookresource', 'settings:advanced', 'settings']],
         'appearance' => ['settings', 'palette', '#f472b6', ['settings:appearance', 'settings:app']],
-        'website' => ['settings', 'web', '#2dd4bf', ['website:servers', 'website:style', 'website:code', 'website:status', 'website:alerts', 'embedsettings', 'automaticsubdomains']],
+        'website' => ['settings', 'web', '#2dd4bf', ['website:servers', 'website:share', 'website:style', 'website:code', 'website:status', 'website:alerts', 'embedsettings', 'automaticsubdomains']],
         'addons' => ['settings', 'plugins', '#f0a35b', []],
     ];
 

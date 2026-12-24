@@ -89,7 +89,7 @@
     online_for: 'Online for :time', offline_for: 'Offline for :time', uptime: ':percent uptime', last_days: 'Last :days days',
     days_ago: ':days days ago', today: 'Today', day_tip: ':date · :percent', day_none: ':date · no data',
     unit_d: ':count d', unit_h: ':count h', unit_m: ':count min', pinned: 'Pinned', alert_down: ':name is unreachable',
-    machine_down: 'A machine is unreachable', machine_servers: 'Servers on it: :names.',
+    machine_down: 'A machine is unreachable', node_down: 'Node :name is unreachable', machine_servers: 'Servers on it: :names.',
     banner_since: 'Since :time (:duration).', incidents: 'Incidents · last :days days', incidents_none: 'No incidents in the last :days days.',
     ongoing: 'Ongoing', resolved: 'Resolved', planned: 'Maintenance', upcoming: 'Coming up · next 24 hours', restart: 'Restart', stop: 'Stop' };
 
@@ -138,7 +138,8 @@
     const players = show.players && server.players !== null && server.state === 'online'
       ? (server.max_players != null && Number.isFinite(max) && max >= 1 ? t.players.replace(':count', server.players).replace(':max', max) : (t.players_count || ':count players').replace(':count', server.players))
       : '';
-    const detail = [server.game, server.modpack ? '' : (server.version || server.software || ''), players].filter(Boolean).join(' · ');
+    const detail = [server.game, server.modpack ? '' : (server.version || server.software || ''), players,
+      ...(Array.isArray(server.extra) ? server.extra.map((one) => one.text) : [])].filter(Boolean).join(' · ');
     const nodes = [el('div', { class: 'top' }, icon,
       el('div', { class: 'title' }, el('span', { class: 'name', part: 'name', title: server.name }, document.createTextNode(server.name), server.pinned ? el('span', { class: 'pin', text: `· ${t.pinned}` }) : null),
         el('span', { class: 'sub', text: detail })),
@@ -169,9 +170,10 @@
     return `${new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(date)} ${clock(seconds)}`;
   };
 
-  // An incident of a whole machine has no server of its own, only the list of its servers.
+  // An incident of a whole machine has no server of its own, only the list of its servers, and the machine's name when
+  // the admin shares that.
   const ofMachine = (incident) => incident.server === '' && Array.isArray(incident.servers);
-  const headline = (incident, name) => ofMachine(incident) ? t.machine_down : t.alert_down.replace(':name', name);
+  const headline = (incident, name) => ofMachine(incident) ? (incident.node ? t.node_down.replace(':name', () => incident.node) : t.machine_down) : t.alert_down.replace(':name', name);
 
   // A pinned server that is unreachable for a while gets a banner above the list; a planned stop does not. The pinned
   // servers of one machine share a banner. Returns the banners, each with the ids of its servers.
@@ -254,7 +256,7 @@
     }
   }
 
-  const load = () => fetch(`${origin}/simplify/embed/servers.json`, { credentials: 'omit' })
+  const load = () => fetch(`${origin}/simplify/embed/servers.json${attr.page === '1' ? '?page=1' : ''}`, { credentials: 'omit' })
     .then((response) => response.ok ? response.json() : Promise.reject(response.status))
     .then(render)
     .catch(() => { if (!root.querySelector('.list')) root.replaceChildren(el('style', { text: css }), el('p', { class: 'empty', text: 'The server list is not available right now.' })); });

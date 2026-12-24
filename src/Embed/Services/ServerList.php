@@ -17,11 +17,13 @@ use Throwable;
 
 /**
  * The public list: only what a visitor needs (name, game, status, players, a public join address, the server's
- * description and its banner). Never ids, owners, nodes or private addresses.
+ * description and its banner), and of that only what the admin shares in the place that asks (Sharing). Never owners or
+ * private addresses, and the name of a node only where the admin ticked it.
  *
  * Other plugins can add details through the "simplify.embed.server" event. A listener receives the Server and
  * returns an array with any of: game, software, version, players, max_players, motd, address, icon, download and
- * modpack (name, version, url, icon, download). Simplify Toolkit adds players and modpacks this way. The address
+ * modpack (name, version, url, icon, download), and extra: the add-on's own details (Addon::shareItems), by their full
+ * key. Simplify Toolkit adds players and modpacks this way. The address
  * of Simplify's subdomain is used when it works. What the owner fills in on the server's Website page (description,
  * image, download, second address, position) comes first; download falls back to the listener's download, then the
  * modpack's.
@@ -42,19 +44,28 @@ final class ServerList
     /** At most this many servers are published, so one request never walks a whole host. */
     public const LIMIT = 100;
 
-    /** @return array{options: array<string, mixed>, servers: list<array<string, mixed>>, incidents: list<array<string, mixed>>, upcoming: list<array<string, mixed>>, name: string, texts: array<string, string>} */
-    public static function payload(): array
+    /**
+     * The list for one place: other websites (and whoever asks for servers.json) or the status page.
+     *
+     * @return array{options: array<string, mixed>, servers: list<array<string, mixed>>, incidents: list<array<string, mixed>>, upcoming: list<array<string, mixed>>, name: string, texts: array<string, string>}
+     */
+    public static function payload(string $place = Sharing::WEB): array
     {
         $options = EmbedOptions::all();
+        $share = $options['share'];
+        foreach (['players', 'modpack', 'join', 'uptime', 'incidents', 'upcoming'] as $item) {
+            $options[$item] = Sharing::on($share, $item, $place);
+        }
         if ($options['accent'] === '') {
             $options['accent'] = EmbedOptions::ACCENT;
         }
 
         return [
             'options' => array_diff_key($options, array_flip(EmbedOptions::PRIVATE)),
-            'servers' => SafeCache::remember(self::CACHE, self::TTL, fn (): array => self::collect()),
+            // Collected once for every place, then only what this one may have.
+            'servers' => array_map(fn (array $entry) => Sharing::server($entry, $share, $place), SafeCache::remember(self::CACHE, self::TTL, fn (): array => self::collect())),
             // The incidents of the last days, for the status page's banner and log (Incidents).
-            'incidents' => $options['incidents'] ? SafeCache::remember(self::INCIDENTS, self::TTL, fn (): array => self::incidents()) : [],
+            'incidents' => $options['incidents'] ? array_map(fn (array $incident) => Sharing::incident($incident, $share, $place), SafeCache::remember(self::INCIDENTS, self::TTL, fn (): array => self::incidents())) : [],
             // The next Restart or Stop from the Schedules, within a day (Upcoming).
             'upcoming' => $options['upcoming'] ? SafeCache::remember(self::UPCOMING, self::TTL, fn (): array => Upcoming::list(time())) : [],
             // The panel's own name from Simplify's settings; it said Pelican on a panel with a name of its own (K-B91).
@@ -74,7 +85,7 @@ final class ServerList
             ->get();
         $details = EmbedDetails::many($servers->modelKeys());
         $options = EmbedOptions::all();
-        $uptime = $options['uptime'] ? self::uptime($servers->modelKeys()) : [];
+        $uptime = in_array(true, $options['share']['uptime'], true) ? self::uptime($servers->modelKeys()) : [];
         $out = [];
         foreach ($servers as $server) {
             try {
@@ -89,15 +100,15 @@ final class ServerList
     }
 
     /**
-     * Only what a visitor sees: which server (or the servers of a node, never its name), when, planned or not, and the
-     * admin's note.
+     * Which server (or the servers of a node), when, planned or not, and the admin's note; Sharing::incident() leaves
+     * out what a place may not have.
      *
-     * @return list<array{server: string, servers: list<string>, name: string, started: int, ended: ?int, planned: bool, note: ?string}>
+     * @return list<array{id: int, server: string, servers: list<string>, name: string, node: ?string, started: int, ended: ?int, planned: bool, note: ?string}>
      */
     private static function incidents(): array
     {
         try {
-            return array_map(fn (array $incident) => array_diff_key($incident, ['id' => 1, 'node' => 1]), IncidentRules::visible(Incidents::recent(time()), time()));
+            return IncidentRules::visible(Incidents::recent(time()), time());
         } catch (Throwable $error) {
             // Before the migration has run: the page shows, without incidents.
             report($error);
@@ -149,6 +160,11 @@ final class ServerList
         $extra = self::extra($server, $state === 'online');
         $allocation = $server->allocation;
         $port = (int) ($allocation?->port ?? 0);
+        $pack = is_array($extra['modpack'] ?? null) ? $extra['modpack'] : [];
+        // What stays of these when the modpack is not shared.
+        $icon = ($extra['icon'] ?? null) === ($pack['icon'] ?? null) ? null : ($extra['icon'] ?? null);
+        $download = ($extra['download'] ?? null) === ($pack['download'] ?? null) ? null : ($extra['download'] ?? null);
+        $logo = EggLogo::for($server, $logos);
 
         return self::clean([
             'id' => (string) $server->uuid_short,
@@ -167,7 +183,7 @@ final class ServerList
                 PublicAddress::join($allocation?->ip, $port),
             ]),
             // What a listener knows (a server icon, a modpack's) is the server's own; else the logo of its egg.
-            'icon' => $extra['icon'] ?? $extra['modpack']['icon'] ?? ($logo = EggLogo::for($server, $logos))['url'] ?? null,
+            'icon' => $extra['icon'] ?? $extra['modpack']['icon'] ?? $logo['url'] ?? null,
             'logo' => ! isset($extra['icon']) && ! isset($extra['modpack']['icon']) && isset($logo),
             'uptime' => $uptime === null ? null : self::uptimeFor($uptime, $state),
             'modpack' => $extra['modpack'] ?? null,
@@ -176,6 +192,9 @@ final class ServerList
             'download' => self::safeUrl($details['download'] ?? null) ?? self::safeUrl($extra['download'] ?? null) ?? ($extra['modpack']['download'] ?? null),
             'address2' => PublicAddress::first([$details['address2'] ?? null]),
             'position' => $details['position'] ?? null,
+            'extra' => $extra['extra'] ?? [],
+            'plain' => ['icon' => $icon ?? $logo['url'] ?? null, 'logo' => $icon === null && $logo !== null,
+                'download' => self::safeUrl($details['download'] ?? null) ?? self::safeUrl($download)],
         ]);
     }
 
@@ -256,7 +275,7 @@ final class ServerList
         $extra = [];
         foreach (Event::dispatch(self::EVENT, [$server, $running]) ?? [] as $result) {
             if (is_array($result)) {
-                $extra = [...$extra, ...$result];
+                $extra = [...$extra, ...$result, 'extra' => [...$extra['extra'] ?? [], ...is_array($result['extra'] ?? null) ? $result['extra'] : []]];
             }
         }
 
@@ -307,7 +326,28 @@ final class ServerList
             'download' => self::safeUrl($entry['download'] ?? null),
             'address2' => $text($entry['address2'] ?? null, 120),
             'position' => $count($entry['position'] ?? null),
+            'extra' => self::extras($entry['extra'] ?? null, $text),
+            'plain' => ['icon' => self::safeUrl($entry['plain']['icon'] ?? null), 'logo' => (bool) ($entry['plain']['logo'] ?? false), 'download' => self::safeUrl($entry['plain']['download'] ?? null)],
         ];
+    }
+
+    /**
+     * The add-ons' own details as short texts, by their full key.
+     *
+     * @param  \Closure(mixed, int): ?string  $text
+     * @return list<array{key: string, text: string}>
+     */
+    private static function extras(mixed $extras, \Closure $text): array
+    {
+        $out = [];
+        foreach (is_array($extras) ? $extras : [] as $key => $value) {
+            $value = $text($value, 60);
+            if ($value !== null && preg_match(Sharing::ADDON, (string) $key) === 1) {
+                $out[] = ['key' => (string) $key, 'text' => $value];
+            }
+        }
+
+        return array_slice($out, 0, 10);
     }
 
     /** An https link, or null. */
@@ -343,7 +383,7 @@ final class ServerList
         $texts = [];
         foreach (['online', 'starting', 'stopping', 'installing', 'offline', 'players', 'players_count', 'copy', 'copied', 'selected', 'view', 'empty', 'copy_address',
             'online_for', 'offline_for', 'uptime', 'last_days', 'days_ago', 'today', 'day_tip', 'day_none', 'unit_d', 'unit_h', 'unit_m',
-            'pinned', 'alert_down', 'machine_down', 'machine_servers', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned', 'upcoming', 'restart', 'stop',
+            'pinned', 'alert_down', 'machine_down', 'machine_servers', 'node_down', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned', 'upcoming', 'restart', 'stop',
             'feed_title', 'feed_help'] as $key) {
             $texts[$key] = __('simplify::embed-list.'.$key);
         }

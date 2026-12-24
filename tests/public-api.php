@@ -26,6 +26,7 @@ $helpers = [
     'src/Server/Looks.php' => ['for', 'save', 'COLORS', 'DIRECTORY'],
     'src/Support/PanelSettings.php' => ['friendsMode', 'supportUrl'],
     'src/Embed/Services/EmbedServers.php' => ['visible', 'setVisible'],
+    'src/Embed/Services/Sharing.php' => ['allowed'],
     'src/Health/HostHealth.php' => ['cached'],
     'src/Filament/Admin/Pages/Settings.php' => ['addonUrl'],
 ];
@@ -48,7 +49,7 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/sr
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/resources', FilesystemIterator::SKIP_DOTS)) as $file) {
     $code .= file_get_contents((string) $file);
 }
-$names = ['simplify.addons', 'simplify.problems', 'simplify.push', 'simplify.embed.server', 'simplify:create', 'simplify::problem.actions',
+$names = ['simplify.addons', 'simplify.problems', 'simplify.push', 'simplify.embed.server', 'simplify.share.incident', 'simplify:create', 'simplify::problem.actions',
     'data-simplify-unsaved', 'data-simplify-save', 'SimplifyUnsaved', 's-fit', 'ps-card-background', 'ps-card-logo', 'ps-card-title',
     // The parts of a server card a theme may move, hide or restyle (API 16).
     'ps-card-part-icon', 'ps-card-part-egg', 'ps-card-part-title', 'ps-card-part-motd', 'ps-card-part-status', 'ps-card-part-dot',

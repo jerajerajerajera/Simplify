@@ -30,6 +30,7 @@ return [
         'interface' => 'Rozhranie',
         'app' => 'Aplikácia',
         'website_servers' => 'Zoznam serverov',
+        'website_share' => 'Čo zdieľaš',
         'website_style' => 'Štýl',
         'website_code' => 'Kód',
         'website_status' => 'Stránka stavu',

@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 require __DIR__.'/../src/Server/Looks.php';
 require __DIR__.'/../src/Embed/Services/DnsMissing.php';
-foreach (['EggLogo', 'EmbedDetails', 'EmbedOptions', 'IncidentRules', 'PublicAddress', 'ServerList', 'Snippet', 'StatusAddress', 'StatusCss', 'Upcoming', 'Uptime', 'VisitorLanguage'] as $class) {
+foreach (['EggLogo', 'EmbedDetails', 'EmbedOptions', 'IncidentRules', 'PublicAddress', 'ServerList', 'Sharing', 'Snippet', 'StatusAddress', 'StatusCss', 'Upcoming', 'Uptime', 'VisitorLanguage'] as $class) {
     require __DIR__.'/../src/Embed/Services/'.$class.'.php';
 }
 
@@ -16,6 +16,7 @@ use Simplify\Core\Embed\Services\EmbedOptions;
 use Simplify\Core\Embed\Services\IncidentRules;
 use Simplify\Core\Embed\Services\PublicAddress;
 use Simplify\Core\Embed\Services\ServerList;
+use Simplify\Core\Embed\Services\Sharing;
 use Simplify\Core\Embed\Services\Snippet;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
@@ -37,7 +38,8 @@ function same(string $what, mixed $want, mixed $have): void
 // Options: unknown keys and bad values fall back to the defaults.
 same('defaults', EmbedOptions::DEFAULTS, EmbedOptions::normalize([]));
 same('valid options', ['style' => 'dark', 'corners' => 'square', 'accent' => '#abcdef', 'players' => false, 'modpack' => true, 'join' => false,
-    'uptime' => false, 'online_first' => true, 'status_host' => 'status.example.com', 'logos' => [3 => 'simplify/embed/logos/abc.png']] + EmbedOptions::DEFAULTS,
+    'uptime' => false, 'online_first' => true, 'status_host' => 'status.example.com', 'logos' => [3 => 'simplify/embed/logos/abc.png']] + array_replace(EmbedOptions::DEFAULTS, ['share' => array_replace(Sharing::DEFAULTS,
+        array_fill_keys(['players', 'join', 'uptime'], ['web' => false, 'status' => false]))]),
     EmbedOptions::normalize(['style' => 'dark', 'corners' => 'square', 'accent' => '#ABCDEF', 'players' => 0, 'join' => '', 'evil' => 'x',
         'uptime' => 0, 'online_first' => 1, 'status_host' => 'Status.Example.com', 'logos' => [3 => 'simplify/embed/logos/abc.png']]));
 same('bad status host', '', EmbedOptions::normalize(['status_host' => 'evil.com/<script>'])['status_host']);
@@ -50,6 +52,37 @@ same('bad accent', '', EmbedOptions::normalize(['accent' => 'red;background:url(
 same('owners and /status on by default', [true, true], [EmbedOptions::DEFAULTS['owners'], EmbedOptions::DEFAULTS['panel_status']]);
 same('owners and /status saved off', [false, false], array_values(array_intersect_key(EmbedOptions::normalize(['owners' => 0, 'panel_status' => '']), ['owners' => 1, 'panel_status' => 1])));
 same('owners and /status stay private', [true, true], [in_array('owners', EmbedOptions::PRIVATE, true), in_array('panel_status', EmbedOptions::PRIVATE, true)]);
+
+// What is shared and where (V75). The switches from before the page count until something is saved there.
+same('sharing: the defaults share the name of a node on Discord only', ['web' => false, 'status' => false, 'feed' => false, 'discord' => true], Sharing::DEFAULTS['node']);
+$old = EmbedOptions::normalize(['players' => false, 'incidents' => false, 'feed' => false]);
+same('sharing: what was off stays off', [false, false, false, false, false, true], [$old['share']['players']['web'], $old['share']['players']['status'],
+    $old['share']['incidents']['web'], $old['share']['incidents']['status'], $old['share']['incidents']['feed'], $old['share']['incidents']['discord']]);
+$half = EmbedOptions::normalize(['players' => true, 'share' => ['players' => ['web' => false, 'status' => true]]]);
+same('sharing: the saved choice wins, and an older Simplify shows no more than that', [false, true, false], [$half['share']['players']['web'], $half['share']['players']['status'], $half['players']]);
+same('sharing: saved twice is the same', $half, EmbedOptions::normalize($half));
+$odd = Sharing::normalize(['players' => ['web' => 0, 'feed' => true, 'evil' => true], 'evil' => ['web' => true], 'simplify-x:season' => ['web' => 1, 'feed' => 0], 'incidents' => ['simplify-x:chat' => true], 'join' => 'x']);
+same('sharing: a place that cannot show a detail, and unknown names, are left out', [['web' => false, 'status' => true], false, Sharing::DEFAULTS['join']], [$odd['players'], isset($odd['evil']), $odd['join']]);
+same('sharing: an add-on\'s detail and place are kept', [['web' => true, 'feed' => false], true], [$odd['simplify-x:season'], $odd['incidents']['simplify-x:chat']]);
+same('sharing: what nobody chose is not shared', [false, false], [Sharing::on(Sharing::DEFAULTS, 'simplify-x:season', 'web'), Sharing::on(Sharing::DEFAULTS, 'incidents', 'simplify-x:chat')]);
+same('sharing: without incidents no note and no node', false, Sharing::on(array_replace_recursive(Sharing::DEFAULTS, ['incidents' => ['discord' => false]]), 'node', 'discord'));
+same('sharing stays out of the public options', true, in_array('share', EmbedOptions::PRIVATE, true));
+$full = ServerList::clean(['id' => 'a', 'name' => 'Survival', 'game' => 'Minecraft', 'state' => 'online', 'players' => 3, 'max_players' => 9, 'software' => 'Paper-x', 'version' => '1.21-x', 'motd' => 'motd-x',
+    'address' => 'join-x.example.com', 'address2' => 'second-x.example.com:1', 'icon' => 'https://cdn.example.com/pack-x.png', 'uptime' => ['since' => 5, 'percent' => 77.7, 'days' => [77.7]],
+    'modpack' => ['name' => 'Pack-x', 'version' => '9'], 'description' => 'about-x', 'banner' => 'https://panel.example.com/banner-x.png', 'download' => 'https://cdn.example.com/pack-x.zip', 'position' => 1,
+    'extra' => ['simplify-x:season' => "Season\n4", 'bad key' => 'x', 'simplify-x:list' => ['x']], 'plain' => ['icon' => 'https://panel.example.com/egg.png', 'logo' => true, 'download' => null]]);
+$none = array_map(fn (array $places) => array_fill_keys(array_keys($places), false), Sharing::DEFAULTS);
+$bare = Sharing::server($full, $none, 'web');
+same('sharing: nothing ticked sends nothing but name, game, id and state', false, (bool) preg_match('/-x|77|Season/', (string) json_encode($bare)));
+same('sharing: no field goes away', [], array_diff(array_keys($full), ['plain'], array_keys($bare)));
+same('sharing: without the modpack its logo is not the server\'s', ['https://panel.example.com/egg.png', true], [$bare['icon'], $bare['logo']]);
+$every = array_replace_recursive(Sharing::DEFAULTS, ['simplify-x:season' => ['web' => true]]);
+same('sharing: ticked for the website is not ticked for the status page', [[['key' => 'simplify-x:season', 'text' => 'Season 4']], [], null, 'about-x'],
+    [Sharing::server($full, $every, 'web')['extra'], Sharing::server($full, $every, 'status')['extra'], Sharing::server($full, $every, 'status')['description'], Sharing::server($full, $every, 'web')['description']]);
+$down = ['id' => 7, 'server' => '', 'servers' => ['a'], 'name' => 'Survival', 'node' => 'nl-02', 'started' => 1, 'ended' => null, 'planned' => false, 'note' => 'disk'];
+same('sharing: an incident names the node only where that is ticked', [null, 'disk', 'nl-02', null], [Sharing::incident($down, Sharing::DEFAULTS, 'web')['node'], Sharing::incident($down, Sharing::DEFAULTS, 'web')['note'],
+    Sharing::incident($down, Sharing::DEFAULTS, 'discord')['node'], Sharing::incident($down, Sharing::DEFAULTS, 'discord')['note']]);
+same('sharing: an incident goes without its id', false, array_key_exists('id', Sharing::incident($down, Sharing::DEFAULTS, 'web')));
 
 // Public addresses only.
 foreach (['play.example.com:25565', '203.0.113.9:25565', '8.8.8.8:27015', '[2001:4860::1]:25565'] as $address) {

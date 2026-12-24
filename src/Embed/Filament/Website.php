@@ -77,6 +77,8 @@ final class Website extends FormPage
         $shown = fn (Get $get) => (bool) $get('visible');
 
         return $schema->statePath('data')->components([
+            // What of this is shared, and where, is the root admin's choice (V75); the view shows nobody else the line.
+            View::make('simplify::embed.share-link')->visible(fn () => (bool) user()?->isRootAdmin()),
             Section::make(__(self::T.'title'))
                 ->description(__(self::T.'help'))
                 ->schema([

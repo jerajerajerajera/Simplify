@@ -14,6 +14,7 @@ use Simplify\Core\Embed\Services\EmbedDetails;
 use Simplify\Core\Embed\Services\EmbedOptions;
 use Simplify\Core\Embed\Services\Incidents;
 use Simplify\Core\Embed\Services\ServerList;
+use Simplify\Core\Embed\Services\Sharing;
 use Simplify\Core\Embed\Services\Snippet;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\StatusCss;
@@ -36,7 +37,10 @@ final class EmbedController
     public function servers(Request $request): Response
     {
         self::speak($request);
-        $json = json_encode(ServerList::payload(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        // The status page asks for what it may show; while there is no status page this is the list as any website gets it.
+        $options = EmbedOptions::all();
+        $status = $request->query('page') === '1' && ($options['panel_status'] || $options['status_host'] !== '');
+        $json = json_encode(ServerList::payload($status ? Sharing::STATUS : Sharing::WEB), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
         return response($json, 200, [
             ...self::HEADERS,
@@ -52,7 +56,7 @@ final class EmbedController
      */
     public function banner(string $file): BinaryFileResponse
     {
-        $path = EmbedDetails::publicPath($file);
+        $path = Sharing::allowed('about', Sharing::WEB) ? EmbedDetails::publicPath($file) : null;
         abort_if($path === null, 404);
 
         // Every upload gets a new random name, so a name never changes content.

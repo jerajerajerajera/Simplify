@@ -30,6 +30,7 @@ return [
         'interface' => 'インターフェース',
         'app' => 'アプリ',
         'website_servers' => 'サーバー一覧',
+        'website_share' => '共有する内容',
         'website_style' => 'スタイル',
         'website_code' => 'コード',
         'website_status' => 'ステータスページ',

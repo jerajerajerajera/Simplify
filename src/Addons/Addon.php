@@ -29,10 +29,10 @@ abstract class Addon
      * 2.0 (connections), 7 since 2.0 (serverSections gone), 8 since 2.0 (settingsForm), 9 since 2.0 (serverTabs,
      * replacedServerPages), 10 since 2.0 (lockedServer), 11 since 2.0 (statusPageHead, statusPageBody), 12 since 2.0 (overviewDefaults), 13 since 2.0 (the theme tokens per part in tokens.css, ADDONS.md), 14 since 2.0 (PanelSettings::supportUrl), 15 since 2.0 (mailAccent), 16 since 2.0 (the
      * server card's parts, ps-card-part-* and data-status, ADDONS.md), 17 since 2.0 (themeHooks, ThemeHooks::all, resources/theme-hooks.json), 18 since 2.0 (variables per block in theme-hooks.json), 19 since 2.0 (adminPages, serverSoftware, tileLinks, lookPages, a primary accountPages button), 20 since 2.0
-     * (settings on a line of their own under Settings › Plugins, adminPages for the pages under Plugins). Raised
+     * (settings on a line of their own under Settings › Plugins, adminPages for the pages under Plugins), 21 since 2.0 (shareItems, sharePlaces, Sharing::allowed). Raised
      * whenever a method is added or removed, or something add-ons build on.
      */
-    public const API = 20;
+    public const API = 21;
 
     /** The add-on's plugin id, for example "simplify-servermaker". */
     abstract public function id(): string;
@@ -319,6 +319,30 @@ abstract class Addon
     public function mailAccent(): ?string
     {
         return null;
+    }
+
+    /**
+     * Details of your add-on for the public server list, as rows of Settings › Website › What you share. The admin ticks
+     * where each is shown; until then it is shared nowhere. "places" are those of 'web' and 'status' that make sense.
+     * The value comes from the event "simplify.embed.server", under "extra", with the full key "<plugin id>:<key>".
+     *
+     * @return list<array{key: string, label: string, help?: string, places?: list<string>}>
+     */
+    public function shareItems(): array
+    {
+        return [];
+    }
+
+    /**
+     * Places your add-on sends incidents to, such as another chat, as columns of the same page. "items" are those of
+     * 'incidents', 'note' and 'node' that it can show. What the admin ticked arrives in the event
+     * "simplify.share.incident"; nothing arrives until then.
+     *
+     * @return list<array{key: string, label: string, help?: string, items?: list<string>}>
+     */
+    public function sharePlaces(): array
+    {
+        return [];
     }
 
     /**

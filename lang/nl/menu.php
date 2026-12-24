@@ -30,6 +30,7 @@ return [
         'interface' => 'Interface',
         'app' => 'App',
         'website_servers' => 'Serverlijst',
+        'website_share' => 'Wat je deelt',
         'website_style' => 'Stijl',
         'website_code' => 'Code',
         'website_status' => 'Statuspagina',

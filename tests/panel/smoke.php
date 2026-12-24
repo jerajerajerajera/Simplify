@@ -536,7 +536,7 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     $tree = collect(AdminTree::group(array_merge(...array_column(AdminMenu::items(), 'items')) ?: [], Settings::menu(), Settings::namespaces()))->keyBy('key');
     $lines = fn (string $group) => array_column($tree[$group]['pages'] ?? [], 'key');
     $system = ['settings:general', 'pluginresource', 'settings:maintenance', 'settings:emails', 'settings:signin', 'apikeyresource', 'webhookresource', 'settings:advanced'];
-    if (array_values(array_intersect($system, $lines('system'))) !== $lines('system') || array_diff($system, ['webhookresource'], $lines('system')) !== [] || $lines('appearance') !== ['settings:appearance', 'settings:app'] || array_slice($lines('website'), 0, 5) !== array_map(fn (string $part) => 'website:'.$part, EmbedSettings::PARTS)) {
+    if (array_values(array_intersect($system, $lines('system'))) !== $lines('system') || array_diff($system, ['webhookresource'], $lines('system')) !== [] || $lines('appearance') !== ['settings:appearance', 'settings:app'] || array_slice($lines('website'), 0, 6) !== array_map(fn (string $part) => 'website:'.$part, EmbedSettings::PARTS)) {
         throw new RuntimeException('the settings are not in their groups: '.$tree->map(fn ($section) => array_column($section['pages'], 'key'))->toJson());
     }
     // No version line in the head (it is in the panel's footer) and Run setup again only on General, as a button in
@@ -2762,14 +2762,14 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
     SubdomainSettings::flush();
     try {
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
-        // Five pages, each with its own Save (V72): a page never touches what another one holds.
+        // Six pages, each with its own Save (V72): a page never touches what another one holds.
         EmbedOptions::save([...EmbedOptions::all(), 'page_title' => 'Kept title', 'corners' => 'square']);
         $page = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'servers'])->test(EmbedSettings::class)->set('data.servers', [(int) $server->id])->set('data.options.online_first', true);
         if (EmbedServers::visible($server)) {
             throw new RuntimeException('the list saved before Save');
         }
         noErrors($page->call('save'));
-        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'style'])->test(EmbedSettings::class)->set('data.options.uptime', true)->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'style'])->test(EmbedSettings::class)->set('data.options.style', 'light')->call('save'));
         noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->set('data.options.status_host', 'Status.Smoke.test')->call('save'));
         noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)->call('save'));
         if (EmbedOptions::all()['page_title'] !== 'Kept title' || EmbedOptions::all()['corners'] !== 'square') {
@@ -3055,7 +3055,6 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
         // Settings: pinned, the webhook (kept encrypted, never shown again) and the minutes.
         noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'servers'])->test(EmbedSettings::class)->set('data.servers', [$id])->set('data.options.pinned', [$id])->call('save'));
-        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->set('data.options.feed', true)->call('save'));
         $page = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)->set('data.webhook', $hook)
             ->set('data.options.incident_after', 3)->set('data.options.banner_after', 0)->set('data.options.planned_stops', false);
         noErrors($page->call('save'));
@@ -3165,7 +3164,7 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         }
 
         // The feed can be turned off; removing the webhook leaves nothing behind.
-        EmbedOptions::save([...EmbedOptions::all(), 'feed' => false]);
+        EmbedOptions::save(array_replace_recursive(EmbedOptions::all(), ['share' => ['incidents' => ['feed' => false]]]));
         if ($guest->get('/status/feed.xml')->getStatusCode() !== 404) {
             throw new RuntimeException('the feed answers while it is off');
         }
@@ -3242,7 +3241,7 @@ step('embed: a node that does not answer is one incident and one alert for all i
     $clean();
     try {
         EmbedServers::replace($ids);
-        EmbedOptions::save([...EmbedOptions::all(), 'incident_after' => 3, 'banner_after' => 0, 'pinned' => $ids, 'incidents' => true, 'feed' => true, 'bell' => true, 'planned_stops' => true]);
+        EmbedOptions::save([...EmbedOptions::all(), 'incident_after' => 3, 'banner_after' => 0, 'pinned' => $ids, 'bell' => true, 'planned_stops' => true]);
         Incidents::saveWebhook('https://discord.com/api/webhooks/123456789012345678/'.str_repeat('k', 40));
         $bell = fn () => DB::table('notifications')->where('notifiable_id', $admin->id)->count();
         $told = $bell();
@@ -3282,16 +3281,16 @@ step('embed: a node that does not answer is one incident and one alert for all i
         if ($bell() !== $told + 1 || ! str_contains($note, 'Secret-Falcon-7') || ! str_contains($note, 'Third server')) {
             throw new RuntimeException('the bell does not name the node once: '.($bell() - $told).' '.$note);
         }
-        // What anyone may read (Discord, the list, the feed) names the servers, never the node.
+        // What anyone may read (the list, the status page, the feed) names the servers, and the node only on Discord (V75).
         $list = $guest->get('/simplify/embed/servers.json');
         $public = $list->json()['incidents'][0] ?? [];
         $feed = $guest->get('/status/feed.xml')->getContent();
-        if (count($list->json()['incidents']) !== 1 || ($public['server'] ?? null) !== '' || count($public['servers'] ?? []) !== 3 || array_key_exists('node', $public) || array_key_exists('id', $public)
+        if (count($list->json()['incidents']) !== 1 || ($public['server'] ?? null) !== '' || count($public['servers'] ?? []) !== 3 || ! array_key_exists('node', $public) || $public['node'] !== null || array_key_exists('id', $public)
             || count(simplexml_load_string($feed)->channel->item) !== 1 || ! str_contains($feed, 'Third server')) {
             throw new RuntimeException('unexpected public incident: '.json_encode($public).' '.$feed);
         }
-        if (str_contains($said.$list->getContent().$feed, 'Falcon')) {
-            throw new RuntimeException('the name of the node is public');
+        if (str_contains($list->getContent().$guest->get('/simplify/embed/servers.json?page=1')->getContent().$feed, 'Falcon') || ! str_contains($said, 'Secret-Falcon-7')) {
+            throw new RuntimeException('the name of the node is public, or not on Discord');
         }
         // The admin sees which node it was, as text.
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
@@ -3344,6 +3343,178 @@ step('embed: a node that does not answer is one incident and one alert for all i
         }
     }
 });
+step('embed: What you share decides per place what leaves the panel, and what is off is nowhere to be found (V75)', function () use ($admin, $server) {
+    $guest = new class(app())
+    {
+        use MakesHttpRequests;
+
+        public function __construct(public $app) {}
+    };
+    $before = EmbedOptions::all();
+    $id = (int) $server->id;
+    $posts = [];
+    $sent = [];
+    Http::fake(['discord.com/*' => function ($request) use (&$posts) {
+        $posts[] = ['method' => $request->method(), 'data' => json_encode($request->data())];
+
+        return Http::response(['id' => '998877665544332211'], 200);
+    }, '*' => Http::response('', 502)]);
+    // An add-on of someone else with a detail and a place of its own.
+    $addon = new class extends Addon
+    {
+        public static bool $on = false;
+
+        public function id(): string
+        {
+            return 'smoke-share';
+        }
+
+        public function name(): string
+        {
+            return 'Smoke share';
+        }
+
+        public function shareItems(): array
+        {
+            return self::$on ? [['key' => 'season', 'label' => 'Season', 'places' => ['web', 'status']]] : [];
+        }
+
+        public function sharePlaces(): array
+        {
+            return self::$on ? [['key' => 'chat', 'label' => 'Smoke chat', 'items' => ['incidents', 'node']]] : [];
+        }
+    };
+    app()->instance($addon::class, $addon);
+    app()->tag([$addon::class], AddonRegistry::TAG);
+    $addon::$on = true;
+    app()->forgetInstance(AddonRegistry::class);
+    $facts = ['players' => 7, 'max_players' => 70, 'software' => 'Secret-software', 'version' => 'secret-version', 'motd' => 'Secret-motd', 'address' => 'secret-join.example.com:25565',
+        'icon' => 'https://cdn.example.com/secret-pack.png', 'modpack' => ['name' => 'Secret-pack', 'icon' => 'https://cdn.example.com/secret-pack.png', 'download' => 'https://cdn.example.com/secret-pack.zip']];
+    Event::listen(ServerList::EVENT, function () use (&$addon, $facts) {
+        return $addon::$on ? [...$facts, 'extra' => ['smoke-share:season' => 'Secret-season']] : [];
+    });
+    Event::listen(Incidents::EVENT, function (string $place, array $incident) use (&$sent) {
+        $sent[] = [$place, $incident];
+    });
+    $list = function (string $query = '') use ($guest) {
+        SafeCache::forget(ServerList::CACHE);
+        SafeCache::forget(ServerList::INCIDENTS);
+
+        return $guest->get('/simplify/embed/servers.json'.$query);
+    };
+    $clean = function () use ($id) {
+        DB::table(Incidents::TABLE)->where('server_id', $id)->delete();
+        DB::table(Uptime::TABLE)->where('server_id', $id)->delete();
+    };
+    try {
+        $clean();
+        $server->forceFill(['status' => null])->saveQuietly();
+        EmbedServers::replace([$id]);
+        EmbedDetails::save($server, ['description' => 'Secret-about', 'address2' => 'secret-second.example.com:19132', 'download' => 'https://cdn.example.com/secret-own.zip']);
+        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+        $share = fn () => Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'share'])->test(EmbedSettings::class);
+
+        // The page: a box where a place can show a detail, none where it cannot, and the add-on's row and place unticked.
+        $html = visit($admin, EmbedSettings::getUrl(['part' => 'share'], panel: 'admin'))->getContent();
+        foreach (['players.web', 'players.status', 'node.discord', 'incidents.feed', 'smoke-share:season.web', 'node.smoke-share:chat'] as $box) {
+            if (! str_contains($html, 'data-share="'.$box.'"')) {
+                throw new RuntimeException("What you share has no box $box");
+            }
+        }
+        foreach (['players.feed', 'about.status', 'upcoming.discord', 'note.smoke-share:chat', 'smoke-share:season.discord'] as $box) {
+            if (str_contains($html, 'data-share="'.$box.'"')) {
+                throw new RuntimeException("What you share offers $box, which that place cannot show");
+            }
+        }
+        // Every page it touches says where the choice stands (V75), the server's own page to a root admin only.
+        $address = e(EmbedSettings::getUrl(['part' => 'share'], panel: 'admin'));
+        foreach (array_diff(EmbedSettings::PARTS, ['share']) as $part) {
+            if (! preg_match('~class="ps-about">.*?href="'.preg_quote($address, '~').'"~s', visit($admin, EmbedSettings::getUrl(['part' => $part], panel: 'admin'))->getContent())) {
+                throw new RuntimeException("Website › $part does not point to What you share");
+            }
+        }
+        $page = $share();
+        if ($page->get('data.options.share')['smoke-share:season']['web'] !== false || $page->get('data.options.share')['players']['web'] !== true) {
+            throw new RuntimeException('unexpected start of What you share: '.json_encode($page->get('data.options.share')));
+        }
+
+        // Everything ticked for the website, nothing for the status page: only the website gets it, until Save nobody.
+        $all = array_map(fn (array $places) => [...$places, 'web' => true, ...array_key_exists('status', $places) ? ['status' => false] : []], $page->get('data.options.share'));
+        $page->set('data.options.share', $all);
+        if (str_contains($list()->getContent(), 'Secret-season')) {
+            throw new RuntimeException('What you share worked before Save');
+        }
+        noErrors($page->call('save'));
+        $web = $list()->getContent();
+        foreach (['Secret-pack', 'Secret-about', 'secret-second', 'Secret-season'] as $text) {
+            if (! str_contains($web, $text)) {
+                throw new RuntimeException("the website does not get $text although it is ticked: $web");
+            }
+        }
+        $status = $list('?page=1');
+        if (preg_match('/secret/i', $status->getContent())) {
+            throw new RuntimeException('the status page gets what is not ticked: '.$status->getContent());
+        }
+        // The other way round, and no field goes away.
+        noErrors($share()->set('data.options.share', array_map(fn (array $places) => [...$places, 'web' => false, ...array_key_exists('status', $places) ? ['status' => true] : []], $all))->call('save'));
+        $web = $list();
+        if (preg_match('/secret/i', $web->getContent()) || ! str_contains($list('?page=1')->getContent(), 'Secret-pack')) {
+            throw new RuntimeException('servers.json holds what is not ticked: '.$web->getContent());
+        }
+        $entry = $web->json('servers.0');
+        if (($entry['name'] ?? null) !== $server->name || array_diff(['players', 'max_players', 'software', 'version', 'motd', 'address', 'address2', 'icon', 'uptime', 'modpack', 'description', 'banner', 'download', 'extra'], array_keys($entry)) !== []
+            || $entry['players'] !== null || $entry['address'] !== null || $entry['uptime'] !== null || array_key_exists('plain', $entry) || array_key_exists('share', $web->json('options'))) {
+            throw new RuntimeException('a field went away or is still filled: '.json_encode($entry));
+        }
+
+        // Incidents: Discord with the note, the add-on's place without it, and nothing where it is off.
+        Incidents::saveWebhook('https://discord.com/api/webhooks/123456789012345678/'.str_repeat('k', 40));
+        $servers = Server::query()->whereKey($id)->get();
+        $down = function () use ($id, $servers, $clean) {
+            $clean();
+            Uptime::record([$id => true], time() - 300);
+            Uptime::record([$id => false], time() - 240);
+            Uptime::record([$id => false], time());
+            Incidents::follow([$id => false], $servers, time());
+        };
+        EmbedOptions::save(array_replace_recursive(EmbedOptions::all(), ['planned_stops' => false, 'share' => ['incidents' => ['discord' => false, 'smoke-share:chat' => false]]]));
+        $down();
+        if (DB::table(Incidents::TABLE)->where('server_id', $id)->count() !== 1 || $posts !== [] || $sent !== []) {
+            throw new RuntimeException('a place that is off was told: '.json_encode([$posts, $sent]));
+        }
+        EmbedOptions::save(array_replace_recursive(EmbedOptions::all(), ['share' => ['incidents' => ['discord' => true, 'smoke-share:chat' => true], 'note' => ['discord' => true]]]));
+        $down();
+        if (count($posts) !== 1 || count($sent) !== 1 || $sent[0][0] !== 'smoke-share:chat' || ! str_contains($sent[0][1]['title'], $server->name) || $sent[0][1]['ended'] !== null) {
+            throw new RuntimeException('the ticked places were not told once: '.json_encode([$posts, $sent]));
+        }
+        $incident = (int) DB::table(Incidents::TABLE)->where('server_id', $id)->value('id');
+        Incidents::edit([$incident => ['note' => 'Secret-note', 'planned' => false]]);
+        if (count($posts) !== 2 || $posts[1]['method'] !== 'PATCH' || ! str_contains($posts[1]['data'], 'Secret-note') || count($sent) !== 1) {
+            throw new RuntimeException('the note did not reach the message on Discord: '.json_encode([$posts, $sent]));
+        }
+        Incidents::edit([$incident => ['note' => 'Secret-note', 'planned' => false]]);
+        if (count($posts) !== 2) {
+            throw new RuntimeException('saving the same note told Discord again');
+        }
+        if (! str_contains($guest->get('/status/feed.xml')->getContent(), 'Secret-note')) {
+            throw new RuntimeException('the feed misses the note although it is ticked');
+        }
+        EmbedOptions::save(array_replace_recursive(EmbedOptions::all(), ['share' => ['note' => ['feed' => false]]]));
+        if (str_contains($guest->get('/status/feed.xml')->getContent(), 'Secret-note')) {
+            throw new RuntimeException('the feed has the note although it is not ticked');
+        }
+    } finally {
+        $addon::$on = false;
+        app()->forgetInstance(AddonRegistry::class);
+        Incidents::saveWebhook('');
+        EmbedDetails::save($server, []);
+        EmbedServers::replace([]);
+        $clean();
+        EmbedOptions::save($before);
+        SafeCache::forget(ServerList::CACHE);
+        SafeCache::forget(ServerList::INCIDENTS);
+    }
+});
 step('embed: Settings › Website can turn off /status on the panel and let only root admins put servers on the website (VoiceCrack93 3-12)', function () use ($admin, $server) {
     $guest = new class(app())
     {
@@ -3367,7 +3538,7 @@ step('embed: Settings › Website can turn off /status on the panel and let only
             throw new RuntimeException('the owner cannot choose while owners may');
         }
         expectOk(visit($customer, EmbedWebsite::getUrl(panel: 'server', tenant: $server)), 'Website page for the owner');
-        EmbedOptions::save([...$before, 'feed' => true, 'status_host' => 'status.smoke.test']);
+        EmbedOptions::save([...$before, 'status_host' => 'status.smoke.test']);
         StatusAddress::forget();
         expectOk($guest->get('/status/feed.xml'), 'the feed on the panel while /status is on');
 
@@ -3435,7 +3606,7 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
     try {
         $server->schedules()->whereIn('id', $paused)->update(['is_active' => false]);
         EmbedServers::replace([(int) $server->id]);
-        EmbedOptions::save([...$before, 'upcoming' => true, 'incidents' => true, 'feed' => true]);
+        EmbedOptions::save($before);
         $schedule = $server->schedules()->create(['name' => 'Smoke nightly restart', 'cron_minute' => '0', 'cron_hour' => '4', 'cron_day_of_month' => '*',
             'cron_month' => '*', 'cron_day_of_week' => '*', 'is_active' => true, 'is_processing' => false, 'only_when_online' => false, 'next_run_at' => now()->addHours(3)]);
         $schedule->tasks()->create(['sequence_id' => 1, 'action' => 'power', 'payload' => 'restart', 'time_offset' => 0, 'continue_on_failure' => false]);
@@ -3482,7 +3653,7 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
             DB::table(Incidents::TABLE)->where('server_id', $server->id)->where('started_at', $at)->delete();
         }
         // Turned off: nothing about the schedules reaches the page.
-        EmbedOptions::save([...EmbedOptions::all(), 'upcoming' => false]);
+        EmbedOptions::save(array_replace_recursive(EmbedOptions::all(), ['share' => ['upcoming' => ['web' => false]]]));
         if (($guest->get('/simplify/embed/servers.json')->json()['upcoming'] ?? null) !== []) {
             throw new RuntimeException('coming restarts show while turned off');
         }

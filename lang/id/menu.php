@@ -30,6 +30,7 @@ return [
         'interface' => 'Antarmuka',
         'app' => 'Aplikasi',
         'website_servers' => 'Daftar server',
+        'website_share' => 'Yang kamu bagikan',
         'website_style' => 'Gaya',
         'website_code' => 'Kode',
         'website_status' => 'Halaman status',

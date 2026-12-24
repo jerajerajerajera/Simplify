@@ -9,10 +9,12 @@ use App\Models\Server;
 use App\Models\User;
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
+use Closure;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Simplify\Core\Announcements\Support\StartTrigger;
@@ -26,7 +28,7 @@ use Throwable;
  * closes when it is back (IncidentRules decides). A stop asked for in the panel is Planned and sends no alert; any
  * other incident goes to Discord (one message, edited when it closes), the RSS feed and the root admins' bell.
  * A node that does not answer is one incident for all its servers on the website (node_id and servers instead of
- * server_id). Its name goes to the bell only: the status page, the feed and Discord may be public.
+ * server_id). Its name goes to the bell, and elsewhere only where the admin shares it (Sharing).
  */
 final class Incidents
 {
@@ -34,6 +36,9 @@ final class Incidents
 
     /** The Discord webhook, encrypted, in the embed's settings table; never in the public list. */
     public const WEBHOOK = 'alert_webhook';
+
+    /** For an add-on's place (Addon::sharePlaces): its key and the incident, when one opens and when it closes. */
+    public const EVENT = 'simplify.share.incident';
 
     /**
      * Follows the servers after Uptime::record(): opens, closes and reopens incidents and sends their alerts.
@@ -194,7 +199,7 @@ final class Incidents
 
     /**
      * The incidents the page and the feed show: the last DAYS days, newest first, of servers still on the website. One of
-     * a node has no server of its own but the list of its servers; "node" (its name) is for admins only.
+     * a node has no server of its own but the list of its servers. Whoever sends it on asks Sharing::incident() first.
      *
      * @return list<array{id: int, server: string, servers: list<string>, name: string, node: ?string, started: int, ended: ?int, planned: bool, note: ?string}>
      */
@@ -269,7 +274,13 @@ final class Incidents
             if (! is_numeric($id) || ! is_array($edit)) {
                 continue;
             }
-            DB::table(self::TABLE)->where('id', (int) $id)->update(['note' => IncidentRules::note($edit['note'] ?? null), 'planned' => (bool) ($edit['planned'] ?? false)]);
+            $row = DB::table(self::TABLE)->where('id', (int) $id)->first(['note', 'message']);
+            $note = IncidentRules::note($edit['note'] ?? null);
+            DB::table(self::TABLE)->where('id', (int) $id)->update(['note' => $note, 'planned' => (bool) ($edit['planned'] ?? false)]);
+            // Discord has the incident's message already: its note follows, where the note is shared.
+            if ($row !== null && $row->message !== null && $note !== IncidentRules::note($row->note) && Sharing::allowed('note', Sharing::DISCORD)) {
+                self::alert((int) $id, true);
+            }
         }
         SafeCache::forget(ServerList::CACHE);
         SafeCache::forget(ServerList::INCIDENTS);
@@ -310,39 +321,73 @@ final class Incidents
         return self::post($url, $payload)['error'];
     }
 
-    /** Discord, the bell and the devices of root admins for one incident, as it is now. */
-    private static function alert(int $id): void
+    /**
+     * Discord, the places of add-ons, the bell and the devices of root admins for one incident, as it is now. With
+     * $edited only Discord's message changes: the admin wrote another note.
+     */
+    private static function alert(int $id, bool $edited = false): void
     {
         $row = DB::table(self::TABLE)->where('id', $id)->first();
         if ($row === null) {
             return;
         }
         $isNode = $row->node_id !== null;
-        $names = Server::query()->whereIn('id', $isNode ? array_intersect(self::serverIds($row), EmbedServers::ids()) : [(int) $row->server_id])->orderBy('name')->pluck('name');
-        if ($names->isEmpty()) {
+        $servers = Server::query()->whereIn('id', $isNode ? array_intersect(self::serverIds($row), EmbedServers::ids()) : [(int) $row->server_id])->orderBy('name')->get(['id', 'name', 'uuid_short']);
+        if ($servers->isEmpty()) {
             return;
         }
         $options = EmbedOptions::all();
         $down = $row->ended_at === null;
-        $name = IncidentRules::names($names->map(fn ($name) => (string) $name)->all());
-        $link = StatusAddress::pageUrl();
-        $webhook = self::webhook();
-        if ($webhook !== '') {
-            $locale = (string) config('app.locale', 'en');
-            $title = self::title($down, $name, $isNode ? '' : null, $locale);
-            $body = $down
-                ? __('simplify::embed-list.alert_down_body', ['time' => '<t:'.(int) $row->started_at.':f>'], $locale)
-                : __('simplify::embed-list.alert_back_body', ['from' => '<t:'.(int) $row->started_at.':t>', 'to' => '<t:'.(int) $row->ended_at.':t>',
-                    'duration' => self::duration((int) $row->ended_at - (int) $row->started_at, $locale)], $locale);
-            $body .= self::behind($isNode, $name, $locale);
-            $sent = self::post($webhook, IncidentRules::discord(self::pageName(), $title, $body, $link, $down), is_string($row->message) ? $row->message : null);
+        $name = IncidentRules::names($servers->map(fn (Server $server) => (string) $server->name)->values()->all());
+        $node = $isNode ? (string) DB::table('nodes')->where('id', $row->node_id)->value('name') : null;
+        $incident = ['server' => $isNode ? '' : (string) $servers->first()->uuid_short, 'servers' => $servers->map(fn (Server $server) => (string) $server->uuid_short)->values()->all(),
+            'name' => $name, 'node' => $node, 'started' => (int) $row->started_at, 'ended' => $down ? null : (int) $row->ended_at, 'planned' => (bool) $row->planned, 'note' => IncidentRules::note($row->note)];
+        if (Sharing::on($options['share'], 'incidents', Sharing::DISCORD) && ($webhook = self::webhook()) !== '') {
+            $told = self::told(Sharing::incident($incident, $options['share'], Sharing::DISCORD), $isNode, fn (int $at, string $locale, bool $long) => '<t:'.$at.($long ? ':f>' : ':t>'));
+            $sent = self::post($webhook, IncidentRules::discord(self::pageName(), $told['title'], $told['body'], StatusAddress::pageUrl(), $down), is_string($row->message) ? $row->message : null);
             if ($sent['message'] !== null && $sent['message'] !== $row->message) {
                 DB::table(self::TABLE)->where('id', $id)->update(['message' => $sent['message']]);
             }
         }
-        if ($options['bell']) {
-            self::bell($id, $name, $isNode ? (string) DB::table('nodes')->where('id', $row->node_id)->value('name') : null, $down, (int) $row->started_at, $row->ended_at === null ? null : (int) $row->ended_at);
+        if ($edited) {
+            return;
         }
+        // An add-on's own place, such as another chat: it gets what is ticked for it and sends that itself.
+        foreach (array_keys(Sharing::addonPlaces()) as $place) {
+            if (Sharing::on($options['share'], 'incidents', $place)) {
+                $shared = Sharing::incident($incident, $options['share'], $place);
+                try {
+                    Event::dispatch(self::EVENT, [$place, [...$shared, ...self::told($shared, $isNode, fn (int $at, string $locale) => self::time($at, $locale)), 'id' => $id, 'url' => StatusAddress::pageUrl()]]);
+                } catch (Throwable $error) {
+                    report($error);
+                }
+            }
+        }
+        if ($options['bell']) {
+            self::bell($id, $name, $node, $down, (int) $row->started_at, $down ? null : (int) $row->ended_at);
+        }
+    }
+
+    /**
+     * The title and text of an incident as a place may have it (Sharing::incident), in the panel's language.
+     *
+     * @param  array<string, mixed>  $incident
+     * @param  Closure(int, string, bool): string  $time  how this place writes a time; true: with the date
+     * @return array{title: string, body: string}
+     */
+    private static function told(array $incident, bool $isNode, Closure $time): array
+    {
+        $locale = (string) config('app.locale', 'en');
+        $down = $incident['ended'] === null;
+        $body = $down
+            ? __('simplify::embed-list.alert_down_body', ['time' => $time($incident['started'], $locale, true)], $locale)
+            : __('simplify::embed-list.alert_back_body', ['from' => $time($incident['started'], $locale, false), 'to' => $time($incident['ended'], $locale, false),
+                'duration' => self::duration($incident['ended'] - $incident['started'], $locale)], $locale);
+
+        return [
+            'title' => self::title($down, $incident['name'], $isNode ? (string) $incident['node'] : null, $locale),
+            'body' => $body.self::behind($isNode, $incident['name'], $locale).($incident['note'] === null ? '' : ' '.$incident['note']),
+        ];
     }
 
     private static function bell(int $id, string $name, ?string $node, bool $down, int $started, ?int $ended): void
@@ -400,12 +445,15 @@ final class Incidents
     {
         $locale = (string) config('app.locale', 'en');
         $items = [];
+        $share = EmbedOptions::all()['share'];
         foreach (self::recent(time()) as $incident) {
             if ($incident['planned']) {
                 continue;
             }
-            // The feed is public: a node's incident names its servers, never the node.
-            $node = $incident['node'] === null ? null : '';
+            // A node's incident always names its servers, and the node only when the admin shares that here.
+            $isNode = $incident['node'] !== null;
+            $incident = [...Sharing::incident($incident, $share, Sharing::FEED), 'id' => $incident['id']];
+            $node = $isNode ? (string) $incident['node'] : null;
             $note = self::behind($node !== null, $incident['name'], $locale).($incident['note'] === null ? '' : ' '.$incident['note']);
             $items[] = ['guid' => 'incident-'.$incident['id'].'-down-'.$incident['started'], 'at' => $incident['started'],
                 'title' => self::title(true, $incident['name'], $node, $locale),

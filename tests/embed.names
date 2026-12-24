@@ -88,6 +88,7 @@ server description
 server banner
 server download
 server position
+server extra
 server pinned
 incident server
 incident servers
@@ -96,6 +97,7 @@ incident started
 incident ended
 incident planned
 incident note
+incident node
 upcoming server
 upcoming name
 upcoming action
