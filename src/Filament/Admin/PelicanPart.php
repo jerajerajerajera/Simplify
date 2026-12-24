@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Simplify\Core\Filament\Admin;
 
 use App\Filament\Admin\Pages\Settings as PelicanSettings;
-use Closure;
 use Filament\Forms\Components\Field;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
@@ -155,6 +154,6 @@ final class PelicanPart extends PelicanSettings
             return [];
         }
 
-        return array_values(array_filter($children instanceof Closure ? [] : (array) $children, fn (mixed $child) => $child instanceof Component));
+        return array_values(array_filter(is_array($children) ? $children : [], fn (mixed $child) => $child instanceof Component));
     }
 }

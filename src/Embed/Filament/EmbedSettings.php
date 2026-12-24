@@ -23,7 +23,6 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
-use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Locked;
 use Simplify\Core\Embed\Services\EggLogo;
@@ -76,7 +75,7 @@ final class EmbedSettings extends FormPage
         return __('simplify::menu.groups.website');
     }
 
-    public function getTitle(): string|Htmlable
+    public function getTitle(): string
     {
         return self::partLabel($this->part);
     }
