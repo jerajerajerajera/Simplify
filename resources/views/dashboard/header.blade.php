@@ -76,6 +76,13 @@
                         <button type="button" class="ps-btn is-sm is-subtle" x-show="canClearRead()" x-on:click="archiveNotifications([])">{{ $u('clear_read') }}</button>
                         <button type="button" class="ps-btn is-sm is-icon is-subtle" x-on:click="openAllNotifications()" data-tip="{{ $u('all_notifications') }}" aria-label="{{ $u('all_notifications') }}"><svg aria-hidden="true"><use href="#ps-expand"/></svg></button>
                     </div>
+                    {{-- App notifications are off on this device: on top, where they are found, until they are on or it is closed. --}}
+                    <div class="ps-push-offer" x-show="pushOffer">
+                        <svg aria-hidden="true"><use href="#ps-bell"/></svg>
+                        <span>{{ __('simplify::push.offer') }}</span>
+                        <button type="button" class="ps-btn is-sm" :disabled="push.busy" x-on:click="pushStart()">{{ __('simplify::push.turn_on') }}</button>
+                        <button type="button" class="ps-btn is-sm is-icon is-subtle" data-tip="{{ $u('not_now') }}" aria-label="{{ $u('not_now') }}" x-on:click="hidePushOffer()"><svg aria-hidden="true"><use href="#ps-close"/></svg></button>
+                    </div>
                     {{-- What an admin pinned to everyone's notifications stays on top until the announcement ends. --}}
                     <div class="ps-notify-pinned" x-show="feed.pinned?.length">
                         <span class="ps-label"><svg aria-hidden="true"><use href="#ps-pin"/></svg>{{ $u('pinned') }}</span>
@@ -90,14 +97,6 @@
                             @include('simplify::dashboard.notify-item')
                         </template>
                         <p class="ps-empty" x-show="!notifications().length && !feed.pinned?.length">{{ $u('you_are_all_caught_up') }}</p>
-                    </div>
-                    <div class="ps-notify-list" x-show="pushOffer">
-                        <div class="ps-push-offer">
-                            <svg aria-hidden="true"><use href="#ps-bell"/></svg>
-                            <span>{{ $u('get_announcements_as_notifications_on_this') }}</span>
-                            <button type="button" class="ps-btn is-sm" x-on:click="openAllNotifications()">{{ $u('turn_on') }}</button>
-                            <button type="button" class="ps-btn is-sm is-icon is-subtle" data-tip="{{ $u('not_now') }}" aria-label="{{ $u('not_now') }}" x-on:click="hidePushOffer()"><svg aria-hidden="true"><use href="#ps-close"/></svg></button>
-                        </div>
                     </div>
                     <button type="button" class="ps-btn is-sm is-subtle ps-notify-more" x-show="feed.more" x-on:click="loadNotificationPage()" :disabled="feed.loading" x-text="feed.loading ? @js($u('loading')) : @js($u('show_more'))"></button>
                     <div class="ps-dropdown-section" x-show="noticeHistory.length">
@@ -162,8 +161,8 @@
                         <div class="ps-notify-setting">
                             <svg aria-hidden="true"><use href="#ps-monitor"/></svg>
                             <span><strong>{{ __('simplify::push.this_device') }}</strong>
-                                <small x-text="{ on: @js(__('simplify::push.this_on')), off: @js(__('simplify::push.this_off')), blocked: @js(__('simplify::push.blocked')), install: @js(__('simplify::push.install')), unsupported: @js(__('simplify::push.unsupported')) }[push.state]"></small></span>
-                            <span class="ps-notify-setting-actions">
+                                <small x-text="{ on: @js(__('simplify::push.this_on')), off: @js(__('simplify::push.this_off')), blocked: @js(__('simplify::push.blocked')), blocked_ios: @js(__('simplify::push.blocked_ios', ['name' => \Simplify\Core\WebApp\WebApp::name()])), blocked_android: @js(__('simplify::push.blocked_android', ['name' => \Simplify\Core\WebApp\WebApp::name()])), install: @js(__('simplify::push.install')), unsupported: @js(__('simplify::push.unsupported')) }[push.state]"></small></span>
+                            <span class="ps-notify-setting-actions" x-show="['on', 'off', 'blocked'].includes(push.state)">
                                 <button type="button" class="ps-btn is-sm" x-show="push.state === 'on'" :disabled="push.busy" x-on:click="pushTest()">{{ __('simplify::push.test') }}</button>
                                 <button type="button" class="ps-btn is-sm" x-show="push.state === 'on'" :disabled="push.busy" x-on:click="pushOff()">{{ __('simplify::push.turn_off') }}</button>
                                 <button type="button" class="ps-btn is-sm is-primary" x-show="push.state === 'off' || push.state === 'blocked'" :disabled="push.busy" x-on:click="pushOn()">{{ __('simplify::push.turn_on') }}</button>

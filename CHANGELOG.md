@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New: the panel installed as an app asks once, on the server overview, whether it may send notifications, and says what you get. "Not now" and it does not ask again on that device. An idea of VoiceCrack93.
+- Changed: while notifications are off on a device, the line to turn them on stands on top in the bell instead of under every notification, and its button asks at once.
+- Fixed: with notifications blocked in the installed app, the bell sent you to the browser's site settings. On a phone it now names the phone's own settings, where the app's permission is.
+
 ## 2.0.0-rc.10
 
 - Changed: the Admin menu has three parts. On top what you work with: Health, Servers, Nodes, People and Logs. Under Settings everything you set: System, Appearance, Website and Plugins, with one line per add-on by its name. Under Plugins the plugins with a page of their own, such as Themes. Names are one or two words, and a small grey logo marks what Simplify made. Every old address still works.
