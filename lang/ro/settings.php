@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Parcurgeți din nou întrebările configurării, cu setările actuale deja completate. Nimic nu se schimbă până nu apăsați Finalizați configurarea.',
         'friends_mode' => 'Modul prieteni',
         'friends_mode_help' => 'Afișați toate cardurile serverelor utilizatorilor autentificați. Doar proprietarii, utilizatorii atribuiți și administratorii pot deschide sau gestiona un server.',
-        'health' => 'Stare',
+        'health' => 'Limitele nodurilor',
         'health_help' => 'Când CPU, RAM sau stocarea unui nod contează ca ridicată sau critică. Barele din Stare și starea fiecărui nod urmează aceste limite.',
         'load_warning' => 'Galben de la',
         'load_warning_help' => 'Încărcare mare. Implicit 85%.',

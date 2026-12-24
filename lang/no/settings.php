@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Gå gjennom spørsmålene i oppsettet igjen, med dine nåværende innstillinger fylt ut. Ingenting endres før du trykker Fullfør oppsettet.',
         'friends_mode' => 'Vennemodus',
         'friends_mode_help' => 'Vis alle serverkort for påloggede brukere. Bare eiere, tildelte brukere og administratorer kan åpne eller administrere en server.',
-        'health' => 'Helse',
+        'health' => 'Grenser for noder',
         'health_help' => 'Når CPU, RAM eller lagring på en node regnes som høy eller kritisk. Stolpene i Helse og statusen til hver node følger disse grensene.',
         'load_warning' => 'Gul fra',
         'load_warning_help' => 'Høy belastning. Standard 85 %.',

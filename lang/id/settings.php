@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Telusuri lagi pertanyaan penyiapan, dengan pengaturan saat ini sudah terisi. Tidak ada yang berubah sampai Anda menekan Selesaikan penyiapan.',
         'friends_mode' => 'Mode teman',
         'friends_mode_help' => 'Tampilkan semua kartu server kepada pengguna yang masuk. Hanya pemilik, pengguna yang ditugaskan, dan administrator yang dapat membuka atau mengelola server.',
-        'health' => 'Kesehatan',
+        'health' => 'Batas node',
         'health_help' => 'Kapan CPU, RAM, atau penyimpanan node dihitung tinggi atau kritis. Bilah di Kesehatan dan status setiap node mengikuti batas ini.',
         'load_warning' => 'Kuning mulai',
         'load_warning_help' => 'Beban tinggi. Bawaan 85%.',

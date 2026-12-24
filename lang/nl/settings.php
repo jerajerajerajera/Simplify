@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Doorloop de vragen van het instellen opnieuw, met je huidige instellingen al ingevuld. Er verandert niets tot je op Instellen afronden drukt.',
         'friends_mode' => 'Vriendenmodus',
         'friends_mode_help' => 'Toon alle serverkaarten aan ingelogde gebruikers. Alleen eigenaren, toegewezen gebruikers en beheerders kunnen een server openen of beheren.',
-        'health' => 'Gezondheid',
+        'health' => 'Grenzen voor nodes',
         'health_help' => 'Wanneer CPU, RAM of opslag van een node als hoog of kritiek telt. De balken in Gezondheid en de status van elke node volgen deze grenzen.',
         'load_warning' => 'Geel vanaf',
         'load_warning_help' => 'Hoge belasting. Standaard 85%.',

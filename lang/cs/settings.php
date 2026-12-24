@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Projděte znovu otázky nastavení, s vyplněným současným nastavením. Nic se nezmění, dokud nestisknete Dokončit nastavení.',
         'friends_mode' => 'Režim přátel',
         'friends_mode_help' => 'Zobrazit všechny karty serverů přihlášeným uživatelům. Otevírat a spravovat server mohou jen vlastníci, přidělení uživatelé a správci.',
-        'health' => 'Stav',
+        'health' => 'Limity nodů',
         'health_help' => 'Kdy se CPU, RAM nebo úložiště uzlu počítá jako vysoké nebo kritické. Pruhy ve Stavu a stav každého uzlu se řídí těmito hranicemi.',
         'load_warning' => 'Žlutá od',
         'load_warning_help' => 'Vysoké zatížení. Výchozí 85 %.',

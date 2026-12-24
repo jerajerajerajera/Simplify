@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Ripercorri le domande della configurazione, con le impostazioni attuali già compilate. Non cambia nulla finché non premi Termina la configurazione.',
         'friends_mode' => 'Modalità amici',
         'friends_mode_help' => 'Mostra tutte le schede dei server agli utenti che hanno effettuato l\'accesso. Solo proprietari, utenti assegnati e amministratori possono aprire o gestire un server.',
-        'health' => 'Salute',
+        'health' => 'Limiti dei nodes',
         'health_help' => 'Quando CPU, RAM o spazio di un nodo conta come alto o critico. Le barre di Salute e lo stato di ogni nodo seguono questi limiti.',
         'load_warning' => 'Giallo da',
         'load_warning_help' => 'Carico alto. Predefinito 85%.',

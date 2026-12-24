@@ -127,7 +127,7 @@ final class Maintenance
             return;
         }
         try {
-            $url = Settings::getUrl(['tab' => 'general'], panel: 'admin');
+            $url = Settings::getUrl(['tab' => 'maintenance'], panel: 'admin');
         } catch (Throwable) {
             $url = null;
         }

@@ -116,5 +116,8 @@
                 </div>
             </div>
         </details>
+        @if (user()?->isRootAdmin())
+            @livewire('simplify-core-health-limits')
+        @endif
     </div>
 </x-filament-panels::page>

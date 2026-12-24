@@ -42,8 +42,8 @@ final class PluginBatch
     }
 
     /**
-     * A gear on every add-on of Simplify that has settings, for who looks for them by name (V71), and the list of add-ons
-     * in the toolbar. Pelican's own gear is only for settings in a pop-up of its own. Once the page has built its table
+     * A gear on every add-on of Simplify that has settings, to its line under Settings › Plugins (V72). Pelican's own gear
+     * is only for settings in a pop-up of its own. Once the page has built its table
      * (SimplifyServiceProvider), as Pelican sets the row's buttons last.
      */
     public static function settings(object $component): void
@@ -68,10 +68,6 @@ final class PluginBatch
             $actions = $table->getRecordActions();
             array_splice($actions, max(0, count($actions) - 1), 0, [$gear]);
             $table->recordActions($actions);
-            $table->pushToolbarActions([
-                Action::make('simplify_addons')->button()->label(fn () => __('simplify::menu.addons'))->icon('tabler-puzzle')->color('gray')
-                    ->extraAttributes(['class' => 'ps-plugin-batch-button ps-plugin-addons'])->url(Settings::getUrl(['tab' => 'addons'], panel: 'admin')),
-            ]);
         } catch (Throwable $error) {
             // Another Pelican with another table: the list stays as Pelican made it.
             report($error);

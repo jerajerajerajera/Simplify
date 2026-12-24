@@ -44,6 +44,12 @@ abstract class FormPage extends Page implements HasSchemas
         return false;
     }
 
+    /** False on a page with nothing to save: no Save button and no "Changes made". */
+    public function saves(): bool
+    {
+        return true;
+    }
+
     abstract public function save(): void;
 
     protected function getHeaderActions(): array
@@ -53,6 +59,7 @@ abstract class FormPage extends Page implements HasSchemas
             Action::make('save')
                 ->label(__('simplify::settings.save'))
                 ->icon('tabler-device-floppy')
+                ->visible(fn () => $this->saves())
                 ->action('save')
                 ->keyBindings(['mod+s']),
         ];

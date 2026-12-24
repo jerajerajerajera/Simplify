@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Gå igenom konfigurationens frågor igen, med dina nuvarande inställningar ifyllda. Inget ändras förrän du trycker på Slutför konfigurationen.',
         'friends_mode' => 'Vänläge',
         'friends_mode_help' => 'Visa alla serverkort för inloggade användare. Bara ägare, tilldelade användare och administratörer kan öppna eller hantera en server.',
-        'health' => 'Hälsa',
+        'health' => 'Gränser för noder',
         'health_help' => 'När CPU, RAM eller lagring på en nod räknas som högt eller kritiskt. Staplarna i Hälsa och varje nods status följer dessa gränser.',
         'load_warning' => 'Gul från',
         'load_warning_help' => 'Hög belastning. Standard 85 %.',

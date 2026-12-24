@@ -30,6 +30,9 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
 <script>
   // A small stand-in for Livewire: one component with a data property, its commit hook and navigate.
   const hooks = [];
+  const started = [];
+  // A component inside the page that Livewire starts after the page (an add-on's settings).
+  const late = { ready: false, data: { limit: 5 } };
   const component = { id: 'c1', snapshot: { memo: { errors: {} } } };
   let canonical = null;
   const state = { data: { name: 'Lobby', max: 20, motd: null } };
@@ -42,9 +45,9 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
   Element.prototype.matches = function (selector) { return /autofill/.test(selector) ? this.dataset.autofilled === 'yes' : matches.call(this, selector); };
   window.navigated = [];
   window.Livewire = {
-    hook: (name, fn) => name === 'commit' && hooks.push(fn),
+    hook: (name, fn) => (name === 'commit' ? hooks.push(fn) : name === 'component.init' && started.push(fn)),
     navigate: (url) => window.navigated.push(String(url)),
-    find: (id) => (id === 'c2' ? { id: 'c2', __instance: { ephemeral: keyState, canonical: { data: { key: null, support: 'https://help.example' } } }, $get: (name) => name.split('.').reduce((node, part) => node?.[part], JSON.parse(JSON.stringify(keyState))), call: () => {} } : id === 'c1' ? { id: 'c1', __instance: { ephemeral: state, canonical }, $get: (name) => JSON.parse(JSON.stringify(state[name])), call: (method) => commit([{ method, params: [] }]) } : null),
+    find: (id) => (id === 'c3' ? (late.ready ? { id: 'c3', __instance: { ephemeral: late }, $get: (name) => JSON.parse(JSON.stringify(late[name])), call: () => {} } : null) : id === 'c2' ? { id: 'c2', __instance: { ephemeral: keyState, canonical: { data: { key: null, support: 'https://help.example' } } }, $get: (name) => name.split('.').reduce((node, part) => node?.[part], JSON.parse(JSON.stringify(keyState))), call: () => {} } : id === 'c1' ? { id: 'c1', __instance: { ephemeral: state, canonical }, $get: (name) => JSON.parse(JSON.stringify(state[name])), call: (method) => commit([{ method, params: [] }]) } : null),
   };
   window.commit = (calls, errors = {}) => {
     const done = [];
@@ -70,6 +73,22 @@ const page = `<!doctype html><meta charset="utf-8"><style>:root { --gray-50: #fa
   (async () => {
     await wait(100);
     ok('no bar while nothing changed', bar() === null, bar());
+
+    // K-B173: a form that starts after the page has its starting point before the first key in it.
+    const host = document.createElement('div');
+    host.setAttribute('wire:id', 'c3');
+    host.innerHTML = '<div data-simplify-unsaved="data" data-simplify-save="save"><input id="limit" value="5"></div>';
+    document.body.append(host);
+    await wait(100);
+    late.ready = true;
+    started.forEach((fn) => fn({ component: { id: 'c3' } }));
+    await wait(150);
+    late.data.limit = '6';
+    await type(document.getElementById('limit'), '6');
+    ok('the first key in a form that started late is a change', bar() === 'changes', bar());
+    late.data.limit = 5;
+    await type(document.getElementById('limit'), '5');
+    host.remove();
 
     // K-B54: the browser fills the admin's saved password into an API key field and shows it on the first click.
     const apikey = document.getElementById('apikey');

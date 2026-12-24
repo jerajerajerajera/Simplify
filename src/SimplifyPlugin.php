@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Simplify\Core;
 
 use App\Filament\Admin\Pages\Settings as PelicanSettings;
+use App\Filament\Admin\Resources\ApiKeys\Pages\ListApiKeys;
+use App\Filament\Admin\Resources\Webhooks\Pages\ListWebhookConfigurations;
 use App\Models\Server;
 use Filament\Actions\Action;
 use Filament\Contracts\Plugin;
@@ -43,7 +45,6 @@ use Simplify\Core\Server\ServerMenu;
 use Simplify\Core\Subdomains\Filament\AutomaticSubdomains;
 use Simplify\Core\Subdomains\Filament\ServerSubdomain;
 use Simplify\Core\Support\Brand;
-use Simplify\Core\Support\Legacy;
 use Simplify\Core\Support\Maintenance;
 use Simplify\Core\Support\PanelSettings;
 use Simplify\Core\WebApp\WebApp;
@@ -118,8 +119,10 @@ final class SimplifyPlugin implements Plugin
             $panel->renderHook(PanelsRenderHook::PAGE_START, fn () => PluginFeeds::warm(), CategoryFilter::PAGE);
         }
         if ($panel->getId() === 'admin') {
-            // Above the page's content and under its title bar: the breadcrumb and Save share the first row (V71).
-            $panel->renderHook(PanelsRenderHook::PAGE_HEADER_WIDGETS_BEFORE, fn () => Settings::canAccess() && ! Legacy::on() ? view('simplify::partials.email-tabs', ['sending' => true])->render() : '', PelicanSettings::class);
+            // Pelican's limits of the API and how long webhook logs stay, under the list they are about (V72).
+            foreach (['api' => ListApiKeys::class, 'webhooks' => ListWebhookConfigurations::class] as $part => $page) {
+                $panel->renderHook(PanelsRenderHook::RESOURCE_PAGES_LIST_RECORDS_TABLE_AFTER, fn () => AdminTop::here() && Settings::canAccess() && PelicanSettings::canAccess() ? view('simplify::partials.pelican-part', ['part' => $part])->render() : '', $page);
+            }
             $panel->resources([AnnouncementResource::class]);
         } elseif ($panel->getId() !== 'server') {
             // The announcement bars sit where Pelican shows its own alert banners; a server's pages have them in the

@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Support\Facades\Http;
 use Simplify\Core\Subdomains\Services\CloudflareDns;
 use Simplify\Core\Subdomains\Services\Settings as SubdomainSettings;
+use Simplify\Core\Support\MenuPath;
 use Simplify\Core\Support\SafeCache;
 use Throwable;
 
@@ -500,7 +501,7 @@ final class StatusAddress
 
         return [
             'steps' => [
-                __($t.'step_token'),
+                __($t.'step_token', ['page' => MenuPath::to('website', 'domains')]),
                 __($t.'step_add', ['permission' => self::PERMISSION_RULES]),
                 __($t.'step_save'),
             ],
@@ -526,6 +527,7 @@ final class StatusAddress
             'code' => (string) $state['code'],
             'error' => $state['error'],
             'permission' => $state['error'],
+            'page' => MenuPath::to('website', 'domains'),
         ]);
     }
 }

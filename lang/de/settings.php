@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Gehe die Fragen der Einrichtung erneut durch, mit deinen aktuellen Einstellungen bereits ausgefüllt. Nichts ändert sich, bis du auf Einrichtung abschließen drückst.',
         'friends_mode' => 'Freundesmodus',
         'friends_mode_help' => 'Allen angemeldeten Benutzern alle Serverkarten zeigen. Nur Besitzer, zugewiesene Benutzer und Administratoren können einen Server öffnen oder verwalten.',
-        'health' => 'Zustand',
+        'health' => 'Grenzwerte für Nodes',
         'health_help' => 'Ab wann CPU, RAM oder Speicher eines Nodes als hoch oder kritisch gilt. Die Balken in Zustand und der Status jedes Nodes folgen diesen Grenzen.',
         'load_warning' => 'Gelb ab',
         'load_warning_help' => 'Hohe Auslastung. Standard 85 %.',

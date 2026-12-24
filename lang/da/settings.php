@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Gå opsætningens spørgsmål igennem igen, med dine nuværende indstillinger udfyldt. Intet ændres, før du trykker på Afslut opsætningen.',
         'friends_mode' => 'Vennetilstand',
         'friends_mode_help' => 'Vis alle serverkort for indloggede brugere. Kun ejere, tildelte brugere og administratorer kan åbne eller administrere en server.',
-        'health' => 'Tilstand',
+        'health' => 'Grænser for noder',
         'health_help' => 'Hvornår CPU, RAM eller lager på en node tæller som højt eller kritisk. Bjælkerne i Tilstand og hver nodes status følger disse grænser.',
         'load_warning' => 'Gul fra',
         'load_warning_help' => 'Høj belastning. Standard 85 %.',

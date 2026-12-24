@@ -21,13 +21,15 @@ namespace {
 
     $data = json_decode((string) file_get_contents(__DIR__.'/admin-tree.json'), true);
     $shape = fn (array $tree) => json_encode(array_map(fn (array $s) => [$s['key'], array_map(fn (array $p) => $p['key'] ?? $p['label'], $s['pages'])], $tree));
-    // V71: by subject. Pelican's pages, Simplify's settings and the add-ons' parts stand together, in the plan's order
-    // and not in the order they are given; K-B149: Plugins, Panel logs and Activity are the group System. K-B72: the
-    // pages Pelican added in rc.3 (Activity) and rc.4 (Backups) stand with Pelican's pages, not under plugins.
+    // V72: what you work with, then Settings, then Plugins, in the plan's order and not in the order they are given. K-B72:
+    // the pages Pelican added in rc.3 (Activity) and rc.4 (Backups) stand with Pelican's pages, not under plugins. An
+    // add-on's settings stand by its name under Settings › Plugins, also of an add-on that is not Simplify's (hello-addon);
+    // pages of their own under Plugins, Simplify's first, then the others from A to Z.
+    $top = '["health",["health"]],["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource","announcementresource"]],["logs",["activityresource","listlogs"]]';
     $want = [
-        'settings' => '[["servers",["serverresource","page:create-servers","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource","announcementresource"]],["look",["settings:appearance","page:themes","settings:app"]],["website",["embedsettings"]],["connections",["page:game-sites","page:billing","apikeyresource"]],["settings",["settings:general","settings:emails","settings:pelican-oauth","page:smoke"]],["system",["pluginresource","listlogs","activityresource"]],["health",["health"]],["addons",["hosting"]],["extensions",["sitedirectory"]]]',
+        'settings' => "[$top".',["system",["settings:general","pluginresource","settings:maintenance","settings:emails","settings:signin","apikeyresource","settings:advanced"]],["appearance",["settings:appearance","settings:app"]],["website",["website:servers","website:style","website:code","website:status","website:alerts"]],["addons",["addon:simplify-eggupdates","addon:hello-addon","addon:simplify-toolkit"]],["plugin:page:themes",["page:themes"]],["plugin:page:tickets",["page:tickets"]],["plugin:page:reports",["page:reports"]],["plugin:hosting",["hosting"]],["plugin:sitedirectory",["sitedirectory"]]]',
         // Someone who may open Pelican's settings and not Simplify's: Pelican's page as one line.
-        'none' => '[["servers",["serverresource","eggresource","backupresource"]],["nodes",["noderesource"]],["people",["userresource","roleresource","announcementresource"]],["website",["embedsettings"]],["connections",["apikeyresource"]],["settings",["settings"]],["system",["pluginresource","listlogs","activityresource"]],["health",["health"]],["addons",["hosting"]],["extensions",["sitedirectory"]]]',
+        'none' => "[$top".',["system",["pluginresource","apikeyresource","settings"]],["website",["embedsettings"]],["plugin:hosting",["hosting"]],["plugin:sitedirectory",["sitedirectory"]]]',
     ];
     $failures = [];
     // Two add-ons place their pages themselves (adminPages): Pelican's menu items of theirs are not shown a second time.
@@ -40,24 +42,23 @@ namespace {
     }
     $tree = AdminTree::group($data['items'], $data['menu'], $placed);
     $section = fn (array $tree, string $key) => array_values(array_filter($tree, fn (array $s) => $s['key'] === $key))[0] ?? null;
-    if (array_column(array_filter($tree, fn (array $s) => $s['apart']), 'key') !== ['addons']) {
-        $failures[] = 'only Simplify add-ons starts the part apart';
+    $parts = array_column($tree, 'part', 'key');
+    if (array_slice(array_values(array_unique($parts)), 0) !== ['', 'settings', 'plugins'] || $parts['logs'] !== '' || $parts['addons'] !== 'settings' || $parts['plugin:page:themes'] !== 'plugins') {
+        $failures[] = 'the menu is not in three parts, in order: '.json_encode($parts);
     }
     // An address without a line of its own marks the line it belongs to.
-    $aliases = fn (string $key) => array_column($section($tree, $key)['aliases'] ?? [], 'key');
-    if ($aliases('system') !== ['settings:addons'] || $aliases('settings') !== ['settings:emails-design'] || $aliases('servers') !== ['addon:simplify-eggupdates']) {
-        $failures[] = 'an address without a line does not belong to its line: '.json_encode([$aliases('system'), $aliases('settings'), $aliases('servers')]);
+    if (array_column($section($tree, 'system')['aliases'] ?? [], 'key') !== ['settings:addons']) {
+        $failures[] = 'the list of add-ons does not belong to All plugins';
     }
-    // Without any add-on that says nothing about its place, Pelican plugins start the part apart.
-    $items = array_values(array_filter($data['items'], fn (array $item) => ($item['origin'] ?? '') !== 'addon'));
-    $plugins = AdminTree::group($items, $data['menu']);
-    if (array_column(array_filter($plugins, fn (array $s) => $s['apart']), 'key') !== ['extensions']) {
-        $failures[] = 'without loose add-ons Pelican plugins stands apart';
+    // The logo is for what Simplify made, never for a plugin of someone else.
+    $logos = [...array_column(array_filter($tree, fn (array $s) => $s['ours']), 'key'), ...array_column(array_filter($section($tree, 'addons')['pages'], fn (array $p) => $p['ours']), 'key')];
+    if ($logos !== ['plugin:page:themes', 'plugin:page:tickets', 'addon:simplify-eggupdates', 'addon:simplify-toolkit']) {
+        $failures[] = 'the wrong lines have the Simplify logo: '.json_encode($logos);
     }
-    // K-B97: one add-on with its own page shows under its own name, not as "Simplify add-ons".
-    $addons = $section($tree, 'addons');
-    if ($addons === null || $addons['single'] || array_column($addons['pages'], 'key') !== ['hosting']) {
-        $failures[] = 'one add-on page stands under its own name: '.json_encode($addons);
+    // K-B97: one add-on is a line under Plugins, so the group's name says what it is.
+    $one = $section(AdminTree::group([], [['key' => 'addon:hello-addon', 'group' => 'addons', 'label' => 'Hello', 'url' => '/x', 'ours' => false]]), 'addons');
+    if ($one === null || $one['single'] || array_column($one['pages'], 'label') !== ['Hello']) {
+        $failures[] = 'one add-on does not stand under Settings › Plugins: '.json_encode($one);
     }
     if (! ($section($tree, 'health')['single'] ?? false)) {
         $failures[] = 'Health, one page, still opens as one line';
@@ -67,9 +68,9 @@ namespace {
     if (count($only) !== 1 || ! $only[0]['single'] || $only[0]['label'] !== $only[0]['pages'][0]['label'] || $only[0]['key'] !== 'people') {
         $failures[] = 'a group with one page does not carry the name of that page: '.json_encode($only);
     }
-    // V71: a line is named after what someone looks for; Plugins holds the add-ons too and says so.
-    if (($section($tree, 'system')['pages'][0]['label'] ?? '') !== 'simplify::menu.pages.plugins') {
-        $failures[] = 'Plugins does not say it holds the add-ons';
+    // Three things are called Plugins; the list of everything installed says so.
+    if (array_column($section($tree, 'system')['pages'], 'label', 'key')['pluginresource'] !== 'simplify::menu.pages.plugins') {
+        $failures[] = 'the list of plugins is not called All plugins';
     }
     foreach ($failures as $failure) {
         echo "FAIL $failure\n";

@@ -7,6 +7,9 @@ use App\Enums\CustomizationKey;
 use App\Filament\Admin\Pages\Dashboard;
 use App\Filament\Admin\Pages\Health;
 use App\Filament\Admin\Pages\ListLogs;
+use App\Filament\Admin\Pages\Settings as PelicanSettings;
+use App\Filament\Admin\Resources\ApiKeys\Pages\ListApiKeys;
+use App\Filament\Admin\Resources\Webhooks\Pages\ListWebhookConfigurations;
 use App\Filament\Server\Resources\Files\Pages\ListFiles;
 use App\Filament\Server\Resources\Schedules\Pages\CreateSchedule;
 use App\Filament\Server\Resources\Schedules\ScheduleResource;
@@ -45,6 +48,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -88,9 +92,11 @@ use Simplify\Core\Embed\Services\ServerList;
 use Simplify\Core\Embed\Services\StatusAddress;
 use Simplify\Core\Embed\Services\Uptime;
 use Simplify\Core\Filament\Admin\CategoryFilter;
+use Simplify\Core\Filament\Admin\HealthLimits;
 use Simplify\Core\Filament\Admin\Pages\Settings;
 use Simplify\Core\Filament\Admin\Pages\Setup;
 use Simplify\Core\Filament\Admin\Pages\SetupDone;
+use Simplify\Core\Filament\Admin\PelicanPart;
 use Simplify\Core\Filament\Admin\PluginBatch;
 use Simplify\Core\Filament\Admin\PluginFeeds;
 use Simplify\Core\Filament\Admin\SlowLists;
@@ -405,17 +411,7 @@ final class FormAddon extends Addon
     }
 }
 
-final class PartsFormRow extends Component
-{
-    public ?string $part = null;
-
-    public function render(): string
-    {
-        return '<div data-simplify-unsaved data-simplify-save="save">Part: '.($this->part ?? 'everything').'</div>';
-    }
-}
-
-/** Says at which subject its settings stand (Addon::adminPages, API 19). */
+/** An add-on of someone else with a page of its own, and with an entry of API 19 that says at which subject its settings stand. */
 final class SubjectAddon extends Addon
 {
     public function id(): string
@@ -430,16 +426,14 @@ final class SubjectAddon extends Addon
 
     public function settingsForm(): ?string
     {
-        return PartsFormRow::class;
+        return SettingsFormRow::class;
     }
 
     public function adminPages(): array
     {
         return [
+            ['key' => 'smoke-reports', 'label' => 'Smoke reports', 'url' => url('/admin/smoke-reports')],
             ['group' => 'connections', 'key' => 'smoke-billing', 'label' => 'Smoke billing', 'part' => 'customers'],
-            ['group' => 'connections', 'key' => 'game-sites', 'label' => 'Not this name', 'part' => 'keys'],
-            ['group' => 'settings', 'key' => 'start', 'part' => 'admins'],
-            ['key' => 'smoke-gear', 'under' => 'page:smoke-billing', 'label' => 'Smoke gear', 'part' => 'gear'],
         ];
     }
 }
@@ -530,7 +524,7 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     $html = $response->getContent();
     auth()->setUser($admin);
     $menu = collect(Settings::menu())->keyBy('key');
-    if (! str_contains($html, 's-settings-tabs') || str_contains($html, 's-settings-nav') || ($menu['settings:appearance']['group'] ?? null) !== 'look' || ($menu['settings:emails']['group'] ?? null) !== 'settings') {
+    if (! str_contains($html, 's-settings-tabs') || str_contains($html, 's-settings-nav') || ! $menu->has('settings:appearance') || ! $menu->has('settings:emails')) {
         throw new RuntimeException('the settings menu is incomplete: '.json_encode($menu->pluck('group', 'key')));
     }
     // The header's create popup has a frame of its own, and so has the example email of Settings › Emails (a srcdoc
@@ -538,17 +532,12 @@ step('settings page renders without a row of tabs over it (the breadcrumb switch
     if (preg_match('/<iframe(?![^>]*(?:ps-create-frame|s-mail-preview-frame))/', $html) || str_contains((string) ($menu['settings:emails']['url'] ?? ''), 'simplify_embed')) {
         throw new RuntimeException('Pelican\'s settings are still in a frame');
     }
-    // V71: every tab stands at its subject in the Admin menu, and the breadcrumb's switcher lists that group. Sending
-    // (Pelican's page) and the design (Simplify's) of the emails are one line, with a switch on both pages.
+    // V72: Settings is one part of the Admin menu, with System, Appearance and Website; the breadcrumb's switcher lists a group.
     $tree = collect(AdminTree::group(array_merge(...array_column(AdminMenu::items(), 'items')) ?: [], Settings::menu(), Settings::namespaces()))->keyBy('key');
     $lines = fn (string $group) => array_column($tree[$group]['pages'] ?? [], 'key');
-    if (array_slice($lines('look'), 0, 1) !== ['settings:appearance'] || ! in_array('settings:app', $lines('look'), true) || array_slice($lines('settings'), 0, 2) !== ['settings:general', 'settings:emails'] || ! in_array('embedsettings', $lines('website'), true)) {
-        throw new RuntimeException('the settings are not at their subject: '.$tree->map(fn ($section) => array_column($section['pages'], 'key'))->toJson());
-    }
-    foreach ([Settings::getUrl(['tab' => 'emails'], panel: 'admin'), $menu['settings:emails']['url']] as $email) {
-        if (! str_contains(visit($admin, $email)->getContent(), e(__('simplify::menu.email_design')))) {
-            throw new RuntimeException("no switch between sending and design on $email");
-        }
+    $system = ['settings:general', 'pluginresource', 'settings:maintenance', 'settings:emails', 'settings:signin', 'apikeyresource', 'webhookresource', 'settings:advanced'];
+    if (array_values(array_intersect($system, $lines('system'))) !== $lines('system') || array_diff($system, ['webhookresource'], $lines('system')) !== [] || $lines('appearance') !== ['settings:appearance', 'settings:app'] || array_slice($lines('website'), 0, 5) !== array_map(fn (string $part) => 'website:'.$part, EmbedSettings::PARTS)) {
+        throw new RuntimeException('the settings are not in their groups: '.$tree->map(fn ($section) => array_column($section['pages'], 'key'))->toJson());
     }
     // No version line in the head (it is in the panel's footer) and Run setup again only on General, as a button in
     // its list (Jeroen 3-11); what Save does stays, small, under the settings.
@@ -580,7 +569,7 @@ step('a tagged add-on shows on the settings page', function ($app) use ($admin) 
         throw new RuntimeException('the add-on is not listed');
     }
 });
-step('Simplify add-ons: every add-on with settings is a leaf; Settings › Add-ons is only the list (K-B153)', function ($app) use ($admin) {
+step('Settings › Plugins: every add-on with settings has its own line; the list of add-ons holds no forms (K-B153, V72)', function ($app) use ($admin) {
     $app->tag([FormAddon::class, LinkAddon::class], AddonRegistry::TAG);
     // The add-on's own leaf: its explanation first and its own form under it, under its name; not the other add-ons.
     $url = Settings::addonUrl('form-addon');
@@ -608,29 +597,105 @@ step('Simplify add-ons: every add-on with settings is a leaf; Settings › Add-o
         throw new RuntimeException('an add-on with settings is not a leaf under Simplify add-ons: '.$menu->keys()->toJson());
     }
 });
-step('an add-on puts its settings at their subject, a shared line once, and leaves Simplify add-ons (V71)', function ($app) use ($admin) {
-    $app->tag([SubjectAddon::class], AddonRegistry::TAG);
+step('an add-on of someone else has its settings under Settings › Plugins and its page under Plugins, below Simplify\'s and without the logo (V72)', function ($app) use ($admin) {
+    $app->tag([SubjectAddon::class, SmokeAddon::class], AddonRegistry::TAG);
     auth()->setUser($admin);
     $menu = collect(Settings::menu())->keyBy('key');
-    if (($menu['page:smoke-billing']['group'] ?? null) !== 'connections' || ($menu['page:smoke-billing']['label'] ?? null) !== 'Smoke billing' || ($menu['page:game-sites']['label'] ?? null) !== __('simplify::menu.pages.game_sites')) {
-        throw new RuntimeException('the lines of the add-on are not in the menu: '.$menu->toJson());
+    if (($menu['addon:subject-addon']['group'] ?? null) !== 'addons' || ($menu['addon:subject-addon']['label'] ?? null) !== 'Subject add-on' || $menu['addon:subject-addon']['ours'] || $menu['addon:subject-addon']['url'] !== Settings::addonUrl('subject-addon')) {
+        throw new RuntimeException('the add-on has no line of its own by its name: '.$menu->toJson());
     }
-    if (isset($menu['addon:subject-addon']['group']) || ! isset($menu['addon:subject-addon']['under']) || ($menu['page:smoke-gear']['under'] ?? null) !== 'page:smoke-billing') {
-        throw new RuntimeException('the add-on still has a line of its own, or its gear has one: '.$menu->toJson());
+    if (($menu['page:smoke-reports']['group'] ?? null) !== 'plugins' || $menu->has('page:smoke-billing')) {
+        throw new RuntimeException('its page is not under Plugins, or an entry without an address became a line: '.$menu->keys()->toJson());
     }
-    $url = $menu['page:smoke-billing']['url'];
-    $response = visit($admin, $url);
-    expectOk($response, $url);
-    if (! str_contains($response->getContent(), 'Part: customers') || str_contains($response->getContent(), 'Part: keys')) {
-        throw new RuntimeException('the page does not show only its own part');
+    // The menu is built once per request, and this script is one request.
+    Once::flush();
+    $url = Settings::getUrl(panel: 'admin');
+    $html = visit($admin, $url)->getContent();
+    $side = substr($html, (int) strpos($html, 'class="ps-host-parts"'));
+    if (! preg_match('~<a class="ps-host-group-head ps-side-menu-group" href="[^"]*/admin/smoke-reports".*?</a>~s', $side, $line) || str_contains($line[0], 'ps-host-ours')) {
+        throw new RuntimeException('the page of another add-on is not in the menu, or has the Simplify logo');
     }
-    // Parts without a line stand at the end of Start page & maintenance.
-    if (! str_contains(visit($admin, Settings::getUrl(['tab' => 'general'], panel: 'admin'))->getContent(), 'Part: admins')) {
-        throw new RuntimeException('the part for Start page & maintenance is not there');
+    if (! str_contains($side, e(__('simplify::menu.areas.settings'))) || ! str_contains($side, e(__('simplify::menu.areas.plugins')))) {
+        throw new RuntimeException('the Admin menu misses the headings Settings and Plugins');
     }
-    // The whole form of the add-on stays at its own address; an unknown page shows none.
-    if (! str_contains(visit($admin, Settings::addonUrl('subject-addon'))->getContent(), 'Part: everything') || str_contains(visit($admin, Settings::getUrl(['tab' => 'addons', 'page' => 'nope'], panel: 'admin'))->getContent(), 'Part: keys')) {
-        throw new RuntimeException('the add-on\'s own address does not show everything, or an unknown page shows a part');
+});
+step('Pelican\'s settings stand with their subject: each part shows and saves only its own, and nothing is out of reach (V72)', function () use ($admin) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $names = function (string $class, array $parameters = []) use ($admin): array {
+        $page = Livewire\Livewire::actingAs($admin)->test($class, $parameters);
+        noErrors($page);
+
+        return array_keys((array) $page->get('data'));
+    };
+    // Every field of Pelican's own page is in exactly one part.
+    $whole = $names(PelicanSettings::class);
+    $parts = [];
+    foreach (['interface', 'signin', 'email', 'api', 'webhooks', 'advanced'] as $part) {
+        $parts[$part] = $names(PelicanPart::class, ['part' => $part]);
+    }
+    $all = array_merge(...array_values($parts));
+    // console_font is Pelican's upload for the visitor's own profile, never written to the settings.
+    $lost = array_diff($whole, $all, ['console_font']);
+    $twice = array_diff(array_keys(array_filter(array_count_values($all), fn (int $count) => $count > 1)), ['console_font']);
+    if ($lost !== [] || $twice !== []) {
+        throw new RuntimeException('fields of Pelican out of reach or in two places: '.json_encode([$lost, $twice]));
+    }
+    foreach (['interface' => 'APP_NAME', 'signin' => 'APP_2FA_REQUIRED', 'email' => 'MAIL_FROM_ADDRESS', 'api' => 'APP_API_CLIENT_RATELIMIT', 'webhooks' => 'APP_WEBHOOK_PRUNE_DAYS', 'advanced' => 'APP_DEBUG'] as $part => $field) {
+        if (! in_array($field, $parts[$part], true)) {
+            throw new RuntimeException("$field is not in the part $part: ".json_encode($parts[$part]));
+        }
+    }
+    // Saving a part writes that part to Pelican's file, stays on the page and keeps what was typed.
+    $file = app()->environmentFilePath();
+    $before = (string) file_get_contents($file);
+    try {
+        $page = Livewire\Livewire::actingAs($admin)->test(PelicanPart::class, ['part' => 'webhooks'])->set('data.APP_WEBHOOK_PRUNE_DAYS', 47)->call('save');
+        noErrors($page);
+        $page->assertNoRedirect();
+        $after = (string) file_get_contents($file);
+        if (! str_contains($after, 'APP_WEBHOOK_PRUNE_DAYS=47') || (int) $page->get('data.APP_WEBHOOK_PRUNE_DAYS') !== 47) {
+            throw new RuntimeException('the part was not saved, or the field went back: '.json_encode($page->get('data')));
+        }
+        $keys = fn (string $text) => preg_match_all('/^([A-Z0-9_]+)=/m', $text, $match) ? $match[1] : [];
+        if (array_diff($keys($after), $keys($before), ['APP_WEBHOOK_PRUNE_DAYS']) !== []) {
+            throw new RuntimeException('saving one part wrote settings of another: '.json_encode(array_diff($keys($after), $keys($before))));
+        }
+    } finally {
+        File::put($file, $before);
+        Artisan::call('config:clear');
+    }
+    // Each part shows where it belongs, also under Pelican's own lists.
+    foreach (['appearance' => 'interface', 'emails' => 'email', 'signin' => 'signin', 'advanced' => 'advanced'] as $tab => $part) {
+        $url = Settings::getUrl(['tab' => $tab], panel: 'admin');
+        $page = visit($admin, $url);
+        expectOk($page, $url);
+        if (substr_count($page->getContent(), 'class="s-pelican-part"') !== 1) {
+            throw new RuntimeException("Pelican's part $part is not on $url");
+        }
+    }
+    foreach ([ListApiKeys::class, ListWebhookConfigurations::class] as $list) {
+        $url = $list::getUrl(panel: 'admin');
+        $page = visit($admin, $url);
+        expectOk($page, $url);
+        if (substr_count($page->getContent(), 'class="s-pelican-part"') !== 1) {
+            throw new RuntimeException("Pelican's part is not under the list on $url");
+        }
+    }
+});
+step('the limits of a node are on Health and save there (V72)', function () use ($admin) {
+    $before = PanelSettings::all();
+    try {
+        $url = Health::getUrl(panel: 'admin');
+        if (! str_contains(visit($admin, $url)->getContent(), 's-health-limits')) {
+            throw new RuntimeException('Health has no limits');
+        }
+        $limits = Livewire\Livewire::actingAs($admin)->test(HealthLimits::class)->set('data.load_warning', 61)->set('data.load_critical', 88)->call('save');
+        noErrors($limits);
+        if (PanelSettings::get('load_warning') !== 61 || PanelSettings::get('load_critical') !== 88 || PanelSettings::get('accent') !== $before['accent'] || PanelSettings::get('brand_name') !== $before['brand_name']) {
+            throw new RuntimeException('the limits were not saved, or something else changed with them');
+        }
+    } finally {
+        PanelSettings::save($before);
     }
 });
 step('the stylesheet and logo are served with a long cache, styles and scripts gzipped', function () use ($admin) {
@@ -840,7 +905,7 @@ step('the Admin page: an admin page has Simplify\'s header and the Admin menu, t
 step('Pelican\'s own admin pages stand in their groups, never under Pelican plugins (K-B72)', function () use ($admin) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
     $tree = Livewire\Livewire::actingAs($admin)->test(Overview::class)->instance()->initial()['admin_tree'];
-    $plugins = array_column(collect($tree)->firstWhere('key', 'extensions')['pages'] ?? [], 'key');
+    $plugins = collect($tree)->where('part', 'plugins')->flatMap(fn (array $section) => array_column($section['pages'], 'key'))->all();
     $panel = Filament\Facades\Filament::getPanel('admin');
     $own = array_map(fn (string $class) => strtolower(class_basename($class)), array_filter([...$panel->getResources(), ...$panel->getPages()], fn (string $class) => str_starts_with($class, 'App\\')));
     if (array_intersect($plugins, $own) !== []) {
@@ -1444,14 +1509,14 @@ step('panel settings are saved and a bad value is refused', function () use ($ad
         throw new RuntimeException('friendsMode() does not follow the friends mode setting');
     }
 });
-step('Health limits: chosen on the settings page, red above yellow, and a node\'s state follows them (Khion 23-11)', function () use ($admin) {
+step('Health limits: chosen on Health, red above yellow, and a node\'s state follows them (Khion 23-11)', function () use ($admin) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     try {
-        $wrong = Livewire\Livewire::actingAs($admin)->test(Settings::class)->set('data.load_warning', 90)->set('data.load_critical', 80)->call('save');
+        $wrong = Livewire\Livewire::actingAs($admin)->test(HealthLimits::class)->set('data.load_warning', 90)->set('data.load_critical', 80)->call('save');
         if ($wrong->errors()->isEmpty() || PanelSettings::get('load_critical') !== 95) {
             throw new RuntimeException('a red limit below the yellow one was accepted: '.json_encode([PanelSettings::get('load_warning'), PanelSettings::get('load_critical')]));
         }
-        noErrors(Livewire\Livewire::actingAs($admin)->test(Settings::class)->set('data.load_warning', 70)->set('data.load_critical', 80)->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->test(HealthLimits::class)->set('data.load_warning', 70)->set('data.load_critical', 80)->call('save'));
         $limits = HostHealth::limits();
         $node = ['maintenance' => false, 'stats' => ['cpu_percent' => 75, 'memory_used' => 85, 'memory_total' => 100, 'disk_used' => 10, 'disk_total' => 100]];
         $summary = HostHealth::summarize([$node]);
@@ -2541,7 +2606,7 @@ step('notifications: an announcement pinned to everyone\'s notifications stays o
 step('embed: the server owner opens Website, and the settings page shows the code for a website', function () use ($admin, $server) {
     $url = EmbedWebsite::getUrl(panel: 'server', tenant: $server);
     expectOk(visit($admin, $url), $url);
-    $url = EmbedSettings::getUrl(panel: 'admin');
+    $url = EmbedSettings::getUrl(['part' => 'code'], panel: 'admin');
     $response = visit($admin, $url);
     expectOk($response, $url);
     if (! str_contains($response->getContent(), 'simplify/embed.js')) {
@@ -2683,19 +2748,25 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
     SubdomainSettings::flush();
     try {
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
-        $page = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)
-            ->set('data.servers', [(int) $server->id])->set('data.options.online_first', true)->set('data.options.uptime', true)
-            ->set('data.options.status_host', 'Status.Smoke.test');
+        // Five pages, each with its own Save (V72): a page never touches what another one holds.
+        EmbedOptions::save([...EmbedOptions::all(), 'page_title' => 'Kept title', 'corners' => 'square']);
+        $page = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'servers'])->test(EmbedSettings::class)->set('data.servers', [(int) $server->id])->set('data.options.online_first', true);
         if (EmbedServers::visible($server)) {
             throw new RuntimeException('the list saved before Save');
         }
         noErrors($page->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'style'])->test(EmbedSettings::class)->set('data.options.uptime', true)->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->set('data.options.status_host', 'Status.Smoke.test')->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)->call('save'));
+        if (EmbedOptions::all()['page_title'] !== 'Kept title' || EmbedOptions::all()['corners'] !== 'square') {
+            throw new RuntimeException('a page saved over the settings of another one: '.json_encode(EmbedOptions::all()));
+        }
         $options = EmbedOptions::all();
         if (! EmbedServers::visible($server) || EmbedDetails::for($server)['position'] !== 1 || ! $options['online_first'] || $options['status_host'] !== 'status.smoke.test') {
             throw new RuntimeException('not saved: '.json_encode([EmbedDetails::for($server), $options]));
         }
         // How to set it up, filled in with the real addresses (Khion 26-11: the record alone was not enough).
-        $settings = visit($admin, EmbedSettings::getUrl(panel: 'admin'))->getContent();
+        $settings = visit($admin, EmbedSettings::getUrl(['part' => 'status'], panel: 'admin'))->getContent();
         // Without Cloudflare: the offer to set it up, the address that always works and the steps by hand.
         foreach (['Simplify can set this all up for you', url('/status'), 'Set it up by hand', 'server_name '.StatusAddress::panelHost().' status.smoke.test;', '-d status.smoke.test', '<code>*.smoke.test</code>', 'ServerAlias status.smoke.test'] as $text) {
             if (! str_contains($settings, e($text)) && ! str_contains($settings, $text)) {
@@ -2707,16 +2778,16 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
             throw new RuntimeException('the status address waits although the save remembered its state');
         }
         StatusAddress::forget('status.smoke.test');
-        $settings = visit($admin, EmbedSettings::getUrl(panel: 'admin'))->getContent();
+        $settings = visit($admin, EmbedSettings::getUrl(['part' => 'status'], panel: 'admin'))->getContent();
         if (! str_contains($settings, 'wire:init="checkStatus"') || ! str_contains($settings, 'Checking the address') || StatusAddress::known('status.smoke.test')) {
             throw new RuntimeException('the settings page checked the status address before it showed');
         }
-        $checked = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->call('checkStatus')->html();
+        $checked = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->call('checkStatus')->html();
         if (str_contains($checked, 'wire:init="checkStatus"') || str_contains($checked, 'Checking the address')) {
             throw new RuntimeException('the status address was not checked after the page showed');
         }
         // The panel's own address would show only the list there: refused.
-        Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->set('data.options.status_host', StatusAddress::panelHost() ?: 'localhost')
+        Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->set('data.options.status_host', StatusAddress::panelHost() ?: 'localhost')
             ->call('save')->assertHasErrors(['data.options.status_host']);
 
         Uptime::record([(int) $server->id => true], time() - 120);
@@ -2757,9 +2828,10 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         expectOk($guest->get('http://status.smoke.test/simplify/embed/servers.json'), 'list on the status address');
 
         // The status page's own look (Jeroen 26-11): title, intro, logo, theme, accent and cleaned own CSS, on the page only.
-        $look = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)
             ->set('data.options.page_title', 'Smoke <i>servers</i>')->set('data.options.page_intro', "Line one\nLine <b>two</b>")
-            ->set('data.options.page_logo', 'none')->set('data.options.page_style', 'dark')->set('data.options.page_accent', '#e8590c')
+            ->set('data.options.page_logo', 'none')->call('save'));
+        $look = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'style'])->test(EmbedSettings::class)->set('data.options.page_style', 'dark')->set('data.options.page_accent', '#e8590c')
             ->set('data.css_open', true)->set('data.options.page_css', '@import url(https://example.com/x.css); h1{letter-spacing:2px} .x{background:url(https://example.com/x.png)}');
         $look->call('save');
         noErrors($look);
@@ -2968,18 +3040,19 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
     try {
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
         // Settings: pinned, the webhook (kept encrypted, never shown again) and the minutes.
-        $page = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)
-            ->set('data.servers', [$id])->set('data.options.pinned', [$id])->set('data.webhook', $hook)
-            ->set('data.options.incident_after', 3)->set('data.options.banner_after', 0)->set('data.options.planned_stops', false)->set('data.options.feed', true);
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'servers'])->test(EmbedSettings::class)->set('data.servers', [$id])->set('data.options.pinned', [$id])->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->set('data.options.feed', true)->call('save'));
+        $page = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)->set('data.webhook', $hook)
+            ->set('data.options.incident_after', 3)->set('data.options.banner_after', 0)->set('data.options.planned_stops', false);
         noErrors($page->call('save'));
         $raw = (string) DB::table(EmbedOptions::TABLE)->where('key', Incidents::WEBHOOK)->value('value');
         if (Incidents::webhook() !== $hook || str_contains($raw, $token) || $page->get('data.webhook') !== '' || EmbedOptions::all()['pinned'] !== [$id]) {
             throw new RuntimeException('the webhook or pin was not saved as it should be');
         }
-        if (str_contains(visit($admin, EmbedSettings::getUrl(panel: 'admin'))->getContent(), $token)) {
+        if (str_contains(visit($admin, EmbedSettings::getUrl(['part' => 'alerts'], panel: 'admin'))->getContent(), $token)) {
             throw new RuntimeException('the settings page shows the webhook\'s token');
         }
-        Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->set('data.webhook', 'https://evil.example/api/webhooks/123456/'.$token)
+        Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)->set('data.webhook', 'https://evil.example/api/webhooks/123456/'.$token)
             ->call('save')->assertHasErrors(['data.webhook']);
         $page->call('testWebhook');
         if (count($posts) !== 1 || ! str_ends_with($posts[0]['url'], '?wait=true') || ($posts[0]['data']['allowed_mentions'] ?? null) !== ['parse' => []]) {
@@ -3053,7 +3126,7 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         }
 
         // The admin's note and Planned mark, saved with Save, as plain text.
-        $edit = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)
+        $edit = Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)
             ->set('data.incidents.'.$incident->id.'.note', '<b>Out of memory</b>')->set('data.incidents.'.$incident->id.'.planned', true);
         noErrors($edit->call('save'));
         $incident = DB::table(Incidents::TABLE)->where('id', $incident->id)->first();
@@ -3082,7 +3155,7 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         if ($guest->get('/status/feed.xml')->getStatusCode() !== 404) {
             throw new RuntimeException('the feed answers while it is off');
         }
-        noErrors(Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->set('data.remove_webhook', true)->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'alerts'])->test(EmbedSettings::class)->set('data.remove_webhook', true)->call('save'));
         if (Incidents::webhook() !== '' || DB::table(EmbedOptions::TABLE)->where('key', Incidents::WEBHOOK)->exists()) {
             throw new RuntimeException('the webhook was not removed');
         }
@@ -3123,8 +3196,8 @@ step('embed: Settings › Website can turn off /status on the panel and let only
         StatusAddress::forget();
         expectOk($guest->get('/status/feed.xml'), 'the feed on the panel while /status is on');
 
-        $page = Livewire\Livewire::actingAs($admin)->test(EmbedSettings::class)->set('data.options.owners', false)->set('data.options.panel_status', false);
-        noErrors($page->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'servers'])->test(EmbedSettings::class)->set('data.options.owners', false)->call('save'));
+        noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => 'status'])->test(EmbedSettings::class)->set('data.options.panel_status', false)->call('save'));
         $saved = EmbedOptions::all();
         if ($saved['owners'] || $saved['panel_status']) {
             throw new RuntimeException('the switches were not saved off');
@@ -3161,7 +3234,7 @@ step('embed: Settings › Website can turn off /status on the panel and let only
         if (StatusAddress::pageUrl() !== 'https://status.smoke.test/') {
             throw new RuntimeException('links still go to /status on the panel: '.StatusAddress::pageUrl());
         }
-        $settings = visit($admin, EmbedSettings::getUrl(panel: 'admin'))->getContent();
+        $settings = visit($admin, EmbedSettings::getUrl(['part' => 'status'], panel: 'admin'))->getContent();
         if (str_contains($settings, e(url('/status'))) || str_contains($settings, e(url('/simplify/embed?page=1')))) {
             throw new RuntimeException('Settings › Website still offers /status on the panel');
         }
@@ -3225,7 +3298,7 @@ step('embed: the status page speaks the visitor\'s language and shows the coming
         try {
             $admin->forceFill(['timezone' => 'Europe/Berlin'])->save();
             Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
-            $html = visit($admin->fresh(), EmbedSettings::getUrl(panel: 'admin'))->getContent();
+            $html = visit($admin->fresh(), EmbedSettings::getUrl(['part' => 'alerts'], panel: 'admin'))->getContent();
             if (! str_contains($html, '00:01') || str_contains($html, '23:01')) {
                 throw new RuntimeException('the incident time in Settings is not in the admin\'s time zone');
             }
@@ -3475,7 +3548,7 @@ step('maintenance mode closes the panel pages for everyone but root admins and "
         }
         expectOk(visit($admin, $overview), $overview);
         expectOk(visit($helper->fresh(), $overview), $overview);
-        $settings = Settings::getUrl(['tab' => 'general'], panel: 'admin');
+        $settings = Settings::getUrl(['tab' => 'maintenance'], panel: 'admin');
         $page = visit($admin, $settings);
         expectOk($page, $settings);
         if (! str_contains((string) $page->getContent(), 'data-simplify-maintenance')) {

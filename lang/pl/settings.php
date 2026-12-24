@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Przejdź ponownie przez pytania konfiguracji, z wypełnionymi obecnymi ustawieniami. Nic się nie zmieni, dopóki nie klikniesz Zakończ konfigurację.',
         'friends_mode' => 'Tryb znajomych',
         'friends_mode_help' => 'Pokazuj wszystkie karty serwerów zalogowanym użytkownikom. Tylko właściciele, przypisani użytkownicy i administratorzy mogą otwierać serwer lub nim zarządzać.',
-        'health' => 'Kondycja',
+        'health' => 'Limity nodów',
         'health_help' => 'Kiedy CPU, RAM lub dysk węzła liczy się jako wysoki lub krytyczny. Paski w Kondycji i stan każdego węzła stosują te progi.',
         'load_warning' => 'Żółty od',
         'load_warning_help' => 'Wysokie obciążenie. Domyślnie 85%.',

@@ -57,7 +57,8 @@ final class Email
     public static function settingsUrl(): ?string
     {
         try {
-            return Settings::pelicanTabUrl('mail');
+            // The Email page of Simplify has Pelican's sending on it (V72); a role that may only open Pelican's settings goes there.
+            return Settings::canAccess() ? Settings::getUrl(['tab' => 'emails'], panel: 'admin') : Settings::pelicanTabUrl('mail');
         } catch (Throwable) {
             return null;
         }

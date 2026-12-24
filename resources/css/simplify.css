@@ -2457,8 +2457,6 @@ html.ps-frame .s-done {
 
 /* Update all and Update selected (PluginBatch) end the toolbar's buttons, just before the search and import buttons,
    where the row's other actions are. The list of plugins in their question has one line per plugin, no box in a box. */
-/* A phone has no room for the way to the add-ons' list beside the others: each add-on's own menu there has its Settings. */
-@media (max-width: 600px) { .ps-plugin-addons { display: none; } }
 .fi-ta-header-toolbar > .fi-ta-actions:has(.ps-plugin-batch-button) {
   flex: 1 1 auto;
 }

@@ -27,7 +27,7 @@ return [
         'setup_help' => 'Reprenez les questions de la configuration, avec vos réglages actuels déjà remplis. Rien ne change tant que vous n\'appuyez pas sur Terminer la configuration.',
         'friends_mode' => 'Mode amis',
         'friends_mode_help' => 'Afficher toutes les cartes de serveur aux utilisateurs connectés. Seuls les propriétaires, utilisateurs attribués et administrateurs peuvent ouvrir ou gérer un serveur.',
-        'health' => 'Santé',
+        'health' => 'Limites des nodes',
         'health_help' => 'Quand le CPU, la RAM ou le stockage d’un nœud est considéré comme élevé ou critique. Les barres de Santé et l’état de chaque nœud suivent ces seuils.',
         'load_warning' => 'Jaune à partir de',
         'load_warning_help' => 'Charge élevée. Par défaut 85 %.',
