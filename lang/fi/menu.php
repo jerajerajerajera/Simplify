@@ -30,7 +30,7 @@ return [
         'interface' => 'Käyttöliittymä',
         'app' => 'Sovellus',
         'website_servers' => 'Palvelinlista',
-        'website_share' => 'Mitä jaat',
+        'website_share' => 'Näkyvyys',
         'website_style' => 'Tyyli',
         'website_code' => 'Koodi',
         'website_status' => 'Tilasivu',

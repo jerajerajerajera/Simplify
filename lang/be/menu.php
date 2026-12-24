@@ -30,7 +30,7 @@ return [
         'interface' => 'Інтэрфейс',
         'app' => 'Праграма',
         'website_servers' => 'Спіс сервераў',
-        'website_share' => 'Чым вы дзеліцеся',
+        'website_share' => 'Бачнасць',
         'website_style' => 'Стыль',
         'website_code' => 'Код',
         'website_status' => 'Старонка статусу',

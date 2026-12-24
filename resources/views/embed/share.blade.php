@@ -1,4 +1,4 @@
-{{-- What you share (V75): details as rows, places as columns, a box where a place can show a detail. On a phone the
+{{-- Visibility (V75): details as rows, places as columns, a box where a place can show a detail. On a phone the
      places stand under each detail. Below it an example of what each place gets, drawn from the boxes as they are now;
      the state is detail => place => true or false (Sharing), saved with Save. --}}
 @php($t = 'simplify::embed.share.')

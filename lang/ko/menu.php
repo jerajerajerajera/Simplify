@@ -30,7 +30,7 @@ return [
         'interface' => '인터페이스',
         'app' => '앱',
         'website_servers' => '서버 목록',
-        'website_share' => '공유하는 정보',
+        'website_share' => '공개 범위',
         'website_style' => '스타일',
         'website_code' => '코드',
         'website_status' => '상태 페이지',

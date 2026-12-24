@@ -30,7 +30,7 @@ return [
         'interface' => 'Διεπαφή',
         'app' => 'Εφαρμογή',
         'website_servers' => 'Λίστα διακομιστών',
-        'website_share' => 'Τι μοιράζεσαι',
+        'website_share' => 'Ορατότητα',
         'website_style' => 'Στυλ',
         'website_code' => 'Κώδικας',
         'website_status' => 'Σελίδα κατάστασης',

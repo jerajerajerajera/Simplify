@@ -30,7 +30,7 @@ return [
         'interface' => '介面',
         'app' => '應用程式',
         'website_servers' => '伺服器清單',
-        'website_share' => '你分享的內容',
+        'website_share' => '可見性',
         'website_style' => '樣式',
         'website_code' => '程式碼',
         'website_status' => '狀態頁',

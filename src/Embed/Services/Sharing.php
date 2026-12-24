@@ -8,7 +8,7 @@ use Simplify\Core\Addons\Addon;
 use Simplify\Core\Addons\AddonRegistry;
 
 /**
- * What Simplify shares outside the panel, and where (Settings › Website › What you share, V75). Every place asks here
+ * What Simplify shares outside the panel, and where (Settings › Website › Visibility, V75). Every place asks here
  * before it sends: what is not ticked for a place leaves the panel nowhere, so it is not in the page's source either.
  *
  * A server's name, egg, short id and state are always shared, for the servers on the website only (EmbedServers).

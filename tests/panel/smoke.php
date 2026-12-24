@@ -3375,7 +3375,7 @@ step('embed: a node that does not answer is one incident and one alert for all i
         }
     }
 });
-step('embed: What you share decides per place what leaves the panel, and what is off is nowhere to be found (V75)', function () use ($admin, $server) {
+step('embed: Visibility decides per place what leaves the panel, and what is off is nowhere to be found (V75)', function () use ($admin, $server) {
     $guest = new class(app())
     {
         use MakesHttpRequests;
@@ -3450,31 +3450,31 @@ step('embed: What you share decides per place what leaves the panel, and what is
         $html = visit($admin, EmbedSettings::getUrl(['part' => 'share'], panel: 'admin'))->getContent();
         foreach (['players.web', 'players.status', 'node.discord', 'incidents.feed', 'smoke-share:season.web', 'node.smoke-share:chat'] as $box) {
             if (! str_contains($html, 'data-share="'.$box.'"')) {
-                throw new RuntimeException("What you share has no box $box");
+                throw new RuntimeException("Visibility has no box $box");
             }
         }
         foreach (['players.feed', 'about.status', 'upcoming.discord', 'note.smoke-share:chat', 'smoke-share:season.discord'] as $box) {
             if (str_contains($html, 'data-share="'.$box.'"')) {
-                throw new RuntimeException("What you share offers $box, which that place cannot show");
+                throw new RuntimeException("Visibility offers $box, which that place cannot show");
             }
         }
         // Every page it touches says where the choice stands (V75), the server's own page to a root admin only.
         $address = e(EmbedSettings::getUrl(['part' => 'share'], panel: 'admin'));
         foreach (array_diff(EmbedSettings::PARTS, ['share']) as $part) {
             if (! preg_match('~class="ps-about">.*?href="'.preg_quote($address, '~').'"~s', visit($admin, EmbedSettings::getUrl(['part' => $part], panel: 'admin'))->getContent())) {
-                throw new RuntimeException("Website › $part does not point to What you share");
+                throw new RuntimeException("Website › $part does not point to Visibility");
             }
         }
         $page = $share();
         if ($page->get('data.options.share')['smoke-share:season']['web'] !== false || $page->get('data.options.share')['players']['web'] !== true) {
-            throw new RuntimeException('unexpected start of What you share: '.json_encode($page->get('data.options.share')));
+            throw new RuntimeException('unexpected start of Visibility: '.json_encode($page->get('data.options.share')));
         }
 
         // Everything ticked for the website, nothing for the status page: only the website gets it, until Save nobody.
         $all = array_map(fn (array $places) => [...$places, 'web' => true, ...array_key_exists('status', $places) ? ['status' => false] : []], $page->get('data.options.share'));
         $page->set('data.options.share', $all);
         if (str_contains($list()->getContent(), 'Secret-season')) {
-            throw new RuntimeException('What you share worked before Save');
+            throw new RuntimeException('Visibility worked before Save');
         }
         noErrors($page->call('save'));
         $web = $list()->getContent();
