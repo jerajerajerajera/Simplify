@@ -353,6 +353,7 @@ html.ps-page .fi-main [data-ps-tool="main"]:hover:not(:disabled) {
 /* Folded away behind ⋯: out of sight and out of reach, but still there to press and to measure. */
 html.ps-page .fi-main [data-ps-tool="folded"] {
   position: absolute !important;
+  inset-inline-end: 0; /* never past the edge of a phone */
   visibility: hidden !important;
   pointer-events: none;
 }
