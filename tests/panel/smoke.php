@@ -2768,7 +2768,7 @@ step('embed: Settings › Website saves the order, uptime, online first and the 
         // How to set it up, filled in with the real addresses (Khion 26-11: the record alone was not enough).
         $settings = visit($admin, EmbedSettings::getUrl(['part' => 'status'], panel: 'admin'))->getContent();
         // Without Cloudflare: the offer to set it up, the address that always works and the steps by hand.
-        foreach (['Simplify can set this all up for you', url('/status'), 'Set it up by hand', 'server_name '.StatusAddress::panelHost().' status.smoke.test;', '-d status.smoke.test', '<code>*.smoke.test</code>', 'ServerAlias status.smoke.test'] as $text) {
+        foreach (['Simplify can set this all up for you', 'Connect Cloudflare under Settings › Website › Domains', 'Open Domains', url('/status'), 'Set it up by hand', 'server_name '.StatusAddress::panelHost().' status.smoke.test;', '-d status.smoke.test', '<code>*.smoke.test</code>', 'ServerAlias status.smoke.test'] as $text) {
             if (! str_contains($settings, e($text)) && ! str_contains($settings, $text)) {
                 throw new RuntimeException('the steps for the status address miss '.$text);
             }

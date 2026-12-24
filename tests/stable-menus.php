@@ -42,6 +42,10 @@ foreach (glob(__DIR__.'/../lang/*', GLOB_ONLYDIR) ?: [] as $folder) {
     foreach (glob($folder.'/*.php') ?: [] as $file) {
         check(preg_match('/(?:Settings › (?:Website|Branding|Look)|Pelican › Mail)\b/u', (string) file_get_contents($file)) !== 1, basename($folder).'/'.basename($file).' names a menu that no longer exists; use MenuPath (K-B168)');
     }
+    $embed = require $folder.'/embed.php';
+    foreach ([$embed['settings']['auto_off'], $embed['settings']['auto_link'], $embed['settings']['state_permission_help'], $embed['settings']['permission_rules_step_save'], $embed['status']['no_cloudflare']] as $text) {
+        check(str_contains($text, ':page') && ! str_contains($text, 'Subdomains'), basename($folder).'/embed.php names the page Domains itself instead of asking the menu (K-B168, V72)');
+    }
 }
 
 $en = require __DIR__.'/../lang/en/setup.php';

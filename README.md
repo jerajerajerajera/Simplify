@@ -154,7 +154,7 @@ The status page always works at `https://<panel>/status`. Website › Server lis
 of its own, such as `status.example.com`; on that address the panel shows only the server list at `/` (and
 `/simplify/embed?page=1` goes there), and every other path answers 404.
 
-**With Cloudflare connected under Subdomains, Simplify sets it all up.** Type the address and press Save. Simplify:
+**With Cloudflare connected under Domains, Simplify sets it all up.** Type the address and press Save. Simplify:
 
 - makes a proxied CNAME from the address to the panel's address, so Cloudflare gives it a certificate;
 - checks the address the way a visitor reaches it (public DNS, no redirects followed) and says Live, or what is wrong

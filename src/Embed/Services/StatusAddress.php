@@ -352,7 +352,7 @@ final class StatusAddress
     {
         [$token] = SubdomainSettings::credentials();
         if ($send === null && $token === '') {
-            return self::result('cloudflare', error: __('simplify::embed.status.no_cloudflare'));
+            return self::result('cloudflare', error: __('simplify::embed.status.no_cloudflare', ['page' => MenuPath::to('website', 'domains')]));
         }
         $send ??= CloudflareDns::http($token);
         $zone = CloudflareDns::findZone($send, $host);
@@ -503,7 +503,7 @@ final class StatusAddress
             'steps' => [
                 __($t.'step_token', ['page' => MenuPath::to('website', 'domains')]),
                 __($t.'step_add', ['permission' => self::PERMISSION_RULES]),
-                __($t.'step_save'),
+                __($t.'step_save', ['page' => MenuPath::to('website', 'domains')]),
             ],
             'manual' => __($t.'manual', ['host' => $host]),
         ];
