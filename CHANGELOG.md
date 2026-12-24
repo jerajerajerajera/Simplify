@@ -2,24 +2,23 @@
 
 ## Unreleased
 
-- Fixed: the icon in the browser tab changed back to Pelican's when you opened a page of Pelican, such as Servers. Every page has the same icon now: the one you set under Appearance, else the one set in Pelican, else Simplify's.
+## 2.0.0-rc.11
+
 - New: the panel installed as an app asks once, on the server overview, whether it may send notifications, and says what you get. "Not now" and it does not ask again on that device. An idea of VoiceCrack93.
-- Changed: while notifications are off on a device, the line to turn them on stands on top in the bell instead of under every notification, and its button asks at once.
-- Fixed: with notifications blocked in the installed app, the bell sent you to the browser's site settings. On a phone it now names the phone's own settings, where the app's permission is.
-- Fixed: in the list of servers under Admin, an address broke off in the middle of its port. The column is now as wide as the address needs, up to a limit. A longer address ends in "…" with its port behind it, and shows whole when you point at it.
-- Fixed: in that list, the addresses to choose from stayed hidden when you opened the field of a server with more than one.
-- Fixed: on a tablet or computer, the choices in Sharing › Invite user ("Start and stop", "Help run it") stood as single letters under each other, through the list of rights.
-- Fixed: someone without a server who may make one saw `simplify::dashboard.ui.create_server` on the button instead of "Create server".
-- Fixed: a long address on a server's card ran over the card's edge. It now ends in "…".
-- Fixed: on an iPad, the row with the title and Save under Admin lay over the page's scrollbar.
-
-Thanks to VoiceCrack93 for finding the last four.
-
-- New: a node that does not answer is an incident too. It opens after the same minutes as for a server, shows on the status page with the servers on it, and goes to Discord, the RSS feed and the bell: one message for the whole node, not one per server, and it turns green when the node is back. Before, nobody was told. A node in maintenance tells nobody.
+- New: a node that does not answer is an incident too. It opens after the same minutes as for a server, shows on the status page with the servers on it, and goes to Discord, the RSS feed and the bell: one message for the whole node, not one per server, and it turns green when the node is back. Before, nobody was told. A node in maintenance tells nobody. Thanks to Londikk_ for the report.
 - The name of the node is in the bell, in Settings and on Discord. The status page and the feed say "A machine is unreachable" with the servers on it, unless you share the name there. A server that stays off after its node came back gets an incident of its own.
 - New: Website › Visibility, one page for everything Simplify shows outside the panel and where: your website with its API, the status page, the RSS feed and Discord. The switches that stood under Style and Alerts moved there, what you had off stays off, and every page it touches has a link to it.
 - New: choose per place whether to share the version and software, the description, image and download, the message of the day, your note on an incident and the name of a node.
+- Changed: while notifications are off on a device, the line to turn them on stands on top in the bell instead of under every notification, and its button asks at once.
 - Changed: what you do not share is not sent at all. `servers.json` still held the players, modpack and join address while they were off, and a website could show them again with `data-players="on"`. Those fields are now `null`.
+- Fixed: the icon in the browser tab changed back to Pelican's when you opened a page of Pelican, such as Servers. Every page has the same icon now: the one you set under Appearance, else the one set in Pelican, else Simplify's.
+- Fixed: with notifications blocked in the installed app, the bell sent you to the browser's site settings. On a phone it now names the phone's own settings, where the app's permission is.
+- Fixed: in the list of servers under Admin, an address broke off in the middle of its port. The column is now as wide as the address needs, up to a limit. A longer address ends in "…" with its port behind it, and shows whole when you point at it.
+- Fixed: in that list, the addresses to choose from stayed hidden when you opened the field of a server with more than one.
+- Fixed: on a tablet or computer, the choices in Sharing › Invite user ("Start and stop", "Help run it") stood as single letters under each other, through the list of rights. Thanks to VoiceCrack93.
+- Fixed: someone without a server who may make one saw `simplify::dashboard.ui.create_server` on the button instead of "Create server". Thanks to VoiceCrack93.
+- Fixed: a long address on a server's card ran over the card's edge. It now ends in "…". Thanks to VoiceCrack93.
+- Fixed: on an iPad, the row with the title and Save under Admin lay over the page's scrollbar. Thanks to VoiceCrack93.
 - New for add-on developers: an add-on can add a detail or a place to that page (`shareItems()`, `sharePlaces()`, API 21).
 
 ## 2.0.0-rc.10
