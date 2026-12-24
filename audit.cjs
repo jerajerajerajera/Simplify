@@ -277,7 +277,7 @@ const adminPage = async (overview) => {
     await shieldTo(overview);
   }
   // Computers (Jeroen 3-11): the Admin page belongs to the overview instead of feeling like a separate site. The same
-  // header (Healthy, Create server), the menu and the page together as wide as it, both without a card and without a
+  // header (Healthy, Create server), the menu and the page together as wide as it, each a card of its own (V73), without a
   // Servers tab; the breadcrumb (group › page, Jeroen 30-11: no "All servers") is the title, the page's buttons sit on its
   // row, and every crumb that can be clicked and every button is itself under its middle (the group's name is plain text
   // on a computer). The brand leads back to the overview, whose header is as wide.
@@ -297,7 +297,7 @@ const adminPage = async (overview) => {
         onRow: !r || actions.every((a) => { const b = a.getBoundingClientRect(); return b.top + b.height / 2 >= r.top && b.top + b.height / 2 <= r.bottom; }), actions: actions.length,
         blocked: [...parts, ...actions].filter((e) => !hit(e)).map((e) => e.innerText.trim().slice(0, 30)), shield: top.querySelector('.ps-nav-admin')?.getAttribute('aria-current') };
     }).catch(() => null);
-    say('admin-desktop', !!desk && Math.abs(desk.top[0] - desk.menu) <= 2 && Math.abs(desk.top[1] - desk.page) <= 2 && desk.health && desk.create && !desk.tabs && !desk.menuBox && !desk.pageBox
+    say('admin-desktop', !!desk && Math.abs(desk.top[0] - desk.menu) <= 2 && Math.abs(desk.top[1] - desk.page) <= 2 && desk.health && desk.create && !desk.tabs && desk.menuBox && desk.pageBox
       && !!desk.crumb && !/^All servers/.test(desk.crumb) && !desk.heading && desk.onRow && !desk.blocked.length && desk.shield === 'page', desk);
     await page.locator('.ps-admin-top .ps-top a:has(> .ps-brand)').first().click().catch(() => {}); await page.waitForLoadState('domcontentloaded').catch(() => {}); await settle(page, 1200);
     const back = await page.evaluate(() => { const t = document.querySelector('.ps-top')?.getBoundingClientRect(); return { path: location.pathname, shell: document.documentElement.classList.contains('ps-shell'), top: t ? [Math.round(t.left), Math.round(t.right)] : null }; }).catch(() => null);
