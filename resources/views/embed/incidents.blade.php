@@ -14,7 +14,7 @@
                         <span @class(['se-incident-tag', 'is-open' => $incident['ended'] === null, 'is-planned' => $incident['planned']])>
                             {{ __($t.($incident['planned'] ? 'incident_planned' : ($incident['ended'] === null ? 'incident_open' : 'incident_resolved'))) }}
                         </span>
-                        <span class="se-incident-name">{{ $incident['name'] }}</span>
+                        <span class="se-incident-name">{{ $incident['node'] === null ? $incident['name'] : __('simplify::embed-list.node_down', ['name' => $incident['node']]).' · '.$incident['name'] }}</span>
                         <span class="se-incident-time">
                             {{ \Illuminate\Support\Carbon::createFromTimestamp($incident['started'], $zone)->locale(app()->getLocale())->isoFormat('D MMM HH:mm') }}
                             @if ($incident['ended'] !== null)
@@ -25,7 +25,7 @@
                     <div class="se-incident-edit">
                         <input type="text" class="fi-input se-incident-note" maxlength="{{ \Simplify\Core\Embed\Services\IncidentRules::NOTE }}"
                             wire:model="{{ $getStatePath() }}.{{ $incident['id'] }}.note"
-                            placeholder="{{ __($t.'incident_note') }}" aria-label="{{ __($t.'incident_note_for', ['name' => $incident['name']]) }}">
+                            placeholder="{{ __($t.'incident_note') }}" aria-label="{{ __($t.'incident_note_for', ['name' => $incident['node'] ?: $incident['name']]) }}">
                         <label class="se-incident-planned">
                             <input type="checkbox" class="fi-checkbox-input" wire:model="{{ $getStatePath() }}.{{ $incident['id'] }}.planned">
                             <span>{{ __($t.'incident_planned') }}</span>

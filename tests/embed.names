@@ -90,6 +90,7 @@ server download
 server position
 server pinned
 incident server
+incident servers
 incident name
 incident started
 incident ended

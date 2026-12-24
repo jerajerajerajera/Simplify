@@ -17,7 +17,7 @@ $list = $read('src/Embed/Services/ServerList.php');
 $upcoming = $read('src/Embed/Services/Upcoming.php');
 // The fields of one incident: the map in Incidents::recent(), minus the id that ServerList drops.
 $incidents = $read('src/Embed/Services/Incidents.php');
-$incidents = substr($incidents, (int) strpos($incidents, 'return $rows->map'), 700);
+$incidents = substr($incidents, (int) strpos($incidents, '$incidents[] = ['), 1000);
 
 // The part names that embed.js writes, also the state-<state> family (`state state-${server.state}`).
 preg_match_all('/part:\s*(?:\'([^\']*)\'|`([^`]*)`|down \? \'([^\']*)\' : \'([^\']*)\')/', $js, $found, PREG_SET_ORDER);

@@ -248,6 +248,32 @@ same('already off when Simplify began to watch it: no incident (K-B109)', [], $d
 same('seen going down: opens', [['do' => 'open', 'server' => 1, 'at' => $now - 900]], $decide([1 => false], [1 => ['online' => false, 'since' => $now - 900, 'seen' => true]]));
 same('already off when watched, then back: an open incident still closes', [['do' => 'close', 'server' => 1, 'incident' => 7, 'at' => $now - 60]], $decide([1 => true], [1 => ['online' => true, 'since' => $now - 60, 'seen' => false]], [1 => 7]));
 same('online without an incident: nothing', [], $decide([1 => true], [1 => ['online' => true, 'since' => $now - 900]]));
+// K-B186: a node that does not answer. Its look is a stretch for decide(), like a server's.
+$looks = function (array $answers, int $step = 60): array {
+    $look = null;
+    foreach ($answers as $i => $answer) {
+        $look = IncidentRules::nodeLook($look, $answer, 1000 + $i * $step);
+    }
+
+    return $look;
+};
+$node = fn (array $answers, int $step = 60, array $open = []) => IncidentRules::decide([5 => end($answers)], [5 => $looks($answers, $step)], $open, [], 1000 + (count($answers) - 1) * $step, 180);
+same('node: away for three minutes opens where it last answered', [['do' => 'open', 'server' => 5, 'at' => 1000]], $node([true, false, false, false]));
+same('node: away for two minutes: nothing', [], $node([true, false, false]));
+same('node: one answer in between starts the wait again', [], $node([true, false, false, true, false, false]));
+same('node: already away at the first look: nothing', [], $node([false, false, false, false, false, false]));
+same('node: the scheduler had stopped: nothing', [], $node([true, false, false], 600));
+same('node: back closes at the first answer', [['do' => 'close', 'server' => 5, 'incident' => 7, 'at' => 1240]], $node([true, false, false, false, true], 60, [5 => 7]));
+$back = $looks([true, false, false, false, true]);
+same('a server that ran until its node went away went with it', true, IncidentRules::wentWithNode(['online' => false, 'since' => 1000], $back));
+same('a server first seen off when its node is back too', true, IncidentRules::wentWithNode(['online' => false, 'since' => 1240], $back));
+same('a server that was off before its node went away did not', false, IncidentRules::wentWithNode(['online' => false, 'since' => 900], $back));
+same('a server that stops after its node came back did not', false, IncidentRules::wentWithNode(['online' => false, 'since' => 1300], $back));
+same('a server that runs did not', false, IncidentRules::wentWithNode(['online' => true, 'since' => 1240], $back));
+same('no look at its node: did not', false, IncidentRules::wentWithNode(['online' => false, 'since' => 1000], null));
+same('the servers of a node as text', 'A, B', IncidentRules::names(['A', 'B']));
+same('at most ten names, then how many more', 'S1, S2, S3, S4, S5, S6, S7, S8, S9, S10 +2', IncidentRules::names(array_map(fn (int $i) => "S$i", range(1, 12))));
+
 same('a schedule that ran just before is a planned stop', true, IncidentRules::scheduled([$now - 120], $now));
 same('a schedule from yesterday is not', false, IncidentRules::scheduled([$now - 86400, null], $now));
 

@@ -29,6 +29,7 @@ final class RecordUptime extends Command
         $servers = Server::query()->whereIn('id', $ids)->with('node')->limit(ServerList::LIMIT)->get();
         // One request per node for all its servers; a node that does not answer leaves its servers unknown.
         $usage = NodeUsage::read($servers);
+        $nodes = NodeUsage::answers($servers);
         $online = [];
         foreach ($servers as $server) {
             $state = $usage[$server->uuid]['state'] ?? null;
@@ -40,9 +41,10 @@ final class RecordUptime extends Command
         }
         $now = time();
         Uptime::record($online, $now);
-        // Incidents follow the same look: one opens when a server stays unreachable, and closes when it is back.
+        // Incidents follow the same look: one opens when a server stays unreachable, or a whole node with its servers,
+        // and closes when it is back.
         try {
-            Incidents::follow($online, $servers, $now);
+            Incidents::follow($online, $servers, $now, $nodes);
         } catch (Throwable $error) {
             report($error);
         }

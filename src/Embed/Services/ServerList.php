@@ -89,14 +89,15 @@ final class ServerList
     }
 
     /**
-     * Only what a visitor sees: which server, when, planned or not, and the admin's note.
+     * Only what a visitor sees: which server (or the servers of a node, never its name), when, planned or not, and the
+     * admin's note.
      *
-     * @return list<array{server: string, name: string, started: int, ended: ?int, planned: bool, note: ?string}>
+     * @return list<array{server: string, servers: list<string>, name: string, started: int, ended: ?int, planned: bool, note: ?string}>
      */
     private static function incidents(): array
     {
         try {
-            return array_map(fn (array $incident) => array_diff_key($incident, ['id' => 1]), IncidentRules::visible(Incidents::recent(time()), time()));
+            return array_map(fn (array $incident) => array_diff_key($incident, ['id' => 1, 'node' => 1]), IncidentRules::visible(Incidents::recent(time()), time()));
         } catch (Throwable $error) {
             // Before the migration has run: the page shows, without incidents.
             report($error);
@@ -342,7 +343,7 @@ final class ServerList
         $texts = [];
         foreach (['online', 'starting', 'stopping', 'installing', 'offline', 'players', 'players_count', 'copy', 'copied', 'selected', 'view', 'empty', 'copy_address',
             'online_for', 'offline_for', 'uptime', 'last_days', 'days_ago', 'today', 'day_tip', 'day_none', 'unit_d', 'unit_h', 'unit_m',
-            'pinned', 'alert_down', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned', 'upcoming', 'restart', 'stop',
+            'pinned', 'alert_down', 'machine_down', 'machine_servers', 'banner_since', 'incidents', 'incidents_none', 'ongoing', 'resolved', 'planned', 'upcoming', 'restart', 'stop',
             'feed_title', 'feed_help'] as $key) {
             $texts[$key] = __('simplify::embed-list.'.$key);
         }
