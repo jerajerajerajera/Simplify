@@ -171,7 +171,7 @@
             <div x-show="!boot.servers.length" class="ps-empty ps-empty-overview">
                 <strong>{{ $u('no_servers_yet') }}</strong>
                 <p x-text="createButtons().length ? @js($u('no_servers_create')) : @js($u('no_servers_wait'))"></p>
-                <button type="button" class="ps-btn is-primary" x-show="createButtons().length" x-on:click="openCreate(null, createButtons()[0]) || (location.href = createButtons()[0].url)"><svg aria-hidden="true"><use href="#ps-plus"/></svg><span>{{ $u('create_server') }}</span></button>
+                <button type="button" class="ps-btn is-primary" x-show="createButtons().length" x-on:click="openCreate(null, createButtons()[0]) || (location.href = createButtons()[0].url)"><svg aria-hidden="true"><use href="#ps-plus"/></svg><span>{{ __('simplify::js.dashboard.create_server') }}</span></button>
                 <a class="ps-btn" x-show="!createButtons().length && boot.support_url" x-cloak :href="boot.support_url" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ps-question"/></svg><span>{{ $u('support') }}</span></a>
             </div>
         </div>

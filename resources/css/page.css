@@ -60,6 +60,8 @@ html.ps-page {
   html.ps-page.ps-shell-menu:not(.ps-frame) .fi-layout > .fi-main-ctn::before {
     height: 60px;
     margin-bottom: -60px;
+    /* Off the scrollbar: an iPhone or iPad draws it under this layer, so it stopped at the title row (K-B185). */
+    margin-inline-end: 10px;
   }
 
   html.ps-page.ps-shell-menu:not(.ps-frame) .fi-main .fi-header {

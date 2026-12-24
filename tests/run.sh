@@ -84,6 +84,7 @@ node tests/health-pill-fit.cjs
 node tests/brand-fit.cjs
 node tests/console-redraw.cjs
 node tests/card-title-font.cjs
+node tests/card-address.cjs
 node tests/phone-list-players.cjs
 node tests/frame-checkbox.cjs
 node tests/hover-speed.cjs
