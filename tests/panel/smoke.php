@@ -3183,6 +3183,167 @@ step('embed: an unreachable server opens an incident, alerts Discord, the bell a
         EmbedServers::replace([]);
     }
 });
+step('embed: a node that does not answer is one incident and one alert for all its servers, and closes when it is back (K-B186)', function () use ($admin, $server) {
+    $guest = new class(app())
+    {
+        use MakesHttpRequests;
+
+        public function __construct(public $app) {}
+    };
+    $before = EmbedOptions::all();
+    $others = [];
+    foreach (['Second <b>server</b>', 'Third server'] as $name) {
+        $others[] = Server::factory()->create(['owner_id' => $admin->id, 'node_id' => $server->node_id, 'egg_id' => $server->egg_id, 'name' => $name]);
+    }
+    $all = [$server, ...$others];
+    foreach ($all as $one) {
+        $one->forceFill(['status' => null])->saveQuietly();
+    }
+    $ids = array_map(fn (Server $one) => (int) $one->id, $all);
+    $node = $server->node;
+    $nodeName = $node->name;
+    $node->forceFill(['name' => 'Secret-Falcon-7', 'maintenance_mode' => false])->saveQuietly();
+    $posts = [];
+    $wings = 'up';
+    $off = [];
+    Http::fake(['discord.com/*' => function ($request) use (&$posts) {
+        $posts[] = ['method' => $request->method(), 'data' => $request->data()];
+
+        return Http::response(['id' => '998877665544332211'], 200);
+    }, '*/api/servers' => function () use (&$wings, &$off, $all) {
+        return $wings === 'up'
+            ? Http::response(array_map(fn (Server $one) => ['configuration' => ['uuid' => $one->uuid], 'state' => in_array($one->id, $off, true) ? 'offline' : 'running'], $all), 200)
+            : Http::response('', 502);
+    }, '*' => Http::response('', 502)]);
+    $clean = function () use ($ids) {
+        DB::table(Uptime::TABLE)->whereIn('server_id', $ids)->delete();
+        DB::table(Incidents::TABLE)->whereIn('server_id', $ids)->delete();
+        DB::table(Incidents::TABLE)->whereNull('server_id')->delete();
+        DB::table(EmbedOptions::TABLE)->where('key', 'node_looks')->delete();
+    };
+    // One look of the scheduler, a minute after the last: everything noted before moves a minute back.
+    $minute = function (int $seconds = 60) use ($node) {
+        foreach ([Uptime::TABLE => ['started_at', 'seen_at'], Incidents::TABLE => ['started_at', 'ended_at']] as $table => $columns) {
+            foreach ($columns as $column) {
+                DB::table($table)->whereNotNull($column)->decrement($column, $seconds);
+            }
+        }
+        $looks = json_decode((string) DB::table(EmbedOptions::TABLE)->where('key', 'node_looks')->value('value'), true) ?: [];
+        foreach ($looks as $id => $look) {
+            foreach (['since', 'looked', 'away'] as $key) {
+                $looks[$id][$key] = $look[$key] === null ? null : $look[$key] - $seconds;
+            }
+        }
+        DB::table(EmbedOptions::TABLE)->where('key', 'node_looks')->update(['value' => json_encode($looks)]);
+        cache()->forget('simplify.node-usage.'.$node->id);
+        Artisan::call('simplify:embed-uptime');
+    };
+    $incidents = fn () => DB::table(Incidents::TABLE)->orderBy('id')->get();
+    $clean();
+    try {
+        EmbedServers::replace($ids);
+        EmbedOptions::save([...EmbedOptions::all(), 'incident_after' => 3, 'banner_after' => 0, 'pinned' => $ids, 'incidents' => true, 'feed' => true, 'bell' => true, 'planned_stops' => true]);
+        Incidents::saveWebhook('https://discord.com/api/webhooks/123456789012345678/'.str_repeat('k', 40));
+        $bell = fn () => DB::table('notifications')->where('notifiable_id', $admin->id)->count();
+        $told = $bell();
+        $earlier = DB::table('notifications')->where('notifiable_id', $admin->id)->pluck('id')->all();
+
+        // Away when Simplify first looks at it: when and why is unknown, so nobody is told (as K-B109).
+        $wings = 'away';
+        foreach (range(1, 6) as $i) {
+            $minute();
+        }
+        if ($incidents()->isNotEmpty() || $posts !== []) {
+            throw new RuntimeException('a node that was already away opened an incident: '.json_encode($incidents()));
+        }
+        $wings = 'up';
+        $minute();
+        $minute();
+
+        // Two minutes without an answer: nothing yet.
+        $wings = 'away';
+        $minute();
+        $minute();
+        if ($incidents()->isNotEmpty() || $posts !== []) {
+            throw new RuntimeException('a node that was away for a moment opened an incident');
+        }
+        // The third: one incident for the node, one message on Discord and one in the bell for its three servers.
+        $minute();
+        $minute();
+        $rows = $incidents();
+        if ($rows->count() !== 1 || (int) $rows[0]->node_id !== (int) $node->id || $rows[0]->server_id !== null || $rows[0]->ended_at !== null || abs(time() - 240 - (int) $rows[0]->started_at) > 5) {
+            throw new RuntimeException('expected one incident for the node: '.json_encode($rows));
+        }
+        $said = json_encode($posts[0]['data'] ?? null, JSON_UNESCAPED_UNICODE);
+        if (count($posts) !== 1 || $posts[0]['method'] !== 'POST' || ! str_contains($said, $server->name) || ! str_contains($said, 'Third server')) {
+            throw new RuntimeException('Discord was not told once with the servers: '.json_encode($posts));
+        }
+        $note = (string) DB::table('notifications')->where('notifiable_id', $admin->id)->whereNotIn('id', $earlier)->value('data');
+        if ($bell() !== $told + 1 || ! str_contains($note, 'Secret-Falcon-7') || ! str_contains($note, 'Third server')) {
+            throw new RuntimeException('the bell does not name the node once: '.($bell() - $told).' '.$note);
+        }
+        // What anyone may read (Discord, the list, the feed) names the servers, never the node.
+        $list = $guest->get('/simplify/embed/servers.json');
+        $public = $list->json()['incidents'][0] ?? [];
+        $feed = $guest->get('/status/feed.xml')->getContent();
+        if (count($list->json()['incidents']) !== 1 || ($public['server'] ?? null) !== '' || count($public['servers'] ?? []) !== 3 || array_key_exists('node', $public) || array_key_exists('id', $public)
+            || count(simplexml_load_string($feed)->channel->item) !== 1 || ! str_contains($feed, 'Third server')) {
+            throw new RuntimeException('unexpected public incident: '.json_encode($public).' '.$feed);
+        }
+        if (str_contains($said.$list->getContent().$feed, 'Falcon')) {
+            throw new RuntimeException('the name of the node is public');
+        }
+        // The admin sees which node it was, as text.
+        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+        $page = visit($admin, EmbedSettings::getUrl(['part' => 'alerts'], panel: 'admin'))->getContent();
+        if (! str_contains($page, 'Secret-Falcon-7') || str_contains($page, 'Second <b>server</b>')) {
+            throw new RuntimeException('Settings does not name the node, or shows a name as markup');
+        }
+
+        // Back, with one server that does not start with it: the node's message turns green, nothing else yet.
+        $wings = 'up';
+        $off = [$ids[2]];
+        $minute();
+        $minute();
+        $minute();
+        $rows = $incidents();
+        if ($rows->count() !== 1 || $rows[0]->ended_at === null || count($posts) !== 2 || $posts[1]['method'] !== 'PATCH' || $bell() !== $told + 2) {
+            throw new RuntimeException('the incident of the node did not close with one message: '.json_encode([$rows, $posts]));
+        }
+        // Still off three minutes after its node came back: that server gets an incident of its own.
+        $minute();
+        $rows = $incidents();
+        if ($rows->count() !== 2 || (int) $rows[1]->server_id !== $ids[2] || count($posts) !== 3) {
+            throw new RuntimeException('a server that stayed off after its node came back has no incident: '.json_encode([$rows, $posts]));
+        }
+        $off = [];
+        $minute();
+
+        // In maintenance a node is not asked, so its silence tells nobody.
+        $clean();
+        $posts = [];
+        $minute();
+        $minute();
+        $node->forceFill(['maintenance_mode' => true])->saveQuietly();
+        $wings = 'away';
+        foreach (range(1, 6) as $i) {
+            $minute();
+        }
+        if ($incidents()->isNotEmpty() || $posts !== []) {
+            throw new RuntimeException('a node in maintenance opened an incident');
+        }
+    } finally {
+        $node->forceFill(['name' => $nodeName, 'maintenance_mode' => false])->saveQuietly();
+        cache()->forget('simplify.node-usage.'.$node->id);
+        Incidents::saveWebhook('');
+        EmbedServers::replace([]);
+        $clean();
+        EmbedOptions::save($before);
+        foreach ($others as $other) {
+            DB::table('servers')->where('id', $other->id)->delete();
+        }
+    }
+});
 step('embed: Settings › Website can turn off /status on the panel and let only root admins put servers on the website (VoiceCrack93 3-12)', function () use ($admin, $server) {
     $guest = new class(app())
     {

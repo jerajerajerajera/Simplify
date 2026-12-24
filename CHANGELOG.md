@@ -12,6 +12,9 @@
 
 Thanks to VoiceCrack93 for finding the last four.
 
+- New: a node that does not answer is an incident too. It opens after the same minutes as for a server, shows on the status page with the servers on it, and goes to Discord, the RSS feed and the bell: one message for the whole node, not one per server, and it turns green when the node is back. Before, nobody was told. A node in maintenance tells nobody.
+- The name of the node is only in the bell and in Settings. The status page, the feed and Discord say "A machine is unreachable" with the servers on it, because anyone may read those. A server that stays off after its node came back gets an incident of its own.
+
 ## 2.0.0-rc.10
 
 - Changed: the Admin menu has three parts. On top what you work with: Health, Servers, Nodes, People and Logs. Under Settings everything you set: System, Appearance, Website and Plugins, with one line per add-on by its name. Under Plugins the plugins with a page of their own, such as Themes. Names are one or two words, and a small grey logo marks what Simplify made. Every old address still works.

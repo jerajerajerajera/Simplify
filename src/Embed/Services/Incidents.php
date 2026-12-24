@@ -25,6 +25,8 @@ use Throwable;
  * The status page's incidents: one opens by itself when a server on the website is unreachable for a few minutes and
  * closes when it is back (IncidentRules decides). A stop asked for in the panel is Planned and sends no alert; any
  * other incident goes to Discord (one message, edited when it closes), the RSS feed and the root admins' bell.
+ * A node that does not answer is one incident for all its servers on the website (node_id and servers instead of
+ * server_id). Its name goes to the bell only: the status page, the feed and Discord may be public.
  */
 final class Incidents
 {
@@ -38,10 +40,13 @@ final class Incidents
      *
      * @param  array<int, bool>  $online  server id => runs now
      * @param  Collection<int, Server>  $servers
+     * @param  array<int, bool>  $nodes  node id => Wings answered now (NodeUsage::answers)
      */
-    public static function follow(array $online, Collection $servers, int $now): void
+    public static function follow(array $online, Collection $servers, int $now, array $nodes = []): void
     {
         $options = EmbedOptions::all();
+        $looks = NodeWatch::look($nodes, $now);
+        $byId = $servers->keyBy('id');
         $ids = array_keys($online);
         $stretches = [];
         foreach (DB::table(Uptime::TABLE)->whereIn('server_id', $ids)->where('seen_at', '>=', $now - Uptime::GAP)->orderBy('started_at')->get() as $row) {
@@ -49,12 +54,17 @@ final class Incidents
         }
         // An offline stretch counts only when Simplify saw the server go down: a stretch before it ended where this began.
         foreach ($stretches as $id => $stretch) {
-            if (! $stretch['online']) {
+            $node = $looks[(int) $byId->get($id)?->node_id] ?? null;
+            if (IncidentRules::wentWithNode($stretch, $node)) {
+                // It ran until the node went away, and is off now that the node is back.
+                $stretches[$id] = ['online' => false, 'since' => $node['since'],
+                    'seen' => DB::table(Uptime::TABLE)->where('server_id', $id)->where('online', true)->where('seen_at', '>=', $node['away'])->exists()];
+            } elseif (! $stretch['online']) {
                 $stretches[$id]['seen'] = DB::table(Uptime::TABLE)->where('server_id', $id)->where('online', true)->where('seen_at', $stretch['since'])->exists();
             }
         }
         $open = [];
-        foreach (DB::table(self::TABLE)->whereNull('ended_at')->get() as $row) {
+        foreach (DB::table(self::TABLE)->whereNull('node_id')->whereNull('ended_at')->get() as $row) {
             $open[(int) $row->server_id] = (int) $row->id;
         }
         // A server taken off the website closes its incident without an alert.
@@ -66,7 +76,6 @@ final class Incidents
         foreach (DB::table(self::TABLE)->whereIn('server_id', $ids)->whereNotNull('ended_at')->where('ended_at', '>=', $now - 86400)->orderBy('ended_at')->get() as $row) {
             $closed[(int) $row->server_id] = ['id' => (int) $row->id, 'ended' => (int) $row->ended_at];
         }
-        $byId = $servers->keyBy('id');
         foreach (IncidentRules::decide($online, $stretches, $open, $closed, $now, $options['incident_after'] * 60) as $action) {
             $server = $byId->get($action['server']);
             if (! $server instanceof Server) {
@@ -82,9 +91,48 @@ final class Incidents
                 report($error);
             }
         }
+        self::followNodes($nodes, $looks, $servers, $now, $options['incident_after'] * 60);
         DB::table(self::TABLE)->where('started_at', '<', $now - IncidentRules::KEEP_DAYS * 86400)->whereNotNull('ended_at')->delete();
         SafeCache::forget(ServerList::CACHE);
         SafeCache::forget(ServerList::INCIDENTS);
+    }
+
+    /**
+     * The same for the nodes: one incident for a node that does not answer, however many servers it has.
+     *
+     * @param  array<int, bool>  $nodes
+     * @param  array<int, array{online: bool, since: int, seen: bool, looked: int, away: ?int}>  $looks
+     * @param  Collection<int, Server>  $servers
+     */
+    private static function followNodes(array $nodes, array $looks, Collection $servers, int $now, int $after): void
+    {
+        $open = $closed = [];
+        foreach (DB::table(self::TABLE)->whereNotNull('node_id')->where(fn ($query) => $query->whereNull('ended_at')->orWhere('ended_at', '>=', $now - 86400))->orderBy('ended_at')->get() as $row) {
+            if ($row->ended_at === null) {
+                $open[(int) $row->node_id] = (int) $row->id;
+            } else {
+                $closed[(int) $row->node_id] = ['id' => (int) $row->id, 'ended' => (int) $row->ended_at];
+            }
+        }
+        // A node without servers on the website (any more) closes its incident without an alert.
+        $onSite = $servers->groupBy('node_id');
+        foreach (array_diff_key($open, $onSite->all()) as $incident) {
+            DB::table(self::TABLE)->where('id', $incident)->update(['ended_at' => $now]);
+        }
+        foreach (IncidentRules::decide($nodes, $looks, $open, $closed, $now, $after) as $action) {
+            try {
+                if ($action['do'] === 'open') {
+                    self::alert((int) DB::table(self::TABLE)->insertGetId(['node_id' => $action['server'], 'started_at' => (int) $action['at'], 'planned' => false,
+                        'servers' => json_encode($onSite->get($action['server'], collect())->pluck('id')->map(fn ($id) => (int) $id)->values()->all())]));
+                } elseif ($action['do'] === 'close') {
+                    self::close((int) $action['incident'], (int) $action['at']);
+                } else {
+                    self::reopen((int) $action['incident']);
+                }
+            } catch (Throwable $error) {
+                report($error);
+            }
+        }
     }
 
     /** @param  array{planned_stops: bool}  $options */
@@ -145,28 +193,69 @@ final class Incidents
     }
 
     /**
-     * The incidents the page and the feed show: the last DAYS days, newest first, of servers still on the website.
+     * The incidents the page and the feed show: the last DAYS days, newest first, of servers still on the website. One of
+     * a node has no server of its own but the list of its servers; "node" (its name) is for admins only.
      *
-     * @return list<array{id: int, server: string, name: string, started: int, ended: ?int, planned: bool, note: ?string}>
+     * @return list<array{id: int, server: string, servers: list<string>, name: string, node: ?string, started: int, ended: ?int, planned: bool, note: ?string}>
      */
     public static function recent(int $now, ?int $limit = null): array
     {
+        $shown = Server::query()->whereIn('id', EmbedServers::ids())->orderBy('name')->get(['id', 'name', 'uuid_short'])->keyBy('id');
         $rows = DB::table(self::TABLE)
-            ->join('servers', 'servers.id', '=', self::TABLE.'.server_id')
-            ->whereIn(self::TABLE.'.server_id', EmbedServers::ids())
+            ->where(fn ($query) => $query->whereIn('server_id', $shown->keys()->all())->orWhereNotNull('node_id'))
             ->where(fn ($query) => $query->whereNull('ended_at')->orWhere('ended_at', '>=', $now - IncidentRules::DAYS * 86400))
-            ->orderByDesc('started_at')->limit($limit ?? IncidentRules::SHOWN)
-            ->get([self::TABLE.'.*', 'servers.name', 'servers.uuid_short']);
+            ->orderByDesc('started_at')->limit($limit ?? IncidentRules::SHOWN)->get();
+        $nodes = DB::table('nodes')->whereIn('id', $rows->pluck('node_id')->filter()->all())->pluck('name', 'id');
+        $incidents = [];
+        foreach ($rows as $row) {
+            $servers = $shown->only($row->node_id === null ? [(int) $row->server_id] : self::serverIds($row));
+            if ($servers->isEmpty()) {
+                continue;
+            }
+            $names = $servers->map(fn (Server $server) => mb_substr((string) $server->name, 0, 80))->values()->all();
+            $incidents[] = [
+                'id' => (int) $row->id,
+                'server' => $row->node_id === null ? (string) $servers->first()->uuid_short : '',
+                'servers' => $servers->map(fn (Server $server) => (string) $server->uuid_short)->values()->all(),
+                'name' => IncidentRules::names($names),
+                'node' => $row->node_id === null ? null : (string) ($nodes[$row->node_id] ?? ''),
+                'started' => (int) $row->started_at,
+                'ended' => $row->ended_at === null ? null : (int) $row->ended_at,
+                'planned' => (bool) $row->planned,
+                'note' => IncidentRules::note($row->note),
+            ];
+        }
 
-        return $rows->map(fn ($row) => [
-            'id' => (int) $row->id,
-            'server' => (string) $row->uuid_short,
-            'name' => mb_substr((string) $row->name, 0, 80),
-            'started' => (int) $row->started_at,
-            'ended' => $row->ended_at === null ? null : (int) $row->ended_at,
-            'planned' => (bool) $row->planned,
-            'note' => IncidentRules::note($row->note),
-        ])->values()->all();
+        return $incidents;
+    }
+
+    /** @return list<int> the servers a node's incident took along */
+    private static function serverIds(object $row): array
+    {
+        $ids = json_decode((string) $row->servers, true);
+
+        return is_array($ids) ? array_values(array_map(intval(...), $ids)) : [];
+    }
+
+    /**
+     * What an alert says. $node is the node's name where only admins read it, '' where anyone may, null for a server;
+     * $names is the server, or the node's servers.
+     */
+    private static function title(bool $down, string $names, ?string $node, string $locale): string
+    {
+        $key = match ($node) {
+            null => $down ? 'alert_down' : 'alert_back',
+            '' => $down ? 'machine_down' : 'machine_back',
+            default => $down ? 'node_down' : 'node_back',
+        };
+
+        return __('simplify::embed-list.'.$key, ['name' => $node ?? $names], $locale);
+    }
+
+    /** The line that names the servers of a node's incident, after the times; nothing for a server's own. */
+    private static function behind(bool $node, string $names, string $locale): string
+    {
+        return $node && $names !== '' ? ' '.__('simplify::embed-list.machine_servers', ['names' => $names], $locale) : '';
     }
 
     /**
@@ -224,42 +313,48 @@ final class Incidents
     /** Discord, the bell and the devices of root admins for one incident, as it is now. */
     private static function alert(int $id): void
     {
-        $row = DB::table(self::TABLE)->join('servers', 'servers.id', '=', self::TABLE.'.server_id')
-            ->where(self::TABLE.'.id', $id)->first([self::TABLE.'.*', 'servers.name']);
+        $row = DB::table(self::TABLE)->where('id', $id)->first();
         if ($row === null) {
+            return;
+        }
+        $isNode = $row->node_id !== null;
+        $names = Server::query()->whereIn('id', $isNode ? array_intersect(self::serverIds($row), EmbedServers::ids()) : [(int) $row->server_id])->orderBy('name')->pluck('name');
+        if ($names->isEmpty()) {
             return;
         }
         $options = EmbedOptions::all();
         $down = $row->ended_at === null;
-        $name = (string) $row->name;
+        $name = IncidentRules::names($names->map(fn ($name) => (string) $name)->all());
         $link = StatusAddress::pageUrl();
         $webhook = self::webhook();
         if ($webhook !== '') {
             $locale = (string) config('app.locale', 'en');
-            $title = __('simplify::embed-list.'.($down ? 'alert_down' : 'alert_back'), ['name' => $name], $locale);
+            $title = self::title($down, $name, $isNode ? '' : null, $locale);
             $body = $down
                 ? __('simplify::embed-list.alert_down_body', ['time' => '<t:'.(int) $row->started_at.':f>'], $locale)
                 : __('simplify::embed-list.alert_back_body', ['from' => '<t:'.(int) $row->started_at.':t>', 'to' => '<t:'.(int) $row->ended_at.':t>',
                     'duration' => self::duration((int) $row->ended_at - (int) $row->started_at, $locale)], $locale);
+            $body .= self::behind($isNode, $name, $locale);
             $sent = self::post($webhook, IncidentRules::discord(self::pageName(), $title, $body, $link, $down), is_string($row->message) ? $row->message : null);
             if ($sent['message'] !== null && $sent['message'] !== $row->message) {
                 DB::table(self::TABLE)->where('id', $id)->update(['message' => $sent['message']]);
             }
         }
         if ($options['bell']) {
-            self::bell($id, $name, $down, (int) $row->started_at, $row->ended_at === null ? null : (int) $row->ended_at);
+            self::bell($id, $name, $isNode ? (string) DB::table('nodes')->where('id', $row->node_id)->value('name') : null, $down, (int) $row->started_at, $row->ended_at === null ? null : (int) $row->ended_at);
         }
     }
 
-    private static function bell(int $id, string $name, bool $down, int $started, ?int $ended): void
+    private static function bell(int $id, string $name, ?string $node, bool $down, int $started, ?int $ended): void
     {
         $admins = User::role(Role::ROOT_ADMIN)->get();
         foreach ($admins->groupBy(fn (User $admin) => $admin->language ?: config('app.locale')) as $locale => $group) {
             $locale = (string) $locale;
-            $title = __('simplify::embed-list.'.($down ? 'alert_down' : 'alert_back'), ['name' => $name], $locale);
+            $title = self::title($down, $name, $node, $locale);
             $body = $down
                 ? __('simplify::embed-list.alert_down_body', ['time' => self::time($started, $locale)], $locale)
                 : __('simplify::embed-list.alert_back_body', ['from' => self::time($started, $locale), 'to' => self::time((int) $ended, $locale), 'duration' => self::duration((int) $ended - $started, $locale)], $locale);
+            $body .= self::behind($node !== null, $name, $locale);
             foreach ($group as $admin) {
                 $notification = Notification::make()->title($title)->body($body)->viewData(['simplify_push' => true]);
                 $admin->notifyNow(($down ? $notification->danger() : $notification->success())->toDatabase());
@@ -309,13 +404,15 @@ final class Incidents
             if ($incident['planned']) {
                 continue;
             }
-            $note = $incident['note'] === null ? '' : ' '.$incident['note'];
+            // The feed is public: a node's incident names its servers, never the node.
+            $node = $incident['node'] === null ? null : '';
+            $note = self::behind($node !== null, $incident['name'], $locale).($incident['note'] === null ? '' : ' '.$incident['note']);
             $items[] = ['guid' => 'incident-'.$incident['id'].'-down-'.$incident['started'], 'at' => $incident['started'],
-                'title' => __('simplify::embed-list.alert_down', ['name' => $incident['name']], $locale),
+                'title' => self::title(true, $incident['name'], $node, $locale),
                 'body' => __('simplify::embed-list.alert_down_body', ['time' => self::time($incident['started'], $locale)], $locale).$note];
             if ($incident['ended'] !== null) {
                 $items[] = ['guid' => 'incident-'.$incident['id'].'-back-'.$incident['ended'], 'at' => $incident['ended'],
-                    'title' => __('simplify::embed-list.alert_back', ['name' => $incident['name']], $locale),
+                    'title' => self::title(false, $incident['name'], $node, $locale),
                     'body' => __('simplify::embed-list.alert_back_body', ['from' => self::time($incident['started'], $locale), 'to' => self::time($incident['ended'], $locale),
                         'duration' => self::duration($incident['ended'] - $incident['started'], $locale)], $locale).$note];
             }

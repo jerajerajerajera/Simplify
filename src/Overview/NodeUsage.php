@@ -46,6 +46,17 @@ final class NodeUsage
     }
 
     /**
+     * Which nodes of these servers answer, from the same request read() shares; a node in maintenance is left out.
+     *
+     * @param  Collection<int, Server>  $servers
+     * @return array<int, bool> by node id
+     */
+    public static function answers(Collection $servers): array
+    {
+        return array_map(fn (array|false $numbers) => $numbers !== false, self::lists($servers->pluck('node')->filter()->unique('id')));
+    }
+
+    /**
      * All traffic of a node's servers since they started, and per second since the last look; null when the node
      * does not answer.
      *

@@ -70,6 +70,56 @@ final class IncidentRules
         return $actions;
     }
 
+    /**
+     * The next look at a node: the stretch it is in, as decide() takes one. "away" is where the silence before a node
+     * that answers again began. A first look, or one after the scheduler had stopped, starts a stretch that was not
+     * seen beginning, so it opens no incident.
+     *
+     * @param  array{online: bool, since: int, seen: bool, looked: int, away: ?int}|null  $before
+     * @return array{online: bool, since: int, seen: bool, looked: int, away: ?int}
+     */
+    public static function nodeLook(?array $before, bool $answers, int $now): array
+    {
+        if ($before === null || $now - $before['looked'] > Uptime::GAP) {
+            return ['online' => $answers, 'since' => $now, 'seen' => false, 'looked' => $now, 'away' => null];
+        }
+        if ($before['online'] === $answers) {
+            return [...$before, 'looked' => $now];
+        }
+
+        return $answers
+            ? ['online' => true, 'since' => $now, 'seen' => true, 'looked' => $now, 'away' => $before['since']]
+            : ['online' => false, 'since' => $before['looked'], 'seen' => true, 'looked' => $now, 'away' => null];
+    }
+
+    /**
+     * Whether a server that is off went off while its node was away. Its servers start after the node, so the wait for
+     * an incident of their own counts from when the node answered again.
+     *
+     * @param  array{online: bool, since: int}  $stretch  the server's
+     * @param  array{online: bool, since: int, seen: bool, looked: int, away: ?int}|null  $node  its node's look
+     */
+    public static function wentWithNode(array $stretch, ?array $node): bool
+    {
+        return ! $stretch['online'] && $node !== null && $node['online'] && $node['away'] !== null
+            && $stretch['since'] >= $node['away'] && $stretch['since'] <= $node['since'];
+    }
+
+    /** At most this many server names in the text of a node's incident. */
+    public const NAMES = 10;
+
+    /**
+     * The servers of a node's incident as one text: "Survival, Creative +3".
+     *
+     * @param  list<string>  $names
+     */
+    public static function names(array $names): string
+    {
+        $more = count($names) - self::NAMES;
+
+        return implode(', ', array_slice($names, 0, self::NAMES)).($more > 0 ? ' +'.$more : '');
+    }
+
     /** A server under Maintenance (a planned stop) leaves the public list after this many seconds, while it stays off. */
     public const MAINTENANCE = 86400;
 

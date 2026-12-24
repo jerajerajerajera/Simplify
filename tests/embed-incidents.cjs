@@ -21,7 +21,7 @@ if (!chrome) { console.error('FAIL no Chrome or Chromium found for tests/embed-i
 
 const script = path.join(__dirname, '..', 'resources', 'js', 'embed.js');
 
-function page(attributes, after = 15) {
+function page(attributes, after = 15, change = '') {
   return `<!doctype html><html><meta charset="utf-8"><body>
 <script>
   const now = Math.floor(Date.now() / 1000);
@@ -39,6 +39,7 @@ function page(attributes, after = 15) {
     { server: 'p', name: 'Survival', action: 'stop', at: now + 7200, when_online: true },
     { server: 'x', name: 'Hidden', action: 'stop', at: now + 60, when_online: false },
   ] };
+  ${change}
   window.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(data) });
   Object.defineProperty(navigator, 'clipboard', { value: { writeText: (text) => { window.copiedText = text; return Promise.resolve(); } } });
 </script>
@@ -97,6 +98,16 @@ if (status) {
   check('the RSS panel copies the feed address', status.copied === 'Copied https://panel.example/status/feed.xml', status.copied);
   check('the log names the last 14 days', status.log === 'Incidents · last 14 days', status.log);
 }
+// K-B186: a machine that does not answer is one incident with its servers: one banner for its pinned servers, both cards
+// red, and names are text. A server with an incident of its own keeps its own banner.
+const machine = run(page('data-page="1"', 15, `data.servers[2].name = 'Creative $& <b>x</b>'; data.incidents = [
+  { server: '', servers: ['p', 'q', 'a'], name: 'Creative $& <b>x</b>, Proxy, Survival', started: now - 35 * 60, ended: null, planned: false, note: null }];`));
+check('a machine: one banner for its pinned servers', machine !== null && machine.banners.length === 1 && machine.banners[0].startsWith('A machine is unreachable') && machine.banners[0].endsWith('Servers on it: Survival, Creative $& <b>x</b>.'), machine && machine.banners);
+check('a machine: the cards of its pinned servers are red', machine !== null && machine.down.length === 2, machine && machine.down);
+check('a machine: one line in the log, with its servers as text', machine !== null && machine.tags.filter((tag) => tag === 'Ongoing').length === 1 && machine.notes.join() === 'Servers on it: Creative $& <b>x</b>, Proxy, Survival.' && machine.markup === 0, machine && [machine.tags, machine.notes]);
+const both = run(page('data-page="1"', 15, `data.incidents = [{ server: '', servers: ['p', 'q'], name: 'x', started: now - 1200, ended: null, planned: false, note: null },
+  { server: 'p', servers: ['p'], name: 'Survival', started: now - 2400, ended: null, planned: false, note: null }];`));
+check('a server with its own incident keeps its own banner', both !== null && both.banners.length === 2 && both.banners.some((text) => text.startsWith('Survival is unreachable')), both && both.banners);
 const early = run(page('data-page="1"', 60));
 check('no banner before the set minutes', early !== null && early.banners.length === 0 && early.down.length === 0, early);
 const website = run(page(''));

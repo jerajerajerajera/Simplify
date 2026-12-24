@@ -89,6 +89,7 @@
     online_for: 'Online for :time', offline_for: 'Offline for :time', uptime: ':percent uptime', last_days: 'Last :days days',
     days_ago: ':days days ago', today: 'Today', day_tip: ':date · :percent', day_none: ':date · no data',
     unit_d: ':count d', unit_h: ':count h', unit_m: ':count min', pinned: 'Pinned', alert_down: ':name is unreachable',
+    machine_down: 'A machine is unreachable', machine_servers: 'Servers on it: :names.',
     banner_since: 'Since :time (:duration).', incidents: 'Incidents · last :days days', incidents_none: 'No incidents in the last :days days.',
     ongoing: 'Ongoing', resolved: 'Resolved', planned: 'Maintenance', upcoming: 'Coming up · next 24 hours', restart: 'Restart', stop: 'Stop' };
 
@@ -168,16 +169,25 @@
     return `${new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(date)} ${clock(seconds)}`;
   };
 
-  // A pinned server that is unreachable for a while gets a banner above the list; a planned stop does not.
+  // An incident of a whole machine has no server of its own, only the list of its servers.
+  const ofMachine = (incident) => incident.server === '' && Array.isArray(incident.servers);
+  const headline = (incident, name) => ofMachine(incident) ? t.machine_down : t.alert_down.replace(':name', name);
+
+  // A pinned server that is unreachable for a while gets a banner above the list; a planned stop does not. The pinned
+  // servers of one machine share a banner. Returns the banners, each with the ids of its servers.
   const banners = (servers, incidents, after, now) => {
-    const open = new Map(incidents.filter((incident) => incident.ended === null && !incident.planned).map((incident) => [incident.server, incident]));
-    return servers.filter((server) => server.pinned && server.state === 'offline' && open.has(server.id) && now / 1000 - open.get(server.id).started >= after * 60)
-      .map((server) => {
-        const incident = open.get(server.id);
-        const since = t.banner_since.replace(':time', clock(incident.started)).replace(':duration', span(Math.floor(now / 1000) - incident.started));
-        return { id: server.id, node: el('div', { class: 'banner', part: 'banner', role: 'status' }, el('b', { text: t.alert_down.replace(':name', server.name) }),
-          el('span', { text: incident.note ? `${since} ${incident.note}` : since })) };
-      });
+    const open = incidents.filter((incident) => incident.ended === null && !incident.planned && now / 1000 - incident.started >= after * 60);
+    const about = new Map();
+    for (const server of servers.filter((one) => one.pinned && one.state === 'offline')) {
+      const incident = open.find((one) => one.server === server.id) || open.find((one) => ofMachine(one) && one.servers.includes(server.id));
+      if (incident) about.set(incident, [...(about.get(incident) || []), server]);
+    }
+    return [...about].map(([incident, down]) => {
+      const since = t.banner_since.replace(':time', clock(incident.started)).replace(':duration', span(Math.floor(now / 1000) - incident.started));
+      const behind = ofMachine(incident) ? t.machine_servers.replace(':names', () => down.map((server) => server.name).join(', ')) : '';
+      return { ids: down.map((server) => server.id), node: el('div', { class: 'banner', part: 'banner', role: 'status' }, el('b', { text: headline(incident, down[0].name) }),
+        el('span', { text: [since, behind, incident.note].filter(Boolean).join(' ') })) };
+    });
   };
 
   // The incidents of the last days, newest first: ongoing, resolved or planned, with the admin's note.
@@ -189,7 +199,8 @@
       const label = incident.planned ? t.planned : incident.ended === null ? t.ongoing : t.resolved;
       const time = incident.ended === null ? when(incident.started, now) : `${when(incident.started, now)} · ${span(incident.ended - incident.started)}`;
       list.append(el('li', { class: 'incident', part: 'incident' }, el('span', { class: `tag ${kind}`, text: label }),
-        el('span', { class: 'what', text: t.alert_down.replace(':name', incident.name) }), el('span', { class: 'when', text: time }),
+        el('span', { class: 'what', text: headline(incident, incident.name) }), el('span', { class: 'when', text: time }),
+        ofMachine(incident) ? el('span', { class: 'note', text: t.machine_servers.replace(':names', () => incident.name) }) : null,
         incident.note ? el('span', { class: 'note', text: incident.note }) : null));
     }
     return el('section', { class: 'log', part: 'incidents', 'aria-label': t.incidents.replace(':days', days) }, el('h2', { text: t.incidents.replace(':days', days) }),
@@ -226,7 +237,7 @@
     const incidents = extras && Array.isArray(data.incidents) ? data.incidents : [];
     const now = Date.now();
     const top = extras ? banners(servers, incidents, Number(options.banner_after ?? 15), now) : [];
-    const down = new Set(top.map((banner) => banner.id));
+    const down = new Set(top.flatMap((banner) => banner.ids));
     const list = el('div', { class: 'list', part: 'list', role: 'list', 'aria-label': `${data.name || 'Game'} servers` });
     for (const server of servers) { const item = card(server, show, down.has(server.id)); item.setAttribute('role', 'listitem'); list.append(item); }
     if (!servers.length) list.append(el('p', { class: 'empty', text: t.empty }));

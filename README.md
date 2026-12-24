@@ -206,8 +206,10 @@ is unreachable longer than the set minutes gets a banner above the list (`::part
 (`::part(card-down)`).
 
 An incident opens by itself when a server on the website is unreachable for the set minutes, from the same check that
-records the uptime every minute, and closes when the server is back. A minute without an answer from Wings counts as
-unknown, not as down, and a server that is down again within 5 minutes of coming back reopens the same incident. A
+records the uptime every minute, and closes when the server is back. When a whole node does not answer for those
+minutes, that is one incident with all its servers on the website, however many there are; the status page, the feed and
+Discord call it "a machine" and only admins see the node's name. A node in maintenance opens none. For the uptime, a
+minute without an answer from Wings counts as unknown, not as down. A server that is down again within 5 minutes of coming back reopens the same incident. A
 Stop, Restart or Kill from the panel, a schedule's power task, or a server that installs or is suspended counts as
 Planned and sends no alert. The status page lists the incidents of the last 14 days (`::part(incidents)`); the server
 list on your website, under Website in the Admin menu, lets you add a short note for visitors (plain text) or mark an incident as Planned. A list on another website
@@ -249,7 +251,7 @@ Simplify talks to your own panel and your Wings nodes, and to nothing else, exce
 - **App notifications.** When someone turns them on for a device, the panel sends their notifications to the push service of that browser: Google (`fcm.googleapis.com`), Mozilla (`push.services.mozilla.com`), Apple (`push.apple.com`) or Microsoft (`notify.windows.com`). The content is encrypted for that device only. Root admins can turn app notifications off for the whole panel in Simplify's settings.
 - **Subdomains** (when a root admin sets them up): Cloudflare's API (`api.cloudflare.com`), with the token the admin pasted, to make and remove the DNS records of each server's subdomain. A sync runs every five minutes through Pelican's scheduler (`simplify:subdomains`).
 - **The status page's own address** (when a root admin sets one, such as `status.example.com`): Cloudflare's API again, with the same token, for that address's DNS record and, when needed, a Config Rule that sets SSL to "Full" for it. On every save the panel checks the address as a visitor reaches it: it asks Cloudflare's public DNS (`cloudflare-dns.com`) where the name points and opens `https://<that address>/` once.
-- **Status page alerts** (when a root admin pastes a Discord webhook in Website › Server list on your website): Discord (`discord.com`), with one message per incident (which server is unreachable and since when), edited when the incident closes. The webhook is stored encrypted.
+- **Status page alerts** (when a root admin pastes a Discord webhook in Website › Server list on your website): Discord (`discord.com`), with one message per incident (which server is unreachable and since when, or which servers when their machine does not answer), edited when the incident closes. The webhook is stored encrypted.
 - **Announcement emails** (when an announcement has Email turned on): sent with the panel's own mail settings, to the people the announcement is for who did not turn these emails off.
 - **Admin › Plugins.** Pelican asks the update address of every installed plugin (for Simplify the Pelican Hub). Simplify asks the same addresses at the same time just before, so the page opens faster; the Hub key goes only to the Hub, as in Pelican.
 - Update notices for root admins use Pelican's own version check and Pelican's cached node information; Simplify makes no extra calls for them. They run hourly through Pelican's scheduler (`simplify:update-notices`).
