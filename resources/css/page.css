@@ -807,6 +807,13 @@ html.ps-page .fi-main .s-chips .s-chip:has(input:checked) {
     margin-inline-start: auto;
   }
 
+  /* Plugins: the import buttons stay on the first row when "Sort by" takes a second one. */
+  html.ps-page.ps-shell .fi-main .fi-ta-header-ctn:has(.ps-category-filter) > .fi-ta-header {
+    align-self: start;
+    margin-top: 13px;
+    margin-inline-start: 8px;
+  }
+
   html.ps-page:not(.ps-shell) .fi-main .fi-ta-header-toolbar > .fi-ta-actions > [data-ps-tool="main"] {
     order: -1 !important;
   }
@@ -1099,6 +1106,13 @@ html.ps-page .s-health .s-health-pill {
 /* The ⋯ menu under a button needs no title: it hangs from the page or the list it belongs to. */
 .ps-row-sheet.is-menu .ps-dropdown { position: fixed; }
 .ps-row-sheet.is-menu .ps-dropdown-title { display: none; }
+
+/* Beside the Admin menu on a tablet the category filter starts the row, so its menu opens inside the page. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  html.ps-page.ps-shell .fi-main .fi-ta-header-ctn .fi-ta-actions:has(> .ps-category-filter) {
+    order: -2;
+  }
+}
 
 /* Phones: the search has its row to itself, from edge to edge. */
 @media (max-width: 600px) {
