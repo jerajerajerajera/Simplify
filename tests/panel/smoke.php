@@ -2031,7 +2031,10 @@ step('settings: an own browser tab icon is on every page and the status page, as
     $everywhere = function () use ($admin, $icons): array {
         $found = [];
         foreach ([Overview::getUrl(panel: 'app'), '/admin/servers', '/admin/users', Settings::getUrl(panel: 'admin')] as $address) {
-            $found[$address] = $icons((string) visit($admin, $address)->getContent());
+            boot(); // Pages of two panels in one step: each its own application, see boot().
+            $response = visit($admin, $address);
+            expectOk($response, $address);
+            $found[$address] = $icons((string) $response->getContent());
         }
 
         return $found;
