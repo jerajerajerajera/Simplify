@@ -70,6 +70,17 @@ ${grid('long', ['A name so long that two of them never fit beside each other in 
     [...document.querySelectorAll('.ps-row-sheet .ps-menu-item')].find((b) => b.textContent.trim() === 'Delete')?.click();
     await wait(300);
     r.pressed = window.pressed.join();
+    // Health's rows, and an Admin page with a subtitle but no buttons (Pelican's Welcome).
+    const row = (extra) => '<div class="s-health-row is-bad"><span class="s-health-icon">i</span><span class="s-health-text">Queue jobs running failed. Check meta for more.</span>' + extra + '<span class="s-badge s-health-pill">Failed</span></div>';
+    document.querySelector('.fi-page-content').innerHTML = '<div class="s-card s-health"><div class="s-health-list">' + row('<span class="s-health-actions"></span>') + row('<a class="s-btn s-health-fix">Open nodes</a><span class="s-health-actions"></span>') + '</div></div>';
+    const left = (selector) => Math.round(document.querySelector(selector).getBoundingClientRect().left);
+    r.pill = left('.s-health-row:first-child .s-health-pill') - left('.s-health-row:first-child .s-health-text');
+    r.pillBeside = left('.s-health-row:last-child .s-health-pill') > left('.s-health-row:last-child .s-health-fix');
+    document.documentElement.classList.add('ps-shell', 'ps-shell-menu');
+    document.querySelector('.ps-admin-side').insertAdjacentHTML('beforeend', '<nav class="ps-admin-crumb"><strong class="ps-admin-crumb-part">Welcome</strong></nav>');
+    document.querySelector('.fi-header').innerHTML = '<div><h1 class="fi-header-heading">Welcome</h1><p class="fi-header-subheading" data-ps-about="line">Version: 1.0.0</p></div>';
+    await wait(300);
+    r.under = Math.round(document.querySelector('.fi-header-subheading').getBoundingClientRect().top - document.querySelector('.fi-header').getBoundingClientRect().top);
     document.getElementById('out').textContent = JSON.stringify(r);
   })().catch((e) => (document.getElementById('out').textContent = JSON.stringify({ error: String(e) })));
 </script></body></html>`;
@@ -99,6 +110,8 @@ try {
   check('a phone: only Save and ⋯', phone.phone === true && phone.tools === 'folded,folded,main' && phone.items === 'Delete,Import', phone);
   check('a phone: short names are one list too', phone.short === 'list first,list,list,list,list,list last' && phone.lines === 6, phone);
   check('K-B176 on a phone', phone.same === true, phone);
+  check('K-B178: on a phone a health check\'s result stands under its text, with or without a button', phone.pill === 0 && phone.pillBeside === true, phone);
+  check('K-B179: on a phone a subtitle stands under the breadcrumb\'s row, also without buttons', phone.under >= 48, phone);
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
 }
