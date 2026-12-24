@@ -54,6 +54,12 @@ const page = `<!doctype html><html lang="en" class="fi"><head><meta charset="utf
     SimplifyTheme.set('light');
     out.light = click('panel-theme');
     out.always = click('panel-theme always-dark');
+    // Without a theme, Simplify's parts have the font Filament loads (K-B174); a font chosen in Themes wins (its Css.php).
+    out.own = click('').after.font;
+    const theme = document.createElement('style');
+    theme.textContent = ':root:root:root, :root:root :is(.ps, .ps-ui) { --ps-font: "Theme Font", sans-serif; --font-family: "Theme Font", sans-serif; }';
+    document.head.append(theme);
+    out.chosen = [click('').after.font, click('panel-theme').after.font];
     document.getElementById('out').textContent = JSON.stringify(out);
   });
 </script></body></html>`;
@@ -75,6 +81,8 @@ if (!got) {
   check('a page without the theme drops it, and the way back brings it again', !got.plain.after.classes.includes('ps-panel-theme') && same(got.back.before, got.refresh), { plain: got.plain, back: got.back });
   check('someone on Light stays light', got.light.before.classes === 'fi ps-panel-theme' && same(got.light.before, got.light.after), got.light);
   check('Always dark holds after a click', got.always.before.alwaysDark && got.always.before.classes === 'dark fi ps-panel-theme', got.always);
+  check('without a theme Simplify has the font Filament loads, "Inter Variable" (K-B174)', got.own === 'Inter Variable', got.own);
+  check('a font chosen in Themes wins', got.chosen.every((font) => font === 'Theme Font'), got.chosen);
 }
 if (failures) { console.error(`FAIL ${failures} check(s) of the look after a click`); process.exit(1); }
 console.log('PASS a click in a menu keeps the font and colours of a refresh');

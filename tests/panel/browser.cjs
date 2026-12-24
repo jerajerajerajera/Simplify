@@ -344,6 +344,14 @@ async function run(viewport) {
   const refreshed = await look();
   say('a click in the Admin menu keeps the look of a refresh', !!clicked && !!refreshed && clicked.marked && !refreshed.marked && clicked.classes.includes('ps-oled') && ['path', 'classes', 'font', 'bg'].every((key) => clicked[key] === refreshed[key]), { clicked, refreshed });
   await page.evaluate((was) => window.SimplifyTheme.set(was || 'dark'), chosen).catch(() => {});
+  // K-B174: Simplify's parts have the font of the rest of the page, and that font is really there.
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const first = (el) => el && getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    const ours = first(document.querySelector('.ps-admin-crumb'));
+    return { ours, page: first(document.body), loaded: [...document.fonts].some((face) => face.family.replace(/["']/g, '') === ours && face.status === 'loaded') };
+  }).catch(() => null);
+  say('the Admin menu has the font of the page', !!fonts && fonts.ours === fonts.page && fonts.loaded, fonts);
   // K-B171: Pelican's help on a new webhook comes under the breadcrumb and the page's button, not behind them.
   await goto('/admin/webhooks/create');
   const help = await page.evaluate(() => {
