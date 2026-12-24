@@ -326,7 +326,9 @@ jobs:
           php ../simplify/tests/audit/seed.php 8090 > servers.json
           php ../simplify/tests/audit/urls.php > urls.json
           nohup node ../simplify/tests/audit/fake-wings.cjs --port 8090 --servers servers.json --log wings.log > wings.out 2>&1 &
-          PHP_CLI_SERVER_WORKERS=8 nohup php artisan serve --host 127.0.0.1 --port 8001 > serve.log 2>&1 &
+          # PHP's own server, not `artisan serve`: that one restarts when Pelican's settings write .env, in the middle of
+          # the answer to that save.
+          (cd public && nohup php -S 127.0.0.1:8001 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php > ../serve.log 2>&1 &)
           for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8001/login && break; sleep 1; done
       - name: Open the screens in a browser
         working-directory: simplify
