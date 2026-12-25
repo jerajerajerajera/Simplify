@@ -261,6 +261,8 @@ final class EmbedSettings extends FormPage
                             ->visible(fn (Get $get) => $get('options.page_logo') === 'upload')
                             ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(512)
                             ->disk('local')->directory(EggLogo::DIRECTORY)->visibility('private')
+                            // Pelican 1.0.1 only keeps a path the field's record holds; this form has none.
+                            ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => $file === EmbedOptions::all()['page_logo_file'])
                             ->panelLayout('integrated')->imagePreviewHeight('64'),
                     ]),
                     Textarea::make('options.page_intro')->label($t('page_intro'))->helperText($t('page_intro_help'))
@@ -414,6 +416,7 @@ final class EmbedSettings extends FormPage
         return FileUpload::make('logos.'.$egg['id'])->label($egg['name'])->helperText($t('logo_'.$egg['from']))
             ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(512)
             ->disk('local')->directory(EggLogo::DIRECTORY)->visibility('private')
+            ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => $file === (EmbedOptions::all()['logos'][$egg['id']] ?? null))
             ->panelLayout('integrated')->panelAspectRatio('1:1')->imagePreviewHeight('64')
             ->removeUploadedFileButtonPosition('right top')->uploadProgressIndicatorPosition('center bottom')
             ->placeholder(svg('tabler-plus', 's-tile-plus')->toHtml().'<span class="fi-sr-only">'.e($t('logo_upload')).'</span>')

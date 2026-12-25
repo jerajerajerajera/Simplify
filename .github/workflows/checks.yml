@@ -78,6 +78,8 @@ jobs:
             php: '8.4'
           - pelican: '1.0.0'
             php: '8.4'
+          - pelican: '1.0.1'
+            php: '8.4'
     name: panel-smoke (Pelican ${{ matrix.pelican }})
     steps:
       - uses: actions/checkout@v7
@@ -241,6 +243,8 @@ jobs:
           --health-cmd="redis-cli ping" --health-interval=5s --health-timeout=5s --health-retries=20
     env:
       LAB: ${{ github.workspace }}/lab
+      # The newest Pelican: this is the only job that runs its migrations on MariaDB.
+      PELICAN: '1.0.1'
       LAB_DB_ADMIN: -h127.0.0.1 -uroot -plab
     steps:
       - uses: actions/checkout@v7
@@ -279,7 +283,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pelican: ['1.0.0-rc.2', '1.0.0-rc.4', '1.0.0-rc.5', '1.0.0']
+        pelican: ['1.0.0-rc.2', '1.0.0-rc.4', '1.0.0-rc.5', '1.0.0', '1.0.1']
     # The rc.2 job keeps its name and artifact, so nothing that reads them changes.
     name: browser${{ matrix.pelican != '1.0.0-rc.2' && format(' (Pelican {0})', matrix.pelican) || '' }}
     env:
