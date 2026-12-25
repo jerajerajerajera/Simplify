@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.12
+
 - Changed: the group with Friends mode under Settings › System › General is called Server cards, because Visibility is now a page under Website.
 - Works with Pelican 1.0.1.
 - Fixed: on Pelican 1.0.1 the settings could not be saved once the panel had its own logo or app icon ("contains a file path that is not permitted"). The same for your own logos in the server list and on the status page.
