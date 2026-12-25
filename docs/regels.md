@@ -88,6 +88,7 @@ Threads geven zelf geen nummers; ze melden ongenummerd aan de regisseur.
 | P-36 | Veiligheid voorop | Product |
 | P-37 | Testfase | Release |
 | P-38 | Opslaan met Save, nooit vanzelf | UI |
+| P-39 | Publieke API vast binnen een major | Product |
 
 ## Werkwijze
 
@@ -226,8 +227,25 @@ kernfuncties. Nooit noemen dat Toolkit vroeger een andere naam had.
 #### P-3 Add-on-contract
 `ADDONS.md` (`Addon::API`; koppelingen tussen onze plugins in `docs/koppelingen.md`, WR-17). Een nieuwe `Addon`-methode krijgt altijd een default en een regel in ADDONS.md; een nieuwere
 add-on blijft werken op een oudere kern.
+Wat publiek is, blijft binnen een major (P-39).
 *Bewaakt door:* `tests/addons.php` (kern).
 *Vervangt:* R5.
+
+#### P-39 Publieke API vast binnen een major
+*Principe:* 3. Na stable 2.0.0 verandert tot 3.0 niets op een manier die een andere plugin, een thema of een website
+breekt. Publiek is: wat `ADDONS.md` noemt (de `Addon`-methodes, de helpers, tags, events, hooks en attributen), de
+klassen en tokens in `resources/theme-hooks.json`, en de website-kant van Embed (het knipsel, de `::part()`-namen, de
+velden van `servers.json`, `/status` en de RSS). Binnen 2.x komt daar alleen iets bij: een patch (2.0.x) fikst, een
+minor (2.x.0) mag toevoegen, alleen een major (3.0.0) mag weghalen of wijzigen. Iets dat weg moet, staat eerst als
+Deprecated in ADDONS.md of onder `deprecated` in `theme-hooks.json`, blijft minstens één release naast zijn opvolger
+werken en staat in de CHANGELOG. Een wijziging aan een publieke naam of signatuur is hoog risico (WR-4). Een interne
+naam waar een uitgebrachte add-on van ons op leunt (`tests/first-party.names`) gaat pas weg als die add-on een release
+zonder heeft. Vóór elke release: de lijsten `tests/public-api.signatures`, `tests/theme-hooks.names` en
+`tests/first-party.names` zijn sinds de vorige release alleen gegroeid. Add-ons houden zich voor hun eigen publieke
+kant (README, "For other plugins"; `Addon::themeHooks()`) aan hetzelfde.
+*Bewaakt door:* `tests/public-api.php`, `tests/theme-hooks.cjs` en in `checks.yml` de stap "Released add-ons on this
+core" van de simulatie-job (kern); in elke add-on de panel-smoke op de oudste ondersteunde kern (`v2.0.0`) naast `main`.
+*Besluit:* V69.
 
 #### P-4 Admin-menu
 Met de kern bepaalt `AdminTree` de plek van elke pagina (P-20, V72): instellingen van een add-on onder Settings › Plugins,
