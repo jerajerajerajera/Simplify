@@ -344,6 +344,25 @@ async function run(viewport) {
   const refreshed = await look();
   say('a click in the Admin menu keeps the look of a refresh', !!clicked && !!refreshed && clicked.marked && !refreshed.marked && clicked.classes.includes('ps-oled') && ['path', 'classes', 'font', 'bg'].every((key) => clicked[key] === refreshed[key]), { clicked, refreshed });
   await page.evaluate((was) => window.SimplifyTheme.set(was || 'dark'), chosen).catch(() => {});
+  // K-B191: the browser's Back to a server or an Admin page draws every list once. A row without its loop is also a
+  // JavaScript error, which fails the run by itself (pageerror).
+  const drawn = (part) => page.evaluate((key) => { const el = document.querySelector(`[x-persist^="${key}"]`); return el && { path: location.pathname, marked: window.__psMark === 4, elements: el.querySelectorAll('*').length }; }, part).catch(() => null);
+  for (const [from, part] of [[serverUrl, 'simplify-server-'], ['/admin/servers', 'simplify-admin-']]) {
+    if (!from) continue;
+    await goto(from);
+    await page.evaluate(() => { window.__psMark = 4; }).catch(() => {});
+    await settle(1200);
+    const first = await drawn(part);
+    await page.evaluate(() => window.Livewire.navigate('/')).catch(() => {});
+    await page.waitForFunction((key) => !document.querySelector(`[x-persist^="${key}"]`), part, { timeout: 15000 }).catch(() => {});
+    await settle(1200);
+    const left = await drawn(part);
+    await page.goBack().catch(() => {});
+    await page.waitForFunction((key) => !!document.querySelector(`[x-persist^="${key}"]`), part, { timeout: 15000 }).catch(() => {});
+    await settle(1200);
+    const back = await drawn(part);
+    say(`Back to ${part === 'simplify-server-' ? 'a server' : 'an Admin page'} draws everything once`, !!first && !left && !!back && back.marked && back.path === first.path && back.elements <= first.elements * 1.05, { first, left, back });
+  }
   // K-B181: the browser tab icon stays the same from the overview to a page of Pelican, by a click and after a refresh.
   const icons = () => page.evaluate(() => ({ path: location.pathname, marked: window.__psMark === 3, icons: [...document.head.querySelectorAll('link[rel~="icon"]')].map((link) => link.href) })).catch(() => null);
   await goto('/');

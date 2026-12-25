@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: going Back in the browser to a server or an Admin page, from a page without that menu, drew the lists in Simplify's header and menu twice, and once more on every next time, with hundreds of JavaScript errors.
+
 ## 2.0.0-rc.12
 
 - Changed: the group with Friends mode under Settings › System › General is called Server cards, because Visibility is now a page under Website.

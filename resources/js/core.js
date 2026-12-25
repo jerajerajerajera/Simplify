@@ -206,6 +206,22 @@
   ['livewire:navigating', 'livewire:navigated'].forEach((name) => document.addEventListener(name, hideTip));
   document.addEventListener('load', (event) => event.target.tagName === 'IFRAME' && hideTip(), true);
 
+  // Back and forward (K-B191). Livewire keeps a page as text and first has Alpine take away the rows it drew (x-for,
+  // x-if), but not in a part that stays (@persist): a server's top, the Admin menu. Coming back from a page without that
+  // part, the text's rows had lost their loop and were drawn a second time. So they are marked before Livewire keeps the
+  // page, and a part that comes from the text instead of along from the last page starts without them.
+  document.addEventListener('livewire:navigating', (event) => {
+    const stayed = new Set(document.querySelectorAll('[x-persist]'));
+    stayed.forEach((part) => part.querySelectorAll('template').forEach((template) => {
+      const rows = template._x_lookup;
+      const drawn = rows instanceof Map ? [...rows.values()] : Object.values(rows || {});
+      [...drawn, template._x_currentIfEl].forEach((el) => el?.setAttribute('data-ps-drawn', ''));
+    }));
+    event.detail?.onSwap?.(() => document.querySelectorAll('[x-persist]').forEach((part) => {
+      if (!stayed.has(part)) part.querySelectorAll('[data-ps-drawn]').forEach((el) => el.remove());
+    }));
+  });
+
   // Closing on a phone: the ps-t-out and ps-t-from classes slide it away (components.css); elsewhere it goes at once.
   const leave = (el, done) => {
     el.classList.add('ps-t-out');
