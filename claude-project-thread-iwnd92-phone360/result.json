@@ -1,0 +1,3111 @@
+{
+ "base": "http://127.0.0.1:8001",
+ "screens": [
+  {
+   "id": "admin-dashboard",
+   "title": "Beheer · Dashboard",
+   "stand": "phone360-dark",
+   "url": "/admin",
+   "docTitle": "Dashboard - Northwind Games",
+   "main": {
+    "url": "/admin",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-dashboard.png"
+  },
+  {
+   "id": "admin-notifications",
+   "title": "Beheer · Pelican-meldingen open",
+   "stand": "phone360-dark",
+   "url": "/admin",
+   "docTitle": "Dashboard - Northwind Games",
+   "main": {
+    "url": "/admin",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38",
+      "ps-notify-menu 0,62 360x718 scrolls"
+     ],
+     "panes": [
+      "ps-notify-menu 718/1853"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780",
+     "dropdown": [
+      "ps-notify-menu 718px of 718 max, scrolls"
+     ],
+     "arrow": [
+      "ps-notify-menu no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-notifications.png"
+  },
+  {
+   "id": "admin-health",
+   "title": "Beheer · Health",
+   "stand": "phone360-dark",
+   "url": "/admin/health",
+   "docTitle": "Health - Northwind Games",
+   "main": {
+    "url": "/admin/health",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "b: \"The panel runs on https. Browsers only install the\"",
+      "b: \"PHP can make the keys for app notifications (opens\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2677"
+     ],
+     "card": "70..2607 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-health.png"
+  },
+  {
+   "id": "admin-panel-logs",
+   "title": "Beheer · Panel Logs",
+   "stand": "phone360-dark",
+   "url": "/admin/logs",
+   "docTitle": "Log Viewer - Northwind Games",
+   "main": {
+    "url": "/admin/logs",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-panel-logs.png"
+  },
+  {
+   "id": "admin-settings",
+   "title": "Beheer · Settings",
+   "stand": "phone360-dark",
+   "url": "/admin/settings",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1255"
+     ],
+     "card": "70..1185 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings.png"
+  },
+  {
+   "id": "admin-settings-tab1",
+   "title": "Beheer · Settings, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/settings?tab=captcha%3A%3Adata%3A%3Atab",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings?tab=captcha%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings-tab1.png"
+  },
+  {
+   "id": "admin-settings-tab2",
+   "title": "Beheer · Settings, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/settings?tab=mail%3A%3Adata%3A%3Atab",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings?tab=mail%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [
+      "fi-fo-toggle-buttons.fi-inline 12,210 336x102"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings-tab2.png"
+  },
+  {
+   "id": "admin-settings-tab3",
+   "title": "Beheer · Settings, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/settings?tab=backup%3A%3Adata%3A%3Atab",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings?tab=backup%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings-tab3.png"
+  },
+  {
+   "id": "admin-settings-tab4",
+   "title": "Beheer · Settings, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/settings?tab=oauth%3A%3Adata%3A%3Atab",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings?tab=oauth%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/853"
+     ],
+     "card": "70..783 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings-tab4.png"
+  },
+  {
+   "id": "admin-settings-tab5",
+   "title": "Beheer · Settings, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/settings?tab=misc%3A%3Adata%3A%3Atab",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings?tab=misc%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/914"
+     ],
+     "card": "70..844 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings-tab5.png"
+  },
+  {
+   "id": "admin-settings-tab6",
+   "title": "Beheer · Settings, tabblad 7",
+   "stand": "phone360-dark",
+   "url": "/admin/settings?tab=misc%3A%3Adata%3A%3Atab",
+   "docTitle": "Settings - Northwind Games",
+   "main": {
+    "url": "/admin/settings?tab=misc%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1084"
+     ],
+     "card": "24..968 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-settings-tab6.png"
+  },
+  {
+   "id": "admin-site-directory",
+   "title": "Beheer · Site directory",
+   "stand": "phone360-dark",
+   "url": "/admin/site-directory",
+   "docTitle": "Site directory - Northwind Games",
+   "main": {
+    "url": "/admin/site-directory",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-site-directory.png"
+  },
+  {
+   "id": "admin-simplify",
+   "title": "Beheer · Simplify",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"Northwind Games\" sticks 14px out of s-preset | span \"Northwind Games\" sticks 30px out of s-preset"
+     }
+    ],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1959"
+     ],
+     "card": "70..1889 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-simplify.png"
+  },
+  {
+   "id": "admin-simplify-tab1",
+   "title": "Beheer · Simplify, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=app",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=app",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "b: \"Northwind Games\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1235"
+     ],
+     "card": "70..1165 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-simplify-tab1.png"
+  },
+  {
+   "id": "admin-simplify-switcher",
+   "title": "Beheer · Simplify, wisselaar open",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=app",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=app",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "b: \"Northwind Games\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38",
+      "Appearance 0,644 360x136"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1235"
+     ],
+     "card": "70..1165 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780",
+     "dropdown": [
+      "Appearance 136px of 718 max"
+     ],
+     "arrow": [
+      "Appearance no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-simplify-switcher.png"
+  },
+  {
+   "id": "admin-setup-done",
+   "title": "Beheer · Setup Done",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify/setup-done",
+   "docTitle": "Simplify is set up - Northwind Games",
+   "main": {
+    "url": "/admin/simplify/setup-done",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "strong: \"Simplify is set up\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "s-done 412/1284"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"Go to the panel\" at y=76",
+      "\"\" at y=76"
+     ],
+     "filamentButtons": [
+      "\"Go to the panel\""
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-setup-done.png"
+  },
+  {
+   "id": "admin-website",
+   "title": "Beheer · Website",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-embed",
+   "docTitle": "Server list - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-embed",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1029",
+      "se-order-list 420/618"
+     ],
+     "card": "70..959 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-website.png"
+  },
+  {
+   "id": "admin-domains",
+   "title": "Beheer · Domains",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-subdomains",
+   "docTitle": "Domains - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-subdomains",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1949"
+     ],
+     "card": "70..1879 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-domains.png"
+  },
+  {
+   "id": "admin-egg-updates",
+   "title": "Beheer · Egg Updates",
+   "stand": "phone360-dark",
+   "url": "/admin/egg-updates",
+   "docTitle": "Egg Updates - Northwind Games",
+   "main": {
+    "url": "/admin/egg-updates",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "filamentButtons": [
+      "\"Save\""
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-egg-updates.png"
+  },
+  {
+   "id": "admin-explain",
+   "title": "Beheer · Explain",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-explain",
+   "docTitle": "Explain - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-explain",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/939"
+     ],
+     "card": "70..869 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-explain.png"
+  },
+  {
+   "id": "admin-hosting",
+   "title": "Beheer · Hosting",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-hosting",
+   "docTitle": "Hosting - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-hosting",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1174"
+     ],
+     "card": "70..1104 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-hosting.png"
+  },
+  {
+   "id": "admin-tickets",
+   "title": "Beheer · Tickets",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-hosting-tickets",
+   "docTitle": "Tickets - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-hosting-tickets",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-tickets.png"
+  },
+  {
+   "id": "admin-server-maker",
+   "title": "Beheer · Server Maker",
+   "stand": "phone360-dark",
+   "url": "/admin/server-maker",
+   "docTitle": "Server Maker - Northwind Games",
+   "main": {
+    "url": "/admin/server-maker",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "strong: \"ARK: Survival Ascended\"",
+      "strong: \"American Truck Simulator Dedicated Server\"",
+      "strong: \"Among Us - Impostor Server\"",
+      "strong: \"Assetto Corsa (Freeroam + AI)\"",
+      "strong: \"Astroneer Dedicated Server\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/852",
+      "form.game::data::wizard-step 586/2886"
+     ],
+     "card": "70..782 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-server-maker.png"
+  },
+  {
+   "id": "admin-maker-settings",
+   "title": "Beheer · Maker Settings",
+   "stand": "phone360-dark",
+   "url": "/admin/server-maker/settings",
+   "docTitle": "Server Maker settings - Northwind Games",
+   "main": {
+    "url": "/admin/server-maker/settings",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1246"
+     ],
+     "card": "70..1176 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-maker-settings.png"
+  },
+  {
+   "id": "admin-toolkit",
+   "title": "Beheer · Toolkit",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-toolkit",
+   "docTitle": "Toolkit - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-toolkit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1077"
+     ],
+     "card": "70..1007 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-toolkit.png"
+  },
+  {
+   "id": "admin-activity",
+   "title": "Beheer · Activity",
+   "stand": "phone360-dark",
+   "url": "/admin/activities",
+   "docTitle": "Activity - Northwind Games",
+   "main": {
+    "url": "/admin/activities",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2830"
+     ],
+     "card": "70..2760 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-activity.png"
+  },
+  {
+   "id": "admin-api-keys",
+   "title": "Beheer · API Keys",
+   "stand": "phone360-dark",
+   "url": "/admin/api-keys",
+   "docTitle": "Application API Keys - Northwind Games",
+   "main": {
+    "url": "/admin/api-keys",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "span: \"API Keys\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-api-keys.png"
+  },
+  {
+   "id": "admin-api-keys-tab1",
+   "title": "Beheer · API Keys, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=general",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=general",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/954"
+     ],
+     "card": "70..884 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-api-keys-tab1.png"
+  },
+  {
+   "id": "admin-api-keys-tab2",
+   "title": "Beheer · API Keys, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=maintenance",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=maintenance",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/783"
+     ],
+     "card": "70..713 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-api-keys-tab2.png"
+  },
+  {
+   "id": "admin-api-keys-tab3",
+   "title": "Beheer · API Keys, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=emails",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=emails",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2020"
+     ],
+     "card": "70..1950 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [
+      "fi-fo-toggle-buttons.fi-inline 12,169 336x102"
+     ],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [
+    {
+     "box": "12,1357 336x460",
+     "url": "srcdoc",
+     "w": 334,
+     "h": 458,
+     "dark": false,
+     "fit": false,
+     "problems": [
+      {
+       "kind": "pagescroll",
+       "text": "page is taller than the window (478 > 458), the page scrolls"
+      }
+     ],
+     "info": {
+      "pageScrollH": 478,
+      "pageScrollW": 334,
+      "tall": {
+       "body": " block min 0px",
+       "ps": false,
+       "kids": [
+        "table. 24..454 min 0px"
+       ],
+       "inner": []
+      },
+      "scope": "pelican"
+     }
+    }
+   ],
+   "shot": "phone360-dark/admin-api-keys-tab3.png"
+  },
+  {
+   "id": "admin-api-keys-tab4",
+   "title": "Beheer · API Keys, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=signin",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=signin",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/980"
+     ],
+     "card": "70..910 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-api-keys-tab4.png"
+  },
+  {
+   "id": "admin-api-keys-tab5",
+   "title": "Beheer · API Keys, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=advanced",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=advanced",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1351"
+     ],
+     "card": "70..1281 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-api-keys-tab5.png"
+  },
+  {
+   "id": "admin-api-keys-switcher",
+   "title": "Beheer · API Keys, wisselaar open",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=advanced",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=advanced",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38",
+      "System 0,356 360x424"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1351"
+     ],
+     "card": "70..1281 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780",
+     "dropdown": [
+      "System 424px of 718 max"
+     ],
+     "arrow": [
+      "System no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-api-keys-switcher.png"
+  },
+  {
+   "id": "admin-backup-hosts",
+   "title": "Beheer · Backup Hosts",
+   "stand": "phone360-dark",
+   "url": "/admin/backup-hosts",
+   "docTitle": "Backup Hosts - Northwind Games",
+   "main": {
+    "url": "/admin/backup-hosts",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "strong: \"Backup Hosts\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-backup-hosts.png"
+  },
+  {
+   "id": "admin-backups",
+   "title": "Beheer · Backups",
+   "stand": "phone360-dark",
+   "url": "/admin/backups",
+   "docTitle": "Backups - Northwind Games",
+   "main": {
+    "url": "/admin/backups",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "strong: \"Backups\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-backups.png"
+  },
+  {
+   "id": "admin-database-hosts",
+   "title": "Beheer · Database Hosts",
+   "stand": "phone360-dark",
+   "url": "/admin/database-hosts",
+   "docTitle": "Database Hosts - Northwind Games",
+   "main": {
+    "url": "/admin/database-hosts",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "strong: \"Databases\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-database-hosts.png"
+  },
+  {
+   "id": "admin-eggs",
+   "title": "Beheer · Eggs",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs",
+   "docTitle": "Eggs - Northwind Games",
+   "main": {
+    "url": "/admin/eggs",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/894"
+     ],
+     "card": "70..824 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs.png"
+  },
+  {
+   "id": "admin-eggs-edit",
+   "title": "Beheer · Eggs, bewerken",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "fi-badge.fi-size-md.fi-color: \"eula\"",
+      "fi-badge.fi-size-md.fi-color: \"java_version\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2838"
+     ],
+     "card": "70..2768 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit.png"
+  },
+  {
+   "id": "admin-eggs-edit-tab1",
+   "title": "Beheer · Eggs, bewerken, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit?tab=process-management%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit?tab=process-management%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2602"
+     ],
+     "card": "70..2532 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit-tab1.png"
+  },
+  {
+   "id": "admin-eggs-edit-tab2",
+   "title": "Beheer · Eggs, bewerken, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit?tab=egg-variables%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit?tab=egg-variables%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1318"
+     ],
+     "card": "70..1248 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit-tab2.png"
+  },
+  {
+   "id": "admin-eggs-edit-tab3",
+   "title": "Beheer · Eggs, bewerken, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2196"
+     ],
+     "card": "70..2126 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit-tab3.png"
+  },
+  {
+   "id": "admin-eggs-edit-tab4",
+   "title": "Beheer · Eggs, bewerken, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2196"
+     ],
+     "card": "70..2126 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit-tab4.png"
+  },
+  {
+   "id": "admin-eggs-edit-tab5",
+   "title": "Beheer · Eggs, bewerken, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2196"
+     ],
+     "card": "70..2126 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit-tab5.png"
+  },
+  {
+   "id": "admin-eggs-edit-tab6",
+   "title": "Beheer · Eggs, bewerken, tabblad 7",
+   "stand": "phone360-dark",
+   "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Paper - Northwind Games",
+   "main": {
+    "url": "/admin/eggs/1/edit?tab=install-script%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2196"
+     ],
+     "card": "70..2126 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-eggs-edit-tab6.png"
+  },
+  {
+   "id": "admin-mounts",
+   "title": "Beheer · Mounts",
+   "stand": "phone360-dark",
+   "url": "/admin/mounts",
+   "docTitle": "Mounts - Northwind Games",
+   "main": {
+    "url": "/admin/mounts",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-mounts.png"
+  },
+  {
+   "id": "admin-nodes",
+   "title": "Beheer · Nodes",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes",
+   "docTitle": "Nodes - Northwind Games",
+   "main": {
+    "url": "/admin/nodes",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes.png"
+  },
+  {
+   "id": "admin-nodes-edit",
+   "title": "Beheer · Nodes, bewerken",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1565"
+     ],
+     "card": "70..1495 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit.png"
+  },
+  {
+   "id": "admin-nodes-edit-tab1",
+   "title": "Beheer · Nodes, bewerken, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit?tab=basic-settings%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit?tab=basic-settings%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2374"
+     ],
+     "card": "70..2304 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit-tab1.png"
+  },
+  {
+   "id": "admin-nodes-edit-tab2",
+   "title": "Beheer · Nodes, bewerken, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit?tab=advanced-settings%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit?tab=advanced-settings%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/3687"
+     ],
+     "card": "70..3617 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit-tab2.png"
+  },
+  {
+   "id": "admin-nodes-edit-tab3",
+   "title": "Beheer · Nodes, bewerken, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit?tab=configuration-file%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit?tab=configuration-file%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2649"
+     ],
+     "card": "70..2579 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit-tab3.png"
+  },
+  {
+   "id": "admin-nodes-edit-tab4",
+   "title": "Beheer · Nodes, bewerken, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit?tab=mass-actions%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit?tab=mass-actions%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2249"
+     ],
+     "card": "70..2179 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit-tab4.png"
+  },
+  {
+   "id": "admin-nodes-edit-tab5",
+   "title": "Beheer · Nodes, bewerken, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit?tab=diagnostics%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit?tab=diagnostics%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2338"
+     ],
+     "card": "70..2268 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit-tab5.png"
+  },
+  {
+   "id": "admin-nodes-edit-tab6",
+   "title": "Beheer · Nodes, bewerken, tabblad 7",
+   "stand": "phone360-dark",
+   "url": "/admin/nodes/1/edit?tab=diagnostics%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Amsterdam - Northwind Games",
+   "main": {
+    "url": "/admin/nodes/1/edit?tab=diagnostics%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2338"
+     ],
+     "card": "70..2268 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-nodes-edit-tab6.png"
+  },
+  {
+   "id": "admin-plugins",
+   "title": "Beheer · Plugins",
+   "stand": "phone360-dark",
+   "url": "/admin/plugins",
+   "docTitle": "Plugins - Northwind Games",
+   "main": {
+    "url": "/admin/plugins",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "fi-ta-text-description: \"A plugin that is not Simplify, with one admin page\"",
+      "fi-ta-text-description: \"One clear overview of your servers, with add-ons t\"",
+      "fi-ta-text-description: \"Checks every egg for a new version, tells root adm\"",
+      "fi-ta-text-description: \"Explains a server's console, the panel log or the \"",
+      "fi-ta-text-description: \"For hosting companies: a billing link on every ser\"",
+      "fi-ta-text-description: \"Create a game server in a few clear steps: pick Mi\"",
+      "fi-ta-text-description: \"Handy tools for your servers that are not in the S\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1000"
+     ],
+     "card": "70..930 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-plugins.png"
+  },
+  {
+   "id": "admin-plugins-tab1",
+   "title": "Beheer · Plugins, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=general",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=general",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/954"
+     ],
+     "card": "70..884 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-plugins-tab1.png"
+  },
+  {
+   "id": "admin-plugins-tab2",
+   "title": "Beheer · Plugins, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=maintenance",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=maintenance",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/783"
+     ],
+     "card": "70..713 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-plugins-tab2.png"
+  },
+  {
+   "id": "admin-plugins-tab3",
+   "title": "Beheer · Plugins, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=emails",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=emails",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2020"
+     ],
+     "card": "70..1950 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [
+      "fi-fo-toggle-buttons.fi-inline 12,169 336x102"
+     ],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [
+    {
+     "box": "12,1357 336x460",
+     "url": "srcdoc",
+     "w": 334,
+     "h": 458,
+     "dark": false,
+     "fit": false,
+     "problems": [
+      {
+       "kind": "pagescroll",
+       "text": "page is taller than the window (478 > 458), the page scrolls"
+      }
+     ],
+     "info": {
+      "pageScrollH": 478,
+      "pageScrollW": 334,
+      "tall": {
+       "body": " block min 0px",
+       "ps": false,
+       "kids": [
+        "table. 24..454 min 0px"
+       ],
+       "inner": []
+      },
+      "scope": "pelican"
+     }
+    }
+   ],
+   "shot": "phone360-dark/admin-plugins-tab3.png"
+  },
+  {
+   "id": "admin-plugins-tab4",
+   "title": "Beheer · Plugins, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=signin",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=signin",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/980"
+     ],
+     "card": "70..910 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-plugins-tab4.png"
+  },
+  {
+   "id": "admin-plugins-tab5",
+   "title": "Beheer · Plugins, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=advanced",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=advanced",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1351"
+     ],
+     "card": "70..1281 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-plugins-tab5.png"
+  },
+  {
+   "id": "admin-plugins-switcher",
+   "title": "Beheer · Plugins, wisselaar open",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=advanced",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=advanced",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38",
+      "System 0,356 360x424"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1351"
+     ],
+     "card": "70..1281 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780",
+     "dropdown": [
+      "System 424px of 718 max"
+     ],
+     "arrow": [
+      "System no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-plugins-switcher.png"
+  },
+  {
+   "id": "admin-roles",
+   "title": "Beheer · Roles",
+   "stand": "phone360-dark",
+   "url": "/admin/roles",
+   "docTitle": "Roles - Northwind Games",
+   "main": {
+    "url": "/admin/roles",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-roles.png"
+  },
+  {
+   "id": "admin-roles-edit",
+   "title": "Beheer · Roles, bewerken",
+   "stand": "phone360-dark",
+   "url": "/admin/roles/1/edit",
+   "docTitle": "Edit Root Admin - Northwind Games",
+   "main": {
+    "url": "/admin/roles/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-roles-edit.png"
+  },
+  {
+   "id": "admin-servers",
+   "title": "Beheer · Servers",
+   "stand": "phone360-dark",
+   "url": "/admin/servers",
+   "docTitle": "Servers - Northwind Games",
+   "main": {
+    "url": "/admin/servers",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1484"
+     ],
+     "card": "70..1414 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers.png"
+  },
+  {
+   "id": "admin-servers-edit",
+   "title": "Beheer · Servers, bewerken",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1248",
+      "form.description 60/84"
+     ],
+     "card": "70..1178 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit.png"
+  },
+  {
+   "id": "admin-servers-edit-tab1",
+   "title": "Beheer · Servers, bewerken, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit?tab=environment-configuration%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit?tab=environment-configuration%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2070"
+     ],
+     "card": "70..2000 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit-tab1.png"
+  },
+  {
+   "id": "admin-servers-edit-tab2",
+   "title": "Beheer · Servers, bewerken, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit?tab=egg%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit?tab=egg%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/977"
+     ],
+     "card": "70..907 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit-tab2.png"
+  },
+  {
+   "id": "admin-servers-edit-tab3",
+   "title": "Beheer · Servers, bewerken, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit?tab=mounts%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit?tab=mounts%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit-tab3.png"
+  },
+  {
+   "id": "admin-servers-edit-tab4",
+   "title": "Beheer · Servers, bewerken, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit?tab=actions%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit?tab=actions%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1127"
+     ],
+     "card": "70..1057 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit-tab4.png"
+  },
+  {
+   "id": "admin-servers-edit-tab5",
+   "title": "Beheer · Servers, bewerken, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit?tab=actions%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit?tab=actions%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1127"
+     ],
+     "card": "70..1057 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit-tab5.png"
+  },
+  {
+   "id": "admin-servers-edit-tab6",
+   "title": "Beheer · Servers, bewerken, tabblad 7",
+   "stand": "phone360-dark",
+   "url": "/admin/servers/1/edit?tab=actions%3A%3Adata%3A%3Atab",
+   "docTitle": "Edit Survival SMP - Northwind Games",
+   "main": {
+    "url": "/admin/servers/1/edit?tab=actions%3A%3Adata%3A%3Atab",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1127"
+     ],
+     "card": "70..1057 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-servers-edit-tab6.png"
+  },
+  {
+   "id": "admin-users",
+   "title": "Beheer · Users",
+   "stand": "phone360-dark",
+   "url": "/admin/users",
+   "docTitle": "Users - Northwind Games",
+   "main": {
+    "url": "/admin/users",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/867"
+     ],
+     "card": "70..797 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users.png"
+  },
+  {
+   "id": "admin-users-edit",
+   "title": "Beheer · Users, bewerken",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2361"
+     ],
+     "card": "70..2291 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit.png"
+  },
+  {
+   "id": "admin-users-edit-tab1",
+   "title": "Beheer · Users, bewerken, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1715"
+     ],
+     "card": "70..1645 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit-tab1.png"
+  },
+  {
+   "id": "admin-users-edit-tab2",
+   "title": "Beheer · Users, bewerken, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1798"
+     ],
+     "card": "70..1728 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit-tab2.png"
+  },
+  {
+   "id": "admin-users-edit-tab3",
+   "title": "Beheer · Users, bewerken, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1732"
+     ],
+     "card": "70..1662 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit-tab3.png"
+  },
+  {
+   "id": "admin-users-edit-tab4",
+   "title": "Beheer · Users, bewerken, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1732"
+     ],
+     "card": "70..1662 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit-tab4.png"
+  },
+  {
+   "id": "admin-users-edit-tab5",
+   "title": "Beheer · Users, bewerken, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1732"
+     ],
+     "card": "70..1662 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit-tab5.png"
+  },
+  {
+   "id": "admin-users-edit-tab6",
+   "title": "Beheer · Users, bewerken, tabblad 7",
+   "stand": "phone360-dark",
+   "url": "/admin/users/1/edit",
+   "docTitle": "Edit jeroen - Northwind Games",
+   "main": {
+    "url": "/admin/users/1/edit",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1732"
+     ],
+     "card": "70..1662 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-users-edit-tab6.png"
+  },
+  {
+   "id": "admin-webhooks",
+   "title": "Beheer · Webhooks",
+   "stand": "phone360-dark",
+   "url": "/admin/webhooks",
+   "docTitle": "Webhooks - Northwind Games",
+   "main": {
+    "url": "/admin/webhooks",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "span: \"Webhooks\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "card": "70..640 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-webhooks.png"
+  },
+  {
+   "id": "admin-webhooks-tab1",
+   "title": "Beheer · Webhooks, tabblad 2",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=general",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=general",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/954"
+     ],
+     "card": "70..884 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-webhooks-tab1.png"
+  },
+  {
+   "id": "admin-webhooks-tab2",
+   "title": "Beheer · Webhooks, tabblad 3",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=maintenance",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=maintenance",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/783"
+     ],
+     "card": "70..713 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-webhooks-tab2.png"
+  },
+  {
+   "id": "admin-webhooks-tab3",
+   "title": "Beheer · Webhooks, tabblad 4",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=emails",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=emails",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/2020"
+     ],
+     "card": "70..1950 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [
+      "fi-fo-toggle-buttons.fi-inline 12,169 336x102"
+     ],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [
+    {
+     "box": "12,1357 336x460",
+     "url": "srcdoc",
+     "w": 334,
+     "h": 458,
+     "dark": false,
+     "fit": false,
+     "problems": [
+      {
+       "kind": "pagescroll",
+       "text": "page is taller than the window (478 > 458), the page scrolls"
+      }
+     ],
+     "info": {
+      "pageScrollH": 478,
+      "pageScrollW": 334,
+      "tall": {
+       "body": " block min 0px",
+       "ps": false,
+       "kids": [
+        "table. 24..454 min 0px"
+       ],
+       "inner": []
+      },
+      "scope": "pelican"
+     }
+    }
+   ],
+   "shot": "phone360-dark/admin-webhooks-tab3.png"
+  },
+  {
+   "id": "admin-webhooks-tab4",
+   "title": "Beheer · Webhooks, tabblad 5",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=signin",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=signin",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/980"
+     ],
+     "card": "70..910 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-webhooks-tab4.png"
+  },
+  {
+   "id": "admin-webhooks-tab5",
+   "title": "Beheer · Webhooks, tabblad 6",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=advanced",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=advanced",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1351"
+     ],
+     "card": "70..1281 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-webhooks-tab5.png"
+  },
+  {
+   "id": "admin-webhooks-switcher",
+   "title": "Beheer · Webhooks, wisselaar open",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify?tab=advanced",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=advanced",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "popups": [
+      "ps-navigation-items 266,18 80x38",
+      "System 0,356 360x424"
+     ],
+     "panes": [
+      "fi-main-ctn 710/1351"
+     ],
+     "card": "70..1281 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780",
+     "dropdown": [
+      "System 424px of 718 max"
+     ],
+     "arrow": [
+      "System no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-webhooks-switcher.png"
+  },
+  {
+   "id": "admin-announcements",
+   "title": "Beheer · Announcements",
+   "stand": "phone360-dark",
+   "url": "/admin/simplify-announcements",
+   "docTitle": "Announcements - Northwind Games",
+   "main": {
+    "url": "/admin/simplify-announcements",
+    "w": 360,
+    "h": 780,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 780,
+     "pageScrollW": 360,
+     "ellipsis": [
+      "strong: \"Announcements\""
+     ],
+     "popups": [
+      "ps-navigation-items 266,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 710/870"
+     ],
+     "card": "70..800 of 780",
+     "topbar": "brand 14..194, actions 216..346",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76",
+      "\"\" at y=76"
+     ],
+     "box": "70..780 of 780"
+    }
+   },
+   "frames": [],
+   "shot": "phone360-dark/admin-announcements.png"
+  }
+ ],
+ "problems": [
+  "phone360-dark admin-dashboard sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-dashboard footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-notifications sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-notifications footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-notifications: nothing to click for .fi-modal-window button:has-text(\"Show more\"), .fi-dropdown-panel button:has-text(\"Show more\"), button:has-text(\"Show more\")",
+  "phone360-dark admin-notifications: nothing to click for .fi-user-menu button, .fi-user-menu .fi-dropdown-trigger, .fi-topbar .fi-avatar",
+  "phone360-dark: no user menu found",
+  "phone360-dark admin-notifications: nothing to click for .fi-global-search-field input, .fi-global-search input, .fi-topbar input[type=search]",
+  "phone360-dark admin-notifications: nothing to click for .fi-global-search-btn, .fi-topbar button[aria-label*=\"search\" i]",
+  "phone360-dark: no global search found",
+  "phone360-dark admin-notifications: nothing to click for .fi-topbar-open-sidebar-btn, button[aria-label*=\"sidebar\" i], .fi-topbar-sidebar-toggle-btn, .fi-layout-sidebar-toggle-btn",
+  "phone360-dark admin-health sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-health footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2537,\"footerBottom\":2601,\"page\":2537,\"overflow\":0,\"scroll\":2677}",
+  "phone360-dark admin-panel-logs footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-settings footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1115,\"footerBottom\":1179,\"page\":1115,\"overflow\":0,\"scroll\":1255}",
+  "phone360-dark admin-settings-tab1 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-settings-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-settings-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-settings-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-settings-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":713,\"footerBottom\":777,\"page\":713,\"overflow\":0,\"scroll\":853}",
+  "phone360-dark admin-settings-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":774,\"footerBottom\":838,\"page\":774,\"overflow\":0,\"scroll\":914}",
+  "phone360-dark admin-settings-tab6 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":944,\"footerBottom\":1008,\"page\":944,\"overflow\":0,\"scroll\":1084}",
+  "phone360-dark admin-site-directory footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-simplify sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-simplify footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1819,\"footerBottom\":1883,\"page\":1819,\"overflow\":0,\"scroll\":1959}",
+  "phone360-dark admin-simplify-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1095,\"footerBottom\":1159,\"page\":1095,\"overflow\":0,\"scroll\":1235}",
+  "phone360-dark admin-simplify-switcher footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1095,\"footerBottom\":1159,\"page\":1095,\"overflow\":0,\"scroll\":1235}",
+  "phone360-dark admin-setup-done footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-website footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":889,\"footerBottom\":953,\"page\":889,\"overflow\":0,\"scroll\":1029}",
+  "phone360-dark admin-domains footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1809,\"footerBottom\":1873,\"page\":1809,\"overflow\":0,\"scroll\":1949}",
+  "phone360-dark admin-egg-updates footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-explain footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":799,\"footerBottom\":863,\"page\":799,\"overflow\":0,\"scroll\":939}",
+  "phone360-dark admin-hosting sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-hosting footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1034,\"footerBottom\":1098,\"page\":1034,\"overflow\":0,\"scroll\":1174}",
+  "phone360-dark admin-tickets footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-server-maker footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":712,\"footerBottom\":776,\"page\":712,\"overflow\":0,\"scroll\":852}",
+  "phone360-dark admin-maker-settings footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1106,\"footerBottom\":1170,\"page\":1106,\"overflow\":0,\"scroll\":1246}",
+  "phone360-dark admin-toolkit sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-toolkit footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":937,\"footerBottom\":1001,\"page\":937,\"overflow\":0,\"scroll\":1077}",
+  "phone360-dark admin-activity footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2690,\"footerBottom\":2754,\"page\":2690,\"overflow\":0,\"scroll\":2830}",
+  "phone360-dark admin-api-keys sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-api-keys footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-api-keys-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":814,\"footerBottom\":878,\"page\":814,\"overflow\":0,\"scroll\":954}",
+  "phone360-dark admin-api-keys-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":643,\"footerBottom\":707,\"page\":643,\"overflow\":0,\"scroll\":783}",
+  "phone360-dark admin-api-keys-tab3 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-api-keys-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1880,\"footerBottom\":1944,\"page\":1880,\"overflow\":0,\"scroll\":2020}",
+  "phone360-dark admin-api-keys-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":840,\"footerBottom\":904,\"page\":840,\"overflow\":0,\"scroll\":980}",
+  "phone360-dark admin-api-keys-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1211,\"footerBottom\":1275,\"page\":1211,\"overflow\":0,\"scroll\":1351}",
+  "phone360-dark admin-api-keys-switcher footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1211,\"footerBottom\":1275,\"page\":1211,\"overflow\":0,\"scroll\":1351}",
+  "phone360-dark admin-backup-hosts footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-backups footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-database-hosts footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-eggs footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":754,\"footerBottom\":818,\"page\":754,\"overflow\":0,\"scroll\":894}",
+  "phone360-dark admin-eggs-edit footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2698,\"footerBottom\":2762,\"page\":2698,\"overflow\":0,\"scroll\":2838}",
+  "phone360-dark admin-eggs-edit-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2462,\"footerBottom\":2526,\"page\":2462,\"overflow\":0,\"scroll\":2602}",
+  "phone360-dark admin-eggs-edit-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1178,\"footerBottom\":1242,\"page\":1178,\"overflow\":0,\"scroll\":1318}",
+  "phone360-dark admin-eggs-edit-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2056,\"footerBottom\":2120,\"page\":2056,\"overflow\":0,\"scroll\":2196}",
+  "phone360-dark admin-eggs-edit-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2056,\"footerBottom\":2120,\"page\":2056,\"overflow\":0,\"scroll\":2196}",
+  "phone360-dark admin-eggs-edit-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2056,\"footerBottom\":2120,\"page\":2056,\"overflow\":0,\"scroll\":2196}",
+  "phone360-dark admin-eggs-edit-tab6 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2056,\"footerBottom\":2120,\"page\":2056,\"overflow\":0,\"scroll\":2196}",
+  "phone360-dark admin-mounts footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-mounts console: Access to fetch at 'http://127.0.0.1:8090/' from origin 'http://127.0.0.1:8001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+  "phone360-dark admin-nodes footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-nodes-edit footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1425,\"footerBottom\":1489,\"page\":1425,\"overflow\":0,\"scroll\":1565}",
+  "phone360-dark admin-nodes-edit-tab1 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 378>336\"]}",
+  "phone360-dark admin-nodes-edit-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2234,\"footerBottom\":2298,\"page\":2234,\"overflow\":0,\"scroll\":2374}",
+  "phone360-dark admin-nodes-edit-tab2 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-nodes-edit-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":3547,\"footerBottom\":3611,\"page\":3547,\"overflow\":0,\"scroll\":3687}",
+  "phone360-dark admin-nodes-edit-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2509,\"footerBottom\":2573,\"page\":2509,\"overflow\":0,\"scroll\":2649}",
+  "phone360-dark admin-nodes-edit-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2109,\"footerBottom\":2173,\"page\":2109,\"overflow\":0,\"scroll\":2249}",
+  "phone360-dark admin-nodes-edit-tab5 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 349>336\"]}",
+  "phone360-dark admin-nodes-edit-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2198,\"footerBottom\":2262,\"page\":2198,\"overflow\":0,\"scroll\":2338}",
+  "phone360-dark admin-nodes-edit-tab6 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 349>336\"]}",
+  "phone360-dark admin-nodes-edit-tab6 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2198,\"footerBottom\":2262,\"page\":2198,\"overflow\":0,\"scroll\":2338}",
+  "phone360-dark admin-plugins footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":860,\"footerBottom\":924,\"page\":860,\"overflow\":0,\"scroll\":1000}",
+  "phone360-dark admin-plugins-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":814,\"footerBottom\":878,\"page\":814,\"overflow\":0,\"scroll\":954}",
+  "phone360-dark admin-plugins-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":643,\"footerBottom\":707,\"page\":643,\"overflow\":0,\"scroll\":783}",
+  "phone360-dark admin-plugins-tab3 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-plugins-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1880,\"footerBottom\":1944,\"page\":1880,\"overflow\":0,\"scroll\":2020}",
+  "phone360-dark admin-plugins-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":840,\"footerBottom\":904,\"page\":840,\"overflow\":0,\"scroll\":980}",
+  "phone360-dark admin-plugins-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1211,\"footerBottom\":1275,\"page\":1211,\"overflow\":0,\"scroll\":1351}",
+  "phone360-dark admin-plugins-switcher footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1211,\"footerBottom\":1275,\"page\":1211,\"overflow\":0,\"scroll\":1351}",
+  "phone360-dark admin-roles footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-roles-edit footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-servers footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1344,\"footerBottom\":1408,\"page\":1344,\"overflow\":0,\"scroll\":1484}",
+  "phone360-dark admin-servers-edit footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1108,\"footerBottom\":1172,\"page\":1108,\"overflow\":0,\"scroll\":1248}",
+  "phone360-dark admin-servers-edit-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1930,\"footerBottom\":1994,\"page\":1930,\"overflow\":0,\"scroll\":2070}",
+  "phone360-dark admin-servers-edit-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":837,\"footerBottom\":901,\"page\":837,\"overflow\":0,\"scroll\":977}",
+  "phone360-dark admin-servers-edit-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-servers-edit-tab4 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 1127>336\"]}",
+  "phone360-dark admin-servers-edit-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":987,\"footerBottom\":1051,\"page\":987,\"overflow\":0,\"scroll\":1127}",
+  "phone360-dark admin-servers-edit-tab5 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 1127>336\"]}",
+  "phone360-dark admin-servers-edit-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":987,\"footerBottom\":1051,\"page\":987,\"overflow\":0,\"scroll\":1127}",
+  "phone360-dark admin-servers-edit-tab6 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 1127>336\"]}",
+  "phone360-dark admin-servers-edit-tab6 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":987,\"footerBottom\":1051,\"page\":987,\"overflow\":0,\"scroll\":1127}",
+  "phone360-dark admin-users footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":727,\"footerBottom\":791,\"page\":727,\"overflow\":0,\"scroll\":867}",
+  "phone360-dark admin-users-edit sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-users-edit footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2221,\"footerBottom\":2285,\"page\":2221,\"overflow\":0,\"scroll\":2361}",
+  "phone360-dark admin-users-edit-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1575,\"footerBottom\":1639,\"page\":1575,\"overflow\":0,\"scroll\":1715}",
+  "phone360-dark admin-users-edit-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1658,\"footerBottom\":1722,\"page\":1658,\"overflow\":0,\"scroll\":1798}",
+  "phone360-dark admin-users-edit-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1592,\"footerBottom\":1656,\"page\":1592,\"overflow\":0,\"scroll\":1732}",
+  "phone360-dark admin-users-edit-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1592,\"footerBottom\":1656,\"page\":1592,\"overflow\":0,\"scroll\":1732}",
+  "phone360-dark admin-users-edit-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1592,\"footerBottom\":1656,\"page\":1592,\"overflow\":0,\"scroll\":1732}",
+  "phone360-dark admin-users-edit-tab6 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1592,\"footerBottom\":1656,\"page\":1592,\"overflow\":0,\"scroll\":1732}",
+  "phone360-dark admin-webhooks sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-webhooks footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":570,\"footerBottom\":634,\"page\":570,\"overflow\":0,\"scroll\":710}",
+  "phone360-dark admin-webhooks-tab1 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":814,\"footerBottom\":878,\"page\":814,\"overflow\":0,\"scroll\":954}",
+  "phone360-dark admin-webhooks-tab2 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":643,\"footerBottom\":707,\"page\":643,\"overflow\":0,\"scroll\":783}",
+  "phone360-dark admin-webhooks-tab3 sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 344>336\"]}",
+  "phone360-dark admin-webhooks-tab3 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1880,\"footerBottom\":1944,\"page\":1880,\"overflow\":0,\"scroll\":2020}",
+  "phone360-dark admin-webhooks-tab4 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":840,\"footerBottom\":904,\"page\":840,\"overflow\":0,\"scroll\":980}",
+  "phone360-dark admin-webhooks-tab5 footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1211,\"footerBottom\":1275,\"page\":1211,\"overflow\":0,\"scroll\":1351}",
+  "phone360-dark admin-webhooks-switcher footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1211,\"footerBottom\":1275,\"page\":1211,\"overflow\":0,\"scroll\":1351}",
+  "phone360-dark admin-announcements footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":730,\"footerBottom\":794,\"page\":730,\"overflow\":0,\"scroll\":870}",
+  "phone360-dark admin-announcements: nothing to click for main a:has-text(\"New announcement\"), main button:has-text(\"New announcement\")"
+ ]
+}

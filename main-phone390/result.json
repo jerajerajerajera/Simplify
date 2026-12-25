@@ -1,0 +1,1926 @@
+{
+ "base": "http://127.0.0.1:8001",
+ "screens": [
+  {
+   "id": "settings-phone-switcher",
+   "title": "Instellingen · telefoon, wisselaar open",
+   "stand": "phone390-dark",
+   "url": "/admin/simplify?tab=general",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=general",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "System 0,420 390x424"
+     ],
+     "panes": [
+      "fi-main-ctn 774/906"
+     ],
+     "card": "70..836 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..844 of 844",
+     "dropdown": [
+      "System 424px of 776 max"
+     ],
+     "arrow": [
+      "System no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/settings-phone-switcher.png"
+  },
+  {
+   "id": "settings-phone",
+   "title": "Instellingen · telefoon",
+   "stand": "phone390-dark",
+   "url": "/admin/simplify?tab=general",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify?tab=general",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "System 0,420 390x424"
+     ],
+     "panes": [
+      "fi-main-ctn 774/906"
+     ],
+     "card": "70..836 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..844 of 844",
+     "dropdown": [
+      "System 424px of 776 max"
+     ],
+     "arrow": [
+      "System no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/settings-phone.png"
+  },
+  {
+   "id": "setup-phone",
+   "title": "Setup · telefoon",
+   "stand": "phone390-dark",
+   "url": "/admin/simplify/setup",
+   "docTitle": "Set up Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify/setup",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/2368"
+     ],
+     "card": "70..2298 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"On the Hub\" at y=2165"
+     ],
+     "filamentButtons": [
+      "\"Next\""
+     ],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/setup-phone.png"
+  },
+  {
+   "id": "egg-kind-icon",
+   "title": "Overzicht · icoon per soort egg",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/egg-kind-icon.png"
+  },
+  {
+   "id": "pinned-overview",
+   "title": "Overzicht · vastgezette meldingen onder de bovenbalk",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/pinned-overview.png"
+  },
+  {
+   "id": "account-page",
+   "title": "Accountmenu · pagina van een add-on in het contentvak",
+   "stand": "phone390-dark",
+   "url": "/directory-account",
+   "docTitle": "Directory account - Northwind Games",
+   "main": {
+    "url": "/directory-account",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "70..768 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..832 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/account-page.png"
+  },
+  {
+   "id": "connections",
+   "title": "Accountmenu · Connections",
+   "stand": "phone390-dark",
+   "url": "/connections",
+   "docTitle": "Connections - Northwind Games",
+   "main": {
+    "url": "/connections",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 762/1119"
+     ],
+     "card": "70..1125 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..832 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/connections.png"
+  },
+  {
+   "id": "connections-connect",
+   "title": "Connections · pop-up van een koppeling",
+   "stand": "phone390-dark",
+   "url": "/connections",
+   "docTitle": "Connections - Northwind Games",
+   "main": {
+    "url": "/connections",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "fi-modal-window.fi-modal-window-has-close-btn.fi-modal-windo 16,152 358x540"
+     ],
+     "panes": [
+      "fi-main-ctn 762/1119"
+     ],
+     "card": "-287..768 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..832 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/connections-connect.png"
+  },
+  {
+   "id": "bell-customize",
+   "title": "Meldingen · alle opties in het bel-blad",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "tallnoscroll",
+      "text": "page is taller than the window (2127 > 844), nothing scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px",
+       "div.ps-modal-layer.ps-ui 0..844 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "ps-modal 0,12 390x832"
+     ],
+     "panes": [
+      "ps-modal-body 759/2415"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/bell-customize.png"
+  },
+  {
+   "id": "server-install-buttons",
+   "title": "Server · installeert, geen Start/Restart",
+   "stand": "phone390-dark",
+   "url": "/server/aqmpa111/console",
+   "docTitle": "New World - Simplify",
+   "main": {
+    "url": "/server/aqmpa111/console",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1414 > 844), the page scrolls"
+     },
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"The servers restart between 07:00 and 07:30.\" sticks 93px out of fi-layout"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1414,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-server fi-body-has-navigation block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout 0..1414 min 844px",
+       "div. 1414..1414 min 0px",
+       "div. 1414..1414 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1414 min 844px",
+       "fi-main.fi-width-screen-2xl 804 min auto",
+       "fi-page.fi-console-page 712 min 0px"
+      ]
+     },
+     "ellipsis": [
+      "ps-note-text: \"Maintenance on Saturday The servers restart betwee\"",
+      "ps-note-text: \"New node in Amsterdam New servers start faster fro\"",
+      "ps-console-state: \"Connected to Wings\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,16 80x38"
+     ],
+     "card": "610..1414 of 844",
+     "console": {
+      "card": "rgba(0, 0, 0, 0)",
+      "terminal": "rgba(0, 0, 0, 0)",
+      "xterm": "rgba(0, 0, 0, 0)",
+      "viewport": "rgba(0, 0, 0, 0)",
+      "bar": null
+     },
+     "consoleBox": "screen 25,683 320x513; terminal 15,623 360x583",
+     "topbar": "brand 54..234, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "Server information 14,134 362x120",
+      "Installation progress 14,264 362x332",
+      "fi-wi-widget.fi-grid-col.lg:fi-grid-col-span 14,622 362x648"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/server-install-buttons.png"
+  },
+  {
+   "id": "quick-commands",
+   "title": "Server · telefoon: quick commands",
+   "stand": "phone390-dark",
+   "url": "/server/wqnh5sqa/console",
+   "docTitle": "Survival SMP - Simplify",
+   "main": {
+    "url": "/server/wqnh5sqa/console",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1192 > 844), the page scrolls"
+     },
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"The servers restart between 07:00 and 07:30.\" sticks 93px out of fi-layout"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1192,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-server fi-body-has-navigation block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout 0..1192 min 844px",
+       "div. 1192..1192 min 0px",
+       "div. 1192..1192 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1192 min 844px",
+       "fi-main.fi-width-screen-2xl 844 min auto",
+       "fi-page.fi-console-page 764 min 0px"
+      ]
+     },
+     "ellipsis": [
+      "ps-note-text: \"Maintenance on Saturday The servers restart betwee\"",
+      "ps-note-text: \"New node in Amsterdam New servers start faster fro\"",
+      "ps-console-state: \"Connected to Wings\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,16 80x38"
+     ],
+     "card": "348..1192 of 844",
+     "console": {
+      "card": "rgba(0, 0, 0, 0)",
+      "terminal": "rgba(0, 0, 0, 0)",
+      "xterm": "rgba(0, 0, 0, 0)",
+      "viewport": "rgba(0, 0, 0, 0)",
+      "bar": null
+     },
+     "consoleBox": "screen 25,409 320x513; terminal 15,349 360x635",
+     "topbar": "brand 54..234, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "Server information 14,134 362x142",
+      "fi-wi-widget.fi-grid-col.lg:fi-grid-col-span 14,348 362x700"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/quick-commands.png"
+  },
+  {
+   "id": "host-phone-health",
+   "title": "Admin-pagina · telefoon, /admin/health",
+   "stand": "phone390-dark",
+   "url": "/admin/health",
+   "docTitle": "Health - Northwind Games",
+   "main": {
+    "url": "/admin/health",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "ellipsis": [
+      "b: \"The panel runs on https. Browsers only install the\"",
+      "b: \"PHP can make the keys for app notifications (opens\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/2606"
+     ],
+     "card": "70..2536 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/host-phone-health.png"
+  },
+  {
+   "id": "host-phone-servers",
+   "title": "Admin-pagina · telefoon, /admin/servers",
+   "stand": "phone390-dark",
+   "url": "/admin/servers",
+   "docTitle": "Servers - Northwind Games",
+   "main": {
+    "url": "/admin/servers",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/1484"
+     ],
+     "card": "70..1414 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/host-phone-servers.png"
+  },
+  {
+   "id": "phone-frame-overview",
+   "title": "Telefoon · overzicht: bel en account bovenin, balk onderin",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-frame-overview.png"
+  },
+  {
+   "id": "phone-overview-footer",
+   "title": "Telefoon · overzicht onderaan: copyright boven de balk",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 1283..1283 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,-1265 80x38"
+     ],
+     "card": "-1283..710 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,-1213 362x98",
+      "fi-callout.fi-color.fi-color-info 14,-1103 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-overview-footer.png"
+  },
+  {
+   "id": "phone-sheet-bell",
+   "title": "Telefoon · meldingen als blad",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "ps-notify-menu 0,68 390x776 scrolls"
+     ],
+     "panes": [
+      "ps-notify-menu 776/1853"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ],
+     "dropdown": [
+      "ps-notify-menu 776px of 776 max, scrolls"
+     ],
+     "arrow": [
+      "ps-notify-menu no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-sheet-bell.png"
+  },
+  {
+   "id": "phone-sheet-customize",
+   "title": "Telefoon · Customize (accountmenu) als blad",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px",
+       "div.ps-ui.dark 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "ps-overview-appearance-menu 0,542 390x302"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ],
+     "dropdown": [
+      "ps-overview-appearance-menu 302px of 776 max"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-sheet-customize.png"
+  },
+  {
+   "id": "phone-sheet-groups",
+   "title": "Telefoon · Server groups als blad",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px",
+       "div.ps-ui.dark 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 294,18 82x38",
+      "ps-overview-groups-menu 0,375 390x469"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 244..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ],
+     "dropdown": [
+      "ps-overview-groups-menu 469px of 776 max"
+     ],
+     "arrow": [
+      "ps-overview-groups-menu no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-sheet-groups.png"
+  },
+  {
+   "id": "phone-sheet-account",
+   "title": "Telefoon · account als blad",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2127 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2127,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2127 min 844px",
+       "div. 2127..2127 min 0px",
+       "div.ps-ui.dark 2127..2127 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2127 min 844px",
+       "fi-main.fi-width-screen-2xl 1993 min 0px",
+       "fi-page 1993 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "ps-account-actions 0,358 390x486"
+     ],
+     "card": "0..1993 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-sheet-account.png"
+  },
+  {
+   "id": "phone-sheet-more",
+   "title": "Telefoon · server More als blad",
+   "stand": "phone390-dark",
+   "url": "/server/wqnh5sqa/console",
+   "docTitle": "Survival SMP - Simplify",
+   "main": {
+    "url": "/server/wqnh5sqa/console",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1192 > 844), the page scrolls"
+     },
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"The servers restart between 07:00 and 07:30.\" sticks 93px out of fi-layout"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1192,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-server fi-body-has-navigation block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout 0..1192 min 844px",
+       "div. 1192..1192 min 0px",
+       "div. 1192..1192 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1192 min 844px",
+       "fi-main.fi-width-screen-2xl 844 min auto",
+       "fi-page.fi-console-page 764 min 0px"
+      ]
+     },
+     "ellipsis": [
+      "ps-note-text: \"Maintenance on Saturday The servers restart betwee\"",
+      "ps-note-text: \"New node in Amsterdam New servers start faster fro\"",
+      "ps-console-state: \"Connected to Wings\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,16 80x38",
+      "ps-phone-more-menu 0,123 390x721"
+     ],
+     "card": "348..1192 of 844",
+     "console": {
+      "card": "rgba(0, 0, 0, 0)",
+      "terminal": "rgba(0, 0, 0, 0)",
+      "xterm": "rgba(0, 0, 0, 0)",
+      "viewport": "rgba(0, 0, 0, 0)",
+      "bar": null
+     },
+     "consoleBox": "screen 25,409 320x513; terminal 15,349 360x635",
+     "topbar": "brand 54..234, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "Server information 14,134 362x142",
+      "fi-wi-widget.fi-grid-col.lg:fi-grid-col-span 14,348 362x700"
+     ],
+     "dropdown": [
+      "ps-phone-more-menu 721px of 776 max"
+     ],
+     "arrow": [
+      "ps-phone-more-menu no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-sheet-more.png"
+  },
+  {
+   "id": "phone-frame-host",
+   "title": "Telefoon · Admin opent het menu als pagina",
+   "stand": "phone390-dark",
+   "url": "/admin/health#menu",
+   "docTitle": "Health - Northwind Games",
+   "main": {
+    "url": "/admin/health",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": []
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-frame-host.png"
+  },
+  {
+   "id": "phone-admin-crumb",
+   "title": "Telefoon · Admin-pagina met kruimelpad als titel",
+   "stand": "phone390-dark",
+   "url": "/admin/servers",
+   "docTitle": "Servers - Northwind Games",
+   "main": {
+    "url": "/admin/servers",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/1484"
+     ],
+     "card": "70..1414 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-crumb.png"
+  },
+  {
+   "id": "phone-admin-swipe",
+   "title": "Telefoon · swipe vanaf links: terug naar het menu",
+   "stand": "phone390-dark",
+   "url": "/admin/servers",
+   "docTitle": "Servers - Northwind Games",
+   "main": {
+    "url": "/admin/servers",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "ps-host-side-scroll 604/766"
+     ],
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": []
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-swipe.png"
+  },
+  {
+   "id": "phone-eggs",
+   "title": "Telefoon · Eggs als korte rijen (Simplify)",
+   "stand": "phone390-dark",
+   "url": "/admin/eggs",
+   "docTitle": "Eggs - Northwind Games",
+   "main": {
+    "url": "/admin/eggs",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/894"
+     ],
+     "card": "70..824 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-eggs.png"
+  },
+  {
+   "id": "phone-admin-users-search",
+   "title": "Telefoon · users: zoekveld open",
+   "stand": "phone390-dark",
+   "url": "/admin/users",
+   "docTitle": "Users - Northwind Games",
+   "main": {
+    "url": "/admin/users",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/866"
+     ],
+     "card": "70..796 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-users-search.png"
+  },
+  {
+   "id": "phone-admin-users",
+   "title": "Telefoon · users als rijen binnen het scherm",
+   "stand": "phone390-dark",
+   "url": "/admin/users",
+   "docTitle": "Users - Northwind Games",
+   "main": {
+    "url": "/admin/users",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/866"
+     ],
+     "card": "70..796 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-users.png"
+  },
+  {
+   "id": "phone-admin-servers-search",
+   "title": "Telefoon · servers: zoekveld open",
+   "stand": "phone390-dark",
+   "url": "/admin/servers",
+   "docTitle": "Servers - Northwind Games",
+   "main": {
+    "url": "/admin/servers",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/1484"
+     ],
+     "card": "70..1414 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-servers-search.png"
+  },
+  {
+   "id": "phone-admin-servers",
+   "title": "Telefoon · servers als rijen binnen het scherm",
+   "stand": "phone390-dark",
+   "url": "/admin/servers",
+   "docTitle": "Servers - Northwind Games",
+   "main": {
+    "url": "/admin/servers",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/1484"
+     ],
+     "card": "70..1414 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-servers.png"
+  },
+  {
+   "id": "phone-admin-nodes-search",
+   "title": "Telefoon · nodes: zoekveld open",
+   "stand": "phone390-dark",
+   "url": "/admin/nodes",
+   "docTitle": "Nodes - Northwind Games",
+   "main": {
+    "url": "/admin/nodes",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "70..704 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-nodes-search.png"
+  },
+  {
+   "id": "phone-admin-nodes",
+   "title": "Telefoon · nodes als rijen binnen het scherm",
+   "stand": "phone390-dark",
+   "url": "/admin/nodes",
+   "docTitle": "Nodes - Northwind Games",
+   "main": {
+    "url": "/admin/nodes",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "70..704 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-nodes.png"
+  },
+  {
+   "id": "phone-admin-eggs-search",
+   "title": "Telefoon · eggs: zoekveld open",
+   "stand": "phone390-dark",
+   "url": "/admin/eggs",
+   "docTitle": "Eggs - Northwind Games",
+   "main": {
+    "url": "/admin/eggs",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/894"
+     ],
+     "card": "70..824 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-eggs-search.png"
+  },
+  {
+   "id": "phone-admin-eggs",
+   "title": "Telefoon · eggs als rijen binnen het scherm",
+   "stand": "phone390-dark",
+   "url": "/admin/eggs",
+   "docTitle": "Eggs - Northwind Games",
+   "main": {
+    "url": "/admin/eggs",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/894"
+     ],
+     "card": "70..824 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-admin-eggs.png"
+  },
+  {
+   "id": "phone-eggs-legacy",
+   "title": "Telefoon · Eggs in het legacy-paneel (Pelicans tabel)",
+   "stand": "phone390-dark",
+   "url": "/admin/eggs",
+   "docTitle": "Eggs - Northwind Games",
+   "main": {
+    "url": "/admin/eggs",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2575 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2575,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-admin fi-body-has-navigation fi-body-has-sidebar-collapsible-on-desktop flex min 844px",
+      "ps": false,
+      "kids": [
+       "div. 0..0 min auto",
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout-sidebar-toggle-btn-ctn.lg:fi-hidden 0..44 min auto",
+       "div.fi-layout 44..2575 min 0px",
+       "div. 2575..2575 min auto"
+      ],
+      "inner": [
+       "fi-main-ctn 2531 min 0px",
+       "fi-main.fi-width-screen-2xl 2475 min auto",
+       "fi-page.fi-resource-list-records-page 2475 min 0px"
+      ]
+     },
+     "card": "44..2519 of 844",
+     "scope": "pelican"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-eggs-legacy.png"
+  },
+  {
+   "id": "phone-unsaved",
+   "title": "Telefoon · Changes made met Save",
+   "stand": "phone390-dark",
+   "url": "/admin/simplify",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"Northwind Games\" sticks 15px out of s-preset"
+     }
+    ],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "ellipsis": [
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/1941"
+     ],
+     "card": "70..1871 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-unsaved.png"
+  },
+  {
+   "id": "phone-unsaved-leave",
+   "title": "Telefoon · weggaan vraagt eerst",
+   "stand": "phone390-dark",
+   "url": "/admin/simplify",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (868 > 844), the page scrolls"
+     },
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"Northwind Games\" sticks 15px out of s-preset"
+     }
+    ],
+    "info": {
+     "pageScrollH": 868,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-admin fi-body-has-navigation fi-body-has-sidebar-collapsible-on-desktop block min 100%",
+      "ps": true,
+      "kids": [
+       "div. 0..0 min 0px",
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout 0..844 min 0px",
+       "div. 844..844 min 0px",
+       "div.s-unsaved 714..768 min 0px",
+       "a. 846..866 min 0px",
+       "div.s-unsaved-layer 0..844 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 774 min 0px",
+       "fi-main.fi-width-screen-2xl 1801 min 0px",
+       "fi-page 1735 min 0px"
+      ]
+     },
+     "ellipsis": [
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "panes": [
+      "fi-main-ctn 774/1941"
+     ],
+     "card": "70..1871 of 844",
+     "topbar": "brand 14..194, actions 246..376",
+     "scope": "simplify",
+     "boxes": [
+      "s-unsaved-dialog 16,340 358x165"
+     ],
+     "actionsBelow": [
+      "\"\" at y=76"
+     ],
+     "box": "70..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/phone-unsaved-leave.png"
+  },
+  {
+   "id": "pull-refresh",
+   "title": "App · overzicht naar beneden vegen",
+   "stand": "phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (2133 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 2133,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..2133 min 844px",
+       "div. 2133..2133 min 0px",
+       "div.s-pull.is-ready 53..107 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 2133 min 844px",
+       "fi-main.fi-width-screen-2xl 1999 min 0px",
+       "fi-page 1999 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 290,18 86x44"
+     ],
+     "card": "0..1999 of 844",
+     "topbar": "brand 14..194, actions 234..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,76 362x98",
+      "fi-callout.fi-color.fi-color-info 14,186 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/pull-refresh.png"
+  },
+  {
+   "id": "pull-settings",
+   "title": "App · instellingen naar beneden vegen",
+   "stand": "phone390-dark",
+   "url": "/admin/simplify",
+   "docTitle": "Simplify - Northwind Games",
+   "main": {
+    "url": "/admin/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"Northwind Games\" sticks 15px out of s-preset"
+     }
+    ],
+    "info": {
+     "pageScrollH": 844,
+     "pageScrollW": 390,
+     "ellipsis": [
+      "s-preset-bar: \"Northwind Games\"",
+      "s-preset-bar: \"Northwind Games\""
+     ],
+     "popups": [
+      "ps-navigation-items 290,18 86x44"
+     ],
+     "panes": [
+      "fi-main-ctn 768/1941"
+     ],
+     "card": "76..1877 of 844",
+     "topbar": "brand 14..194, actions 234..376",
+     "scope": "simplify",
+     "boxes": [],
+     "actionsBelow": [
+      "\"\" at y=82"
+     ],
+     "box": "76..844 of 844"
+    }
+   },
+   "frames": [],
+   "shot": "phone390-dark/pull-settings.png"
+  },
+  {
+   "id": "overview",
+   "title": "Klant · overzicht",
+   "stand": "klant-phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1024 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1024,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..1024 min 844px",
+       "div. 1024..1024 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1024 min 844px",
+       "fi-main.fi-width-screen-2xl 890 min 0px",
+       "fi-page 890 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38"
+     ],
+     "card": "0..890 of 844",
+     "topbar": "brand 14..194, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "klant-phone390-dark/overview.png"
+  },
+  {
+   "id": "account",
+   "title": "Klant · accountmenu",
+   "stand": "klant-phone390-dark",
+   "url": "/simplify",
+   "docTitle": "Pelican - Enhanced by Simplify - Northwind Games",
+   "main": {
+    "url": "/simplify",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1024 > 844), the page scrolls"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1024,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-app fi-body-has-topbar block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-topbar-ctn 0..0 min 0px",
+       "div.fi-layout 0..1024 min 844px",
+       "div. 1024..1024 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1024 min 844px",
+       "fi-main.fi-width-screen-2xl 890 min 0px",
+       "fi-page 890 min 0px"
+      ]
+     },
+     "popups": [
+      "ps-navigation-items 296,18 80x38",
+      "ps-account-actions 0,412 390x432"
+     ],
+     "card": "0..890 of 844",
+     "topbar": "brand 14..194, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "fi-callout.fi-color.fi-color-warning 14,70 362x98",
+      "fi-callout.fi-color.fi-color-info 14,180 362x78"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "klant-phone390-dark/account.png"
+  },
+  {
+   "id": "server-console",
+   "title": "Klant · console",
+   "stand": "klant-phone390-dark",
+   "url": "/server/wqnh5sqa/console",
+   "docTitle": "Survival SMP - Simplify",
+   "main": {
+    "url": "/server/wqnh5sqa/console",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1192 > 844), the page scrolls"
+     },
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"The servers restart between 07:00 and 07:30.\" sticks 93px out of fi-layout"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1192,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-server fi-body-has-navigation block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout 0..1192 min 844px",
+       "div. 1192..1192 min 0px",
+       "div. 1192..1192 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1192 min 844px",
+       "fi-main.fi-width-screen-2xl 844 min auto",
+       "fi-page.fi-console-page 764 min 0px"
+      ]
+     },
+     "ellipsis": [
+      "ps-note-text: \"Maintenance on Saturday The servers restart betwee\"",
+      "ps-note-text: \"New node in Amsterdam New servers start faster fro\"",
+      "ps-console-state: \"Connected to Wings\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,16 80x38"
+     ],
+     "card": "348..1192 of 844",
+     "console": {
+      "card": "rgba(0, 0, 0, 0)",
+      "terminal": "rgba(0, 0, 0, 0)",
+      "xterm": "rgba(0, 0, 0, 0)",
+      "viewport": "rgba(0, 0, 0, 0)",
+      "bar": null
+     },
+     "consoleBox": "screen 25,409 320x513; terminal 15,349 360x635",
+     "topbar": "brand 54..234, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "Server information 14,134 362x142",
+      "fi-wi-widget.fi-grid-col.lg:fi-grid-col-span 14,348 362x700"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "klant-phone390-dark/server-console.png"
+  },
+  {
+   "id": "server-more",
+   "title": "Klant · ⋯-menu",
+   "stand": "klant-phone390-dark",
+   "url": "/server/wqnh5sqa/console",
+   "docTitle": "Survival SMP - Simplify",
+   "main": {
+    "url": "/server/wqnh5sqa/console",
+    "w": 390,
+    "h": 844,
+    "dark": true,
+    "fit": false,
+    "problems": [
+     {
+      "kind": "pagescroll",
+      "text": "page is taller than the window (1192 > 844), the page scrolls"
+     },
+     {
+      "kind": "clipped",
+      "text": "content clipped by its box: span \"The servers restart between 07:00 and 07:30.\" sticks 93px out of fi-layout"
+     }
+    ],
+    "info": {
+     "pageScrollH": 1192,
+     "pageScrollW": 390,
+     "tall": {
+      "body": "fi-body fi-panel-server fi-body-has-navigation block min 100%",
+      "ps": true,
+      "kids": [
+       "a.fi-skip-link.fi-sr-only -1..0 min 0px",
+       "div.fi-layout 0..1192 min 844px",
+       "div. 1192..1192 min 0px",
+       "div. 1192..1192 min 0px"
+      ],
+      "inner": [
+       "fi-main-ctn 1192 min 844px",
+       "fi-main.fi-width-screen-2xl 844 min auto",
+       "fi-page.fi-console-page 764 min 0px"
+      ]
+     },
+     "ellipsis": [
+      "ps-note-text: \"Maintenance on Saturday The servers restart betwee\"",
+      "ps-note-text: \"New node in Amsterdam New servers start faster fro\"",
+      "ps-console-state: \"Connected to Wings\""
+     ],
+     "popups": [
+      "ps-navigation-items 296,16 80x38",
+      "ps-info-menu 0,510 390x334"
+     ],
+     "card": "348..1192 of 844",
+     "console": {
+      "card": "rgba(0, 0, 0, 0)",
+      "terminal": "rgba(0, 0, 0, 0)",
+      "xterm": "rgba(0, 0, 0, 0)",
+      "viewport": "rgba(0, 0, 0, 0)",
+      "bar": null
+     },
+     "consoleBox": "screen 25,409 320x513; terminal 15,349 360x635",
+     "topbar": "brand 54..234, actions 296..376",
+     "scope": "simplify",
+     "boxes": [
+      "Server information 14,134 362x142",
+      "fi-wi-widget.fi-grid-col.lg:fi-grid-col-span 14,348 362x700"
+     ],
+     "dropdown": [
+      "ps-info-menu 334px of 776 max"
+     ],
+     "arrow": [
+      "ps-info-menu no arrow"
+     ]
+    }
+   },
+   "frames": [],
+   "shot": "klant-phone390-dark/server-more.png"
+  }
+ ],
+ "problems": [
+  "phone390-dark settings-phone-switcher footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":766,\"footerBottom\":830,\"page\":766,\"overflow\":0,\"scroll\":906}",
+  "phone390-dark settings-phone-switcher: nothing to click for .ps-admin-crumb-menu a:has-text(\"Appearance\")",
+  "phone390-dark settings-phone footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":766,\"footerBottom\":830,\"page\":766,\"overflow\":0,\"scroll\":906}",
+  "phone390-dark settings-phone: ok {\"nav\":true,\"page\":844,\"window\":844}",
+  "phone390-dark setup-phone footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2228,\"footerBottom\":2292,\"page\":2228,\"overflow\":0,\"scroll\":2368}",
+  "phone390-dark setup-phone: ok {\"step\":1892,\"inner\":true,\"width\":366}",
+  "phone390-dark egg-kind-icon: ok {\"picture\":false,\"icon\":\"#ps-kind-nodejs\"}",
+  "phone390-dark egg-kind-steam: ok {\"steam\":\"#ps-steam\"}",
+  "phone390-dark pinned-overview: ok {\"barTop\":70,\"topBottom\":56,\"barLeft\":14,\"barRight\":376,\"toolsLeft\":14,\"toolsRight\":376,\"toolsTop\":272}",
+  "phone390-dark account-page: ok {\"from\":\"overview\",\"onTop\":true,\"loads\":0,\"at\":{\"path\":\"/directory-account\",\"text\":true,\"shell\":true,\"header\":true,\"frames\":0}}",
+  "phone390-dark account-page-server: ok {\"from\":\"server\",\"onTop\":true,\"loads\":0,\"at\":{\"path\":\"/directory-account\",\"text\":true,\"shell\":true,\"header\":true,\"frames\":0}}",
+  "phone390-dark connections: ok {\"loads\":0,\"path\":\"/connections\",\"rows\":3,\"shell\":true,\"header\":true}",
+  "phone390-dark connections-connect: ok {\"modal\":true,\"button\":{\"classes\":\"fi-ac-btn-action fi-btn fi-size-md\",\"bg\":\"rgb(20, 20, 24)\",\"color\":\"rgb(237, 237, 242)\",\"border\":\"solid 1px\",\"label\":null}}",
+  "phone390-dark bell-customize: ok {\"shown\":true,\"pelican\":true}",
+  "phone390-dark install-buttons: ok {\"shown\":[]}",
+  "phone390-dark quick-commands: ok {\"adds\":0,\"gone\":0,\"hidden\":0}",
+  "phone390-dark host-phone-health sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 374>366\"]}",
+  "phone390-dark host-phone-health footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":2466,\"footerBottom\":2530,\"page\":2466,\"overflow\":0,\"scroll\":2606}",
+  "phone390-dark host-phone-health: ok {\"tools\":2,\"inside\":true,\"bar\":true}",
+  "phone390-dark host-phone-servers footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1344,\"footerBottom\":1408,\"page\":1344,\"overflow\":0,\"scroll\":1484}",
+  "phone390-dark host-phone-servers: ok {\"tools\":5,\"inside\":true,\"bar\":true}",
+  "phone390-dark phone-frame-overview: ok {\"menuButton\":false,\"bell\":true,\"account\":true,\"servers\":[\"Servers\",\"New\",\"Admin\"]}",
+  "phone390-dark phone-overview-footer: ok {\"shown\":true,\"text\":\"© 2026 Pelican - Enhanced by Simplify · Build 2.0.0-rc.11 · Chrome 130 · Linux · 390×844 @1x · Browser · Dark\",\"top\":714,\"bottom\":768,\"bar\":779,\"lastCard\":694,\"inWindow\":true,\"gap\":20}",
+  "phone390-dark phone-sheet-bell: ok {\"width\":390,\"bottom\":844,\"height\":776,\"window\":[390,844]}",
+  "phone390-dark phone-sheet-close: ok {\"open\":false,\"url\":true,\"hit\":\"header.ps-top\",\"after\":{\"tap\":{\"target\":\"header\",\"prevented\":true},\"menu\":false,\"style\":\"display: none;\",\"menus\":1,\"roots\":1},\"ms\":569}",
+  "phone390-dark phone-sheet-customize: ok {\"custom\":{\"width\":390,\"bottom\":844,\"height\":302,\"window\":[390,844]},\"groups\":{\"width\":390,\"bottom\":844,\"height\":469,\"window\":[390,844]}}",
+  "phone390-dark phone-sheet-account: ok {\"width\":390,\"bottom\":844,\"height\":486,\"window\":[390,844]}",
+  "phone390-dark phone-frame-server: ok {\"menuButton\":false,\"back\":38,\"more\":{\"width\":390,\"bottom\":844,\"height\":721,\"window\":[390,844]}}",
+  "phone390-dark phone-admin-accent: ok {\"overviewPlus\":\"rgb(192, 192, 197)\",\"admin\":\"rgb(192, 192, 197)\"}",
+  "phone390-dark phone-frame-host: ok {\"tabs\":[\"Servers\",\"New\",\"Admin\"],\"menu\":true,\"leaves\":0,\"groups\":10,\"page\":false,\"below\":true,\"crumb\":null,\"heading\":false,\"plus\":\"rgb(192, 192, 197)\",\"alpine\":{\"open\":true,\"here\":\"health/health\",\"crumb\":{\"key\":\"health\",\"group\":\"Health\",\"page\":\"\",\"icon\":\"heart\",\"color\":\"#f87171\",\"sub\":\"\"},\"url\":\"/admin/health#menu\"},\"cardBox\":false,\"pageScroll\":0}",
+  "phone390-dark phone-admin-tab-again: ok {\"tabs\":[\"Servers\",\"New\",\"Admin\"],\"menu\":true,\"leaves\":0,\"groups\":10,\"page\":false,\"below\":true,\"crumb\":null,\"heading\":false,\"plus\":\"rgb(192, 192, 197)\",\"alpine\":{\"open\":true,\"here\":\"health/health\",\"crumb\":{\"key\":\"health\",\"group\":\"Health\",\"page\":\"\",\"icon\":\"heart\",\"color\":\"#f87171\",\"sub\":\"\"},\"url\":\"/admin/health#menu\"},\"cardBox\":false,\"pageScroll\":0}",
+  "phone390-dark phone-admin-account: ok {\"account\":true,\"menu\":true}",
+  "phone390-dark phone-admin-crumb footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1344,\"footerBottom\":1408,\"page\":1344,\"overflow\":0,\"scroll\":1484}",
+  "phone390-dark phone-admin-crumb: ok {\"tabs\":[\"Servers\",\"New\",\"Admin\"],\"menu\":false,\"leaves\":0,\"groups\":0,\"page\":true,\"below\":false,\"crumb\":\"Servers\",\"heading\":false,\"plus\":\"rgb(192, 192, 197)\",\"alpine\":{\"open\":false,\"here\":\"servers/serverresource\",\"crumb\":{\"key\":\"servers\",\"group\":\"Servers\",\"page\":\"Servers\",\"icon\":\"host\",\"color\":\"#5fb87a\",\"sub\":\"\"},\"url\":\"/admin/servers\"},\"cardBox\":false,\"pageScroll\":0,\"leafText\":\"Servers\"}",
+  "phone390-dark phone-admin-swipe: ok {\"tabs\":[\"Servers\",\"New\",\"Admin\"],\"menu\":true,\"leaves\":4,\"groups\":10,\"page\":false,\"below\":true,\"crumb\":null,\"heading\":false,\"plus\":\"rgb(192, 192, 197)\",\"alpine\":{\"open\":true,\"here\":\"servers/serverresource\",\"crumb\":{\"key\":\"servers\",\"group\":\"Servers\",\"page\":\"Servers\",\"icon\":\"host\",\"color\":\"#5fb87a\",\"sub\":\"\"},\"url\":\"/admin/servers\"},\"cardBox\":false,\"pageScroll\":0}",
+  "phone390-dark phone-admin-crumb-back: ok {\"tabs\":[\"Servers\",\"New\",\"Admin\"],\"menu\":true,\"leaves\":4,\"groups\":10,\"page\":false,\"below\":true,\"crumb\":null,\"heading\":false,\"plus\":\"rgb(192, 192, 197)\",\"alpine\":{\"open\":true,\"here\":\"servers/serverresource\",\"crumb\":{\"key\":\"servers\",\"group\":\"Servers\",\"page\":\"Servers\",\"icon\":\"host\",\"color\":\"#5fb87a\",\"sub\":\"\"},\"url\":\"/admin/servers\"},\"cardBox\":false,\"pageScroll\":0}",
+  "phone390-dark phone-admin-tab-servers: ok {\"url\":\"/simplify\",\"admin\":false,\"home\":\"/simplify\"}",
+  "phone390-dark phone-eggs footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":754,\"footerBottom\":818,\"page\":754,\"overflow\":0,\"scroll\":894}",
+  "phone390-dark phone-eggs: ok {\"rows\":8,\"tallest\":74,\"checkboxes\":0,\"head\":0,\"descriptions\":0,\"names\":8,\"wide\":false}",
+  "phone390-dark phone-admin-users-search footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":726,\"footerBottom\":790,\"page\":726,\"overflow\":0,\"scroll\":866}",
+  "phone390-dark phone-admin-users footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":726,\"footerBottom\":790,\"page\":726,\"overflow\":0,\"scroll\":866}",
+  "phone390-dark phone-admin-users: ok {\"rows\":6,\"off\":0,\"first\":0,\"sideways\":false,\"wide\":false,\"tools\":1,\"spread\":0,\"gap\":13,\"search\":true,\"open\":{\"width\":366,\"focused\":true}}",
+  "phone390-dark phone-admin-servers-search footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1344,\"footerBottom\":1408,\"page\":1344,\"overflow\":0,\"scroll\":1484}",
+  "phone390-dark phone-admin-servers footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1344,\"footerBottom\":1408,\"page\":1344,\"overflow\":0,\"scroll\":1484}",
+  "phone390-dark phone-admin-servers: ok {\"rows\":11,\"off\":0,\"first\":0,\"sideways\":false,\"wide\":false,\"tools\":2,\"spread\":0,\"gap\":13,\"search\":true,\"open\":{\"width\":366,\"focused\":true}}",
+  "phone390-dark phone-admin-servers console: Access to fetch at 'http://127.0.0.1:8090/' from origin 'http://127.0.0.1:8001' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is pres",
+  "phone390-dark phone-admin-nodes-search footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":634,\"footerBottom\":698,\"page\":634,\"overflow\":0,\"scroll\":774}",
+  "phone390-dark phone-admin-nodes footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":634,\"footerBottom\":698,\"page\":634,\"overflow\":0,\"scroll\":774}",
+  "phone390-dark phone-admin-nodes: ok {\"rows\":1,\"off\":0,\"first\":0,\"sideways\":false,\"wide\":false,\"tools\":1,\"spread\":0,\"gap\":13,\"search\":true,\"open\":{\"width\":366,\"focused\":true}}",
+  "phone390-dark phone-admin-eggs-search footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":754,\"footerBottom\":818,\"page\":754,\"overflow\":0,\"scroll\":894}",
+  "phone390-dark phone-admin-eggs footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":754,\"footerBottom\":818,\"page\":754,\"overflow\":0,\"scroll\":894}",
+  "phone390-dark phone-admin-eggs: ok {\"rows\":8,\"off\":0,\"first\":0,\"sideways\":false,\"wide\":false,\"tools\":1,\"spread\":0,\"gap\":17,\"search\":true,\"open\":{\"width\":366,\"focused\":true}}",
+  "phone390-dark phone-eggs-legacy: ok {\"rows\":8,\"tallest\":285,\"checkboxes\":8,\"head\":1,\"descriptions\":8,\"names\":8,\"wide\":false}",
+  "phone390-dark phone-unsaved sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 374>366\"]}",
+  "phone390-dark phone-unsaved footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1801,\"footerBottom\":1865,\"page\":1801,\"overflow\":0,\"scroll\":1941}",
+  "phone390-dark phone-unsaved-leave sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 374>366\"]}",
+  "phone390-dark phone-unsaved-leave footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1801,\"footerBottom\":1865,\"page\":1801,\"overflow\":0,\"scroll\":1941}",
+  "phone390-dark phone-unsaved: ok {\"save\":true,\"bar\":true,\"asked\":true,\"stayed\":true,\"gone\":true}",
+  "phone390-dark pull-refresh: ok {\"mark\":{\"shown\":true,\"ready\":true},\"loads\":1,\"at\":\"/simplify\"}",
+  "phone390-dark pull-settings sideways: WRONG the page slides sideways on a phone {\"page\":false,\"lists\":[\"fi-main-ctn 374>366\"]}",
+  "phone390-dark pull-settings footer-end: WRONG the copyright line is not at the end of the page {\"footerTop\":1801,\"footerBottom\":1865,\"page\":1801,\"overflow\":0,\"scroll\":1941}",
+  "phone390-dark pull-settings: ok {\"mark\":null,\"loads\":0,\"at\":\"/admin/simplify\"}",
+  "phone390-dark pull-native-off: ok {\"overview\":[\"none\",\"none\"],\"settings\":[\"none\",\"none\"]}",
+  "phone390-dark pull-sheet: ok {\"box\":{\"x\":195,\"y\":486},\"shut\":true,\"loads\":0}",
+  "klant-phone390-dark suspended-card: ok {\"card\":true,\"note\":true,\"inside\":true,\"power\":false,\"peek\":0}"
+ ]
+}
