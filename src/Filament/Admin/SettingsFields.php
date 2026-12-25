@@ -364,6 +364,8 @@ final class SettingsFields
         $upload = FileUpload::make($name)->live()->label(__(self::T.$label))->helperText(__(self::T.$help))
             ->image()->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])->maxSize(1024)
             ->disk('local')->directory(Brand::DIRECTORY)->visibility('private')
+            // Pelican 1.0.1 only keeps a path the field's record holds; this form has none, so name the saved image.
+            ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => $file === PanelSettings::get($name))
             ->panelLayout('integrated')->panelAspectRatio('1:1')->imagePreviewHeight('64')
             ->removeUploadedFileButtonPosition('right top')->uploadProgressIndicatorPosition('center bottom')
             ->placeholder(svg('tabler-plus', 's-tile-plus')->toHtml().'<span class="fi-sr-only">'.e(__(self::T.'appearance.upload')).'</span>')

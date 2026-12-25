@@ -16,6 +16,7 @@ use App\Filament\Server\Resources\Schedules\ScheduleResource;
 use App\Filament\Server\Resources\Subusers\Pages\ListSubusers;
 use App\Jobs\Plugin\UpdatePlugin;
 use App\Models\ActivityLog;
+use App\Models\Egg;
 use App\Models\Node;
 use App\Models\Plugin;
 use App\Models\Role;
@@ -84,6 +85,7 @@ use Simplify\Core\Announcements\Support\Weekly;
 use Simplify\Core\Announcements\Tasks\AnnouncementTask;
 use Simplify\Core\Embed\Filament\EmbedSettings;
 use Simplify\Core\Embed\Filament\Website as EmbedWebsite;
+use Simplify\Core\Embed\Services\EggLogo;
 use Simplify\Core\Embed\Services\EmbedDetails;
 use Simplify\Core\Embed\Services\EmbedOptions;
 use Simplify\Core\Embed\Services\EmbedServers;
@@ -1663,6 +1665,36 @@ step('the panel uses the uploaded logo and name', function () use ($admin) {
     expectOk($logo, '/simplify/brand/smoke-logo.png');
     if (visit($admin, '/simplify/brand/missing.png')->getStatusCode() !== 404) {
         throw new RuntimeException('a missing logo is not a 404');
+    }
+});
+step('settings with saved images can be saved again and keep them', function () use ($admin) {
+    // Pelican 1.0.1 refuses a path in an upload field that is not the record's own; these forms have no record.
+    $logo = PanelSettings::get('brand_logo');
+    noErrors(Livewire\Livewire::actingAs($admin)->test(Settings::class)->call('save'));
+    if ($logo === null || PanelSettings::get('brand_logo') !== $logo || ! Storage::disk('local')->exists($logo)) {
+        throw new RuntimeException('saving the settings lost the logo');
+    }
+    $refused = Livewire\Livewire::actingAs($admin)->test(Settings::class)->set('data.brand_logo', ['file' => Brand::DIRECTORY.'/other.png'])->call('save');
+    if ($refused->errors()->isEmpty() || PanelSettings::get('brand_logo') !== $logo) {
+        PanelSettings::save(['brand_logo' => $logo]);
+        throw new RuntimeException('a path that was not uploaded was taken as the logo');
+    }
+    $before = EmbedOptions::all();
+    $file = EggLogo::DIRECTORY.'/smoke-page.png';
+    Storage::disk('local')->put($file, Storage::disk('local')->get($logo));
+    $egg = Egg::query()->whereHas('servers')->value('id');
+    try {
+        EmbedOptions::save([...$before, 'page_logo' => 'upload', 'page_logo_file' => $file, 'logos' => $egg === null ? [] : [$egg => $file]]);
+        foreach (['status', 'style'] as $part) {
+            noErrors(Livewire\Livewire::actingAs($admin)->withQueryParams(['part' => $part])->test(EmbedSettings::class)->call('save'));
+            $now = EmbedOptions::all();
+            if ($now['page_logo_file'] !== $file || ($egg !== null && ($now['logos'][$egg] ?? null) !== $file)) {
+                throw new RuntimeException("saving the embed's {$part} lost a logo");
+            }
+        }
+    } finally {
+        EmbedOptions::save($before);
+        Storage::disk('local')->delete($file);
     }
 });
 step('host health loads for a root admin and names a node that does not answer', function () use ($admin) {
