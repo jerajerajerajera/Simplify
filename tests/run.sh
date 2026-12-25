@@ -66,6 +66,7 @@ node tests/theme-background.cjs
 node tests/theme-filament-mode.cjs
 node tests/theme-always-dark.cjs
 node tests/look-after-click.cjs
+node tests/back-rows.cjs
 node tests/sheet-drag.cjs
 node tests/sheet-motion.cjs
 node tests/tooltip-navigate.cjs
