@@ -226,7 +226,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     name: simulation (moved from Pterodactyl, Redis)
     services:
       mariadb:
@@ -260,6 +260,8 @@ jobs:
           plugin/tests/lab/lab.sh services
           plugin/tests/lab/lab.sh panel moved ptero redis
           plugin/tests/lab/lab.sh plugins moved plugin
+          # The panel as it is now, for "Released add-ons on this core" below.
+          mysqldump $LAB_DB_ADMIN --skip-comments lab_moved > lab/core-only.sql
       - name: Walk through it
         run: plugin/tests/lab/lab.sh walk moved --quick
       - name: Open the pages (the panel smoke, on this panel)
@@ -267,6 +269,27 @@ jobs:
           # As in panel-smoke: a panel that already has a setting but never finished the setup.
           (cd lab/panel-moved && php artisan tinker --execute="DB::table('simplify_settings')->insert(['key' => 'support_url', 'value' => json_encode('https://example.com/kept')]);")
           plugin/tests/lab/lab.sh smoke moved simplify
+      # P-39: this core must not break an add-on that is already out. The newest release of each add-on (not its main)
+      # goes on this panel next to this core and runs its own panel smoke. One at a time and each on the database as it
+      # was with only the core, as in the add-on's own CI: a smoke checks what its add-on does without the others
+      # (Explain: no ticket link without Hosting) and on eggs no other smoke touched (Server Maker). A plugin that is
+      # only turned off still has its classes, so its folder leaves the panel afterwards.
+      - name: Released add-ons on this core
+        run: |
+          mkdir -p addons lab/off
+          for repo in Simplify-EggUpdates Simplify-Explain Simplify-Hosting Simplify-ServerMaker Simplify-Themes Simplify-Toolkit; do
+            tag="$(git -c versionsort.suffix=- ls-remote --tags --refs --sort=-v:refname "https://github.com/jerajerajerajera/$repo.git" 'v*' | head -n 1 | sed 's#.*refs/tags/##')"
+            git clone --quiet --depth 1 --branch "$tag" "https://github.com/jerajerajerajera/$repo.git" "addons/$repo"
+            id="$(php -r 'echo json_decode(file_get_contents($argv[1]."/plugin.json"), true)["id"];' "addons/$repo")"
+            echo "::group::$repo $tag"
+            mysql $LAB_DB_ADMIN -e 'DROP DATABASE lab_moved; CREATE DATABASE lab_moved'
+            mysql $LAB_DB_ADMIN lab_moved < lab/core-only.sql
+            (cd lab/panel-moved && php artisan optimize:clear >/dev/null)
+            plugin/tests/lab/lab.sh plugins moved "addons/$repo"
+            plugin/tests/lab/lab.sh smoke moved "$id"
+            mv "lab/panel-moved/plugins/$id" "lab/off/$id"
+            echo "::endgroup::"
+          done
       - name: What the parts of the walk said
         if: failure()
         run: tail -n 30 lab/out/moved/*.txt | cut -c1-600 || true
