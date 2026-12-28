@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.13
+
 - Fixed: going Back in the browser to a server or an Admin page, from a page without that menu, drew the lists in Simplify's header and menu twice, and once more on every next time, with hundreds of JavaScript errors.
 
 ## 2.0.0-rc.12
